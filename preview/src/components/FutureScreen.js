@@ -20,7 +20,7 @@ import { showToast } from "./ui/Toast.js";
 var TYPES = [
   { id: "extra", min: 0, max: 2000, step: 50, value: 300, unit: "fu.perMonth" },
   { id: "lump", min: 0, max: 50000, step: 500, value: 5000, unit: "fu.once" },
-  { id: "skip", min: 1, max: 12, step: 1, value: 1, unit: "fu.months" },
+  { id: "skip", min: 0, max: 12, step: 1, value: 0, unit: "fu.months" },
   { id: "track" }
 ];
 function monthYear(d) { return String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear(); }
@@ -173,7 +173,7 @@ export function createFutureScreen(o) {
       chip(S["fu.chip.initial"], money(g.initialAmount || 0)) + (lumpTotal(g) ? chip(S["fu.chip.added"], money(lumpTotal(g))) : "") +
       chip(S["fu.chip.monthly"], money(g.monthlyDeposit || 0), type === "extra" && values.extra > 0 ? money((g.monthlyDeposit || 0) + values.extra) : "");
     if (type === "lump" && values.lump > 0) chips += chip(S["fu.once"], "+ " + money(values.lump));
-    if (type === "skip") chips += chip(S["fu.skip"], String(values.skip));
+    if (type === "skip" && values.skip > 0) chips += chip(S["fu.skip"], String(values.skip));
     return '<span class="fu-top"><span class="fu-pic">' + picture(g) + '</span><span class="fu-text"><b>' + esc(g.name) + '</b><span class="fu-dates">' +
       (changed && r.base.date ? '<del class="num">' + monthYear(r.base.date) + "</del>" : "") + '<span class="fu-date num">' + (r.next.date ? monthYear(r.next.date) : "—") + "</span></span></span>" + pct + "</span>" +
       '<span class="fu-road" aria-hidden="true">' + road + '</span><span class="fu-way"><span>' + esc(S["fu.today"]) + "</span><b>" + esc(mid) + '</b><span class="num">' + (end ? monthYear(end) : "—") + "</span></span>" +
