@@ -181,6 +181,7 @@ export function createFutureScreen(o) {
     if (type === "skip" && values.skip > 0) chips += chip(S["fu.skip"], String(values.skip));
     return '<span class="fu-top"><span class="fu-pic">' + picture(g) + '</span><span class="fu-text"><b>' + esc(g.name) + '</b><span class="fu-dates">' +
       (changed && r.base.date ? '<del class="num">' + monthYear(r.base.date) + "</del>" : "") + '<span class="fu-date num">' + (r.next.date ? monthYear(r.next.date) : "—") + "</span></span></span>" + pct + "</span>" +
+      '<span class="fu-money"><span>' + esc(S["fu.target"]) + ' <b class="num">' + money(g.targetAmount) + "</b></span><span>" + esc(S["fu.missing"]) + ' <b class="num">' + money(Math.max(0, Math.ceil(computeGoal(g, today).remaining))) + "</b></span></span>" +
       '<span class="fu-road" aria-hidden="true">' + road + '</span><span class="fu-way"><span>' + esc(S["fu.today"]) + "</span><b>" + esc(mid) + '</b><span class="num">' + (end ? monthYear(end) : "—") + "</span></span>" +
       '<span class="fu-chips">' + chips + "</span>";
   }
