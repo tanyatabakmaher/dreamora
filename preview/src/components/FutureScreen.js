@@ -76,6 +76,10 @@ export function createFutureScreen(o) {
   var invest = createInvestDialog({ budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { budget = b; render(); } });
   var confirm = createConfirm({ title: S["fu.confirm.title"], body: "", yes: S["fu.confirm.yes"], no: S["fu.confirm.no"], variant: "primary" });
 
+  /* wide screens: the filters and the save button sit beside the total, and the goals are a row of picture cards */
+  var wide = window.matchMedia("(min-width: 1000px)");
+  function place() { var t = el.querySelector("#fu-title"), hero = el.querySelector(".fu-hero"); if (wide.matches) hero.parentNode.insertBefore(t, hero); else hero.insertBefore(t, hero.firstChild); }
+  function relayout() { place(); if (budget !== null || goals.length) render(); }
   function def() { return TYPES.filter(function (t) { return t.id === type; })[0]; }
   /* Money can only be added up to what the selected goal still misses to reach its full target, so those two bars end there. */
   function maxFor() { return Math.max(0, Math.ceil(computeGoal(current(), todayDate()).remaining)); }
@@ -124,9 +128,9 @@ export function createFutureScreen(o) {
     }
     if (!current()) selected = list[0].id;
     if (!trackId) trackId = current().trackId; /* the bar opens on the goal's own track */
-    var h = '<div class="fu-card"><div class="fu-seg" role="group" aria-label="' + esc(S["fu.whatif"]) + '">' + TYPES.map(function (t) {
+    var many = wide.matches, h = '<div class="fu-card">' + (many ? '<div class="fu-bar">' : "") + '<div class="fu-seg" role="group" aria-label="' + esc(S["fu.whatif"]) + '">' + TYPES.map(function (t) {
       return '<button type="button" data-type="' + t.id + '" aria-pressed="' + (t.id === type) + '">' + esc(S["fu." + t.id]) + "</button>";
-    }).join("") + '</div><div class="fu-box">';
+    }).join("") + "</div>" + (many ? '<div id="fu-act"></div></div>' : "") + '<div class="fu-box">';
     if (type === "track") {
       var ids = scale();
       h += '<div class="fu-pick"><button type="button" class="fu-arrow" data-step="-1" aria-label="' + esc(S["fu.lower"]) + '">' + chevron("M9 5l7 7-7 7") + '</button><div><b id="fu-tname"></b><small id="fu-tinfo"></small></div>' +
@@ -141,11 +145,12 @@ export function createFutureScreen(o) {
       h += '<div class="fu-amount"><b class="num" id="fu-val"></b> <span>' + esc(S[d.unit]) + "</span></div>" +
         '<input type="range" dir="ltr" id="fu-range" min="' + d.min + '" max="' + barEnd() + '" step="' + d.step + '" value="' + thumb() + '" aria-label="' + esc(S["fu." + type]) + '">';
     }
-    h += '</div></div><h2>' + esc(S["fu.pick"]) + '</h2><div class="fu-scroll" id="fu-scroll"><ol class="fu-line" id="fu-line"></ol></div><div id="fu-act"></div><p class="fu-note">' + esc(S["fu.note"]) + "</p>";
-    var old = q("#fu-scroll"), at = old ? old.scrollTop : 0; /* the list stays where the user scrolled it */
+    h += '</div></div><h2>' + esc(S["fu.pick"]) + '</h2><div class="fu-scroll" id="fu-scroll"><ol class="fu-line" id="fu-line"></ol></div>' + (many ? "" : '<div id="fu-act"></div>') + '<p class="fu-note">' + esc(S["fu.note"]) + "</p>";
+    var old = q("#fu-scroll"), at = old ? old.scrollTop : 0, across = old ? old.scrollLeft : 0; /* the list stays where the user scrolled it */
     q("#fu-body").innerHTML = h;
     paint();
     q("#fu-scroll").scrollTop = at;
+    q("#fu-scroll").scrollLeft = across;
   }
   function chevron(d) { return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
 
@@ -208,7 +213,7 @@ export function createFutureScreen(o) {
       el.querySelector('[data-step="-1"]').disabled = i === 0;
       el.querySelector('[data-step="1"]').disabled = i === ids.length - 1;
     }
-    var at = q("#fu-scroll").scrollTop;
+    var at = q("#fu-scroll").scrollTop, across = q("#fu-scroll").scrollLeft;
     q("#fu-line").innerHTML = active().map(function (g) {
       var on = g.id === selected, inner;
       if (on) inner = selectedCard(g, today);
@@ -216,17 +221,19 @@ export function createFutureScreen(o) {
         var date = project(g, today, null).date;
         inner = '<span class="fu-pic">' + picture(g) + '</span><span class="fu-text"><b>' + esc(g.name) + '</b><span class="fu-dates"><span class="fu-date num">' + (date ? monthYear(date) : "—") + "</span><span>· " + esc(trackById(g.trackId).labelHe) + "</span></span></span>";
       }
+      if (wide.matches) inner = '<span class="fu-ph">' + picture(g) + '</span><span class="fu-in">' + inner + "</span>";
       return '<li class="' + (on ? "on" : "") + '"><button type="button" data-goal="' + esc(g.id) + '" aria-pressed="' + on + '">' + inner + "</button></li>";
     }).join("");
     fit();
     q("#fu-scroll").scrollTop = at;
+    q("#fu-scroll").scrollLeft = across;
     var act = q("#fu-act"), canSave = (type === "extra" && values.extra > 0) || (type === "lump" && values.lump > 0) || (type === "track" && !sameTrack());
     act.innerHTML = canSave ? Button({ id: "fu-save", label: S[type === "track" ? "fu.saveTrack" : type === "lump" ? "fu.saveLump" : "fu.save"], block: true }) : "";
   }
   /* With more than three goals only the list scrolls, in a window as tall as three of them (the selected one and two closed ones); the rest of the page stays put. */
   function fit() {
     var box = q("#fu-scroll"); if (!box) return;
-    var items = Array.prototype.slice.call(box.querySelectorAll("li")), on = box.querySelector("li.on"), many = items.length > 3 && on;
+    var items = Array.prototype.slice.call(box.querySelectorAll("li")), on = box.querySelector("li.on"), many = !wide.matches && items.length > 3 && on;
     box.classList.toggle("many", !!many);
     if (!many) { box.style.maxHeight = ""; return; }
     var closed = items.filter(function (li) { return li !== on; }), gap = parseFloat(getComputedStyle(q("#fu-line")).rowGap) || 0, pad = parseFloat(getComputedStyle(box).paddingTop) || 0;
@@ -236,6 +243,11 @@ export function createFutureScreen(o) {
   function reveal() {
     var box = q("#fu-scroll"), on = box.querySelector("li.on"); if (!on) return;
     var b = box.getBoundingClientRect(), r = on.getBoundingClientRect();
+    if (wide.matches) {
+      if (r.left < b.left + 4) box.scrollLeft -= b.left + 4 - r.left;
+      else if (r.right > b.right - 4) box.scrollLeft += r.right - (b.right - 4);
+      return;
+    }
     if (r.top < b.top + 4) box.scrollTop -= b.top + 4 - r.top;
     else if (r.bottom > b.bottom - 4) box.scrollTop += r.bottom - (b.bottom - 4);
   }
@@ -294,10 +306,11 @@ export function createFutureScreen(o) {
   function cards() { return Array.prototype.slice.call(el.querySelectorAll("#fu-line button")); }
   function choose(id) {
     var before = {};
-    cards().forEach(function (c) { before[c.dataset.goal] = { h: c.offsetHeight, o: getComputedStyle(c).opacity }; });
+    cards().forEach(function (c) { before[c.dataset.goal] = { w: c.parentNode.offsetWidth, h: c.offsetHeight, o: getComputedStyle(c).opacity }; });
     trackId = null; selected = id; render();
-    reveal();
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    reveal();
+    if (wide.matches) return widen(id, before, still);
     cards().forEach(function (c) {
       if (c.dataset.goal === id) c.focus({ preventScroll: true });
       var was = before[c.dataset.goal], h = c.offsetHeight;
@@ -308,6 +321,16 @@ export function createFutureScreen(o) {
       Array.prototype.forEach.call(c.children, function (part, i) {
         if (i || c.dataset.goal !== id) part.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 60, easing: "ease-out", fill: "backwards" });
       });
+    });
+  }
+  /* wide screens: the chosen card grows sideways and the one before it narrows */
+  function widen(id, before, still) {
+    cards().forEach(function (c) {
+      if (c.dataset.goal === id) c.focus({ preventScroll: true });
+      var li = c.parentNode, was = before[c.dataset.goal], w = li.offsetWidth;
+      if (still || !li.animate || !was || was.w === w) return;
+      li.animate([{ flexBasis: was.w + "px" }, { flexBasis: w + "px" }], { duration: 480, easing: "cubic-bezier(0.22, 0.8, 0.3, 1)" });
+      c.querySelector(".fu-in").animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 400, delay: 120, easing: "ease-out", fill: "backwards" });
     });
   }
   /* The bars run from right to left in every browser: a left-to-right slider, mirrored (see future.css), with the side arrows swapped to match. */
@@ -329,6 +352,8 @@ export function createFutureScreen(o) {
     else if (ev.target.id === "fu-trange") { trackId = scale()[Number(ev.target.value)]; paint(); } });
 
   window.addEventListener("resize", fit);
+  wide.addEventListener("change", relayout);
+  place();
   if (document.fonts) document.fonts.ready.then(function () { if (!destroyed) fit(); });
 
   Promise.all([o.budgetRepo.load(), o.repo.load()]).then(function (r) {
@@ -336,5 +361,5 @@ export function createFutureScreen(o) {
     budget = r[0]; goals = r[1] || []; render();
   }).catch(function () { if (!destroyed) showToast(S["bd.loadFailed"]); });
   setTimeout(function () { var t = q("#fu-title"); if (t) t.focus(); }, 0);
-  return { el: el, destroy: function () { destroyed = true; window.removeEventListener("resize", fit); confirm.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
+  return { el: el, destroy: function () { destroyed = true; window.removeEventListener("resize", fit); wide.removeEventListener("change", relayout); confirm.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
 }
