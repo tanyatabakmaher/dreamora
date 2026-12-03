@@ -22,7 +22,7 @@
 .fu-amount b { font-size: 22px; font-weight: 600; color: var(--accent-gold); }
 .fu-amount span { font-size: 12px; color: var(--text-secondary); }
 #fu-range { --p: 0%; width: 100%; height: 28px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; }
-#fu-range::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: linear-gradient(to left, var(--aurora-2) var(--p), var(--gauge-track) var(--p)); }
+#fu-range::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: linear-gradient(to right, var(--aurora-2) var(--p), var(--gauge-track) var(--p)); }
 #fu-range::-moz-range-track { height: 8px; border-radius: 9px; background: var(--gauge-track); }
 #fu-range::-moz-range-progress { height: 8px; border-radius: 9px; background: var(--aurora-2); }
 #fu-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; border: 3px solid var(--color-surface); background: var(--accent-gold); }
@@ -92,3 +92,5 @@
 .fu-cf-row del { color: var(--text-muted); }
 .fu-cf-row b { color: var(--accent-gold); font-weight: 600; }
 .confirm .fu-cf-note { justify-content: center; margin-top: 8px; text-align: center; font-size: 12px; color: var(--text-muted); }
+/* min on the right, growing to the left, whatever the browser does with right-to-left sliders */
+#fu-range, #fu-trange { direction: ltr; transform: scaleX(-1); }
