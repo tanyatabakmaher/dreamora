@@ -23,9 +23,9 @@ var TYPES = [
   { id: "skip", min: 1, max: 12, step: 1, value: 1, unit: "fu.months" },
   { id: "track" }
 ];
-/* the tracks on the bar, from the lowest net yearly return to the highest */
+/* the tracks on the bar, from the lowest net yearly return to the highest, then the personal one (the user types its return) */
 var SCALE = TRACKS.filter(function (t) { return t.id !== "custom"; }).map(function (t) { return { t: t, net: netReturnPct(t.defaultReturnPct, t.defaultFeePct) }; })
-  .sort(function (a, b) { return a.net - b.net; });
+  .sort(function (a, b) { return a.net - b.net; }).concat({ t: trackById("custom"), net: null });
 function scaleIndex(id) { for (var i = 0; i < SCALE.length; i++) if (SCALE[i].t.id === id) return i; return -1; }
 function monthYear(d) { return String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear(); }
 function picture(g) { return g.image ? '<img src="' + esc(String(g.image).replace(/^pics\/icons\/(goal-\d+\.webp)$/, "pics/cards/$1")) + '" alt="">' : '<span aria-hidden="true">' + esc(g.emoji || "🎯") + "</span>"; }
@@ -77,7 +77,7 @@ export function createFutureScreen(o) {
   o.auth.getProfile().then(function (p) { profile = p; header.setProfile(p); }).catch(function () {});
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
   var goals = [], budget = null, destroyed = false, type = "extra", selected = null, trackId = null;
-  var edits = {}, editing = false; /* the user's own return / fee per track, for this goal; whether the two fields are open */
+  var edits = {}; /* what was typed for the personal track, for this goal */
   var values = {}; TYPES.forEach(function (t) { values[t.id] = t.value; });
   var invest = createInvestDialog({ budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { budget = b; render(); } });
   var confirm = createConfirm({ title: S["fu.confirm.title"], body: "", yes: S["fu.confirm.yes"], no: S["fu.confirm.no"], variant: "primary" });
@@ -124,11 +124,11 @@ export function createFutureScreen(o) {
       h += '<div class="fu-pick"><button type="button" class="fu-arrow" data-step="-1" aria-label="' + esc(S["fu.lower"]) + '">' + chevron("M9 5l7 7-7 7") + '</button><div><b id="fu-tname"></b><small id="fu-tinfo"></small></div>' +
         '<button type="button" class="fu-arrow" data-step="1" aria-label="' + esc(S["fu.higher"]) + '">' + chevron("M15 5l-7 7 7 7") + "</button></div>" +
         '<div class="fu-scale"><span class="fu-dots" aria-hidden="true">' + SCALE.map(function (x, i) {
-          return '<i class="' + (i === cur ? "now" : "") + '" style="right:' + (i / (SCALE.length - 1) * 100) + '%"></i>';
+          return '<i class="' + (i === cur ? "now" : x.net === null ? "own" : "") + '" style="right:' + (i / (SCALE.length - 1) * 100) + '%"></i>';
         }).join("") + '</span><input type="range" dir="ltr" id="fu-trange" min="0" max="' + (SCALE.length - 1) + '" step="1" value="' + scaleIndex(trackId) + '" aria-label="' + esc(S["fu.track"]) + '"></div>' +
-        '<div class="fu-ends"><span>' + esc(S["fu.lower"]) + "</span><span>" + esc(S["fu.higher"]) + "</span></div>" +
-        '<div class="fu-own"><button type="button" data-custom aria-pressed="' + (trackId === "custom") + '">' + esc(trackById("custom").labelHe) + '</button><button type="button" data-edit aria-expanded="' + (editing || trackId === "custom") + '">' + esc(S["fu.edit"]) + "</button></div>" +
-        (editing || trackId === "custom" ? '<div class="fu-fields">' + numberField("fu-ret", S["plan.track.returnShort"], 100) + numberField("fu-fee", S["plan.track.feeShort"], 10) + "</div>" : "") + '<p class="fu-risk">' + esc(S["fu.risk"]) + "</p>";
+        '<div class="fu-ends"><span>' + esc(S["fu.lower"]) + "</span><span>" + esc(trackById("custom").labelHe) + "</span></div>" +
+        '<div class="fu-fields" id="fu-fields" hidden>' + numberField("fu-ret", S["plan.track.returnShort"], 100) + numberField("fu-fee", S["plan.track.feeShort"], 10) + "</div>" +
+        '<p class="fu-risk">' + esc(S["fu.risk"]) + "</p>";
     } else {
       var d = def();
       h += '<div class="fu-amount"><b class="num" id="fu-val"></b> <span>' + esc(S[d.unit]) + "</span></div>" +
@@ -146,7 +146,7 @@ export function createFutureScreen(o) {
     var r = compare(g, today, sameTrack() ? null : scenario()), name = trackById(g.trackId).labelHe;
     var k = computeGoal(g, today).k, left = r.base.date ? r.base.months - k : 0;
     var diff = r.next.status === "achieved" ? left : r.diff, later = diff < 0 || !r.next.date;
-    var changed = diff !== 0, pct = "", road = '<i style="width:100%"></i>', mid = "", end = r.base.date;
+    var changed = diff !== 0, pct = "", road = '<i style="width:100%"></i>', /* u = what changes (starts on the right), i = the rest */ mid = "", end = r.base.date;
     if (r.next.status === "achieved") mid = S["fu.now"];
     else if (!r.next.date) mid = S["fu.never"];
     else if (diff === 0) mid = S["fu.same"];
@@ -184,7 +184,7 @@ export function createFutureScreen(o) {
       if (!sameTrack() && valid()) info += " · " + fill(S["fu.nowTrack"], { name: trackById(g0.trackId).labelHe, pct: String(netReturnPct(g0.annualReturnPct, g0.managementFeePct)) });
       q("#fu-tinfo").textContent = info;
       if (i >= 0) trange.value = i;
-      trange.parentNode.classList.toggle("off", i < 0); /* a personal track is not on the bar */
+      q("#fu-fields").hidden = trackId !== "custom";
       trange.setAttribute("aria-valuetext", name + ", " + info);
       [["#fu-ret", rt.ret], ["#fu-fee", rt.fee]].forEach(function (x) { var f = q(x[0]); if (f && f !== document.activeElement) f.value = x[1] === null ? "" : x[1]; });
       el.querySelector('[data-step="-1"]').disabled = i === 0;
@@ -247,7 +247,7 @@ export function createFutureScreen(o) {
         goals = goals.map(function (x) { return x.id === p.goal.id ? p.goal : x; });
         return p.budget ? o.budgetRepo.save(p.budget).then(function () { budget = p.budget; }) : null;
       }).then(function () {
-        values.extra = 0; values.lump = 0; type = "extra"; trackId = null; edits = {}; editing = false; render();
+        values.extra = 0; values.lump = 0; type = "extra"; trackId = null; edits = {}; render();
         showToast(S["fu.saved"], "success");
       }).catch(function () { render(); showToast(S["save.failed"]); });
     });
@@ -258,7 +258,7 @@ export function createFutureScreen(o) {
   function choose(id) {
     var before = {};
     cards().forEach(function (c) { before[c.dataset.goal] = { h: c.offsetHeight, o: getComputedStyle(c).opacity }; });
-    trackId = null; edits = {}; editing = false; selected = id; render();
+    trackId = null; edits = {}; selected = id; render();
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     cards().forEach(function (c) {
       if (c.dataset.goal === id) c.focus({ preventScroll: true });
@@ -283,14 +283,12 @@ export function createFutureScreen(o) {
   el.addEventListener("click", function (ev) {
     var b = ev.target.closest("#fu-body button"); if (!b) return;
     if (b.dataset.type) { type = b.dataset.type; render(); q('[data-type="' + type + '"]').focus(); }
-    else if (b.dataset.step) { var at = scaleIndex(trackId); trackId = SCALE[at < 0 ? 0 : at + Number(b.dataset.step)].t.id; if (at < 0) render(); else paint(); if (b.disabled) q("#fu-trange").focus(); }
-    else if (b.hasAttribute("data-custom")) { trackId = "custom"; render(); q("#fu-ret").focus(); }
-    else if (b.hasAttribute("data-edit")) { editing = !(editing || trackId === "custom"); render(); q("[data-edit]").focus(); }
+    else if (b.dataset.step) { trackId = SCALE[scaleIndex(trackId) + Number(b.dataset.step)].t.id; paint(); if (b.disabled) q("#fu-trange").focus(); }
     else if (b.dataset.goal && b.dataset.goal !== selected) choose(b.dataset.goal);
     else if (b.id === "fu-save") save(b);
   });
   el.addEventListener("input", function (ev) { if (ev.target.id === "fu-range") { values[type] = Number(ev.target.value); paint(); }
-    else if (ev.target.id === "fu-trange") { var was = trackId; trackId = SCALE[Number(ev.target.value)].t.id; if (was === "custom") { render(); q("#fu-trange").focus(); } else paint(); }
+    else if (ev.target.id === "fu-trange") { trackId = SCALE[Number(ev.target.value)].t.id; paint(); }
     else if (ev.target.id === "fu-ret" || ev.target.id === "fu-fee") {
       var key = ev.target.id === "fu-ret" ? "ret" : "fee", e = edits[trackId] || (edits[trackId] = {});
       e[key] = ev.target.value === "" ? (key === "ret" ? null : 0) : Number(ev.target.value); paint();

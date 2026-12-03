@@ -190,7 +190,6 @@ export const S = {
   "fu.cf.pool": "הסכום הפנוי הכללי",
   "fu.cf.return": "תשואה נטו בשנה",
   "fu.cf.noPromise": "תשואה אינה מובטחת.",
-  "fu.edit": "עריכת תשואה ודמי ניהול",
   "fu.rates": "{net}% נטו (תשואה {ret}% פחות דמי ניהול {fee}%)",
   "fu.needReturn": "הזינו תשואה שנתית ודמי ניהול",
   "fu.perMonth": "בחודש",
