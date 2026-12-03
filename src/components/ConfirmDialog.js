@@ -5,7 +5,7 @@ import { Button } from "./ui/Button.js";
 export function createConfirm(o) {
   var sheet = fromHTML('<div class="sheet confirm" role="alertdialog" aria-modal="true" aria-labelledby="cf-title" aria-describedby="cf-body">' +
     '<h2 id="cf-title"></h2><p id="cf-body"></p><div class="actions">' +
-    Button({ id: "cf-yes", variant: "solid-danger", label: o.yes, grow: true }) + Button({ id: "cf-no", variant: "ghost", label: o.no }) + "</div></div>");
+    Button({ id: "cf-yes", variant: o.variant || "solid-danger", label: o.yes, grow: true }) + Button({ id: "cf-no", variant: "ghost", label: o.no }) + "</div></div>");
   sheet.querySelector("#cf-title").textContent = o.title;
   sheet.querySelector("#cf-body").textContent = o.body;
   var resolve = null;
@@ -14,11 +14,12 @@ export function createConfirm(o) {
   sheet.querySelector("#cf-yes").addEventListener("click", function () { settle(true); modal.close(); });
   sheet.querySelector("#cf-no").addEventListener("click", function () { modal.close(); });
   return {
-    /* texts (optional): { title, body, yes } replaces the default wording for this one question */
+    /* texts (optional): { title, body or html, yes } replaces the default wording for this one question */
     ask: function (openerEl, texts) {
       var t = texts || {};
       sheet.querySelector("#cf-title").textContent = t.title || o.title;
-      sheet.querySelector("#cf-body").textContent = t.body || o.body;
+      if (t.html) sheet.querySelector("#cf-body").innerHTML = t.html; /* built by the caller, with its values escaped */
+      else sheet.querySelector("#cf-body").textContent = t.body || o.body;
       sheet.querySelector("#cf-yes").textContent = t.yes || o.yes;
       modal.el.classList.toggle("center", window.matchMedia("(min-width: 640px)").matches);
       return new Promise(function (res) { resolve = res; modal.open(openerEl, "#cf-no"); });
