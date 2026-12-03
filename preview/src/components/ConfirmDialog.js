@@ -14,11 +14,12 @@ export function createConfirm(o) {
   sheet.querySelector("#cf-yes").addEventListener("click", function () { settle(true); modal.close(); });
   sheet.querySelector("#cf-no").addEventListener("click", function () { modal.close(); });
   return {
-    /* texts (optional): { title, body, yes } replaces the default wording for this one question */
+    /* texts (optional): { title, body or html, yes } replaces the default wording for this one question */
     ask: function (openerEl, texts) {
       var t = texts || {};
       sheet.querySelector("#cf-title").textContent = t.title || o.title;
-      sheet.querySelector("#cf-body").textContent = t.body || o.body;
+      if (t.html) sheet.querySelector("#cf-body").innerHTML = t.html; /* built by the caller, with its values escaped */
+      else sheet.querySelector("#cf-body").textContent = t.body || o.body;
       sheet.querySelector("#cf-yes").textContent = t.yes || o.yes;
       modal.el.classList.toggle("center", window.matchMedia("(min-width: 640px)").matches);
       return new Promise(function (res) { resolve = res; modal.open(openerEl, "#cf-no"); });

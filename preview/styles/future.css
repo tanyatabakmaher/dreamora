@@ -79,3 +79,16 @@
 .fu-chips del { color: #6b747c; }
 .fu-change, .fu-note { margin: var(--space-8) 0 0; text-align: center; font-size: 12.5px; color: var(--color-text-muted); }
 .fu-empty { text-align: center; color: var(--color-text-muted); margin: var(--space-24) 0; }
+/* confirmation: the goal, then exactly what will be updated */
+.confirm .fu-cf-goal, .confirm .fu-cf-goal > span:last-child, .confirm .fu-cf-rows, .confirm .fu-cf-note { display: flex; }
+.fu-cf-goal { align-items: center; gap: 10px; padding: 6px; border-radius: 6px; background: var(--polaroid, #f4efe6); color: #17222e; text-align: start; }
+.confirm .fu-cf-goal > span:last-child { flex-direction: column; font-size: 13px; line-height: 1.35; }
+.fu-cf-goal > span:last-child > b { font-size: 15px; }
+.fu-cf-goal del { color: #5f6a74; }
+.fu-cf-goal .fu-pic { width: 48px; height: 48px; }
+.confirm .fu-cf-rows { flex-direction: column; margin-top: 8px; border-radius: 12px; background: var(--surface-input); }
+.fu-cf-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; padding: 9px 12px; font-size: 13.5px; border-bottom: 1px solid var(--surface-2); }
+.fu-cf-row:last-child { border: 0; }
+.fu-cf-row del { color: var(--text-muted); }
+.fu-cf-row b { color: var(--accent-gold); font-weight: 600; }
+.confirm .fu-cf-note { justify-content: center; margin-top: 8px; text-align: center; font-size: 12px; color: var(--text-muted); }

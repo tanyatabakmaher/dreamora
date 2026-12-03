@@ -3,7 +3,7 @@ import { S } from "../strings.js";
 import { money, todayDate, durText } from "../lib/format.js";
 import { fill } from "./BudgetForm.js";
 import { summarize, budgetGoals } from "../lib/budget.js";
-import { computeGoal, changePlan, netReturnPct } from "../lib/calc.js";
+import { computeGoal, changePlan, addLump, lumpTotal, netReturnPct } from "../lib/calc.js";
 import { compare, project } from "../lib/whatif.js";
 import { TRACKS, trackById } from "../data/tracks.js";
 import { Button } from "./ui/Button.js";
@@ -144,7 +144,7 @@ export function createFutureScreen(o) {
     }
     function chip(label, now, next) { return "<span>" + esc(label) + " " + (next ? "<del>" + esc(now) + "</del> ← <b>" + esc(next) + "</b>" : "<b>" + esc(now) + "</b>") + "</span>"; }
     var chips = chip(S["fu.chip.track"], name, type === "track" && !sameTrack() ? trackById(trackId).labelHe : "") +
-      chip(S["fu.chip.initial"], money(g.initialAmount || 0)) +
+      chip(S["fu.chip.initial"], money(g.initialAmount || 0)) + (lumpTotal(g) ? chip(S["fu.chip.added"], money(lumpTotal(g))) : "") +
       chip(S["fu.chip.monthly"], money(g.monthlyDeposit || 0), type === "extra" && values.extra > 0 ? money((g.monthlyDeposit || 0) + values.extra) : "");
     if (type === "lump" && values.lump > 0) chips += chip(S["fu.once"], "+ " + money(values.lump));
     if (type === "skip") chips += chip(S["fu.skip"], String(values.skip));
@@ -181,33 +181,57 @@ export function createFutureScreen(o) {
       }
       return '<li class="' + (on ? "on" : "") + '"><button type="button" data-goal="' + esc(g.id) + '" aria-pressed="' + on + '">' + inner + "</button></li>";
     }).join("");
-    var act = q("#fu-act"), canSave = (type === "extra" && values.extra > 0) || (type === "track" && !sameTrack());
-    act.innerHTML = canSave ? Button({ id: "fu-save", label: S[type === "track" ? "fu.saveTrack" : "fu.save"], block: true }) + '<p class="fu-change">' + esc(changeText()) + "</p>" : "";
+    var act = q("#fu-act"), canSave = (type === "extra" && values.extra > 0) || (type === "lump" && values.lump > 0) || (type === "track" && !sameTrack());
+    act.innerHTML = canSave ? Button({ id: "fu-save", label: S[type === "track" ? "fu.saveTrack" : type === "lump" ? "fu.saveLump" : "fu.save"], block: true }) : "";
   }
-  function changeText() {
-    var g = current();
-    if (type === "track") return fill(S["fu.change.track"], { name: g.name, from: trackById(g.trackId).labelHe, to: trackById(trackId).labelHe });
-    return fill(S["fu.change.deposit"], { name: g.name, from: Math.round(g.monthlyDeposit).toLocaleString("he-IL"), to: Math.round(g.monthlyDeposit + values.extra).toLocaleString("he-IL") });
+  /* what saving would change: the goal after it, and the budget after it (null = the budget stays as it is) */
+  function plan(today) {
+    var g = current(), t = trackById(trackId), v = values[type], next, b = null;
+    if (type === "track") next = changePlan(g, today, { trackId: t.id, annualReturnPct: t.defaultReturnPct, managementFeePct: t.defaultFeePct });
+    else if (type === "lump") { next = addLump(g, today, v); if (budget) b = Object.assign({}, budget, { pool: budget.pool + v }); }
+    else {
+      next = changePlan(g, today, { monthlyDeposit: g.monthlyDeposit + v });
+      /* with income and expenses the monthly saving is what is left of them, so it is not ours to raise */
+      if (budget && budget.mode !== "ie") b = Object.assign({}, budget, { saving: budget.saving + v, savingManual: budget.saving + v });
+    }
+    next.notifiedMilestonePct = g.notifiedMilestonePct;
+    return { goal: next, budget: b };
+  }
+  function row(label, from, to) {
+    return "<span class=\"fu-cf-row\"><span>" + esc(label) + "</span><span>" + (from ? "<del><bdi>" + esc(from) + "</bdi></del> ← " : "") + "<b><bdi>" + esc(to) + "</bdi></b></span></span>";
+  }
+  function popup(today, p) {
+    var g = current(), r = compare(g, today, scenario()), rows, note = S["fu.confirm.from"];
+    if (type === "track") {
+      var t = trackById(trackId);
+      rows = row(S["fu.chip.track"], trackById(g.trackId).labelHe, t.labelHe) +
+        row(S["fu.cf.return"], netReturnPct(g.annualReturnPct, g.managementFeePct) + "%", netReturnPct(t.defaultReturnPct, t.defaultFeePct) + "%");
+      note += " " + S["fu.cf.noPromise"];
+    } else if (type === "lump") {
+      rows = row(S["fu.cf.lumpGoal"], "", "+ " + money(values.lump)) + (p.budget ? row(S["fu.cf.pool"], money(budget.pool), money(p.budget.pool)) : "");
+    } else {
+      rows = row(S["fu.cf.deposit"], money(g.monthlyDeposit), money(p.goal.monthlyDeposit)) + (p.budget ? row(S["fu.cf.saving"], money(budget.saving), money(p.budget.saving)) : "");
+      if (budget && !p.budget) {
+        var sum = summarize(budget, goals, today), left = Math.round(sum.saving - sum.required - values.extra);
+        note = fill(S[left >= 0 ? "fu.confirm.fits" : "fu.confirm.over"], { amount: Math.abs(left).toLocaleString("he-IL") }) + " " + note;
+      }
+    }
+    return '<span class="fu-cf-goal"><span class="fu-pic">' + picture(g) + "</span><span><b>" + esc(g.name) + "</b><span>" + esc(S["fu.cf.date"]) + " " +
+      (r.base.date && r.diff !== 0 ? '<del class="num">' + monthYear(r.base.date) + "</del> " : "") + '<b class="num">' + (r.next.date ? monthYear(r.next.date) : "—") + "</b></span></span></span>" +
+      '<span class="fu-cf-rows">' + rows + '</span><span class="fu-cf-note">' + esc(note) + "</span>";
   }
 
   function save(opener) {
-    var g = current(), today = todayDate(), t = trackById(trackId);
-    var patch = type === "track" ? { trackId: t.id, annualReturnPct: t.defaultReturnPct, managementFeePct: t.defaultFeePct } : { monthlyDeposit: g.monthlyDeposit + values.extra };
-    var lines = [changeText() + "."];
-    if (type === "extra" && budget) {
-      var s = summarize(budget, goals, today), left = Math.round(s.saving - s.required - values.extra);
-      lines.push(fill(S[left >= 0 ? "fu.confirm.fits" : "fu.confirm.over"], { amount: Math.abs(left).toLocaleString("he-IL") }));
-    }
-    lines.push(S["fu.confirm.from"]);
-    confirm.ask(opener, { body: lines.join(" ") }).then(function (yes) {
+    var today = todayDate(), p = plan(today);
+    confirm.ask(opener, { title: S["fu.cf.title." + type], html: popup(today, p) }).then(function (yes) {
       if (!yes || destroyed) return;
-      var next = changePlan(g, today, patch);
-      next.notifiedMilestonePct = g.notifiedMilestonePct;
-      o.repo.save(next).then(function () {
-        goals = goals.map(function (x) { return x.id === next.id ? next : x; });
-        values.extra = 0; type = "extra"; trackId = null; render();
+      o.repo.save(p.goal).then(function () {
+        goals = goals.map(function (x) { return x.id === p.goal.id ? p.goal : x; });
+        return p.budget ? o.budgetRepo.save(p.budget).then(function () { budget = p.budget; }) : null;
+      }).then(function () {
+        values.extra = 0; values.lump = 0; type = "extra"; trackId = null; render();
         showToast(S["fu.saved"], "success");
-      }).catch(function () { showToast(S["save.failed"]); });
+      }).catch(function () { render(); showToast(S["save.failed"]); });
     });
   }
 
