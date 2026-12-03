@@ -104,7 +104,8 @@ export function createFutureScreen(o) {
     return TRACKS.filter(function (t) { return t.id !== "custom" || personal(); }).map(function (t) { return t.id; })
       .sort(function (a, b) { return netOf(a) - netOf(b); });
   }
-  function chosen() { var r = rates(trackId); return { id: trackId, labelHe: trackById(trackId).labelHe, defaultReturnPct: r.ret, defaultFeePct: r.fee }; }
+  function trackFor(id) { var r = rates(id); return { id: id, labelHe: trackById(id).labelHe, defaultReturnPct: r.ret, defaultFeePct: r.fee }; }
+  function chosen() { return trackFor(trackId); }
   /* picking the goal's own track changes nothing */
   function sameTrack() { return type === "track" && trackId === current().trackId; }
   function amountText() { var v = values[type]; return type === "skip" ? String(v) : (type === "extra" ? "+ " : "") + money(v); }
@@ -152,7 +153,20 @@ export function createFutureScreen(o) {
     else if (!r.next.date) mid = S["fu.never"];
     else if (diff === 0) mid = S["fu.same"];
     else if (diff !== null) mid = fill(S[diff > 0 ? "fu.less" : "fu.more"], { t: durText(Math.abs(diff)) });
-    if (diff && left > 0) {
+    var less = S["fu.lessTime"], against = "";
+    /* Tracks are measured against the lowest-return one on the bar, so the share only grows towards the higher (more volatile) tracks. The dates above stay against today's plan. */
+    if (type === "track") {
+      var low = scale()[0], ref = project(g, today, { type: "track", value: trackFor(low) }), span0 = ref.date ? ref.months - k : 0;
+      road = '<i style="width:100%"></i>';
+      if (span0 > 0 && r.next.date) {
+        var saved = Math.max(0, ref.months - r.next.months), part = Math.min(100, Math.round(saved / span0 * 100)), lowName = trackById(low).labelHe;
+        against = fill(S["fu.vs"], { name: lowName });
+        pct = '<span class="fu-pct"><b class="num">' + part + "%</b><small>" + esc(less) + "<br>" + esc(against) + "</small></span>";
+        road = '<u style="width:' + part + '%"></u><i style="width:' + (100 - part) + '%"></i>';
+        mid = saved ? fill(S["fu.less"], { t: durText(saved) }) + " " + against : fill(S["fu.like"], { name: lowName });
+        end = ref.date;
+      }
+    } else if (diff && left > 0) {
       var n = Math.abs(diff), share = Math.min(100, Math.round(n / left * 100)); /* the bar shows the same share as the number, earlier or later */
       pct = '<span class="fu-pct"><b class="num">' + share + "%</b><small>" + esc(S[diff > 0 ? "fu.lessTime" : "fu.moreTime"]) + "</small></span>";
       road = '<u style="width:' + share + '%"></u><i style="width:' + (100 - share) + '%"></i>';
