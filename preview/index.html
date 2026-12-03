@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keepi - תצוגה מקדימה</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/ui/button.css">
+<link rel="stylesheet" href="styles/ui/field.css">
+<link rel="stylesheet" href="styles/ui/message.css">
+<link rel="stylesheet" href="styles/ui/modal.css">
+<link rel="stylesheet" href="styles/ui/toast.css">
+<link rel="stylesheet" href="styles/ui/brand.css">
+<link rel="stylesheet" href="styles/auth.css">
+<link rel="stylesheet" href="styles/goals.css">
+<link rel="stylesheet" href="styles/chooser.css">
+  <link rel="stylesheet" href="styles/planflow.css">
+<link rel="stylesheet" href="styles/header.css">
+<link rel="stylesheet" href="styles/profile.css">
+<link rel="stylesheet" href="styles/notifications.css">
+<link rel="stylesheet" href="styles/budget.css">
+<link rel="stylesheet" href="styles/invest.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+/* Sample data for the preview, written once per browser. */
+(function () {
+  try {
+    sessionStorage.setItem("preview_budget_prompted", "1");
+    localStorage.setItem("preview_savings_demo_session_v1", JSON.stringify({ email: "demo@example.com", name: "נועה" }));
+    if (localStorage.getItem("preview_savings_seeded_v1")) return;
+    function ago(m) { var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - m); return d.toISOString().slice(0, 10); }
+    function goal(id, name, pic, target, initial, deposit, months, extra) {
+      var g = { id: id, name: name, emoji: "🎯", image: "pics/icons/goal-" + pic + ".webp", targetAmount: target, initialAmount: initial, monthlyDeposit: deposit,
+        trackId: "sp500", annualReturnPct: 10, managementFeePct: 0.7, startDate: ago(months), createdAt: ago(months), notifiedMilestonePct: 100, members: [] };
+      for (var k in extra) g[k] = extra[k];
+      return g;
+    }
+    function m(n) { return { email: n + "@example.com", name: n, role: "view", status: "joined" }; }
+    localStorage.setItem("preview_savings_goals_v1", JSON.stringify([
+      goal("p1", "טיול ליפן", 1, 40000, 8000, 900, 14),
+      goal("p2", "שיפוץ המטבח והמרפסת", 4, 120000, 35000, 2500, 10, { members: [m("דנה"), m("רון")] }),
+      goal("p3", "מתנה להורים", 9, 3000, 2800, 100, 6),
+      goal("p4", "רכב חדש", 5, 90000, 5000, 1500, 3)
+    ]));
+    localStorage.setItem("preview_savings_budget_v1", JSON.stringify({ pool: 70000, saving: 6000, savingManual: 6000, mode: "s" }));
+    localStorage.setItem("preview_savings_seeded_v1", "1");
+  } catch (e) {}
+})();
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
