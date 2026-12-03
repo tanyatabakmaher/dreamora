@@ -26,7 +26,7 @@ function monthYear(d) { return String(d.getMonth() + 1).padStart(2, "0") + "/" +
 function picture(g) { return g.image ? '<img src="' + esc(String(g.image).replace(/^pics\/icons\/(goal-\d+\.webp)$/, "pics/cards/$1")) + '" alt="">' : '<span aria-hidden="true">' + esc(g.emoji || "🎯") + "</span>"; }
 
 export function createFutureScreen(o) {
-  var el = fromHTML('<div class="fu-page"><div class="wrap fu-wrap"><section class="fu-hero"><h1 id="fu-title" tabindex="-1">' + esc(S["fu.title"]) + '</h1><div class="fu-total" id="fu-total"></div></section>' +
+  var el = fromHTML('<div class="fu-page"><div class="wrap fu-wrap"><div class="titlebar"><h1 id="fu-title" tabindex="-1">' + esc(S["fu.title"]) + '</h1></div><section class="fu-hero"><div class="fu-total" id="fu-total"></div></section>' +
     '<div id="fu-body"></div></div><footer class="foot">' + S["disclaimer"] + "</footer></div>");
   var q = function (s) { return el.querySelector(s); };
   var profile = { name: "", email: "", photo: null, phone: "" }, notifications = [];
@@ -76,6 +76,9 @@ export function createFutureScreen(o) {
   var invest = createInvestDialog({ budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { budget = b; render(); } });
   var confirm = createConfirm({ title: S["fu.confirm.title"], body: "", yes: S["fu.confirm.yes"], no: S["fu.confirm.no"], variant: "primary" });
 
+  /* wide screens: the filters and the save button sit beside the total, and the goals are a row of picture cards */
+  var wide = window.matchMedia("(min-width: 1000px)");
+  function relayout() { if (budget !== null || goals.length) render(); }
   function def() { return TYPES.filter(function (t) { return t.id === type; })[0]; }
   /* Money can only be added up to what the selected goal still misses to reach its full target, so those two bars end there. */
   function maxFor() { return Math.max(0, Math.ceil(computeGoal(current(), todayDate()).remaining)); }
@@ -124,9 +127,9 @@ export function createFutureScreen(o) {
     }
     if (!current()) selected = list[0].id;
     if (!trackId) trackId = current().trackId; /* the bar opens on the goal's own track */
-    var h = '<div class="fu-card"><div class="fu-seg" role="group" aria-label="' + esc(S["fu.whatif"]) + '">' + TYPES.map(function (t) {
+    var many = wide.matches, h = '<div class="fu-card">' + (many ? '<div class="fu-bar">' : "") + '<div class="fu-seg" role="group" aria-label="' + esc(S["fu.whatif"]) + '">' + TYPES.map(function (t) {
       return '<button type="button" data-type="' + t.id + '" aria-pressed="' + (t.id === type) + '">' + esc(S["fu." + t.id]) + "</button>";
-    }).join("") + '</div><div class="fu-box">';
+    }).join("") + "</div>" + (many ? '<div id="fu-act"></div></div>' : "") + '<div class="fu-box">';
     if (type === "track") {
       var ids = scale();
       h += '<div class="fu-pick"><button type="button" class="fu-arrow" data-step="-1" aria-label="' + esc(S["fu.lower"]) + '">' + chevron("M9 5l7 7-7 7") + '</button><div><b id="fu-tname"></b><small id="fu-tinfo"></small></div>' +
@@ -141,7 +144,7 @@ export function createFutureScreen(o) {
       h += '<div class="fu-amount"><b class="num" id="fu-val"></b> <span>' + esc(S[d.unit]) + "</span></div>" +
         '<input type="range" dir="ltr" id="fu-range" min="' + d.min + '" max="' + barEnd() + '" step="' + d.step + '" value="' + thumb() + '" aria-label="' + esc(S["fu." + type]) + '">';
     }
-    h += '</div></div><h2>' + esc(S["fu.pick"]) + '</h2><div class="fu-scroll" id="fu-scroll"><ol class="fu-line" id="fu-line"></ol></div><div id="fu-act"></div><p class="fu-note">' + esc(S["fu.note"]) + "</p>";
+    h += '</div></div><h2>' + esc(S["fu.pick"]) + '</h2><div class="fu-scroll" id="fu-scroll"><ol class="fu-line" id="fu-line"></ol></div>' + (many ? "" : '<div id="fu-act"></div>') + '<p class="fu-note">' + esc(S["fu.note"]) + "</p>";
     var old = q("#fu-scroll"), at = old ? old.scrollTop : 0; /* the list stays where the user scrolled it */
     q("#fu-body").innerHTML = h;
     paint();
@@ -209,14 +212,16 @@ export function createFutureScreen(o) {
       el.querySelector('[data-step="1"]').disabled = i === ids.length - 1;
     }
     var at = q("#fu-scroll").scrollTop;
-    q("#fu-line").innerHTML = active().map(function (g) {
+    var list = active(), rowOf = Math.floor(list.map(function (g) { return g.id; }).indexOf(selected) / 3); /* wide screens: three to a row */
+    q("#fu-line").innerHTML = list.map(function (g, n) {
       var on = g.id === selected, inner;
       if (on) inner = selectedCard(g, today);
       else {
         var date = project(g, today, null).date;
         inner = '<span class="fu-pic">' + picture(g) + '</span><span class="fu-text"><b>' + esc(g.name) + '</b><span class="fu-dates"><span class="fu-date num">' + (date ? monthYear(date) : "—") + "</span><span>· " + esc(trackById(g.trackId).labelHe) + "</span></span></span>";
       }
-      return '<li class="' + (on ? "on" : "") + '"><button type="button" data-goal="' + esc(g.id) + '" aria-pressed="' + on + '">' + inner + "</button></li>";
+      if (wide.matches) inner = '<span class="fu-ph">' + picture(g) + '</span><span class="fu-in">' + inner + "</span>";
+      return '<li class="' + (on ? "on" : Math.floor(n / 3) === rowOf ? "beside" : "") + '"><button type="button" data-goal="' + esc(g.id) + '" aria-pressed="' + on + '">' + inner + "</button></li>";
     }).join("");
     fit();
     q("#fu-scroll").scrollTop = at;
@@ -226,10 +231,18 @@ export function createFutureScreen(o) {
   /* With more than three goals only the list scrolls, in a window as tall as three of them (the selected one and two closed ones); the rest of the page stays put. */
   function fit() {
     var box = q("#fu-scroll"); if (!box) return;
-    var items = Array.prototype.slice.call(box.querySelectorAll("li")), on = box.querySelector("li.on"), many = items.length > 3 && on;
-    box.classList.toggle("many", !!many);
-    if (!many) { box.style.maxHeight = ""; return; }
-    var closed = items.filter(function (li) { return li !== on; }), gap = parseFloat(getComputedStyle(q("#fu-line")).rowGap) || 0, pad = parseFloat(getComputedStyle(box).paddingTop) || 0;
+    var items = Array.prototype.slice.call(box.querySelectorAll("li")), on = box.querySelector("li.on"), pad = parseFloat(getComputedStyle(box).paddingTop) || 0;
+    /* wide screens: rows of three, the window is one row high; narrow: three goals high */
+    var many = !!on && items.length > 3;
+    box.classList.toggle("many", many);
+    if (!many) { box.style.maxHeight = ""; q("#fu-line").style.removeProperty("--row"); return; }
+    if (wide.matches) {
+      /* every row is as high as the one with the open card, so choosing a goal never changes heights */
+      var list = q("#fu-line"); list.style.removeProperty("--row");
+      var h = on.offsetHeight; list.style.setProperty("--row", h + "px");
+      box.style.maxHeight = Math.ceil(h + 2 * pad) + "px"; return;
+    }
+    var closed = items.filter(function (li) { return li !== on; }), gap = parseFloat(getComputedStyle(q("#fu-line")).rowGap) || 0;
     box.style.maxHeight = Math.ceil(on.offsetHeight + closed[0].offsetHeight + closed[1].offsetHeight + 2 * gap + 2 * pad) + "px";
   }
   /* the selected goal is fully inside the window */
@@ -294,10 +307,11 @@ export function createFutureScreen(o) {
   function cards() { return Array.prototype.slice.call(el.querySelectorAll("#fu-line button")); }
   function choose(id) {
     var before = {};
-    cards().forEach(function (c) { before[c.dataset.goal] = { h: c.offsetHeight, o: getComputedStyle(c).opacity }; });
+    cards().forEach(function (c) { before[c.dataset.goal] = { w: c.parentNode.getBoundingClientRect().width, h: c.offsetHeight, o: getComputedStyle(c).opacity }; });
     trackId = null; selected = id; render();
-    reveal();
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    reveal();
+    if (wide.matches) return widen(id, before, still);
     cards().forEach(function (c) {
       if (c.dataset.goal === id) c.focus({ preventScroll: true });
       var was = before[c.dataset.goal], h = c.offsetHeight;
@@ -308,6 +322,18 @@ export function createFutureScreen(o) {
       Array.prototype.forEach.call(c.children, function (part, i) {
         if (i || c.dataset.goal !== id) part.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 60, easing: "ease-out", fill: "backwards" });
       });
+    });
+  }
+  /* wide screens: cards stay in their row and only their widths change, so nothing moves up or down and the list does not scroll */
+  function widen(id, before, still) {
+    cards().forEach(function (c) {
+      if (c.dataset.goal === id) c.focus({ preventScroll: true });
+      var li = c.parentNode, was = before[c.dataset.goal], w = li.getBoundingClientRect().width, inner = c.querySelector(".fu-in");
+      if (still || !li.animate || !was || Math.abs(was.w - w) < 1) return;
+      var timing = { duration: 480, easing: "cubic-bezier(0.22, 0.8, 0.3, 1)" };
+      inner.style.width = inner.offsetWidth + "px"; /* the details keep their final width while the card opens, so the lines do not wrap */
+      li.animate([{ flexBasis: was.w + "px" }, { flexBasis: w + "px" }], timing).onfinish = function () { inner.style.width = ""; };
+      inner.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: 120, easing: "ease-out", fill: "backwards" });
     });
   }
   /* The bars run from right to left in every browser: a left-to-right slider, mirrored (see future.css), with the side arrows swapped to match. */
@@ -329,6 +355,7 @@ export function createFutureScreen(o) {
     else if (ev.target.id === "fu-trange") { trackId = scale()[Number(ev.target.value)]; paint(); } });
 
   window.addEventListener("resize", fit);
+  wide.addEventListener("change", relayout);
   if (document.fonts) document.fonts.ready.then(function () { if (!destroyed) fit(); });
 
   Promise.all([o.budgetRepo.load(), o.repo.load()]).then(function (r) {
@@ -336,5 +363,5 @@ export function createFutureScreen(o) {
     budget = r[0]; goals = r[1] || []; render();
   }).catch(function () { if (!destroyed) showToast(S["bd.loadFailed"]); });
   setTimeout(function () { var t = q("#fu-title"); if (t) t.focus(); }, 0);
-  return { el: el, destroy: function () { destroyed = true; window.removeEventListener("resize", fit); confirm.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
+  return { el: el, destroy: function () { destroyed = true; window.removeEventListener("resize", fit); wide.removeEventListener("change", relayout); confirm.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
 }
