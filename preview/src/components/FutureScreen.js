@@ -141,9 +141,11 @@ export function createFutureScreen(o) {
       h += '<div class="fu-amount"><b class="num" id="fu-val"></b> <span>' + esc(S[d.unit]) + "</span></div>" +
         '<input type="range" dir="ltr" id="fu-range" min="' + d.min + '" max="' + barEnd() + '" step="' + d.step + '" value="' + thumb() + '" aria-label="' + esc(S["fu." + type]) + '">';
     }
-    h += '</div></div><h2>' + esc(S["fu.pick"]) + '</h2><ol class="fu-line" id="fu-line"></ol><div id="fu-act"></div><p class="fu-note">' + esc(S["fu.note"]) + "</p>";
+    h += '</div></div><h2>' + esc(S["fu.pick"]) + '</h2><div class="fu-scroll" id="fu-scroll"><ol class="fu-line" id="fu-line"></ol></div><div id="fu-act"></div><p class="fu-note">' + esc(S["fu.note"]) + "</p>";
+    var old = q("#fu-scroll"), at = old ? old.scrollTop : 0; /* the list stays where the user scrolled it */
     q("#fu-body").innerHTML = h;
     paint();
+    q("#fu-scroll").scrollTop = at;
   }
   function chevron(d) { return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
 
@@ -206,6 +208,7 @@ export function createFutureScreen(o) {
       el.querySelector('[data-step="-1"]').disabled = i === 0;
       el.querySelector('[data-step="1"]').disabled = i === ids.length - 1;
     }
+    var at = q("#fu-scroll").scrollTop;
     q("#fu-line").innerHTML = active().map(function (g) {
       var on = g.id === selected, inner;
       if (on) inner = selectedCard(g, today);
@@ -215,8 +218,26 @@ export function createFutureScreen(o) {
       }
       return '<li class="' + (on ? "on" : "") + '"><button type="button" data-goal="' + esc(g.id) + '" aria-pressed="' + on + '">' + inner + "</button></li>";
     }).join("");
+    fit();
+    q("#fu-scroll").scrollTop = at;
     var act = q("#fu-act"), canSave = (type === "extra" && values.extra > 0) || (type === "lump" && values.lump > 0) || (type === "track" && !sameTrack());
     act.innerHTML = canSave ? Button({ id: "fu-save", label: S[type === "track" ? "fu.saveTrack" : type === "lump" ? "fu.saveLump" : "fu.save"], block: true }) : "";
+  }
+  /* With more than three goals only the list scrolls, in a window as tall as three of them (the selected one and two closed ones); the rest of the page stays put. */
+  function fit() {
+    var box = q("#fu-scroll"); if (!box) return;
+    var items = Array.prototype.slice.call(box.querySelectorAll("li")), on = box.querySelector("li.on"), many = items.length > 3 && on;
+    box.classList.toggle("many", !!many);
+    if (!many) { box.style.maxHeight = ""; return; }
+    var closed = items.filter(function (li) { return li !== on; }), gap = parseFloat(getComputedStyle(q("#fu-line")).rowGap) || 0, pad = parseFloat(getComputedStyle(box).paddingTop) || 0;
+    box.style.maxHeight = Math.ceil(on.offsetHeight + closed[0].offsetHeight + closed[1].offsetHeight + 2 * gap + 2 * pad) + "px";
+  }
+  /* the selected goal is fully inside the window */
+  function reveal() {
+    var box = q("#fu-scroll"), on = box.querySelector("li.on"); if (!on) return;
+    var b = box.getBoundingClientRect(), r = on.getBoundingClientRect();
+    if (r.top < b.top + 4) box.scrollTop -= b.top + 4 - r.top;
+    else if (r.bottom > b.bottom - 4) box.scrollTop += r.bottom - (b.bottom - 4);
   }
   /* what saving would change: the goal after it, and the budget after it (null = the budget stays as it is) */
   function plan(today) {
@@ -275,6 +296,7 @@ export function createFutureScreen(o) {
     var before = {};
     cards().forEach(function (c) { before[c.dataset.goal] = { h: c.offsetHeight, o: getComputedStyle(c).opacity }; });
     trackId = null; selected = id; render();
+    reveal();
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     cards().forEach(function (c) {
       if (c.dataset.goal === id) c.focus({ preventScroll: true });
@@ -306,10 +328,13 @@ export function createFutureScreen(o) {
   el.addEventListener("input", function (ev) { if (ev.target.id === "fu-range") { values[type] = Math.min(Number(ev.target.value), maxFor()); paint(); }
     else if (ev.target.id === "fu-trange") { trackId = scale()[Number(ev.target.value)]; paint(); } });
 
+  window.addEventListener("resize", fit);
+  if (document.fonts) document.fonts.ready.then(function () { if (!destroyed) fit(); });
+
   Promise.all([o.budgetRepo.load(), o.repo.load()]).then(function (r) {
     if (destroyed) return;
     budget = r[0]; goals = r[1] || []; render();
   }).catch(function () { if (!destroyed) showToast(S["bd.loadFailed"]); });
   setTimeout(function () { var t = q("#fu-title"); if (t) t.focus(); }, 0);
-  return { el: el, destroy: function () { destroyed = true; confirm.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
+  return { el: el, destroy: function () { destroyed = true; window.removeEventListener("resize", fit); confirm.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
 }
