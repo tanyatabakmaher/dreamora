@@ -213,7 +213,8 @@ export function createFutureScreen(o) {
       el.querySelector('[data-step="1"]').disabled = i === ids.length - 1;
     }
     var at = q("#fu-scroll").scrollTop;
-    q("#fu-line").innerHTML = active().map(function (g) {
+    var list = active(), rowOf = Math.floor(list.map(function (g) { return g.id; }).indexOf(selected) / 3); /* wide screens: three to a row */
+    q("#fu-line").innerHTML = list.map(function (g, n) {
       var on = g.id === selected, inner;
       if (on) inner = selectedCard(g, today);
       else {
@@ -221,7 +222,7 @@ export function createFutureScreen(o) {
         inner = '<span class="fu-pic">' + picture(g) + '</span><span class="fu-text"><b>' + esc(g.name) + '</b><span class="fu-dates"><span class="fu-date num">' + (date ? monthYear(date) : "—") + "</span><span>· " + esc(trackById(g.trackId).labelHe) + "</span></span></span>";
       }
       if (wide.matches) inner = '<span class="fu-ph">' + picture(g) + '</span><span class="fu-in">' + inner + "</span>";
-      return '<li class="' + (on ? "on" : "") + '"><button type="button" data-goal="' + esc(g.id) + '" aria-pressed="' + on + '">' + inner + "</button></li>";
+      return '<li class="' + (on ? "on" : Math.floor(n / 3) === rowOf ? "beside" : "") + '"><button type="button" data-goal="' + esc(g.id) + '" aria-pressed="' + on + '">' + inner + "</button></li>";
     }).join("");
     fit();
     q("#fu-scroll").scrollTop = at;
@@ -232,11 +233,16 @@ export function createFutureScreen(o) {
   function fit() {
     var box = q("#fu-scroll"); if (!box) return;
     var items = Array.prototype.slice.call(box.querySelectorAll("li")), on = box.querySelector("li.on"), pad = parseFloat(getComputedStyle(box).paddingTop) || 0;
-    /* wide screens: the cards wrap into rows, and the window is one row high; narrow: three goals high */
-    var many = !!on && (wide.matches ? items.some(function (li) { return li.offsetTop !== items[0].offsetTop; }) : items.length > 3);
+    /* wide screens: rows of three, the window is one row high; narrow: three goals high */
+    var many = !!on && items.length > 3;
     box.classList.toggle("many", many);
-    if (!many) { box.style.maxHeight = ""; return; }
-    if (wide.matches) { box.style.maxHeight = Math.ceil(on.offsetHeight + 2 * pad) + "px"; return; }
+    if (!many) { box.style.maxHeight = ""; q("#fu-line").style.removeProperty("--row"); return; }
+    if (wide.matches) {
+      /* every row is as high as the one with the open card, so choosing a goal never changes heights */
+      var list = q("#fu-line"); list.style.removeProperty("--row");
+      var h = on.offsetHeight; list.style.setProperty("--row", h + "px");
+      box.style.maxHeight = Math.ceil(h + 2 * pad) + "px"; return;
+    }
     var closed = items.filter(function (li) { return li !== on; }), gap = parseFloat(getComputedStyle(q("#fu-line")).rowGap) || 0;
     box.style.maxHeight = Math.ceil(on.offsetHeight + closed[0].offsetHeight + closed[1].offsetHeight + 2 * gap + 2 * pad) + "px";
   }
@@ -302,7 +308,7 @@ export function createFutureScreen(o) {
   function cards() { return Array.prototype.slice.call(el.querySelectorAll("#fu-line button")); }
   function choose(id) {
     var before = {};
-    cards().forEach(function (c) { var r = c.parentNode.getBoundingClientRect(); before[c.dataset.goal] = { x: r.left, y: r.top, w: r.width, h: c.offsetHeight, o: getComputedStyle(c).opacity }; });
+    cards().forEach(function (c) { before[c.dataset.goal] = { w: c.parentNode.getBoundingClientRect().width, h: c.offsetHeight, o: getComputedStyle(c).opacity }; });
     trackId = null; selected = id; render();
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     reveal();
@@ -319,14 +325,16 @@ export function createFutureScreen(o) {
       });
     });
   }
-  /* wide screens: the chosen card grows sideways, the one before it narrows, and cards that move glide to their new place */
+  /* wide screens: cards stay in their row and only their widths change, so nothing moves up or down and the list does not scroll */
   function widen(id, before, still) {
     cards().forEach(function (c) {
       if (c.dataset.goal === id) c.focus({ preventScroll: true });
-      var li = c.parentNode, was = before[c.dataset.goal], now = li.getBoundingClientRect();
-      if (still || !li.animate || !was || (was.w === now.width && was.x === now.left && was.y === now.top)) return;
-      li.animate([{ width: was.w + "px", transform: "translate(" + (was.x + was.w - now.right) + "px, " + (was.y - now.top) + "px)" }, { width: now.width + "px", transform: "none" }], { duration: 480, easing: "cubic-bezier(0.22, 0.8, 0.3, 1)" });
-      if (was.w !== now.width) c.querySelector(".fu-in").animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 400, delay: 120, easing: "ease-out", fill: "backwards" });
+      var li = c.parentNode, was = before[c.dataset.goal], w = li.getBoundingClientRect().width, inner = c.querySelector(".fu-in");
+      if (still || !li.animate || !was || Math.abs(was.w - w) < 1) return;
+      var timing = { duration: 480, easing: "cubic-bezier(0.22, 0.8, 0.3, 1)" };
+      inner.style.width = inner.offsetWidth + "px"; /* the details keep their final width while the card opens, so the lines do not wrap */
+      li.animate([{ flexBasis: was.w + "px" }, { flexBasis: w + "px" }], timing).onfinish = function () { inner.style.width = ""; };
+      inner.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: 120, easing: "ease-out", fill: "backwards" });
     });
   }
   /* The bars run from right to left in every browser: a left-to-right slider, mirrored (see future.css), with the side arrows swapped to match. */

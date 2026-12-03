@@ -124,12 +124,12 @@
   .fu-box { padding: 12px 18px 6px; }
   .fu-amount b { font-size: 32px; }
   #fu-body > h2 { margin: var(--space-16) 0 8px; font-size: 17px; }
-  .fu-scroll.many { scroll-snap-type: y proximity; scroll-padding: 5px; }
-  /* four columns: the chosen goal takes two, so one row holds it and two more */
-  .fu-line { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; grid-auto-flow: row dense; gap: var(--space-16); padding: 0; min-height: 362px; }
+  /* rows of three; in the row of the chosen goal it is wider than its two neighbours (the half pixel keeps a row from breaking while widths animate) */
+  .fu-line { flex-direction: row; flex-wrap: wrap; align-items: stretch; gap: var(--space-16); padding: 0; min-height: 362px; }
   .fu-line::before, .fu-line li::before { display: none; }
-  .fu-line li { display: flex; min-width: 0; scroll-snap-align: start; }
-  .fu-line li.on { grid-column: span 2; }
+  .fu-line li { display: flex; min-width: 0; min-height: var(--row, 0); flex: 0 1 calc((100% - 2 * var(--space-16)) / 3 - 0.5px); }
+  .fu-line li.beside { flex-basis: calc((100% - 2 * var(--space-16)) / 4.15 - 0.5px); }
+  .fu-line li.on { flex-basis: calc((100% - 2 * var(--space-16)) * 2.15 / 4.15 - 0.5px); }
   .fu-line button, .fu-line li.on button { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: 10px; overflow: hidden; }
   .fu-line li.on button { padding: 0; }
   .fu-ph { display: block; flex: none; height: 150px; margin-bottom: 10px; overflow: hidden; border-radius: 2px; background: var(--surface-1); text-align: center; font-size: 72px; line-height: 150px; }
