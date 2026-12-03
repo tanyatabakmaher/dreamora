@@ -32,8 +32,9 @@ function VisionCard(g, c, viewer, banner, startText, delBtn) {
     '<div class="vb-top"><span class="vb-who">' + ShareIndicator(g) + "<span aria-hidden=\"true\">" + esc(S["card." + getShareIndicator(g).kind]) + "</span>" + AvatarStack(g, viewer) + "</span>" +
     TrackTag(g.trackId, netReturnPct(g.annualReturnPct, g.managementFeePct)) + "</div>" + stamp + "</div>" +
     '<div class="vb-cap">' + (g.ownerName ? '<div class="vb-owner">' + esc(S["card.by"].replace("{name}", g.ownerName)) + "</div>" : "") +
-    '<div class="vb-row"><h2>' + esc(g.name) + '</h2><span class="vb-pct num" aria-hidden="true">' + Math.round(pct) + "%</span></div>" +
-    '<div class="vb-bar" role="img" aria-label="' + esc(label) + '"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
+    '<div class="vb-row"><h2>' + esc(g.name) + '</h2><span class="vb-pct num" aria-hidden="true"><span>' + Math.round(pct) + "%</span></span></div>" +
+    '<div class="vb-bar" role="img" aria-label="' + esc(label) + '"><i style="width:' + pct.toFixed(1) + '%">' +
+    (interest ? '<b style="width:' + (Math.max(1.2, Math.min(pct, interest / g.targetAmount * 100)) / pct * 100).toFixed(1) + '%"></b>' : "") + "</i></div>" +
     '<div class="vb-row vb-money"><span><b class="num">₪' + num(c.balance) + "</b> " + esc(S["card.of"].replace("{target}", num(g.targetAmount))) + "</span>" +
     (interest ? '<span class="vb-int">' + esc(S["card.interestShort"].replace("{amount}", num(interest))) + "</span>" : "") + "</div>" +
     (c.achieved ? '<div class="vb-done">' + esc(S["card.achievedBanner"]) + "</div>" : "") +
