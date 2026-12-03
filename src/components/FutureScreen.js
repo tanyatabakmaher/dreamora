@@ -120,7 +120,7 @@ export function createFutureScreen(o) {
       return;
     }
     if (!current()) selected = list[0].id;
-    if (!trackId) trackId = TRACKS.filter(function (t) { return t.id !== current().trackId && t.id !== "custom"; })[0].id;
+    if (!trackId) trackId = current().trackId; /* the bar opens on the goal's own track */
     var h = '<div class="fu-card"><div class="fu-seg" role="group" aria-label="' + esc(S["fu.whatif"]) + '">' + TYPES.map(function (t) {
       return '<button type="button" data-type="' + t.id + '" aria-pressed="' + (t.id === type) + '">' + esc(S["fu." + t.id]) + "</button>";
     }).join("") + '</div><div class="fu-box">';
@@ -291,7 +291,7 @@ export function createFutureScreen(o) {
   });
   el.addEventListener("click", function (ev) {
     var b = ev.target.closest("#fu-body button"); if (!b) return;
-    if (b.dataset.type) { type = b.dataset.type; render(); q('[data-type="' + type + '"]').focus(); }
+    if (b.dataset.type) { type = b.dataset.type; trackId = null; render(); q('[data-type="' + type + '"]').focus(); }
     else if (b.dataset.step) { var ids = scale(); trackId = ids[ids.indexOf(trackId) + Number(b.dataset.step)]; paint(); if (b.disabled) q("#fu-trange").focus(); }
     else if (b.dataset.goal && b.dataset.goal !== selected) choose(b.dataset.goal);
     else if (b.id === "fu-save") save(b);
