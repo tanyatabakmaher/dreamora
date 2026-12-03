@@ -23,10 +23,6 @@ var TYPES = [
   { id: "skip", min: 1, max: 12, step: 1, value: 1, unit: "fu.months" },
   { id: "track" }
 ];
-/* the tracks on the bar, from the lowest net yearly return to the highest, then the personal one (the user types its return) */
-var SCALE = TRACKS.filter(function (t) { return t.id !== "custom"; }).map(function (t) { return { t: t, net: netReturnPct(t.defaultReturnPct, t.defaultFeePct) }; })
-  .sort(function (a, b) { return a.net - b.net; }).concat({ t: trackById("custom"), net: null });
-function scaleIndex(id) { for (var i = 0; i < SCALE.length; i++) if (SCALE[i].t.id === id) return i; return -1; }
 function monthYear(d) { return String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear(); }
 function picture(g) { return g.image ? '<img src="' + esc(String(g.image).replace(/^pics\/icons\/(goal-\d+\.webp)$/, "pics/cards/$1")) + '" alt="">' : '<span aria-hidden="true">' + esc(g.emoji || "🎯") + "</span>"; }
 
@@ -77,7 +73,6 @@ export function createFutureScreen(o) {
   o.auth.getProfile().then(function (p) { profile = p; header.setProfile(p); }).catch(function () {});
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
   var goals = [], budget = null, destroyed = false, type = "extra", selected = null, trackId = null;
-  var edits = {}; /* what was typed for the personal track, for this goal */
   var values = {}; TYPES.forEach(function (t) { values[t.id] = t.value; });
   var invest = createInvestDialog({ budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { budget = b; render(); } });
   var confirm = createConfirm({ title: S["fu.confirm.title"], body: "", yes: S["fu.confirm.yes"], no: S["fu.confirm.no"], variant: "primary" });
@@ -90,19 +85,28 @@ export function createFutureScreen(o) {
   }
   function current() { return active().filter(function (g) { return g.id === selected; })[0]; }
   function scenario() { return { type: type, value: type === "track" ? chosen() : values[type] }; }
-  /* The picked track with the numbers used for it: what the user typed, else the goal's own (for its current track), else the track's defaults. */
+  /* The personal track exists only if the user already set one up (on a goal or on the investment): its return and fee, or null. */
+  function personal() {
+    var g = current(), own = [g].concat(goals).filter(function (x) { return x && x.trackId === "custom" && x.annualReturnPct !== null && x.annualReturnPct !== undefined; })[0];
+    if (own) return { ret: own.annualReturnPct, fee: own.managementFeePct || 0 };
+    if (budget && budget.investTrack === "custom" && budget.investRet !== null && budget.investRet !== undefined) return { ret: budget.investRet, fee: budget.investFee || 0 };
+    return null;
+  }
+  /* The numbers used for a track: the goal's own for its current track, the user's for the personal one, else the track's defaults. */
   function rates(id) {
-    var g = current(), t = trackById(id), own = id === g.trackId, e = edits[id] || {};
-    return { ret: "ret" in e ? e.ret : own ? g.annualReturnPct : t.defaultReturnPct, fee: "fee" in e ? e.fee : own ? g.managementFeePct || 0 : t.defaultFeePct || 0 };
+    var g = current(), t = trackById(id);
+    if (id === g.trackId) return { ret: g.annualReturnPct, fee: g.managementFeePct || 0 };
+    return id === "custom" ? personal() : { ret: t.defaultReturnPct, fee: t.defaultFeePct || 0 };
+  }
+  function netOf(id) { var r = rates(id); return netReturnPct(r.ret, r.fee); }
+  /* the tracks on the bar, from the lowest net yearly return to the highest */
+  function scale() {
+    return TRACKS.filter(function (t) { return t.id !== "custom" || personal(); }).map(function (t) { return t.id; })
+      .sort(function (a, b) { return netOf(a) - netOf(b); });
   }
   function chosen() { var r = rates(trackId); return { id: trackId, labelHe: trackById(trackId).labelHe, defaultReturnPct: r.ret, defaultFeePct: r.fee }; }
-  function valid() { var r = rates(trackId); return r.ret !== null && r.ret !== "" && r.ret >= 0 && r.ret <= 100 && r.fee !== "" && r.fee >= 0 && r.fee <= 10; }
-  /* nothing to change: the goal's own track with its own numbers, or numbers that are not filled in yet */
-  function sameTrack() {
-    if (type !== "track") return false;
-    var g = current(), r = rates(trackId);
-    return !valid() || (trackId === g.trackId && Number(r.ret) === Number(g.annualReturnPct) && Number(r.fee) === Number(g.managementFeePct || 0));
-  }
+  /* picking the goal's own track changes nothing */
+  function sameTrack() { return type === "track" && trackId === current().trackId; }
   function amountText() { var v = values[type]; return type === "skip" ? String(v) : (type === "extra" ? "+ " : "") + money(v); }
 
   function render() {
@@ -120,15 +124,11 @@ export function createFutureScreen(o) {
       return '<button type="button" data-type="' + t.id + '" aria-pressed="' + (t.id === type) + '">' + esc(S["fu." + t.id]) + "</button>";
     }).join("") + '</div><div class="fu-box">';
     if (type === "track") {
-      var cur = scaleIndex(current().trackId);
+      var ids = scale();
       h += '<div class="fu-pick"><button type="button" class="fu-arrow" data-step="-1" aria-label="' + esc(S["fu.lower"]) + '">' + chevron("M9 5l7 7-7 7") + '</button><div><b id="fu-tname"></b><small id="fu-tinfo"></small></div>' +
         '<button type="button" class="fu-arrow" data-step="1" aria-label="' + esc(S["fu.higher"]) + '">' + chevron("M15 5l-7 7 7 7") + "</button></div>" +
-        '<div class="fu-scale"><span class="fu-dots" aria-hidden="true">' + SCALE.map(function (x, i) {
-          return '<i class="' + (i === cur ? "now" : x.net === null ? "own" : "") + '" style="right:' + (i / (SCALE.length - 1) * 100) + '%"></i>';
-        }).join("") + '</span><input type="range" dir="ltr" id="fu-trange" min="0" max="' + (SCALE.length - 1) + '" step="1" value="' + scaleIndex(trackId) + '" aria-label="' + esc(S["fu.track"]) + '"></div>' +
-        '<div class="fu-ends"><span>' + esc(S["fu.lower"]) + "</span><span>" + esc(trackById("custom").labelHe) + "</span></div>" +
-        '<div class="fu-fields" id="fu-fields" hidden>' + numberField("fu-ret", S["plan.track.returnShort"], 100) + numberField("fu-fee", S["plan.track.feeShort"], 10) + "</div>" +
-        '<p class="fu-risk">' + esc(S["fu.risk"]) + "</p>";
+        '<input type="range" dir="ltr" id="fu-trange" min="0" max="' + (ids.length - 1) + '" step="1" value="' + ids.indexOf(trackId) + '" aria-label="' + esc(S["fu.track"]) + '">' +
+        '<div class="fu-ends"><span>' + esc(S["fu.lower"]) + "</span><span>" + esc(S["fu.higher"]) + '</span></div><p class="fu-risk">' + esc(S["fu.risk"]) + "</p>";
     } else {
       var d = def();
       h += '<div class="fu-amount"><b class="num" id="fu-val"></b> <span>' + esc(S[d.unit]) + "</span></div>" +
@@ -138,7 +138,6 @@ export function createFutureScreen(o) {
     q("#fu-body").innerHTML = h;
     paint();
   }
-  function numberField(id, label, max) { return '<label for="' + id + '"><span>' + esc(label) + '</span><input type="number" id="' + id + '" inputmode="decimal" min="0" max="' + max + '" step="any"></label>'; }
   function chevron(d) { return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
 
   /* The selected goal: dates, how much less (or more) time is left, the road to the target, and what the plan is made of. */
@@ -178,17 +177,16 @@ export function createFutureScreen(o) {
       range.setAttribute("aria-valuetext", amountText() + " " + S[d.unit]);
     }
     if (trange) {
-      var g0 = current(), i = scaleIndex(trackId), name = trackById(trackId).labelHe, rt = rates(trackId);
+      var g0 = current(), ids = scale(), i = ids.indexOf(trackId), name = trackById(trackId).labelHe, rt = rates(trackId);
       q("#fu-tname").textContent = name;
-      var info = valid() ? fill(S["fu.rates"], { net: String(netReturnPct(rt.ret, rt.fee)), ret: String(rt.ret), fee: String(rt.fee) }) : S["fu.needReturn"];
-      if (!sameTrack() && valid()) info += " · " + fill(S["fu.nowTrack"], { name: trackById(g0.trackId).labelHe, pct: String(netReturnPct(g0.annualReturnPct, g0.managementFeePct)) });
+      var info = fill(S["fu.rates"], { net: String(netOf(trackId)), ret: String(rt.ret), fee: String(rt.fee) });
+      if (!sameTrack()) info += " · " + fill(S["fu.nowTrack"], { name: trackById(g0.trackId).labelHe, pct: String(netOf(g0.trackId)) });
       q("#fu-tinfo").textContent = info;
-      if (i >= 0) trange.value = i;
-      q("#fu-fields").hidden = trackId !== "custom";
+      trange.value = i;
+      trange.style.setProperty("--p", (i / (ids.length - 1) * 100) + "%");
       trange.setAttribute("aria-valuetext", name + ", " + info);
-      [["#fu-ret", rt.ret], ["#fu-fee", rt.fee]].forEach(function (x) { var f = q(x[0]); if (f && f !== document.activeElement) f.value = x[1] === null ? "" : x[1]; });
       el.querySelector('[data-step="-1"]').disabled = i === 0;
-      el.querySelector('[data-step="1"]').disabled = i === SCALE.length - 1;
+      el.querySelector('[data-step="1"]').disabled = i === ids.length - 1;
     }
     q("#fu-line").innerHTML = active().map(function (g) {
       var on = g.id === selected, inner;
@@ -247,7 +245,7 @@ export function createFutureScreen(o) {
         goals = goals.map(function (x) { return x.id === p.goal.id ? p.goal : x; });
         return p.budget ? o.budgetRepo.save(p.budget).then(function () { budget = p.budget; }) : null;
       }).then(function () {
-        values.extra = 0; values.lump = 0; type = "extra"; trackId = null; edits = {}; render();
+        values.extra = 0; values.lump = 0; type = "extra"; trackId = null; render();
         showToast(S["fu.saved"], "success");
       }).catch(function () { render(); showToast(S["save.failed"]); });
     });
@@ -258,7 +256,7 @@ export function createFutureScreen(o) {
   function choose(id) {
     var before = {};
     cards().forEach(function (c) { before[c.dataset.goal] = { h: c.offsetHeight, o: getComputedStyle(c).opacity }; });
-    trackId = null; edits = {}; selected = id; render();
+    trackId = null; selected = id; render();
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     cards().forEach(function (c) {
       if (c.dataset.goal === id) c.focus({ preventScroll: true });
@@ -283,16 +281,12 @@ export function createFutureScreen(o) {
   el.addEventListener("click", function (ev) {
     var b = ev.target.closest("#fu-body button"); if (!b) return;
     if (b.dataset.type) { type = b.dataset.type; render(); q('[data-type="' + type + '"]').focus(); }
-    else if (b.dataset.step) { trackId = SCALE[scaleIndex(trackId) + Number(b.dataset.step)].t.id; paint(); if (b.disabled) q("#fu-trange").focus(); }
+    else if (b.dataset.step) { var ids = scale(); trackId = ids[ids.indexOf(trackId) + Number(b.dataset.step)]; paint(); if (b.disabled) q("#fu-trange").focus(); }
     else if (b.dataset.goal && b.dataset.goal !== selected) choose(b.dataset.goal);
     else if (b.id === "fu-save") save(b);
   });
   el.addEventListener("input", function (ev) { if (ev.target.id === "fu-range") { values[type] = Number(ev.target.value); paint(); }
-    else if (ev.target.id === "fu-trange") { trackId = SCALE[Number(ev.target.value)].t.id; paint(); }
-    else if (ev.target.id === "fu-ret" || ev.target.id === "fu-fee") {
-      var key = ev.target.id === "fu-ret" ? "ret" : "fee", e = edits[trackId] || (edits[trackId] = {});
-      e[key] = ev.target.value === "" ? (key === "ret" ? null : 0) : Number(ev.target.value); paint();
-    } });
+    else if (ev.target.id === "fu-trange") { trackId = scale()[Number(ev.target.value)]; paint(); } });
 
   Promise.all([o.budgetRepo.load(), o.repo.load()]).then(function (r) {
     if (destroyed) return;
