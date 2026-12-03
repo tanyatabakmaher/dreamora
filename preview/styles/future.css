@@ -99,3 +99,4 @@
 .fu-pct { flex: none; max-width: 112px; text-align: center; }
 .fu-money { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px; font-size: 13px; color: #52606c; }
 .fu-money b { color: var(--surface-1); font-weight: 600; }
+.fu-money del { color: #6b747c; }
