@@ -20,7 +20,6 @@ import { showToast } from "./ui/Toast.js";
 var TYPES = [
   { id: "extra", min: 0, max: 2000, step: 50, value: 300, unit: "fu.perMonth" },
   { id: "lump", min: 0, max: 50000, step: 500, value: 5000, unit: "fu.once" },
-  { id: "skip", min: 0, max: 12, step: 1, value: 0, unit: "fu.months" },
   { id: "track" }
 ];
 function monthYear(d) { return String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear(); }
@@ -79,7 +78,7 @@ export function createFutureScreen(o) {
 
   function def() { return TYPES.filter(function (t) { return t.id === type; })[0]; }
   /* Money can only be added up to what the selected goal still misses to reach its full target, so those two bars end there. */
-  function maxFor() { return type === "skip" ? def().max : Math.max(0, Math.ceil(computeGoal(current(), todayDate()).remaining)); }
+  function maxFor() { return Math.max(0, Math.ceil(computeGoal(current(), todayDate()).remaining)); }
   function barEnd() { var d = def(); return Math.ceil(maxFor() / d.step) * d.step; }
   function thumb() { return values[type] >= maxFor() ? barEnd() : values[type]; }
   function active() {
@@ -112,7 +111,7 @@ export function createFutureScreen(o) {
   function chosen() { return trackFor(trackId); }
   /* picking the goal's own track changes nothing */
   function sameTrack() { return type === "track" && trackId === current().trackId; }
-  function amountText() { var v = values[type]; return type === "skip" ? String(v) : (type === "extra" ? "+ " : "") + money(v); }
+  function amountText() { return (type === "extra" ? "+ " : "") + money(values[type]); }
 
   function render() {
     var today = todayDate(), list = active();
@@ -158,8 +157,8 @@ export function createFutureScreen(o) {
     else if (!r.next.date) mid = S["fu.never"];
     else if (diff === 0) mid = S["fu.same"];
     else if (diff !== null) mid = fill(S[diff > 0 ? "fu.less" : "fu.more"], { t: durText(Math.abs(diff)) });
-    /* Tracks and skipped months show where the goal stands: the share of its whole time (start to arrival) that has already passed. Arriving sooner raises it, later lowers it. */
-    if (type === "track" || type === "skip") {
+    /* Tracks show where the goal stands: the share of its whole time (start to arrival) that has already passed. Arriving sooner raises it, later lowers it. */
+    if (type === "track") {
       if (r.next.status !== "achieved" && r.next.date && r.next.months > 0) {
         var part = Math.min(100, Math.round(k / r.next.months * 100));
         pct = '<span class="fu-pct"><b class="num">' + part + "%</b><small>" + esc(S["fu.passed"]) + "</small></span>";
@@ -173,12 +172,11 @@ export function createFutureScreen(o) {
       road = '<u style="width:' + share + '%"></u><i style="width:' + (100 - share) + '%"></i>';
       if (diff < 0) end = r.next.date;
     }
-    function chip(label, now, next) { return "<span>" + esc(label) + " " + (next ? "<del>" + esc(now) + "</del> ← <b>" + esc(next) + "</b>" : "<b>" + esc(now) + "</b>") + "</span>"; }
-    var chips = chip(S["fu.chip.track"], name, type === "track" && trackId !== g.trackId && !sameTrack() ? trackById(trackId).labelHe : "") +
-      chip(S["fu.chip.initial"], money(g.initialAmount || 0)) + (lumpTotal(g) ? chip(S["fu.chip.added"], money(lumpTotal(g))) : "") +
-      chip(S["fu.chip.monthly"], money(g.monthlyDeposit || 0), type === "extra" && values.extra > 0 ? money((g.monthlyDeposit || 0) + values.extra) : "");
-    if (type === "lump" && values.lump > 0) chips += chip(S["fu.once"], "+ " + money(values.lump));
-    if (type === "skip" && values.skip > 0) chips += chip(S["fu.skip"], String(values.skip));
+    function chip(kind, label, now, next) { return '<span class="c-' + kind + '">' + esc(label) + " " + (next ? "<del>" + esc(now) + "</del> ← <b>" + esc(next) + "</b>" : "<b>" + esc(now) + "</b>") + "</span>"; }
+    var chips = chip("t", S["fu.chip.track"], name, type === "track" && trackId !== g.trackId && !sameTrack() ? trackById(trackId).labelHe : "") +
+      chip("i", S["fu.chip.initial"], money(g.initialAmount || 0)) + (lumpTotal(g) ? chip("i", S["fu.chip.added"], money(lumpTotal(g))) : "") +
+      chip("m", S["fu.chip.monthly"], money(g.monthlyDeposit || 0), type === "extra" && values.extra > 0 ? money((g.monthlyDeposit || 0) + values.extra) : "");
+    if (type === "lump" && values.lump > 0) chips += chip("i", S["fu.once"], "+ " + money(values.lump));
     return '<span class="fu-top"><span class="fu-pic">' + picture(g) + '</span><span class="fu-text"><b>' + esc(g.name) + '</b><span class="fu-dates">' +
       (changed && r.base.date ? '<del class="num">' + monthYear(r.base.date) + "</del>" : "") + '<span class="fu-date num">' + (r.next.date ? monthYear(r.next.date) : "—") + "</span></span></span>" + pct + "</span>" +
       '<span class="fu-money"><span>' + esc(S["fu.target"]) + ' <b class="num">' + money(g.targetAmount) + "</b></span><span>" + esc(S["fu.missing"]) + ' <b class="num">' + money(Math.max(0, Math.ceil(computeGoal(g, today).remaining))) + "</b></span></span>" +
