@@ -153,18 +153,14 @@ export function createFutureScreen(o) {
     else if (!r.next.date) mid = S["fu.never"];
     else if (diff === 0) mid = S["fu.same"];
     else if (diff !== null) mid = fill(S[diff > 0 ? "fu.less" : "fu.more"], { t: durText(Math.abs(diff)) });
-    var less = S["fu.lessTime"], against = "";
-    /* Tracks are measured against the lowest-return one on the bar, so the share only grows towards the higher (more volatile) tracks. The dates above stay against today's plan. */
+    /* Tracks show where the goal stands: the share of its whole time (start to arrival) that has already passed. A track that arrives sooner raises it, a later one lowers it. */
     if (type === "track") {
-      var low = scale()[0], ref = project(g, today, { type: "track", value: trackFor(low) }), span0 = ref.date ? ref.months - k : 0;
-      road = '<i style="width:100%"></i>';
-      if (span0 > 0 && r.next.date) {
-        var saved = Math.max(0, ref.months - r.next.months), part = Math.min(100, Math.round(saved / span0 * 100)), lowName = trackById(low).labelHe;
-        against = fill(S["fu.vs"], { name: lowName });
-        pct = '<span class="fu-pct"><b class="num">' + part + "%</b><small>" + esc(less) + "<br>" + esc(against) + "</small></span>";
+      if (r.next.status !== "achieved" && r.next.date && r.next.months > 0) {
+        var part = Math.min(100, Math.round(k / r.next.months * 100));
+        pct = '<span class="fu-pct"><b class="num">' + part + "%</b><small>" + esc(S["fu.passed"]) + "</small></span>";
         road = '<u style="width:' + part + '%"></u><i style="width:' + (100 - part) + '%"></i>';
-        mid = saved ? fill(S["fu.less"], { t: durText(saved) }) + " " + against : fill(S["fu.like"], { name: lowName });
-        end = ref.date;
+        if (!diff) mid = fill(S["fu.remain"], { t: durText(r.next.months - k) });
+        end = r.next.date;
       }
     } else if (diff && left > 0) {
       var n = Math.abs(diff), share = Math.min(100, Math.round(n / left * 100)); /* the bar shows the same share as the number, earlier or later */
