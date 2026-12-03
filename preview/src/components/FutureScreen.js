@@ -26,7 +26,7 @@ function monthYear(d) { return String(d.getMonth() + 1).padStart(2, "0") + "/" +
 function picture(g) { return g.image ? '<img src="' + esc(String(g.image).replace(/^pics\/icons\/(goal-\d+\.webp)$/, "pics/cards/$1")) + '" alt="">' : '<span aria-hidden="true">' + esc(g.emoji || "🎯") + "</span>"; }
 
 export function createFutureScreen(o) {
-  var el = fromHTML('<div class="fu-page"><div class="wrap fu-wrap"><section class="fu-hero"><h1 id="fu-title" tabindex="-1">' + esc(S["fu.title"]) + '</h1><div class="fu-total" id="fu-total"></div></section>' +
+  var el = fromHTML('<div class="fu-page"><div class="wrap fu-wrap"><div class="titlebar"><h1 id="fu-title" tabindex="-1">' + esc(S["fu.title"]) + '</h1></div><section class="fu-hero"><div class="fu-total" id="fu-total"></div></section>' +
     '<div id="fu-body"></div></div><footer class="foot">' + S["disclaimer"] + "</footer></div>");
   var q = function (s) { return el.querySelector(s); };
   var profile = { name: "", email: "", photo: null, phone: "" }, notifications = [];
@@ -78,8 +78,7 @@ export function createFutureScreen(o) {
 
   /* wide screens: the filters and the save button sit beside the total, and the goals are a row of picture cards */
   var wide = window.matchMedia("(min-width: 1000px)");
-  function place() { var t = el.querySelector("#fu-title"), hero = el.querySelector(".fu-hero"); if (wide.matches) hero.parentNode.insertBefore(t, hero); else hero.insertBefore(t, hero.firstChild); }
-  function relayout() { place(); if (budget !== null || goals.length) render(); }
+  function relayout() { if (budget !== null || goals.length) render(); }
   function def() { return TYPES.filter(function (t) { return t.id === type; })[0]; }
   /* Money can only be added up to what the selected goal still misses to reach its full target, so those two bars end there. */
   function maxFor() { return Math.max(0, Math.ceil(computeGoal(current(), todayDate()).remaining)); }
@@ -357,7 +356,6 @@ export function createFutureScreen(o) {
 
   window.addEventListener("resize", fit);
   wide.addEventListener("change", relayout);
-  place();
   if (document.fonts) document.fonts.ready.then(function () { if (!destroyed) fit(); });
 
   Promise.all([o.budgetRepo.load(), o.repo.load()]).then(function (r) {

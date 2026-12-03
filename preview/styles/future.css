@@ -7,8 +7,6 @@
 .fu-hero::before, .fu-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; }
 .fu-hero::before { background: url("../pics/budget-bg.jpg") center 22% / cover; -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent); mask-image: linear-gradient(180deg, #000 45%, transparent); }
 .fu-hero::after { background: linear-gradient(270deg, rgba(17, 28, 40, 0.9), rgba(17, 28, 40, 0.45)); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
-.fu-hero h1 { margin: 0; font-size: 19px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
-.fu-hero h1:focus { outline: none; }
 .fu-total { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8); margin-top: 6px; min-height: 40px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); }
 .fu-total span { font-size: 12.5px; color: var(--text-secondary); }
 .fu-total small { display: block; font-size: inherit; }
@@ -104,10 +102,13 @@
 .fu-money del { color: #6b747c; }
 
 /* wide screens */
+.fu-wrap > .titlebar h1:focus { outline: none; }
 @media (min-width: 1000px) {
-  .fu-wrap { max-width: 1180px; display: grid; grid-template-columns: 370px minmax(0, 1fr); column-gap: var(--space-16); align-content: start; }
-  .fu-wrap > h1 { grid-column: 1 / -1; margin: 0 0 var(--space-16); padding: 14px 0 10px; font-size: 28px; border-bottom: 1px solid var(--color-border); }
-  .fu-wrap > h1:focus { outline: none; }
+  .fu-wrap { max-width: 960px; padding-top: var(--space-16); display: grid; grid-template-columns: 370px minmax(0, 1fr); column-gap: var(--space-16); align-content: start; }
+  .fu-wrap > .titlebar { grid-column: 1 / -1; min-height: 77px; box-sizing: border-box; }
+  }
+@media (min-width: 1024px) { .fu-wrap { max-width: 1160px; } }
+@media (min-width: 1000px) {
   #fu-body { display: contents; }
   #fu-body > h2, #fu-body > .fu-scroll, #fu-body > .fu-note, #fu-body > .fu-empty, #fu-body > #fu-back { grid-column: 1 / -1; }
   .fu-hero { grid-column: 1; margin: 0; padding: 20px 22px; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
@@ -150,7 +151,6 @@
 }
 /* laptops: everything tighter, and the pictures take whatever height is left, so the full cards fit the screen */
 @media (min-width: 1000px) and (max-height: 860px) {
-  .fu-wrap > h1 { margin-bottom: 10px; padding: 6px 0; font-size: 22px; }
   .fu-hero { padding: 10px 20px; }
   .fu-card { padding: 7px 8px 4px; }
   .fu-seg { padding: 3px; }
@@ -168,7 +168,7 @@
   .fu-risk { margin: 0 0 2px; }
   #fu-body > h2 { margin: 8px 0 5px; font-size: 15px; }
   .fu-line { min-height: 0; }
-  .fu-ph, .fu-line li.on .fu-ph { height: clamp(80px, calc(100vh - 520px), 168px); line-height: clamp(80px, calc(100vh - 520px), 168px); }
+  .fu-ph, .fu-line li.on .fu-ph { height: clamp(80px, calc(100vh - 555px), 168px); line-height: clamp(80px, calc(100vh - 555px), 168px); }
   .fu-ph { margin-bottom: 8px; font-size: 48px; }
   .fu-line li.on .fu-ph { margin-bottom: 0; }
   .fu-line li.on .fu-in { padding: 6px 14px 8px; }
