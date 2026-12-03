@@ -36,7 +36,14 @@
   try {
     sessionStorage.setItem("preview_budget_prompted", "1");
     localStorage.setItem("preview_savings_demo_session_v1", JSON.stringify({ email: "demo@example.com", name: "נועה" }));
-    if (localStorage.getItem("preview_savings_seeded_v1")) return;
+    function addPersonal() {
+      if (localStorage.getItem("preview_savings_personal_v1")) return;
+      var list = JSON.parse(localStorage.getItem("preview_savings_goals_v1") || "[]");
+      list.forEach(function (g) { if (g.id === "p4" && g.trackId === "sp500") { g.trackId = "custom"; g.annualReturnPct = 7; g.managementFeePct = 0.5; } });
+      localStorage.setItem("preview_savings_goals_v1", JSON.stringify(list));
+      localStorage.setItem("preview_savings_personal_v1", "1");
+    }
+    if (localStorage.getItem("preview_savings_seeded_v1")) { addPersonal(); return; }
     function ago(m) { var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - m); return d.toISOString().slice(0, 10); }
     function goal(id, name, pic, target, initial, deposit, months, extra) {
       var g = { id: id, name: name, emoji: "🎯", image: "pics/icons/goal-" + pic + ".webp", targetAmount: target, initialAmount: initial, monthlyDeposit: deposit,
@@ -53,6 +60,7 @@
     ]));
     localStorage.setItem("preview_savings_budget_v1", JSON.stringify({ pool: 70000, saving: 6000, savingManual: 6000, mode: "s" }));
     localStorage.setItem("preview_savings_seeded_v1", "1");
+    addPersonal();
   } catch (e) {}
 })();
 </script>

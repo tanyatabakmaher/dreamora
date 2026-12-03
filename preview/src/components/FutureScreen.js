@@ -127,7 +127,9 @@ export function createFutureScreen(o) {
       var ids = scale();
       h += '<div class="fu-pick"><button type="button" class="fu-arrow" data-step="-1" aria-label="' + esc(S["fu.lower"]) + '">' + chevron("M9 5l7 7-7 7") + '</button><div><b id="fu-tname"></b><small id="fu-tinfo"></small></div>' +
         '<button type="button" class="fu-arrow" data-step="1" aria-label="' + esc(S["fu.higher"]) + '">' + chevron("M15 5l-7 7 7 7") + "</button></div>" +
-        '<input type="range" dir="ltr" id="fu-trange" min="0" max="' + (ids.length - 1) + '" step="1" value="' + ids.indexOf(trackId) + '" aria-label="' + esc(S["fu.track"]) + '">' +
+        '<div class="fu-scale"><span class="fu-dots" aria-hidden="true">' + ids.map(function (id, i) {
+          return '<i class="' + (id === current().trackId ? "now" : "") + '" style="right:' + (i / (ids.length - 1) * 100) + '%"></i>';
+        }).join("") + '</span><input type="range" dir="ltr" id="fu-trange" min="0" max="' + (ids.length - 1) + '" step="1" value="' + ids.indexOf(trackId) + '" aria-label="' + esc(S["fu.track"]) + '"></div>' +
         '<div class="fu-ends"><span>' + esc(S["fu.lower"]) + "</span><span>" + esc(S["fu.higher"]) + '</span></div><p class="fu-risk">' + esc(S["fu.risk"]) + "</p>";
     } else {
       var d = def();
@@ -144,16 +146,16 @@ export function createFutureScreen(o) {
   function selectedCard(g, today) {
     var r = compare(g, today, sameTrack() ? null : scenario()), name = trackById(g.trackId).labelHe;
     var k = computeGoal(g, today).k, left = r.base.date ? r.base.months - k : 0;
-    var diff = r.next.status === "achieved" ? left : r.diff, later = diff < 0 || !r.next.date;
+    var diff = r.next.status === "achieved" ? left : r.diff;
     var changed = diff !== 0, pct = "", road = '<i style="width:100%"></i>', /* u = what changes (starts on the right), i = the rest */ mid = "", end = r.base.date;
     if (r.next.status === "achieved") mid = S["fu.now"];
     else if (!r.next.date) mid = S["fu.never"];
     else if (diff === 0) mid = S["fu.same"];
     else if (diff !== null) mid = fill(S[diff > 0 ? "fu.less" : "fu.more"], { t: durText(Math.abs(diff)) });
     if (diff && left > 0) {
-      var n = Math.abs(diff), share = Math.min(100, Math.round(n / left * 100)), mark = diff > 0 ? share : n / (left + n) * 100;
+      var n = Math.abs(diff), share = Math.min(100, Math.round(n / left * 100)); /* the bar shows the same share as the number, earlier or later */
       pct = '<span class="fu-pct"><b class="num">' + share + "%</b><small>" + esc(S[diff > 0 ? "fu.lessTime" : "fu.moreTime"]) + "</small></span>";
-      road = '<u style="width:' + mark + '%"></u><i style="width:' + (100 - mark) + '%"></i>';
+      road = '<u style="width:' + share + '%"></u><i style="width:' + (100 - share) + '%"></i>';
       if (diff < 0) end = r.next.date;
     }
     function chip(label, now, next) { return "<span>" + esc(label) + " " + (next ? "<del>" + esc(now) + "</del> ← <b>" + esc(next) + "</b>" : "<b>" + esc(now) + "</b>") + "</span>"; }
@@ -164,7 +166,7 @@ export function createFutureScreen(o) {
     if (type === "skip") chips += chip(S["fu.skip"], String(values.skip));
     return '<span class="fu-top"><span class="fu-pic">' + picture(g) + '</span><span class="fu-text"><b>' + esc(g.name) + '</b><span class="fu-dates">' +
       (changed && r.base.date ? '<del class="num">' + monthYear(r.base.date) + "</del>" : "") + '<span class="fu-date num">' + (r.next.date ? monthYear(r.next.date) : "—") + "</span></span></span>" + pct + "</span>" +
-      '<span class="fu-road' + (later ? " later" : "") + '" aria-hidden="true">' + road + '</span><span class="fu-way"><span>' + esc(S["fu.today"]) + "</span><b>" + esc(mid) + '</b><span class="num">' + (end ? monthYear(end) : "—") + "</span></span>" +
+      '<span class="fu-road" aria-hidden="true">' + road + '</span><span class="fu-way"><span>' + esc(S["fu.today"]) + "</span><b>" + esc(mid) + '</b><span class="num">' + (end ? monthYear(end) : "—") + "</span></span>" +
       '<span class="fu-chips">' + chips + "</span>";
   }
 
@@ -183,7 +185,6 @@ export function createFutureScreen(o) {
       if (!sameTrack()) info += " · " + fill(S["fu.nowTrack"], { name: trackById(g0.trackId).labelHe, pct: String(netOf(g0.trackId)) });
       q("#fu-tinfo").textContent = info;
       trange.value = i;
-      trange.style.setProperty("--p", (i / (ids.length - 1) * 100) + "%");
       trange.setAttribute("aria-valuetext", name + ", " + info);
       el.querySelector('[data-step="-1"]').disabled = i === 0;
       el.querySelector('[data-step="1"]').disabled = i === ids.length - 1;
