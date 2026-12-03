@@ -349,7 +349,7 @@
   .vb-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 10px; }
   .vb-row:first-of-type { flex-wrap: nowrap; }
   .card .vb h2 { min-width: 0; font-size: 19px; font-weight: 600; color: #17222e; }
-  .vb-pct { flex: none; font-size: 22px; font-weight: 700; background: linear-gradient(90deg, var(--aurora-3), var(--aurora-4)); -webkit-background-clip: text; background-clip: text; color: transparent; } /* the gauge percent colours */
+  .vb-pct { flex: none; font-size: 22px; font-weight: 700; color: var(--surface-1); }
   .vb-bar { height: 10px; margin: 4px 0 6px; border-radius: 9px; background: #ded7ca; overflow: hidden; }
   /* The fill uses the same colours as the wide card's gauge, spread over the filled part; the tip marks the interest. */
   .vb-bar i { position: relative; display: block; height: 100%; border-radius: 9px; overflow: hidden; background: linear-gradient(to left, var(--aurora-1), var(--aurora-2) 35%, var(--aurora-3) 70%, var(--aurora-4)); }
