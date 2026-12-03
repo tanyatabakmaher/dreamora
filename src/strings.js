@@ -191,6 +191,8 @@ export const S = {
   "fu.cf.return": "תשואה נטו בשנה",
   "fu.cf.noPromise": "תשואה אינה מובטחת.",
   "fu.rates": "{net}% נטו (תשואה {ret}% פחות דמי ניהול {fee}%)",
+  "fu.vs": "לעומת {name}",
+  "fu.like": "כמו {name}",
   "fu.perMonth": "בחודש",
   "fu.once": "בפעם אחת",
   "fu.months": "חודשים בלי הפקדה",
