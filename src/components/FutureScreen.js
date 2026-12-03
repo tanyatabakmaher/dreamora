@@ -78,6 +78,10 @@ export function createFutureScreen(o) {
   var confirm = createConfirm({ title: S["fu.confirm.title"], body: "", yes: S["fu.confirm.yes"], no: S["fu.confirm.no"], variant: "primary" });
 
   function def() { return TYPES.filter(function (t) { return t.id === type; })[0]; }
+  /* Money can only be added up to what the selected goal still misses to reach its full target, so those two bars end there. */
+  function maxFor() { return type === "skip" ? def().max : Math.max(0, Math.ceil(computeGoal(current(), todayDate()).remaining)); }
+  function barEnd() { var d = def(); return Math.ceil(maxFor() / d.step) * d.step; }
+  function thumb() { return values[type] >= maxFor() ? barEnd() : values[type]; }
   function active() {
     var today = todayDate();
     return budgetGoals(goals, today).map(function (g) { return { g: g, date: project(g, today, null).date }; })
@@ -134,8 +138,9 @@ export function createFutureScreen(o) {
         '<div class="fu-ends"><span>' + esc(S["fu.lower"]) + "</span><span>" + esc(S["fu.higher"]) + '</span></div><p class="fu-risk">' + esc(S["fu.risk"]) + "</p>";
     } else {
       var d = def();
+      values[type] = Math.min(values[type], maxFor());
       h += '<div class="fu-amount"><b class="num" id="fu-val"></b> <span>' + esc(S[d.unit]) + "</span></div>" +
-        '<input type="range" dir="ltr" id="fu-range" min="' + d.min + '" max="' + d.max + '" step="' + d.step + '" value="' + values[type] + '" aria-label="' + esc(S["fu." + type]) + '">';
+        '<input type="range" dir="ltr" id="fu-range" min="' + d.min + '" max="' + barEnd() + '" step="' + d.step + '" value="' + thumb() + '" aria-label="' + esc(S["fu." + type]) + '">';
     }
     h += '</div></div><h2>' + esc(S["fu.pick"]) + '</h2><ol class="fu-line" id="fu-line"></ol><div id="fu-act"></div><p class="fu-note">' + esc(S["fu.note"]) + "</p>";
     q("#fu-body").innerHTML = h;
@@ -185,7 +190,8 @@ export function createFutureScreen(o) {
     var today = todayDate(), d = def(), range = q("#fu-range"), trange = q("#fu-trange");
     if (range) {
       q("#fu-val").textContent = amountText();
-      range.style.setProperty("--p", ((values[type] - d.min) / (d.max - d.min) * 100) + "%");
+      range.value = thumb();
+      range.style.setProperty("--p", (barEnd() > d.min ? (Number(range.value) - d.min) / (barEnd() - d.min) * 100 : 0) + "%");
       range.setAttribute("aria-valuetext", amountText() + " " + S[d.unit]);
     }
     if (trange) {
@@ -296,7 +302,7 @@ export function createFutureScreen(o) {
     else if (b.dataset.goal && b.dataset.goal !== selected) choose(b.dataset.goal);
     else if (b.id === "fu-save") save(b);
   });
-  el.addEventListener("input", function (ev) { if (ev.target.id === "fu-range") { values[type] = Number(ev.target.value); paint(); }
+  el.addEventListener("input", function (ev) { if (ev.target.id === "fu-range") { values[type] = Math.min(Number(ev.target.value), maxFor()); paint(); }
     else if (ev.target.id === "fu-trange") { trackId = scale()[Number(ev.target.value)]; paint(); } });
 
   Promise.all([o.budgetRepo.load(), o.repo.load()]).then(function (r) {
