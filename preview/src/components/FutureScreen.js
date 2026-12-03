@@ -146,11 +146,10 @@ export function createFutureScreen(o) {
         '<input type="range" dir="ltr" id="fu-range" min="' + d.min + '" max="' + barEnd() + '" step="' + d.step + '" value="' + thumb() + '" aria-label="' + esc(S["fu." + type]) + '">';
     }
     h += '</div></div><h2>' + esc(S["fu.pick"]) + '</h2><div class="fu-scroll" id="fu-scroll"><ol class="fu-line" id="fu-line"></ol></div>' + (many ? "" : '<div id="fu-act"></div>') + '<p class="fu-note">' + esc(S["fu.note"]) + "</p>";
-    var old = q("#fu-scroll"), at = old ? old.scrollTop : 0, across = old ? old.scrollLeft : 0; /* the list stays where the user scrolled it */
+    var old = q("#fu-scroll"), at = old ? old.scrollTop : 0; /* the list stays where the user scrolled it */
     q("#fu-body").innerHTML = h;
     paint();
     q("#fu-scroll").scrollTop = at;
-    q("#fu-scroll").scrollLeft = across;
   }
   function chevron(d) { return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
 
@@ -213,7 +212,7 @@ export function createFutureScreen(o) {
       el.querySelector('[data-step="-1"]').disabled = i === 0;
       el.querySelector('[data-step="1"]').disabled = i === ids.length - 1;
     }
-    var at = q("#fu-scroll").scrollTop, across = q("#fu-scroll").scrollLeft;
+    var at = q("#fu-scroll").scrollTop;
     q("#fu-line").innerHTML = active().map(function (g) {
       var on = g.id === selected, inner;
       if (on) inner = selectedCard(g, today);
@@ -226,28 +225,25 @@ export function createFutureScreen(o) {
     }).join("");
     fit();
     q("#fu-scroll").scrollTop = at;
-    q("#fu-scroll").scrollLeft = across;
     var act = q("#fu-act"), canSave = (type === "extra" && values.extra > 0) || (type === "lump" && values.lump > 0) || (type === "track" && !sameTrack());
     act.innerHTML = canSave ? Button({ id: "fu-save", label: S[type === "track" ? "fu.saveTrack" : type === "lump" ? "fu.saveLump" : "fu.save"], block: true }) : "";
   }
   /* With more than three goals only the list scrolls, in a window as tall as three of them (the selected one and two closed ones); the rest of the page stays put. */
   function fit() {
     var box = q("#fu-scroll"); if (!box) return;
-    var items = Array.prototype.slice.call(box.querySelectorAll("li")), on = box.querySelector("li.on"), many = !wide.matches && items.length > 3 && on;
-    box.classList.toggle("many", !!many);
+    var items = Array.prototype.slice.call(box.querySelectorAll("li")), on = box.querySelector("li.on"), pad = parseFloat(getComputedStyle(box).paddingTop) || 0;
+    /* wide screens: the cards wrap into rows, and the window is one row high; narrow: three goals high */
+    var many = !!on && (wide.matches ? items.some(function (li) { return li.offsetTop !== items[0].offsetTop; }) : items.length > 3);
+    box.classList.toggle("many", many);
     if (!many) { box.style.maxHeight = ""; return; }
-    var closed = items.filter(function (li) { return li !== on; }), gap = parseFloat(getComputedStyle(q("#fu-line")).rowGap) || 0, pad = parseFloat(getComputedStyle(box).paddingTop) || 0;
+    if (wide.matches) { box.style.maxHeight = Math.ceil(on.offsetHeight + 2 * pad) + "px"; return; }
+    var closed = items.filter(function (li) { return li !== on; }), gap = parseFloat(getComputedStyle(q("#fu-line")).rowGap) || 0;
     box.style.maxHeight = Math.ceil(on.offsetHeight + closed[0].offsetHeight + closed[1].offsetHeight + 2 * gap + 2 * pad) + "px";
   }
   /* the selected goal is fully inside the window */
   function reveal() {
     var box = q("#fu-scroll"), on = box.querySelector("li.on"); if (!on) return;
     var b = box.getBoundingClientRect(), r = on.getBoundingClientRect();
-    if (wide.matches) {
-      if (r.left < b.left + 4) box.scrollLeft -= b.left + 4 - r.left;
-      else if (r.right > b.right - 4) box.scrollLeft += r.right - (b.right - 4);
-      return;
-    }
     if (r.top < b.top + 4) box.scrollTop -= b.top + 4 - r.top;
     else if (r.bottom > b.bottom - 4) box.scrollTop += r.bottom - (b.bottom - 4);
   }
@@ -306,7 +302,7 @@ export function createFutureScreen(o) {
   function cards() { return Array.prototype.slice.call(el.querySelectorAll("#fu-line button")); }
   function choose(id) {
     var before = {};
-    cards().forEach(function (c) { before[c.dataset.goal] = { w: c.parentNode.offsetWidth, h: c.offsetHeight, o: getComputedStyle(c).opacity }; });
+    cards().forEach(function (c) { var r = c.parentNode.getBoundingClientRect(); before[c.dataset.goal] = { x: r.left, y: r.top, w: r.width, h: c.offsetHeight, o: getComputedStyle(c).opacity }; });
     trackId = null; selected = id; render();
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     reveal();
@@ -323,14 +319,14 @@ export function createFutureScreen(o) {
       });
     });
   }
-  /* wide screens: the chosen card grows sideways and the one before it narrows */
+  /* wide screens: the chosen card grows sideways, the one before it narrows, and cards that move glide to their new place */
   function widen(id, before, still) {
     cards().forEach(function (c) {
       if (c.dataset.goal === id) c.focus({ preventScroll: true });
-      var li = c.parentNode, was = before[c.dataset.goal], w = li.offsetWidth;
-      if (still || !li.animate || !was || was.w === w) return;
-      li.animate([{ flexBasis: was.w + "px" }, { flexBasis: w + "px" }], { duration: 480, easing: "cubic-bezier(0.22, 0.8, 0.3, 1)" });
-      c.querySelector(".fu-in").animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 400, delay: 120, easing: "ease-out", fill: "backwards" });
+      var li = c.parentNode, was = before[c.dataset.goal], now = li.getBoundingClientRect();
+      if (still || !li.animate || !was || (was.w === now.width && was.x === now.left && was.y === now.top)) return;
+      li.animate([{ width: was.w + "px", transform: "translate(" + (was.x + was.w - now.right) + "px, " + (was.y - now.top) + "px)" }, { width: now.width + "px", transform: "none" }], { duration: 480, easing: "cubic-bezier(0.22, 0.8, 0.3, 1)" });
+      if (was.w !== now.width) c.querySelector(".fu-in").animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 400, delay: 120, easing: "ease-out", fill: "backwards" });
     });
   }
   /* The bars run from right to left in every browser: a left-to-right slider, mirrored (see future.css), with the side arrows swapped to match. */
