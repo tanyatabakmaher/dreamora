@@ -153,8 +153,8 @@ export function createFutureScreen(o) {
     else if (!r.next.date) mid = S["fu.never"];
     else if (diff === 0) mid = S["fu.same"];
     else if (diff !== null) mid = fill(S[diff > 0 ? "fu.less" : "fu.more"], { t: durText(Math.abs(diff)) });
-    /* Tracks show where the goal stands: the share of its whole time (start to arrival) that has already passed. A track that arrives sooner raises it, a later one lowers it. */
-    if (type === "track") {
+    /* Tracks and skipped months show where the goal stands: the share of its whole time (start to arrival) that has already passed. Arriving sooner raises it, later lowers it. */
+    if (type === "track" || type === "skip") {
       if (r.next.status !== "achieved" && r.next.date && r.next.months > 0) {
         var part = Math.min(100, Math.round(k / r.next.months * 100));
         pct = '<span class="fu-pct"><b class="num">' + part + "%</b><small>" + esc(S["fu.passed"]) + "</small></span>";
