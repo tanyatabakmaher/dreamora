@@ -309,3 +309,49 @@
 .disc-empty { margin: var(--space-24) 0; }
 .disc-empty p { margin: 0 0 var(--space-8); }
 .disc-link { padding: 4px 8px; border: 0; background: none; color: var(--color-link); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+
+/* Phones: the goal list is a vision board (taped polaroids over the cork photo). Wider screens never show .vb and keep the card above. */
+.vb { display: none; }
+@media (max-width: 639px) {
+  .grid { gap: 26px; padding-top: 10px; }
+  .grid::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgba(7, 17, 29, 0.62), rgba(7, 17, 29, 0.82)), url("../pics/budget-bg.jpg") center / cover; }
+  .card { gap: 0; margin: 0 6px; padding: 9px 9px 6px; border: 0; border-radius: 5px; background: var(--polaroid, #f4efe6); color: #17222e; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6); }
+  .card > :not(.vb) { display: none; }
+  .vb { display: block; min-width: 0; }
+  .vb-tape { position: absolute; top: -11px; left: 50%; width: 84px; height: 22px; margin-left: -42px; background: rgba(235, 203, 136, 0.82); transform: rotate(-3deg); z-index: 4; }
+  .vb-pic { position: relative; height: 150px; border-radius: 2px; overflow: hidden; background: var(--surface-1); }
+  .vb-pic .banner-pic img { -webkit-mask-image: none; mask-image: none; }
+  .vb-pic .banner-pic::after { content: none; }
+  .vb-pic .banner-emoji { font-size: 64px; margin: 24px 0 0; justify-self: center; }
+  .vb-top { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 9px; }
+  .vb-who, .vb-top .tag { display: inline-flex; align-items: center; min-height: 28px; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: var(--radius-pill); background: rgba(7, 17, 29, 0.76); color: #fff; font-size: 12px; font-weight: 500; }
+  .vb-who { flex: none; gap: 5px; padding: 1px 3px; padding-inline-start: 8px; }
+  .vb-top .tag { display: block; flex: none; max-width: 100%; line-height: 26px; padding: 0 10px; color: #d3f1e4; overflow: hidden; text-overflow: ellipsis; }
+  .vb-who .share { position: static; width: auto; height: auto; border: 0; background: none; color: inherit; }
+  .vb-who .share .icon { width: 14px; height: 14px; }
+  .vb-who .pa-stack { position: static; display: inline-flex; align-items: center; gap: 3px; width: auto; height: 22px; }
+  .vb-who .pa-row { width: calc(22px + 9px * var(--n, 0)); }
+  .vb-who .pa { border-width: 1px; border-color: rgba(255, 255, 255, 0.7); color: var(--color-text); }
+  .vb-who .pa { left: auto; right: 0; }
+  .vb-who .pa-l1 { transform: translateX(-9px); }
+  .vb-who .pa-l2 { transform: translateX(-18px); }
+  .vb-who .pa-count { position: static; border: 0; background: none; color: #fff; padding: 0 4px 0 2px; min-width: 0; font-size: 12px; }
+  .vb-stamp { position: absolute; bottom: 8px; left: 8px; width: 64px; height: 64px; box-sizing: border-box; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--polaroid, #f4efe6); border: 2px dashed rgba(23, 34, 46, 0.4); transform: rotate(-10deg); font-size: 11px; line-height: 1.1; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4); }
+  .vb-stamp b { font-size: 18px; font-weight: 600; }
+  .vb-stamp-done { color: #17604b; border-color: #1f7a60; font-size: 13px; font-weight: 600; gap: 2px; }
+  .vb-stamp-done .icon { width: 20px; height: 20px; }
+  .vb-cap { padding: 7px 4px 0; font-size: 13.5px; line-height: 1.45; }
+  .vb-owner { font-size: 12px; color: #52606c; }
+  .vb-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 10px; }
+  .vb-row:first-of-type { flex-wrap: nowrap; }
+  .card .vb h2 { min-width: 0; font-size: 19px; font-weight: 600; color: #17222e; }
+  .vb-pct { flex: none; font-size: 22px; font-weight: 600; color: #17604b; }
+  .vb-bar { height: 10px; margin: 4px 0 6px; border-radius: 9px; background: #ded7ca; overflow: hidden; }
+  .vb-bar i { display: block; height: 100%; border-radius: 9px; background: #2ea582; }
+  .vb-money b { font-size: 17px; font-weight: 600; }
+  .vb-int { color: #3a4fa8; font-weight: 500; }
+  .vb-done { margin-top: 4px; padding: 3px 10px; border-radius: 8px; background: #d5ecdf; color: #17604b; font-weight: 600; text-align: center; }
+  .vb-dim { margin-top: 3px; color: #52606c; font-size: 12.5px; }
+  .vb-last { flex-wrap: nowrap; margin-top: 0; min-height: 32px; }
+  .vb .card-del { width: 32px; height: 32px; color: #52606c; }
+}
