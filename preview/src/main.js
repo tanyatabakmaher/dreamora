@@ -9,6 +9,7 @@ import { showToast } from "./components/ui/Toast.js";
 import { createGoalsScreen } from "./components/GoalsScreen.js";
 import { createBudgetScreen } from "./components/BudgetScreen.js";
 import { createBudgetDialog } from "./components/BudgetDialog.js";
+import { createFutureScreen } from "./components/FutureScreen.js";
 import { createBudgetRepo } from "./services/budgetRepo.js";
 
 var root = document.getElementById("app");
@@ -36,6 +37,7 @@ function showApp() {
     auth: auth,
     budgetRepo: createBudgetRepo(CONFIG),
     onBudget: showBudget,
+    onFuture: showFuture,
     onLogout: logout
   }));
 }
@@ -54,7 +56,11 @@ function enter() {
 }
 
 function showBudget() {
-  mount(createBudgetScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp }));
+  mount(createBudgetScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onFuture: showFuture }));
+}
+
+function showFuture() {
+  mount(createFutureScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget }));
 }
 
 /* An email link that was already used or has expired comes back with an error in the address. */

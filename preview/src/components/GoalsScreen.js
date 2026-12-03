@@ -70,6 +70,7 @@ export function createGoalsScreen(o) {
     },
     onProfile: function (opener) { profileDialog.open(profile, opener); },
     onBudget: function () { if (o.onBudget) o.onBudget(); },
+    onFuture: function () { if (o.onFuture) o.onFuture(); },
     onSavings: function (opener) { if (invest) invest.open(opener); },
     onLogout: function () { o.onLogout(); }
   });
@@ -117,6 +118,8 @@ export function createGoalsScreen(o) {
   function saveGoal(g, diff) {
     var existing = goals.find(function (x) { return x.id === g.id; });
     if (existing) { g.members = existing.members || []; g.myRole = existing.myRole; }
+    /* Earlier deposit periods stay as long as the starting point is the same. */
+    if (existing && existing.history && g.history === undefined && g.startDate === existing.startDate && g.initialAmount === existing.initialAmount) g.history = existing.history;
     /* Progress that already exists when a goal is created or edited never produces notifications. */
     g.notifiedMilestonePct = currentMilestone(computeGoal(g, todayDate()).progressPct);
     var prev = goals.slice();
