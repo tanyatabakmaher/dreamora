@@ -177,9 +177,11 @@ export function createFutureScreen(o) {
       chip("i", S["fu.chip.initial"], money(g.initialAmount || 0)) + (lumpTotal(g) ? chip("i", S["fu.chip.added"], money(lumpTotal(g))) : "") +
       chip("m", S["fu.chip.monthly"], money(g.monthlyDeposit || 0), type === "extra" && values.extra > 0 ? money((g.monthlyDeposit || 0) + values.extra) : "");
     if (type === "lump" && values.lump > 0) chips += chip("i", S["fu.once"], "+ " + money(values.lump));
+    /* what is still missing follows the amount on the bar, like the date does */
+    var miss = Math.max(0, Math.ceil(computeGoal(g, today).remaining)), added = type === "track" ? 0 : Math.min(values[type], miss);
     return '<span class="fu-top"><span class="fu-pic">' + picture(g) + '</span><span class="fu-text"><b>' + esc(g.name) + '</b><span class="fu-dates">' +
       (changed && r.base.date ? '<del class="num">' + monthYear(r.base.date) + "</del>" : "") + '<span class="fu-date num">' + (r.next.date ? monthYear(r.next.date) : "—") + "</span></span></span>" + pct + "</span>" +
-      '<span class="fu-money"><span>' + esc(S["fu.target"]) + ' <b class="num">' + money(g.targetAmount) + "</b></span><span>" + esc(S["fu.missing"]) + ' <b class="num">' + money(Math.max(0, Math.ceil(computeGoal(g, today).remaining))) + "</b></span></span>" +
+      '<span class="fu-money"><span>' + esc(S["fu.target"]) + ' <b class="num">' + money(g.targetAmount) + "</b></span><span>" + esc(S["fu.missing"]) + " " + (added ? '<del class="num">' + money(miss) + "</del> " : "") + '<b class="num">' + money(miss - added) + "</b></span></span>" +
       '<span class="fu-road" aria-hidden="true">' + road + '</span><span class="fu-way"><span>' + esc(S["fu.today"]) + "</span><b>" + esc(mid) + '</b><span class="num">' + (end ? monthYear(end) : "—") + "</span></span>" +
       '<span class="fu-chips">' + chips + "</span>";
   }
