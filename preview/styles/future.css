@@ -14,7 +14,7 @@
 .fu-total small { display: block; font-size: inherit; }
 .fu-total b { font-size: 32px; font-weight: 600; line-height: 1; }
 .fu-card { margin-top: 2px; padding: 5px 5px 6px; border-radius: 16px; background: var(--color-surface); }
-.fu-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: #162C3D; }
+.fu-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: #162C3D; }
 .fu-seg button { min-height: 36px; padding: 4px 2px; border: 0; border-radius: 10px; background: transparent; color: #D6E2EA; font: inherit; font-size: 12px; font-weight: 500; line-height: 1.2; }
 .fu-seg button[aria-pressed="true"] { background: #79E3C8; color: #102A32; font-weight: 600; }
 .fu-box { padding: 6px 10px 0; }
@@ -73,9 +73,12 @@
 .fu-way { display: flex; justify-content: space-between; gap: var(--space-8); margin-top: 2px; font-size: 11px; color: #52606c; }
 .fu-way b { color: var(--surface-1); font-weight: 600; text-align: center; }
 .fu-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.fu-chips > span { padding: 2px 7px; border-radius: var(--radius-pill); background: #e7e1d4; font-size: 11px; color: #52606c; }
-.fu-chips b { color: var(--surface-1); font-weight: 600; }
-.fu-chips del { color: #6b747c; }
+.fu-chips > span { padding: 2px 7px; border-radius: var(--radius-pill); background: var(--surface-1); font-size: 11px; color: var(--text-secondary); }
+.fu-chips b { font-weight: 600; color: var(--text-primary); }
+.fu-chips .c-t b { color: var(--days-label); }
+.fu-chips .c-i b { color: var(--accent-gold); }
+.fu-chips .c-m b { color: var(--deposit-label); }
+.fu-chips del, .fu-chips del b { color: var(--text-muted); }
 .fu-change, .fu-note { margin: var(--space-8) 0 0; text-align: center; font-size: 12.5px; color: var(--color-text-muted); }
 .fu-empty { text-align: center; color: var(--color-text-muted); margin: var(--space-24) 0; }
 /* confirmation: the goal, then exactly what will be updated */
