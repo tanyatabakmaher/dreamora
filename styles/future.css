@@ -22,23 +22,28 @@
 .fu-amount b { font-size: 22px; font-weight: 600; color: var(--accent-gold); }
 .fu-amount span { font-size: 12px; color: var(--text-secondary); }
 #fu-range { --p: 0%; width: 100%; height: 28px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; }
-#fu-trange { --p: 0%; width: 100%; height: 28px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; }
 #fu-range::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: linear-gradient(to right, var(--aurora-2) var(--p), var(--gauge-track) var(--p)); }
-#fu-trange::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: linear-gradient(to right, var(--aurora-2) var(--p), var(--gauge-track) var(--p)); }
 #fu-range::-moz-range-track { height: 8px; border-radius: 9px; background: var(--gauge-track); }
-#fu-trange::-moz-range-track { height: 8px; border-radius: 9px; background: var(--gauge-track); }
 #fu-range::-moz-range-progress { height: 8px; border-radius: 9px; background: var(--aurora-2); }
-#fu-trange::-moz-range-progress { height: 8px; border-radius: 9px; background: var(--aurora-2); }
 #fu-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; border: 3px solid var(--color-surface); background: var(--accent-gold); }
-#fu-trange::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; border: 3px solid var(--color-surface); background: var(--accent-gold); }
 #fu-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--color-surface); background: var(--accent-gold); }
-#fu-trange::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--color-surface); background: var(--accent-gold); }
 .fu-pick { display: flex; align-items: center; gap: var(--space-8); text-align: center; }
 .fu-pick div { flex: 1; min-width: 0; }
 .fu-pick b { display: block; font-size: 20px; font-weight: 600; line-height: 1.2; color: var(--accent-gold); }
 .fu-pick small { display: block; font-size: 11.5px; color: var(--text-secondary); }
 .fu-arrow { flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--color-text); }
 .fu-arrow:disabled { opacity: 0.35; }
+.fu-scale { position: relative; height: 32px; margin-inline: 2px; }
+.fu-scale::before { content: ""; position: absolute; inset-inline: 0; top: 12px; height: 8px; border-radius: 8px; background: linear-gradient(to left, var(--aurora-1), var(--aurora-2), var(--aurora-3), var(--aurora-4)); }
+/* the dots sit where the thumb's centre stops (half a thumb in from each end) */
+.fu-dots { position: absolute; inset-inline: 12px; top: 12px; height: 8px; }
+.fu-dots i { position: absolute; top: 0; width: 8px; height: 8px; margin-right: -4px; border-radius: 50%; background: var(--bg-app); }
+.fu-dots i.now { top: -6px; width: 4px; height: 20px; margin-right: -2px; border-radius: 3px; background: var(--text-primary); }
+#fu-trange { position: relative; width: 100%; height: 32px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; }
+#fu-trange::-webkit-slider-runnable-track { height: 8px; background: transparent; }
+#fu-trange::-moz-range-track { height: 8px; background: transparent; }
+#fu-trange::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; border: 3px solid var(--color-surface); background: var(--accent-gold); }
+#fu-trange::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--color-surface); background: var(--accent-gold); }
 .fu-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--color-text-faint); }
 .fu-risk { margin: 2px 0 4px; text-align: center; font-size: 11.5px; color: var(--color-text-muted); }
 .fu-line { list-style: none; margin: 0 0 var(--space-16); padding: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 8px; position: relative; }
@@ -65,7 +70,6 @@
 .fu-road { display: flex; height: 10px; margin-top: 8px; border-radius: 9px; overflow: hidden; background: #ded7ca; }
 .fu-road u { background: linear-gradient(to left, var(--aurora-1), var(--aurora-2) 35%, var(--aurora-3) 70%, var(--aurora-4)); }
 .fu-road i { background: var(--accent-gold); }
-.fu-road.later u { background: var(--danger); }
 .fu-way { display: flex; justify-content: space-between; gap: var(--space-8); margin-top: 2px; font-size: 11px; color: #52606c; }
 .fu-way b { color: var(--surface-1); font-weight: 600; text-align: center; }
 .fu-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
