@@ -2,7 +2,7 @@
    One savings pool: the goals' monthly deposits are compared with the monthly amount the user plans to save.
    Money that is not allocated to a goal earns nothing; the "if invested" figure is only an estimate. */
 import { TRACKS, trackById } from "../data/tracks.js";
-import { computeGoal, netReturnPct, monthsToGoal, addMonths, parseISODate, balanceAfter, completedMonths } from "./calc.js";
+import { computeGoal, netReturnPct, addMonths, parseISODate, balanceAfter, completedMonths, lumpTotal, monthsFromStart } from "./calc.js";
 
 function num(v) { var n = Number(v); return isFinite(n) && n > 0 ? n : 0; }
 
@@ -20,7 +20,7 @@ export function allocate(b, goals, today) {
   var left = num(b.saving), poolLeft = num(b.pool);
   var out = { rows: [], depositGot: 0, depositNeed: 0, initialGot: 0, initialNeed: 0 };
   budgetGoals(goals, today).forEach(function (g) {
-    var need = num(g.monthlyDeposit), init = num(g.initialAmount);
+    var need = num(g.monthlyDeposit), init = num(g.initialAmount) + lumpTotal(g);
     var got = Math.min(need, left), igot = Math.min(init, poolLeft);
     left -= got; poolLeft -= igot;
     out.rows.push({ goal: g, need: need, got: got, initialNeed: init, initialGot: igot, depositShort: got < need - 1e-9, initialShort: igot < init - 1e-9 });
@@ -37,7 +37,7 @@ export function freeAmount(income, expenses) { return num(income) - num(expenses
 export function summarize(b, goals, today) {
   var mine = budgetGoals(goals, today);
   var required = mine.reduce(function (s, g) { return s + num(g.monthlyDeposit); }, 0);
-  var allocated = mine.reduce(function (s, g) { return s + num(g.initialAmount); }, 0);
+  var allocated = mine.reduce(function (s, g) { return s + num(g.initialAmount) + lumpTotal(g); }, 0);
   var income = num(b.income), expenses = num(b.expenses), saving = num(b.saving), pool = num(b.pool);
   var free = income - expenses, gap = required - saving;
   /* what the unallocated money has become in its track (the monthly deposits that went into it plus the interest) is part of what the user has: the total (poolTotal) is what everything else compares the goals' starting amounts with, so what is left of it is exactly the investment's value */
@@ -122,9 +122,9 @@ export function stretchPlan(goals, saving, today) {
   if (required <= 0 || num(saving) >= required) return [];
   var factor = num(saving) / required;
   return mine.map(function (g) {
-    var r = netReturnPct(g.annualReturnPct, g.managementFeePct), start = parseISODate(g.startDate);
-    var old = monthsToGoal(g.targetAmount, num(g.initialAmount), num(g.monthlyDeposit), r);
-    var now = monthsToGoal(g.targetAmount, num(g.initialAmount), num(g.monthlyDeposit) * factor, r);
+    var start = parseISODate(g.startDate);
+    var old = monthsFromStart(g, today, g.targetAmount, num(g.monthlyDeposit));
+    var now = monthsFromStart(g, today, g.targetAmount, num(g.monthlyDeposit) * factor);
     return { id: g.id, name: g.name, emoji: g.emoji || "",
       oldDate: old.months === null ? null : addMonths(start, old.months),
       newDate: now.status === "ok" ? addMonths(start, now.months) : null,

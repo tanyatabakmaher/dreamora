@@ -106,7 +106,7 @@ export function daysRemaining(today, targetDate) {
   return Math.max(0, Math.round((targetDate - today) / 86400000));
 }
 
-// goal.history = [{ until, deposit, ret }]: what applied up to month `until` (counted from the start), oldest first; ret is the net yearly return.
+// goal.history = [{ until, deposit, ret, add? }] (add = a one-time sum put in at the end of that period): what applied up to month `until` (counted from the start), oldest first; ret is the net yearly return.
 // The goal's own deposit and return apply from the last `until` onwards. No history = one period from the start.
 export function replayHistory(goal, k) {
   let balance = goal.initialAmount || 0, invested = balance, months = 0;
@@ -114,6 +114,7 @@ export function replayHistory(goal, k) {
     const n = Math.max(0, Math.min(h.until, k) - months);
     balance = balanceAfter(balance, h.deposit, h.ret, n);
     invested += h.deposit * n; months += n;
+    if (h.add && h.until <= k) { balance += h.add; invested += h.add; }
   });
   return { balance, invested, months };
 }
@@ -125,6 +126,26 @@ export function changePlan(goal, today, patch) {
   const last = history.length ? history[history.length - 1].until : 0;
   if (k > last) history.push({ until: k, deposit: goal.monthlyDeposit || 0, ret: netReturnPct(goal.annualReturnPct, goal.managementFeePct) });
   return Object.assign({}, goal, patch, { history });
+}
+
+// A one-time sum from today on: it joins the balance now and earns nothing for the time before.
+export function addLump(goal, today, amount) {
+  const k = completedMonths(parseISODate(goal.startDate), today);
+  const next = changePlan(goal, today, {});
+  const last = next.history[next.history.length - 1];
+  if (last && last.until === k) next.history[next.history.length - 1] = Object.assign({}, last, { add: (last.add || 0) + amount });
+  else next.history.push({ until: k, deposit: goal.monthlyDeposit || 0, ret: netReturnPct(goal.annualReturnPct, goal.managementFeePct), add: amount });
+  return next;
+}
+
+// One-time sums put into the goal after it started.
+export function lumpTotal(goal) { return (goal.history || []).reduce((s, h) => s + (h.add || 0), 0); }
+
+// Months from the start until the balance reaches T with a monthly deposit pmt from now on; past changes are kept. Same shape as monthsToGoal.
+export function monthsFromStart(goal, today, T, pmt) {
+  const past = replayHistory(goal, completedMonths(parseISODate(goal.startDate), today));
+  const r = monthsToGoal(T, past.balance, pmt, netReturnPct(goal.annualReturnPct, goal.managementFeePct));
+  return { status: r.status, months: r.months === null ? null : past.months + r.months };
 }
 
 // Everything derived from a goal. Never stored.
