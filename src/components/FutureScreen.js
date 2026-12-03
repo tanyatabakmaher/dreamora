@@ -113,12 +113,12 @@ export function createFutureScreen(o) {
         '<button type="button" class="fu-arrow" data-step="1" aria-label="' + esc(S["fu.higher"]) + '">' + chevron("M15 5l-7 7 7 7") + "</button></div>" +
         '<div class="fu-scale"><span class="fu-dots" aria-hidden="true">' + SCALE.map(function (x, i) {
           return '<i class="' + (i === cur ? "now" : "") + '" style="right:' + (i / (SCALE.length - 1) * 100) + '%"></i>';
-        }).join("") + '</span><input type="range" id="fu-trange" min="0" max="' + (SCALE.length - 1) + '" step="1" value="' + scaleIndex(trackId) + '" aria-label="' + esc(S["fu.track"]) + '"></div>' +
+        }).join("") + '</span><input type="range" dir="ltr" id="fu-trange" min="0" max="' + (SCALE.length - 1) + '" step="1" value="' + scaleIndex(trackId) + '" aria-label="' + esc(S["fu.track"]) + '"></div>' +
         '<div class="fu-ends"><span>' + esc(S["fu.lower"]) + "</span><span>" + esc(S["fu.higher"]) + '</span></div><p class="fu-risk">' + esc(S["fu.risk"]) + "</p>";
     } else {
       var d = def();
       h += '<div class="fu-amount"><b class="num" id="fu-val"></b> <span>' + esc(S[d.unit]) + "</span></div>" +
-        '<input type="range" id="fu-range" min="' + d.min + '" max="' + d.max + '" step="' + d.step + '" value="' + values[type] + '" aria-label="' + esc(S["fu." + type]) + '">';
+        '<input type="range" dir="ltr" id="fu-range" min="' + d.min + '" max="' + d.max + '" step="' + d.step + '" value="' + values[type] + '" aria-label="' + esc(S["fu." + type]) + '">';
     }
     h += '</div></div><h2>' + esc(S["fu.pick"]) + '</h2><ol class="fu-line" id="fu-line"></ol><div id="fu-act"></div><p class="fu-note">' + esc(S["fu.note"]) + "</p>";
     q("#fu-body").innerHTML = h;
@@ -235,11 +235,38 @@ export function createFutureScreen(o) {
     });
   }
 
+  /* Another goal: the card that closes and the card that opens change height smoothly, and the new details fade in. */
+  function cards() { return Array.prototype.slice.call(el.querySelectorAll("#fu-line button")); }
+  function choose(id) {
+    var before = {};
+    cards().forEach(function (c) { before[c.dataset.goal] = { h: c.offsetHeight, o: getComputedStyle(c).opacity }; });
+    trackId = null; selected = id; render();
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    cards().forEach(function (c) {
+      if (c.dataset.goal === id) c.focus({ preventScroll: true });
+      var was = before[c.dataset.goal], h = c.offsetHeight;
+      if (still || !c.animate || !was || was.h === h) return;
+      var timing = { duration: 360, easing: "cubic-bezier(0.22, 0.8, 0.3, 1)" };
+      c.style.overflow = "hidden";
+      c.animate([{ height: was.h + "px", opacity: was.o }, { height: h + "px", opacity: getComputedStyle(c).opacity }], timing).onfinish = function () { c.style.overflow = ""; };
+      Array.prototype.forEach.call(c.children, function (part, i) {
+        if (i || c.dataset.goal !== id) part.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 60, easing: "ease-out", fill: "backwards" });
+      });
+    });
+  }
+  /* The bars run from right to left in every browser: a left-to-right slider, mirrored (see future.css), with the side arrows swapped to match. */
+  el.addEventListener("keydown", function (ev) {
+    var r = ev.target;
+    if (r.type !== "range" || (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight")) return;
+    ev.preventDefault();
+    if (ev.key === "ArrowLeft") r.stepUp(); else r.stepDown();
+    r.dispatchEvent(new Event("input", { bubbles: true }));
+  });
   el.addEventListener("click", function (ev) {
     var b = ev.target.closest("#fu-body button"); if (!b) return;
     if (b.dataset.type) { type = b.dataset.type; render(); q('[data-type="' + type + '"]').focus(); }
     else if (b.dataset.step) { trackId = SCALE[scaleIndex(trackId) + Number(b.dataset.step)].t.id; paint(); if (b.disabled) q("#fu-trange").focus(); }
-    else if (b.dataset.goal) { if (b.dataset.goal !== selected) trackId = null; selected = b.dataset.goal; var id = selected; render(); q('[data-goal="' + id.replace(/"/g, "") + '"]').focus(); }
+    else if (b.dataset.goal && b.dataset.goal !== selected) choose(b.dataset.goal);
     else if (b.id === "fu-save") save(b);
   });
   el.addEventListener("input", function (ev) { if (ev.target.id === "fu-range") { values[type] = Number(ev.target.value); paint(); }
