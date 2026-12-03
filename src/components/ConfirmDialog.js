@@ -5,7 +5,7 @@ import { Button } from "./ui/Button.js";
 export function createConfirm(o) {
   var sheet = fromHTML('<div class="sheet confirm" role="alertdialog" aria-modal="true" aria-labelledby="cf-title" aria-describedby="cf-body">' +
     '<h2 id="cf-title"></h2><p id="cf-body"></p><div class="actions">' +
-    Button({ id: "cf-yes", variant: "solid-danger", label: o.yes, grow: true }) + Button({ id: "cf-no", variant: "ghost", label: o.no }) + "</div></div>");
+    Button({ id: "cf-yes", variant: o.variant || "solid-danger", label: o.yes, grow: true }) + Button({ id: "cf-no", variant: "ghost", label: o.no }) + "</div></div>");
   sheet.querySelector("#cf-title").textContent = o.title;
   sheet.querySelector("#cf-body").textContent = o.body;
   var resolve = null;

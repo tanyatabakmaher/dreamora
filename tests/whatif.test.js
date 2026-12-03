@@ -1,0 +1,25 @@
+import * as c from "../src/lib/calc.js";
+import { project, compare } from "../src/lib/whatif.js";
+let fail = 0;
+function check(name, cond, info) {
+  if (!cond) { fail++; console.log("FAIL", name, info === undefined ? "" : info); }
+  else console.log("ok  ", name, info === undefined ? "" : info);
+}
+const today = new Date(2026, 11, 3);
+const g = { id: "a", targetAmount: 40000, initialAmount: 8000, monthlyDeposit: 900, annualReturnPct: 10, managementFeePct: 0.7, startDate: "2025-10-01" };
+const now = c.computeGoal(g, today), base = project(g, today, null);
+check("no change = the card's own target date", base.months === now.months, [base.months, now.months]);
+check("extra deposit is earlier", compare(g, today, { type: "extra", value: 300 }).diff > 0);
+check("one-time sum is earlier", compare(g, today, { type: "lump", value: 5000 }).diff > 0);
+check("skipping months is later", compare(g, today, { type: "skip", value: 3 }).diff < 0);
+check("lower return track is not earlier", compare(g, today, { type: "track", value: { defaultReturnPct: 3.25, defaultFeePct: 0 } }).diff <= 0);
+const saved = c.changePlan(g, today, { monthlyDeposit: 1200 }), after = c.computeGoal(saved, today);
+check("saving a new deposit keeps today's balance", Math.abs(after.balance - now.balance) < 0.01, [after.balance, now.balance]);
+check("saving keeps the interest so far", Math.abs(after.interest - now.interest) < 0.01);
+check("saved date = the date the game showed", after.months === compare(g, today, { type: "extra", value: 300 }).next.months);
+check("a second change the same month adds no period", c.changePlan(saved, today, { monthlyDeposit: 1000 }).history.length === saved.history.length);
+check("the original goal is not touched", g.history === undefined && g.monthlyDeposit === 900);
+const later = c.computeGoal(saved, new Date(2027, 0, 3));
+check("one month on, the new deposit is used", Math.abs(later.balance - c.balanceAfter(now.balance, 1200, 9.3, 1)) < 0.01);
+if (fail) { console.log(fail + " failed"); process.exit(1); }
+console.log("all passed");

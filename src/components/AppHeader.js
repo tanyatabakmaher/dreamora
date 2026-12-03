@@ -2,7 +2,7 @@ import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { Avatar } from "./ui/Avatar.js";
 import { HeaderLogo } from "./ui/Logo.js";
-import { MenuIcon, LogoutIcon, BellIcon, WalletIcon, FlagIcon, SavingsIcon } from "./ui/Icons.js";
+import { MenuIcon, LogoutIcon, BellIcon, WalletIcon, FlagIcon, SavingsIcon, HourglassIcon } from "./ui/Icons.js";
 import { badgeText } from "../lib/notifications.js";
 import { createMenu } from "./ui/Menu.js";
 
@@ -19,9 +19,10 @@ export function createAppHeader(o) {
   var profileBtn = el.querySelector("#ah-profile");
   var menu = createMenu({
     button: el.querySelector("#ah-settings"),
-    items: [{ id: "goals", label: S["menu.goals"], icon: FlagIcon(), current: o.current !== "budget", onSelect: function () { if (o.current === "budget" && o.onGoals) o.onGoals(); } },
+    items: [{ id: "goals", label: S["menu.goals"], icon: FlagIcon(), current: !o.current || o.current === "goals", onSelect: function () { if (o.current && o.current !== "goals" && o.onGoals) o.onGoals(); } },
       { id: "budget", label: S["menu.budget"], icon: WalletIcon(), current: o.current === "budget", onSelect: function () { if (o.current !== "budget" && o.onBudget) o.onBudget(); } },
       { id: "savings", label: S["menu.savings"], icon: SavingsIcon(), onSelect: function () { if (o.onSavings) o.onSavings(el.querySelector("#ah-settings")); } },
+      { id: "future", label: S["menu.future"], icon: HourglassIcon(), current: o.current === "future", onSelect: function () { if (o.current !== "future" && o.onFuture) o.onFuture(); } },
       { id: "logout", label: S["menu.logout"], icon: LogoutIcon(), danger: true, onSelect: function () { o.onLogout(); } }]
   });
   el.querySelector(".menu-wrap").appendChild(menu.el);
