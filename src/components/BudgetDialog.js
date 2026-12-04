@@ -2,7 +2,7 @@ import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { Button, IconButton } from "./ui/Button.js";
 import { createModal } from "./ui/Modal.js";
-import { showToast } from "./ui/Toast.js";
+import { showToast, showSuccess } from "./ui/Toast.js";
 import { createBudgetForm } from "./BudgetForm.js";
 
 /* Shown once after sign-in to anyone who has no budget yet: the same three numbers as the full page, in a sheet that opens like "add goal".
@@ -25,7 +25,7 @@ export function createBudgetDialog(o) {
   q("#bdd-skip").addEventListener("click", finish);
   q("#bdd-save").addEventListener("click", function () {
     var btn = q("#bdd-save"); btn.disabled = true;
-    o.budgetRepo.save(values()).then(function () { showToast(S["bd.saved"], "success"); finish(); })
+    o.budgetRepo.save(values()).then(function () { showSuccess(S["bd.saved"]); finish(); })
       .catch(function () { showToast(S["bd.saveFailed"]); btn.disabled = false; });
   });
   form.paint(null);

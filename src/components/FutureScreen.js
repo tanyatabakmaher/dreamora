@@ -15,7 +15,7 @@ import { createNotificationsScreen } from "./NotificationsScreen.js";
 import { createInvestDialog } from "./InvestDialog.js";
 import { createConfirm } from "./ConfirmDialog.js";
 import { markRead, markAllRead, unreadCount } from "../lib/notifications.js";
-import { showToast } from "./ui/Toast.js";
+import { showToast, showSuccess } from "./ui/Toast.js";
 
 /* "העתיד שלי": a full page opened from the menu. Everything saved so far, then a "what if" game: pick a question, set it with the bar, tap a goal on the timeline.
    Only that goal moves. A new deposit or track can be saved to the goal (from today on). o = the same services as the budget page, plus o.onBack() and o.onBudget(). */
@@ -284,7 +284,7 @@ export function createFutureScreen(o) {
     } else if (type === "lump") {
       rows = row(S["fu.cf.lumpGoal"], "", "+ " + money(values.lump)) + (p.budget ? row(S["fu.cf.pool"], money(budget.pool), money(p.budget.pool)) : "");
     } else {
-      rows = row(S["fu.cf.deposit"], money(g.monthlyDeposit), money(p.goal.monthlyDeposit)) + (p.fit && p.fit.kind === "raise" ? row(S["fu.cf.saving"], money(p.fit.from), money(p.fit.to)) : "");
+      rows = row(S["fu.cf.deposit"], money(g.monthlyDeposit), money(p.goal.monthlyDeposit));
     }
     return '<span class="fu-cf-goal"><span class="fu-pic">' + picture(g) + "</span><span><b>" + esc(g.name) + "</b><span>" + esc(S["fu.cf.date"]) + " " +
       (r.base.date && r.diff !== 0 ? '<del class="num">' + monthYear(r.base.date) + "</del> " : "") + '<b class="num">' + (r.next.date ? monthYear(r.next.date) : "—") + "</b></span></span></span>" +
@@ -302,7 +302,7 @@ export function createFutureScreen(o) {
         return (p.budget ? o.budgetRepo.save(p.budget) : Promise.resolve()).then(function () { return o.budgetRepo.load(); }).then(function (b) { budget = b; });
       }).then(function () {
         values.extra = 0; values.lump = 0; type = "extra"; trackId = null; render();
-        showToast(S["fu.saved"], "success");
+        showSuccess(S["fu.saved"], p.goal);
       }).catch(function () { render(); showToast(S["save.failed"]); });
     });
   }
