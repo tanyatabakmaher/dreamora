@@ -144,14 +144,14 @@ export function createBudgetScreen(o) {
   }
 
   var help = createPageHelp({ tabs: [
-    { tab: "help.tab.mine", source: function () { return q(".bd-hero"); },
+    { tab: "help.tab.mine", empty: "help.mine.none", example: "mine", source: function () { var v = values(); return v.saving || v.pool || v.income ? q(".bd-hero") : null; },
       prepare: function (copy) { var save = copy.querySelector(".bd-hero-in > button"); if (save) save.remove(); },
       items: [
         { text: "help.mine.ring", at: [".bd-donut-disc"], x: 0.9, y: 0.2 },
         { text: "help.mine.numbers", at: [".bd-tri > div"], x: 0.5, y: -0.12 },
         { text: "help.mine.mode", at: [".bd-seg"], x: 0.5 },
         { text: "help.mine.amounts", at: [".bd-ledger .bd-fl.bd-pool"], x: 0.45 }] },
-    { tab: "help.tab.fit", empty: "help.fit.none", source: function () { return q(".bd-sum:not(.empty)"); },
+    { tab: "help.tab.fit", empty: "help.fit.none", example: "fit", source: function () { return q(".bd-sum:not(.empty)"); },
       /* two goals are enough for the picture */
       prepare: function (copy) { Array.prototype.slice.call(copy.querySelectorAll(".bd-row"), 2).forEach(function (r) { r.remove(); }); var a = copy.querySelector(".bd-arrange"); if (a) a.remove(); },
       items: [

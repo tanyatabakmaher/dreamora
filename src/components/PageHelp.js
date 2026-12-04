@@ -1,5 +1,5 @@
 /* The "?" popup of a page: tabs, each with a small copy of the user's own card, numbered, and what every number means.
-   o.tabs = [{ tab (string key), empty (string key), source() -> the live element to copy or null, prepare(copy, source)?, items }].
+   o.tabs = [{ tab (string key), empty (string key), example (a saved picture in pics/help/, numbers included, shown when there is no data), source() -> the live element to copy or null, prepare(copy, source)?, items }].
    items = [{ text (string key, "bold|rest"), at: [selectors, the first visible one in the copy wins], x, y (where on it the number sits, 0..1), wide: {x,y} used on the gauge }].
    open(openerEl). */
 import { S } from "../strings.js";
@@ -49,7 +49,7 @@ export function createPageHelp(o) {
         frame.appendChild(mark);
         return true;
       });
-    } else panel.appendChild(fromHTML('<p class="gh-empty">' + esc(S[t.empty]) + "</p>"));
+    } else panel.appendChild(fromHTML('<figure class="gh-example"><figcaption><b>' + esc(S["help.example"]) + "</b> " + esc(S[t.empty]) + '</figcaption><img src="pics/help/' + t.example + '.webp" alt=""></figure>'));
     panel.appendChild(fromHTML('<ol class="gh-list">' + found.map(function (item, j) {
       var parts = S[item.text].split("|");
       return '<li><span class="gh-n" aria-hidden="true">' + (j + 1) + "</span><span><b>" + esc(parts[0]) + "</b> " + esc(parts[1]) + "</span></li>";
