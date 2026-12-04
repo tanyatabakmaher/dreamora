@@ -52,7 +52,7 @@ function totalCard(al) {
 }
 export function createBudgetScreen(o) {
   var el = fromHTML('<div class="bd-page">' +
-    '<div class="wrap bd-wrap"><div class="titlebar bd-titlebar has-save"><div><div class="title-help"><h1 id="bd-title" tabindex="-1">' + esc(S["bd.title"]) + '</h1><button type="button" class="help-btn" id="bd-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div><p class="bd-sub">' + esc(S["bd.subtitle"]) + "</p></div>" +
+    '<div class="wrap bd-wrap"><div class="titlebar bd-titlebar has-save"><div><div class="title-help"><h1 id="bd-title" tabindex="-1">' + esc(S["bd.title"]) + '</h1><button type="button" class="help-btn" id="bd-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div></div>' +
     /* the page saves from the title bar, which stays on screen */
     '<div class="top-save bd-topsave"><span class="dirty-note" role="status" hidden><i aria-hidden="true"></i>' + esc(S["bd.dirty"]) + "</span>" + Button({ id: "bd-save-top", label: S["bd.save"] }) + "</div></div>" +
     '<div class="bd-grid"><section class="bd-hero"><div class="bd-hero-in">' +
