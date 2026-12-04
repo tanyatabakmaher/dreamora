@@ -11,3 +11,15 @@
 .sheet.confirm .rc-name, .sheet.confirm .rc-note { display: block; }
 .sheet.confirm .rc-name { margin-top: var(--space-8); font-weight: 700; }
 .sheet.confirm .rc-note { margin-top: var(--space-12); }
+
+/* the "שימו לב" part of a save popup (FitCheck) */
+.sheet.confirm .fit { display: block; margin-top: var(--space-12); padding: 12px 14px; border-radius: 18px; background: var(--surface-1); text-align: start; font-size: 13.5px; line-height: 1.5; }
+.fit-title { display: block; margin-bottom: var(--space-4); font-size: 14px; color: var(--date-label); }
+.fit-text strong { color: var(--text-primary); }
+.fit .bd-form { margin-top: 10px; }
+.fit .bd-ledger { display: block; }
+.fit .bd-fl { min-height: 48px; }
+.fit-state { display: block; margin-top: var(--space-8); font-weight: 700; }
+.fit-state.ok { color: var(--accent-mint); }
+.fit-state.neg { color: var(--color-error); }
+.sheet.confirm #cf-yes:disabled { opacity: .4; cursor: default; }

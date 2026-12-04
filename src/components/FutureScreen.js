@@ -3,6 +3,8 @@ import { S } from "../strings.js";
 import { money, todayDate, durText } from "../lib/format.js";
 import { fill } from "./BudgetForm.js";
 import { summarize, budgetGoals } from "../lib/budget.js";
+import { checkFit } from "../lib/budgetFit.js";
+import { fitHtml, wireFit } from "./FitCheck.js";
 import { computeGoal, changePlan, addLump, lumpTotal, netReturnPct } from "../lib/calc.js";
 import { compare, project } from "../lib/whatif.js";
 import { TRACKS, trackById } from "../data/tracks.js";
@@ -265,8 +267,6 @@ export function createFutureScreen(o) {
     else if (type === "lump") { next = addLump(g, today, v); if (budget) b = Object.assign({}, budget, { pool: budget.pool + v }); }
     else {
       next = changePlan(g, today, { monthlyDeposit: g.monthlyDeposit + v });
-      /* with income and expenses the monthly saving is what is left of them, so it is not ours to raise */
-      if (budget && budget.mode !== "ie") b = Object.assign({}, budget, { saving: budget.saving + v, savingManual: budget.saving + v });
     }
     next.notifiedMilestonePct = g.notifiedMilestonePct;
     return { goal: next, budget: b };
@@ -284,21 +284,19 @@ export function createFutureScreen(o) {
     } else if (type === "lump") {
       rows = row(S["fu.cf.lumpGoal"], "", "+ " + money(values.lump)) + (p.budget ? row(S["fu.cf.pool"], money(budget.pool), money(p.budget.pool)) : "");
     } else {
-      rows = row(S["fu.cf.deposit"], money(g.monthlyDeposit), money(p.goal.monthlyDeposit)) + (p.budget ? row(S["fu.cf.saving"], money(budget.saving), money(p.budget.saving)) : "");
-      if (budget && !p.budget) {
-        var sum = summarize(budget, goals, today), left = Math.round(sum.saving - sum.required - values.extra);
-        note = fill(S[left >= 0 ? "fu.confirm.fits" : "fu.confirm.over"], { amount: Math.abs(left).toLocaleString("he-IL") }) + " " + note;
-      }
+      rows = row(S["fu.cf.deposit"], money(g.monthlyDeposit), money(p.goal.monthlyDeposit)) + (p.fit && p.fit.kind === "raise" ? row(S["fu.cf.saving"], money(p.fit.from), money(p.fit.to)) : "");
     }
     return '<span class="fu-cf-goal"><span class="fu-pic">' + picture(g) + "</span><span><b>" + esc(g.name) + "</b><span>" + esc(S["fu.cf.date"]) + " " +
       (r.base.date && r.diff !== 0 ? '<del class="num">' + monthYear(r.base.date) + "</del> " : "") + '<b class="num">' + (r.next.date ? monthYear(r.next.date) : "—") + "</b></span></span></span>" +
-      '<span class="fu-cf-rows">' + rows + '</span><span class="fu-cf-note">' + esc(note) + "</span>";
+      '<span class="fu-cf-rows">' + rows + "</span>" + fitHtml(p.fit, budget) + '<span class="fu-cf-note">' + esc(note) + "</span>";
   }
 
   function save(opener) {
-    var today = todayDate(), p = plan(today);
-    confirm.ask(opener, { title: S["fu.cf.title." + type], html: popup(today, p) }).then(function (yes) {
+    var today = todayDate(), p = plan(today), toSave = null;
+    p.fit = type === "extra" ? checkFit(budget, goals, p.goal, today) : null;
+    confirm.ask(opener, { title: S["fu.cf.title." + type], html: popup(today, p), onShow: function (body, yesButton) { toSave = wireFit(p.fit, budget, body, yesButton); } }).then(function (yes) {
       if (!yes || destroyed) return;
+      p.budget = p.budget || toSave();
       o.repo.save(p.goal).then(function () {
         goals = goals.map(function (x) { return x.id === p.goal.id ? p.goal : x; });
         return (p.budget ? o.budgetRepo.save(p.budget) : Promise.resolve()).then(function () { return o.budgetRepo.load(); }).then(function (b) { budget = b; });
