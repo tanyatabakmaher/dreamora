@@ -29,7 +29,7 @@ function monthYear(d) { return String(d.getMonth() + 1).padStart(2, "0") + "/" +
 function picture(g) { return g.image ? '<img src="' + esc(String(g.image).replace(/^pics\/icons\/(goal-\d+\.webp)$/, "pics/cards/$1")) + '" alt="">' : '<span aria-hidden="true">' + esc(g.emoji || "🎯") + "</span>"; }
 
 export function createFutureScreen(o) {
-  var el = fromHTML('<div class="fu-page"><div class="wrap fu-wrap"><div class="titlebar"><div class="title-help"><h1 id="fu-title" tabindex="-1">' + esc(S["fu.title"]) + '</h1><button type="button" class="help-btn" id="fu-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div>' +
+  var el = fromHTML('<div class="fu-page"><div class="wrap fu-wrap"><div class="titlebar has-save"><div class="title-help"><h1 id="fu-title" tabindex="-1">' + esc(S["fu.title"]) + '</h1><button type="button" class="help-btn" id="fu-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div>' +
     '<div class="top-save fu-topsave"><span class="dirty-note" role="status" hidden><i aria-hidden="true"></i>' + esc(S["bd.dirty"]) + '</span><div id="fu-top-act"></div></div></div><section class="fu-hero"><div class="fu-total" id="fu-total"></div></section>' +
     '<div id="fu-body"></div></div><footer class="foot">' + S["disclaimer"] + "</footer></div>");
   var q = function (s) { return el.querySelector(s); };
@@ -152,7 +152,7 @@ export function createFutureScreen(o) {
       h += '<div class="fu-amount"><b class="num" id="fu-val"></b> <span>' + esc(S[d.unit]) + "</span></div>" +
         '<input type="range" dir="ltr" id="fu-range" min="' + d.min + '" max="' + barEnd() + '" step="' + d.step + '" value="' + thumb() + '" aria-label="' + esc(S["fu." + type]) + '">';
     }
-    h += '</div></div><h2>' + esc(S["fu.pick"]) + '</h2><div class="fu-scroll" id="fu-scroll"><ol class="fu-line" id="fu-line"></ol></div>' + (many ? "" : '<div id="fu-act"></div>') + '<p class="fu-note">' + esc(S["fu.note"]) + "</p>";
+    h += '</div></div><h2>' + esc(S["fu.pick"]) + '</h2><div class="fu-scroll" id="fu-scroll"><ol class="fu-line" id="fu-line"></ol></div>' + '<p class="fu-note">' + esc(S["fu.note"]) + "</p>";
     var old = q("#fu-scroll"), at = old ? old.scrollTop : 0; /* the list stays where the user scrolled it */
     q("#fu-body").innerHTML = h;
     paint();
@@ -233,10 +233,9 @@ export function createFutureScreen(o) {
     }).join("");
     fit();
     q("#fu-scroll").scrollTop = at;
-    var act = q(wide.matches ? "#fu-top-act" : "#fu-act"), canSave = (type === "extra" && values.extra > 0) || (type === "lump" && values.lump > 0) || (type === "track" && !sameTrack());
-    if (!wide.matches) q("#fu-top-act").innerHTML = "";
+    var act = q("#fu-top-act"), canSave = (type === "extra" && values.extra > 0) || (type === "lump" && values.lump > 0) || (type === "track" && !sameTrack());
     q(".dirty-note").hidden = !(canSave && touched);
-    act.innerHTML = canSave ? Button({ id: "fu-save", label: S[type === "track" ? "fu.saveTrack" : type === "lump" ? "fu.saveLump" : "fu.save"], block: true }) : "";
+    act.innerHTML = canSave ? Button({ id: "fu-save", label: S[!wide.matches ? "bd.save" : type === "track" ? "fu.saveTrack" : type === "lump" ? "fu.saveLump" : "fu.save"] }) : "";
   }
   /* With more than three goals only the list scrolls, in a window as tall as three of them (the selected one and two closed ones); the rest of the page stays put. */
   function fit() {
@@ -366,7 +365,7 @@ export function createFutureScreen(o) {
     else if (ev.target.id === "fu-trange") { trackId = scale()[Number(ev.target.value)]; paint(); } });
 
   var help = createPageHelp({ tabs: [
-    { tab: "help.tab.play", empty: "help.play.none", example: "play", source: function () { return q(".fu-card"); }, prepare: function (copy) { var a = copy.querySelector("#fu-act"); if (a) a.remove(); }, items: [
+    { tab: "help.tab.play", empty: "help.play.none", example: "play", source: function () { return q(".fu-card"); }, items: [
       { text: "help.play.question", at: [".fu-seg"], x: 0.5, y: 0.001 },
       { text: "help.play.value", at: [".fu-amount", ".fu-pick > div"], x: 0.12 },
       { text: "help.play.bar", at: ["input[type=range]"], x: 0.5 }] },
