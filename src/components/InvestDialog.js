@@ -11,12 +11,17 @@ import { CalendarIcon, CoinsIcon } from "./ui/Icons.js";
 import { createModal } from "./ui/Modal.js";
 import { showToast } from "./ui/Toast.js";
 import { createBudgetHero } from "./BudgetHero.js";
+import { commitRates } from "./RateChange.js";
+import { hasOwnRate, baseRate } from "../lib/trackRates.js";
 
 /* "ההשקעה שלי": the dialog behind the investment row of the budget summary. The money that is not allocated to a goal (plus what is left of the monthly saving after the goals) is invested in a track since a date.
    Top: the budget picture fading into the sheet, a panel with the total value big next to two rings (outer: put in vs. interest earned, inner: the monthly deposit out of the monthly saving) and three coloured columns (put in, interest, per month).
    Below, two tabs: "track" (the same track list as the goal flow: risk tag, bar with the net yearly return, average monthly interest on the side, open row = return - fee for this investment only; then the monthly deposit with a - / + stepper (up to what is left of the saving after the goals) and the start date)
    and "history" (the periods in the tracks the user went through). Switching to another track keeps the previous one as a past period.
-   o.budgetRepo, o.goals() -> the goals, o.onSaved(budget). open(openerEl). */
+   o.budgetRepo, o.goals() -> the goals, o.onSaved(budget). open(openerEl).
+   The app shows it as a full page: o.toPage() (optional) is what open() does then, and o.page = true builds that page's content (el, load(), destroy()).
+   Wide screens: three columns without tabs, value + deposit + save on the side, then the tracks and the history, each scrolling on its own.
+   Phones: the value panel and the tabs stay put, the explanation and the picked tab scroll. */
 function fill(t, m) { return Object.keys(m).reduce(function (s, k) { return s.split("{" + k + "}").join(m[k]); }, t); }
 function pctOf(v, total) { return total > 0 ? Math.max(0, Math.min(100, v / total * 100)) : 0; }
 
@@ -65,12 +70,48 @@ export function createInvestDialog(o) {
     '<div class="inv-actions">' + Button({ id: "inv-save", label: S["inv.save"], block: true }) + "</div></section>" +
     '<section id="inv-pane-history" class="inv-pane off" inert><h3 class="inv-sl">' + esc(S["inv.hist.title"]) + '</h3><div id="inv-hist"></div></section></div></div>');
   var $ = function (sel) { return root.querySelector(sel); };
-  var modal = createModal({ sheet: root });
+  var modal = o.page ? null : createModal({ sheet: root });
+  var wide = window.matchMedia("(min-width: 1000px)");
   /* picture + title row (the panel is filled in by paintHero) */
   var hero = createBudgetHero();
   hero.top.appendChild($(".sheet-head")); /* title and close on one row, like the other popups */
   root.insertBefore(hero.el, root.firstChild);
   var panel = hero.el.querySelector(".bh-panel");
+  if (o.page) arrange();
+  /* The same pieces as in the dialog, as a page (the title and the close button belong to the dialog only).
+     Wide screens: three columns. Phones: the value banner and the tabs stay put, the explanation and the picked tab scroll under them. */
+  var unwatch = null;
+  function arrange() {
+    root.className = "planflow inv"; ["role", "aria-modal", "aria-labelledby"].forEach(function (a) { root.removeAttribute(a); });
+    hero.top.textContent = "";
+    var box = function (cls) { var d = document.createElement("div"); d.className = cls; for (var i = 1; i < arguments.length; i++) d.appendChild(arguments[i]); return d; };
+    var track = $("#inv-pane-track"), hist = $("#inv-pane-history"), seg = $(".inv-seg");
+    var about = fromHTML('<div class="sv-about"><b>' + esc(S["inv.about.title"]) + "</b><p>" + esc(S["inv.about.text"]) + "</p></div>");
+    var tracks = $("#inv-tracks"), trackErr = $("#inv-track-err"), led = $(".inv-led"), dateErr = $("#inv-date-err"), actions = $(".inv-actions"), inv = $("#inv-hist");
+    var card = box("sv-card"), side = box("sv-side"), list = box("sv-scroll"), histBox = box("sv-scroll sv-histbox"), body = box("sv-body");
+    $(".inv-panes").remove();
+    var add = function (host) { for (var i = 1; i < arguments.length; i++) host.appendChild(arguments[i]); };
+    function layout() {
+      var cols = wide.matches;
+      root.classList.toggle("sv-cols", cols); root.classList.toggle("sv-stack", !cols);
+      seg.hidden = cols;
+      if (cols) {
+        add(card, led, dateErr, actions); add(side, hero.el, about, card);
+        add(list, tracks, trackErr); add(track, list);
+        add(histBox, inv); add(hist, histBox);
+        add(root, side, track, hist); body.remove();
+        hist.classList.remove("off"); hist.removeAttribute("inert"); track.classList.remove("off"); track.removeAttribute("inert");
+      } else {
+        add(track, tracks, trackErr, led, dateErr, actions); add(hist, inv);
+        add(body, about, track, hist); add(root, hero.el, seg, body);
+        side.remove(); card.remove(); list.remove(); histBox.remove();
+        setTab(root.dataset.tab);
+      }
+    }
+    layout();
+    wide.addEventListener("change", layout);
+    unwatch = function () { wide.removeEventListener("change", layout); };
+  }
 
   var rowBase = 0, STEP = 50, budget = null, today = todayDate(), st = null, view = null, sum = null, room = 0, saving = false;
 
@@ -137,7 +178,7 @@ export function createInvestDialog(o) {
       var msg = el.querySelector(".pln-net"), retEmpty = $("#inv-ret-" + t.id).value === "";
       msg.hidden = net !== null; msg.textContent = net === null ? (retEmpty ? S["plan.track.needReturn"] : S["plan.track.badValues"]) : "";
       el.querySelector(".pln-netchip").textContent = net === null ? "—" : fill(S["plan.netTag"], { pct: String(net) });
-      el.querySelector(".pln-eqfoot").hidden = !e;
+      el.querySelector(".pln-eqfoot").hidden = !e && !hasOwnRate(t.id);
     });
     paintPill();
   }
@@ -154,8 +195,11 @@ export function createInvestDialog(o) {
     var r = ev.target.closest(".pln-track"); if (!r) return;
     var id = r.dataset.id, t = trackById(id);
     if (ev.target.closest(".pln-reset")) {
-      delete st.edits[id];
-      $("#inv-ret-" + id).value = t.defaultReturnPct === null ? "" : t.defaultReturnPct; $("#inv-fee-" + id).value = t.defaultFeePct;
+      /* back to the app's own numbers; when the user had changed the track before, that is a change to save */
+      var to = hasOwnRate(id) ? baseRate(id) : { ret: t.defaultReturnPct, fee: t.defaultFeePct };
+      if (hasOwnRate(id)) st.edits[id] = { ret: to.ret, fee: to.fee }; else delete st.edits[id];
+      st.touched[id] = true;
+      $("#inv-ret-" + id).value = to.ret === null ? "" : to.ret; $("#inv-fee-" + id).value = to.fee;
       paintHero(); return;
     }
     if (!ev.target.closest(".pln-trackhead")) return;
@@ -171,6 +215,7 @@ export function createInvestDialog(o) {
   $("#inv-tracks").addEventListener("input", function (ev) {
     var m = /^inv-(ret|fee)-(.+)$/.exec(ev.target.id || ""); if (!m) return;
     var id = m[2], t = trackById(id), e = st.edits[id] || (st.edits[id] = {}), val = ev.target.value;
+    st.touched[id] = true;
     if (m[1] === "ret") e.ret = val === "" ? null : Number(val); else e.fee = val === "" ? "" : Number(val);
     var sameRet = "ret" in e ? e.ret === t.defaultReturnPct : true, sameFee = "fee" in e ? (e.fee === "" ? 0 : e.fee) === t.defaultFeePct : true;
     if (sameRet && sameFee) delete st.edits[id];
@@ -186,17 +231,24 @@ export function createInvestDialog(o) {
     $("#inv-tab-history").textContent = S["inv.tab.history"];
     var host = $("#inv-hist");
     if (!hv) { host.innerHTML = '<p class="inv-empty">' + esc(S["inv.hist.none"]) + "</p>"; return; }
-    host.innerHTML = '<div class="inv-hist">' + hv.periods.map(function (p) {
+    host.innerHTML = '<div class="inv-hist">' + hv.periods.map(function (p, i) {
       var when = mmYYYY(p.since) + " " + esc(p.until ? S["inv.hist.to"] + " " + mmYYYY(p.until) : S["inv.hist.until"]);
-      return '<div class="inv-hr' + (p.current ? " cur" : "") + '"><div class="inv-hr-a"><span>' + esc(p.label) + "</span></div>" +
+      /* the same track twice in a row = its numbers changed: say which applied when */
+      var twin = [hv.periods[i - 1], hv.periods[i + 1]].some(function (x) { return x && x.trackId === p.trackId; });
+      return '<div class="inv-hr' + (p.current ? " cur" : "") + '"><div class="inv-hr-a"><span>' + esc(p.label) + (twin ? " · " + esc(fill(S["inv.track.net"], { pct: String(p.netPct) })) : "") + "</span></div>" +
         '<div class="inv-hr-b">' + when + (p.months > 0 ? " · " + esc(durText(p.months)) : "") + "</div></div>";
     }).join("") + "</div>" + (n < 2 ? '<p class="inv-empty">' + esc(S["inv.hist.empty"]) + "</p>" : "");
   }
   function setTab(t) {
+    if (o.page && wide.matches) return; /* both are on the page */
     root.dataset.tab = t;
     ["track", "history"].forEach(function (k) { var pane = $("#inv-pane-" + k); pane.classList.toggle("off", k !== t); if (k !== t) pane.setAttribute("inert", ""); else pane.removeAttribute("inert"); $("#inv-tab-" + k).setAttribute("aria-selected", String(k === t)); });
   }
-  $(".inv-seg").addEventListener("click", function (ev) { var bt = ev.target.closest("button[data-tab]"); if (bt) setTab(bt.dataset.tab); });
+  $(".inv-seg").addEventListener("click", function (ev) {
+    var bt = ev.target.closest("button[data-tab]"); if (!bt) return;
+    setTab(bt.dataset.tab);
+    var body = $(".sv-body"); if (body) body.scrollTop = 0;
+  });
 
   /* ---- save ---- */
   /* The budget as it would be saved with the track and start date picked now (without the deposit): another track from a later date turns the one before it into a past period, a date on or before the current start replaces it, and a start date typed on or after the current one drops the earlier periods. */
@@ -208,6 +260,8 @@ export function createInvestDialog(o) {
     else if (budget.investTrack && budget.investTrack !== id && d > budget.investSince) {
       hist.push({ trackId: budget.investTrack, since: budget.investSince, until: d, ret: budget.investRet === undefined ? null : budget.investRet, fee: budget.investFee === undefined ? null : budget.investFee });
     }
+    /* the same track keeps what it had: new numbers typed here count from today, once saved */
+    if (budget.investTrack === id) { ret = budget.investRet; fee = budget.investFee; }
     next.investTrack = id; next.investSince = d; next.investRet = ret; next.investFee = fee; next.investHistory = hist;
     return next;
   }
@@ -231,22 +285,34 @@ export function createInvestDialog(o) {
     var floor = hist.length ? hist[hist.length - 1].until : "";
     if (!d || !parseISODate(d) || d > todayISO) { $("#inv-date-err").textContent = S["inv.err.date"]; return; }
     if (floor && d < floor) { $("#inv-date-err").textContent = fill(S["inv.err.dateFloor"], { date: fmtDate(parseISODate(floor)) }); return; }
-    var next = compose(id, d);
-    next.investMonthly = st.deposit >= room ? null : st.deposit; /* null = all that is left of the saving */
+    var changes = Object.keys(st.touched).map(function (k) { var def = trackById(k), e = st.edits[k] || {}; return { id: k, ret: "ret" in e ? e.ret : def.defaultReturnPct, fee: "fee" in e ? e.fee : def.defaultFeePct }; });
+    var wasSince = budget.investSince, wasTrack = budget.investTrack, next = null;
     saving = true; var btn = $("#inv-save"); btn.disabled = true;
-    o.budgetRepo.save(next).then(function () {
-      showToast(S["inv.saved"], "success"); modal.close(); if (o.onSaved) o.onSaved(next);
+    /* new numbers for a track first (they are the user's, not only this investment's), then the investment itself on top of what that changed */
+    commitRates(changes, btn).then(function (res) {
+      if (!res.ok) return;
+      return (res.changed ? o.budgetRepo.load() : Promise.resolve(budget)).then(function (fresh) {
+        budget = Object.assign({}, fresh);
+        if (st.touched[id] && budget.investTrack === id) { budget.investRet = null; budget.investFee = null; }
+        if (res.changed || st.touched[id]) delete st.edits[id];
+        if (!st.dateTouched && wasTrack === id && budget.investSince !== wasSince) d = budget.investSince;
+        next = compose(id, d);
+        next.investMonthly = st.deposit >= room ? null : st.deposit; /* null = all that is left of the saving */
+        return o.budgetRepo.save(next).then(function () {
+          showToast(S["inv.saved"], "success"); if (o.page) { budget = next; init(); } else modal.close(); if (o.onSaved) o.onSaved(next);
+        });
+      });
     }).catch(function () { showToast(S["inv.saveFailed"]); }).then(function () { saving = false; btn.disabled = false; });
   }
   $("#inv-save").addEventListener("click", save);
-  $("#inv-close").addEventListener("click", function () { modal.close(); });
+  if (!o.page) $("#inv-close").addEventListener("click", function () { modal.close(); });
   root.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ev.target.tagName === "INPUT" && ev.target.type !== "date") ev.preventDefault(); });
 
   function init() {
     today = todayDate();
     sum = summarize(budget, o.goals ? o.goals() : [], today);
     room = investRoom(sum);
-    st = { deposit: investDeposit(sum, budget), trackId: budget.investTrack || null, openId: null, edits: {}, dateISO: budget.investSince || toISODate(today), dateTouched: false };
+    st = { deposit: investDeposit(sum, budget), trackId: budget.investTrack || null, openId: null, edits: {}, touched: {}, dateISO: budget.investSince || toISODate(today), dateTouched: false };
     if (budget.investTrack && (budget.investRet !== null && budget.investRet !== undefined || budget.investFee !== null && budget.investFee !== undefined)) {
       var t = trackById(budget.investTrack);
       st.edits[t.id] = { ret: budget.investRet !== null && budget.investRet !== undefined ? budget.investRet : t.defaultReturnPct, fee: budget.investFee !== null && budget.investFee !== undefined ? budget.investFee : t.defaultFeePct };
@@ -255,12 +321,17 @@ export function createInvestDialog(o) {
     $("#inv-date").max = toISODate(today);
     buildTracks(); setDate(st.dateISO); paintHero(); paintHistory(); setTab("track");
   }
+  function load(then) {
+    return o.budgetRepo.load().then(function (bd) {
+      if (!bd) { showToast(S["inv.loadFailed"]); return; }
+      budget = bd; init(); if (then) then();
+    }).catch(function (e) { if (window.console) console.error(e); showToast(S["inv.loadFailed"]); });
+  }
+  if (o.page) return { el: root, load: load, destroy: function () { if (unwatch) unwatch(); } };
   return {
     open: function (openerEl) {
-      o.budgetRepo.load().then(function (bd) {
-        if (!bd) { showToast(S["inv.loadFailed"]); return; }
-        budget = bd; init(); modal.open(openerEl, null);
-      }).catch(function (e) { if (window.console) console.error(e); showToast(S["inv.loadFailed"]); });
+      if (o.toPage) { o.toPage(); return; }
+      load(function () { modal.open(openerEl, null); });
     },
     isOpen: function () { return modal.isOpen(); },
     destroy: function () { modal.destroy(); }

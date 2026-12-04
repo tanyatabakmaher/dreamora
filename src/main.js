@@ -10,11 +10,15 @@ import { createGoalsScreen } from "./components/GoalsScreen.js";
 import { createBudgetScreen } from "./components/BudgetScreen.js";
 import { createBudgetDialog } from "./components/BudgetDialog.js";
 import { createFutureScreen } from "./components/FutureScreen.js";
+import { createSavingsScreen } from "./components/SavingsScreen.js";
 import { createBudgetRepo } from "./services/budgetRepo.js";
+import { createTrackRatesRepo } from "./services/trackRatesRepo.js";
+import { setupRates, loadRates, resetRates } from "./components/RateChange.js";
 
 var root = document.getElementById("app");
 var auth = createAuth(CONFIG);
 var current = null;
+setupRates({ goals: function () { return createGoalsRepo(CONFIG); }, budget: function () { return createBudgetRepo(CONFIG); }, rates: function () { return createTrackRatesRepo(CONFIG); } });
 
 function mount(screen) {
   if (current) current.destroy();
@@ -26,6 +30,7 @@ function showAuth(initialError, initialMode) {
   mount(createAuthScreen({ auth: auth, demo: CONFIG.mode !== "supabase", initialError: initialError, initialMode: initialMode, onAuthed: enter }));
 }
 function logout() {
+  resetRates();
   try { window.sessionStorage.removeItem("budget_prompted"); } catch (e) {}
   auth.signOut().then(function () { showAuth(); }).catch(function () { showToast(S["error.signOutFailed"]); });
 }
@@ -38,12 +43,17 @@ function showApp() {
     budgetRepo: createBudgetRepo(CONFIG),
     onBudget: showBudget,
     onFuture: showFuture,
+    onSavingsPage: showSavings,
     onLogout: logout
   }));
 }
 
 /* Right after sign-in: anyone with no budget yet (new or existing user) sees a "התקציב שלי" sheet over the goals once per browser session. */
+/* the user's own track numbers come first: every screen calculates with them */
 function enter() {
+  loadRates().catch(function () { showToast(S["load.failed"]); }).then(start);
+}
+function start() {
   var seen = false;
   try { seen = window.sessionStorage.getItem("budget_prompted") === "1"; } catch (e) {}
   if (seen) { showApp(); return; }
@@ -56,11 +66,15 @@ function enter() {
 }
 
 function showBudget() {
-  mount(createBudgetScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onFuture: showFuture }));
+  mount(createBudgetScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onFuture: showFuture, onSavingsPage: showSavings }));
 }
 
 function showFuture() {
-  mount(createFutureScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget }));
+  mount(createFutureScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget, onSavingsPage: showSavings }));
+}
+
+function showSavings() {
+  mount(createSavingsScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget, onFuture: showFuture }));
 }
 
 /* An email link that was already used or has expired comes back with an error in the address. */

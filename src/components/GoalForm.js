@@ -13,6 +13,7 @@ import { createTrackPicker } from "./TrackPicker.js";
 import { PRESET_ICONS } from "../data/presetIcons.js";
 import { createSharingSection } from "./SharingSection.js";
 import { createBudgetHero } from "./BudgetHero.js";
+import { commitRates } from "./RateChange.js";
 
 /* Create / edit a goal in a bottom sheet. onSave(goal, sharingDiff|null) may return a promise when sharing changed (the dialog then waits and stays open on failure),
    onDelete(goal, openerEl, closeForm). o.sharing = true shows the sharing section; o.ownEmail() gives the signed-in email. open(goal|null, openerEl). */
@@ -133,13 +134,21 @@ export function createGoalForm(o) {
       id: state.id, name: v.name, emoji: icon.emoji, image: icon.image, targetAmount: v.target, initialAmount: v.initial,
       monthlyDeposit: v.monthly, isPublic: sharing && perms.canManageSharing ? sharing.isPublic() : !!state.isPublic, trackId: $("gf-track").value, annualReturnPct: v.ret, managementFeePct: v.fee, startDate: v.start, createdAt: state.createdAt
     };
-    var res = o.onSave(goal, diff && hasChanges(diff) ? diff : null);
-    if (res && typeof res.then === "function") {
-      var btn = $("gf-save"); btn.disabled = true; sharing.setError("");
-      res.then(function () { modal.close(); }, function () { btn.disabled = false; sharing.setError(S["share.error.saveFailed"]); });
-      return;
-    }
-    modal.close();
+    /* numbers typed here belong to the track, for every goal on it */
+    var changes = touched.ret || touched.fee ? [{ id: goal.trackId, ret: v.ret, fee: v.fee }] : [];
+    var btn = $("gf-save"); btn.disabled = true;
+    commitRates(changes, btn).then(function (done) {
+      if (!done.ok) { btn.disabled = false; return; }
+      return (done.changed && o.onRates ? o.onRates() : Promise.resolve()).then(function () {
+        var res = o.onSave(goal, diff && hasChanges(diff) ? diff : null);
+        if (res && typeof res.then === "function") {
+          sharing.setError("");
+          res.then(function () { modal.close(); }, function () { btn.disabled = false; sharing.setError(S["share.error.saveFailed"]); });
+          return;
+        }
+        modal.close();
+      });
+    });
   });
   $("gf-close").addEventListener("click", function () { modal.close(); });
   $("gf-cancel").addEventListener("click", function () { modal.close(); });
