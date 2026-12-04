@@ -148,7 +148,7 @@ export function createBudgetScreen(o) {
       prepare: function (copy) { var save = copy.querySelector(".bd-hero-in > button"); if (save) save.remove(); },
       items: [
         { text: "help.mine.ring", at: [".bd-donut-disc"], x: 0.9, y: 0.2 },
-        { text: "help.mine.numbers", at: [".bd-tri > div"], x: 0.5, y: 0.001 },
+        { text: "help.mine.numbers", at: [".bd-tri > div"], x: 0.5, y: -0.12 },
         { text: "help.mine.mode", at: [".bd-seg"], x: 0.5 },
         { text: "help.mine.amounts", at: [".bd-ledger .bd-fl.bd-pool"], x: 0.45 }] },
     { tab: "help.tab.fit", empty: "help.fit.none", source: function () { return q(".bd-sum:not(.empty)"); },
