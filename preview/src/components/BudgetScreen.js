@@ -52,7 +52,9 @@ function totalCard(al) {
 }
 export function createBudgetScreen(o) {
   var el = fromHTML('<div class="bd-page">' +
-    '<div class="wrap bd-wrap"><div class="titlebar bd-titlebar"><div><div class="title-help"><h1 id="bd-title" tabindex="-1">' + esc(S["bd.title"]) + '</h1><button type="button" class="help-btn" id="bd-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div><p class="bd-sub">' + esc(S["bd.subtitle"]) + "</p></div></div>" +
+    '<div class="wrap bd-wrap"><div class="titlebar bd-titlebar"><div><div class="title-help"><h1 id="bd-title" tabindex="-1">' + esc(S["bd.title"]) + '</h1><button type="button" class="help-btn" id="bd-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div><p class="bd-sub">' + esc(S["bd.subtitle"]) + "</p></div>" +
+    /* wide screens save from the title bar, which stays on screen; phones keep the button under the form */
+    '<div class="bd-topsave"><span class="bd-dirty" role="status" hidden><i aria-hidden="true"></i>' + esc(S["bd.dirty"]) + "</span>" + Button({ id: "bd-save-top", label: S["bd.save"] }) + "</div></div>" +
     '<div class="bd-grid"><section class="bd-hero"><div class="bd-hero-in">' +
     '<div id="bd-form"></div>' +
     Button({ id: "bd-save", label: S["bd.save"], block: true }) +
@@ -102,10 +104,14 @@ export function createBudgetScreen(o) {
   o.auth.getProfile().then(function (p) { profile = p; header.setProfile(p); }).catch(function () {});
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
   var goals = [], arranging = false, destroyed = false, saved = null; /* saved = the stored budget: it carries the investment fields the form does not edit */
-  var invest = createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { saved = b; form.setValues(b); o.repo.load().then(function (g) { goals = g || []; render(); }); } });
-  var form = createBudgetForm({ uid: "bd", onChange: function () { render(); } });
+  var invest = createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { saved = b; fillForm(b); o.repo.load().then(function (g) { goals = g || []; render(); }); } });
+  var form = createBudgetForm({ uid: "bd", onChange: function () { render(); markDirty(); } });
   q("#bd-form").appendChild(form.el);
   function values() { return form.values(); }
+  /* what the form held when it was last filled or saved: anything else is not saved yet */
+  var clean = JSON.stringify(values());
+  function markDirty() { q(".bd-dirty").hidden = JSON.stringify(values()) === clean; }
+  function fillForm(b) { form.setValues(b); clean = JSON.stringify(values()); markDirty(); }
 
   function render() {
     var b = values(), today = todayDate(), draft = Object.assign({}, saved || {}, b);
@@ -161,17 +167,21 @@ export function createBudgetScreen(o) {
         { text: "help.fit.sum", at: [".bd-foot p"], x: 0.02 }] }
   ] });
   q("#bd-help").addEventListener("click", function () { help.open(this); });
-  q("#bd-save").addEventListener("click", function () {
-    var btn = q("#bd-save"); btn.disabled = true;
-    o.budgetRepo.save(values()).then(function () { showSuccess(S["bd.saved"]); return o.budgetRepo.load().then(function (x) { saved = x; render(); }); })
-      .catch(function () { showToast(S["bd.saveFailed"]); }).then(function () { btn.disabled = false; });
-  });
+  var saveButtons = [q("#bd-save"), q("#bd-save-top")];
+  function setSaving(on) { saveButtons.forEach(function (b) { b.disabled = on; }); }
+  function save() {
+    setSaving(true);
+    var sent = JSON.stringify(values()); /* typing while the save is on its way stays unsaved */
+    o.budgetRepo.save(values()).then(function () { clean = sent; markDirty(); showSuccess(S["bd.saved"]); return o.budgetRepo.load().then(function (x) { saved = x; render(); }); })
+      .catch(function () { showToast(S["bd.saveFailed"]); }).then(function () { setSaving(false); });
+  }
+  saveButtons.forEach(function (b) { b.addEventListener("click", save); });
 
   render();
   Promise.all([o.budgetRepo.load(), o.repo.load()]).then(function (r) {
     if (destroyed) return;
     var b = r[0]; goals = r[1] || []; saved = b;
-    if (b) form.setValues(b);
+    if (b) fillForm(b);
     render();
   }).catch(function () { if (!destroyed) showToast(S["bd.loadFailed"]); });
   setTimeout(function () { var t = q("#bd-title"); if (t) t.focus(); }, 0);
