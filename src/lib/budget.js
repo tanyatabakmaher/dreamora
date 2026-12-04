@@ -2,7 +2,7 @@
    One savings pool: the goals' monthly deposits are compared with the monthly amount the user plans to save.
    Money that is not allocated to a goal earns nothing; the "if invested" figure is only an estimate. */
 import { TRACKS, trackById } from "../data/tracks.js";
-import { computeGoal, netReturnPct, addMonths, parseISODate, balanceAfter, completedMonths, lumpTotal, monthsFromStart } from "./calc.js";
+import { computeGoal, netReturnPct, addMonths, parseISODate, balanceAfter, completedMonths, lumpTotal, monthsFromStart, toISODate } from "./calc.js";
 
 function num(v) { var n = Number(v); return isFinite(n) && n > 0 ? n : 0; }
 
@@ -82,9 +82,9 @@ export function investPeriods(b) {
   var out = [];
   (b.investHistory || []).forEach(function (h) {
     var a = parseISODate(h.since), z = parseISODate(h.until);
-    if (a && z && !isNaN(a.getTime()) && !isNaN(z.getTime())) out.push({ trackId: h.trackId, since: a, until: z, ret: h.ret === undefined ? null : h.ret, fee: h.fee === undefined ? null : h.fee, dep: Number(h.dep) || 0 });
+    if (a && z && !isNaN(a.getTime()) && !isNaN(z.getTime())) out.push({ trackId: h.trackId, since: a, until: z, ret: h.ret === undefined ? null : h.ret, fee: h.fee === undefined ? null : h.fee, dep: Number(h.dep) || 0, shift: Number(h.shift) || 0, more: h.more === true });
   });
-  var cur = parseISODate(b.investSince);
+  var cur = parseISODate(openParts(b).from); /* after its last part, when the period was cut */
   if (!cur || isNaN(cur.getTime())) return [];
   out.push({ trackId: b.investTrack, since: cur, until: null, ret: b.investRet === undefined ? null : b.investRet, fee: b.investFee === undefined ? null : b.investFee });
   return out;
@@ -103,15 +103,24 @@ export function periodNetPct(p) {
 export function investmentView(b, base, today, deposit) {
   var periods = investPeriods(b);
   if (!periods.length) return null;
-  var amount = num(base), dep = num(deposit), value = amount, months = 0, pastIn = 0, rows = [];
+  /* A period can be cut into parts when the monthly deposit or the unallocated amount changes ("more" = the same period goes on in the next part):
+     each part has the deposit it had (p.dep), and p.shift is how much the unallocated amount changed when it ended. So `base` (today's) started as base minus the shifts. */
+  var shifted = periods.reduce(function (t, p) { return t + (p.shift || 0); }, 0);
+  var amount = num(base), dep = num(deposit), value = Math.max(0, amount - shifted), months = 0, pastIn = 0, rows = [], anchor = null, open = null;
   periods.forEach(function (p, i) {
-    var net = periodNetPct(p), end = p.until || today, k = completedMonths(p.since, end);
-    /* a past period grows the amount at its own track's return; no monthly deposit is assumed for it, unless it was cut off by a change of the track's numbers (p.dep). The current one adds the deposit each completed month */
-    var cur = !p.until; value = balanceAfter(value, cur ? dep : p.dep, net, k); if (cur) months += k; else pastIn += p.dep * k;
-    rows.push({ trackId: p.trackId, label: trackById(p.trackId).labelHe, netPct: net, since: p.since, until: p.until, months: k, current: i === periods.length - 1 });
+    var net = periodNetPct(p), end = p.until || today;
+    /* months are counted from the period's own start, so cutting it never loses part of a month */
+    anchor = anchor || p.since;
+    var k = completedMonths(anchor, end) - completedMonths(anchor, p.since);
+    /* a past period grows the amount at its own track's return; it has a monthly deposit only when one was recorded (p.dep). The current one adds the deposit each completed month */
+    var cur = !p.until; value = balanceAfter(value, cur ? dep : p.dep, net, k); if (cur) months = k; else pastIn += p.dep * k;
+    value = Math.max(0, value + (p.shift || 0));
+    if (open) { open.until = p.until; open.months += k; open.current = i === periods.length - 1; }
+    else { open = { trackId: p.trackId, label: trackById(p.trackId).labelHe, netPct: net, since: p.since, until: p.until, months: k, current: i === periods.length - 1 }; rows.push(open); }
+    if (!p.more) { anchor = null; open = null; }
   });
   var last = rows[rows.length - 1], invested = amount + pastIn + dep * months, earned = Math.max(0, value - invested);
-  return { trackId: last.trackId, label: last.label, netPct: last.netPct, base: amount, value: value, earned: earned, since: b.investSince, earnedSharePct: value > 0 ? earned / value * 100 : 0, invested: invested, months: months, periods: rows.slice().reverse() };
+  return { trackId: last.trackId, label: last.label, netPct: last.netPct, base: amount, value: value, earned: earned, since: b.investSince, earnedSharePct: value > 0 ? earned / value * 100 : 0, invested: invested, months: rows[rows.length - 1].months, periods: rows.slice().reverse() };
 }
 
 /* If only `saving` per month is available: every goal gets the same share of its planned deposit, and the new target date follows.
@@ -130,4 +139,59 @@ export function stretchPlan(goals, saving, today) {
       newDate: now.status === "ok" ? addMonths(start, now.months) : null,
       status: now.status };
   });
+}
+
+/* ---- changes that count from today ---- */
+function dayOf(d) { return toISODate(d); }
+/* the parts already cut off the current period, and where the current part starts */
+function openParts(b) {
+  var h = b.investHistory || [], i = h.length;
+  while (i > 0 && h[i - 1].more) i--;
+  return { done: h.slice(0, i), parts: h.slice(i), from: h.length > i ? h[h.length - 1].until : b.investSince };
+}
+/* The earliest date another track can start from: the end of the last finished period ("" = none). */
+export function investFloor(b) { var d = openParts(b).done; return d.length ? d[d.length - 1].until : ""; }
+/* The history with the current period closed on `until` (ISO), keeping the monthly deposit it had.
+   Parts after that date are dropped; what they changed in the amount is kept. */
+export function closePeriod(b, until, dep) {
+  var o = openParts(b), kept = [], carried = 0, from = b.investSince;
+  o.parts.forEach(function (p) {
+    if (p.since >= until) { carried += Number(p.shift) || 0; return; }
+    if (p.until > until) { p = Object.assign({}, p, { until: until }); }
+    kept.push(p); from = p.until;
+  });
+  var hist = o.done.concat(kept);
+  if (from < until) {
+    var last = { trackId: b.investTrack, since: from, until: until, ret: b.investRet === undefined ? null : b.investRet, fee: b.investFee === undefined ? null : b.investFee };
+    if (num(dep) > 0) last.dep = num(dep);
+    if (carried) last.shift = carried;
+    hist.push(last);
+  } else if (kept.length) {
+    var end = Object.assign({}, kept[kept.length - 1]); delete end.more;
+    if (carried) end.shift = (Number(end.shift) || 0) + carried;
+    hist[hist.length - 1] = end;
+  }
+  return hist;
+}
+/* The monthly deposit into the investment, or the unallocated amount, changed (the budget or a goal was edited): what happened until today keeps the old numbers.
+   Returns the new investHistory, or null when there is nothing to record. */
+export function carryInvestment(oldB, oldGoals, newB, newGoals, today) {
+  if (!oldB || !newB || !oldB.investTrack || oldB.investTrack !== newB.investTrack || oldB.investSince !== newB.investSince) return null;
+  var a = summarize(oldB, oldGoals, today), z = summarize(newB, newGoals, today);
+  var dep = investDeposit(a, oldB), shift = z.unallocated - a.unallocated;
+  if (dep === investDeposit(z, newB) && !shift) return null;
+  var anchor = parseISODate(oldB.investSince), o = openParts(oldB), from = parseISODate(o.from);
+  if (!anchor || !from || isNaN(anchor.getTime())) return null;
+  var hist = (oldB.investHistory || []).slice();
+  if (completedMonths(anchor, today) - completedMonths(anchor, from) > 0) {
+    var part = { trackId: oldB.investTrack, since: o.from, until: dayOf(today), ret: oldB.investRet === undefined ? null : oldB.investRet, fee: oldB.investFee === undefined ? null : oldB.investFee, more: true };
+    if (dep > 0) part.dep = dep;
+    if (shift) part.shift = shift;
+    hist.push(part);
+  } else {
+    /* no monthly step since the last cut: the new deposit simply applies, only a change of the amount has to be remembered */
+    if (!o.parts.length || !shift) return null;
+    var prev = Object.assign({}, hist[hist.length - 1]); prev.shift = (Number(prev.shift) || 0) + shift; hist[hist.length - 1] = prev;
+  }
+  return hist;
 }

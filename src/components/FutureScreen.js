@@ -301,7 +301,7 @@ export function createFutureScreen(o) {
       if (!yes || destroyed) return;
       o.repo.save(p.goal).then(function () {
         goals = goals.map(function (x) { return x.id === p.goal.id ? p.goal : x; });
-        return p.budget ? o.budgetRepo.save(p.budget).then(function () { budget = p.budget; }) : null;
+        return (p.budget ? o.budgetRepo.save(p.budget) : Promise.resolve()).then(function () { return o.budgetRepo.load(); }).then(function (b) { budget = b; });
       }).then(function () {
         values.extra = 0; values.lump = 0; type = "extra"; trackId = null; render();
         showToast(S["fu.saved"], "success");

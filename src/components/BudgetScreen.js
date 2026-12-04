@@ -2,7 +2,7 @@ import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { money, fmtDate, todayDate } from "../lib/format.js";
 import { createBudgetForm, fill, numOf } from "./BudgetForm.js";
-import { summarize, investedEstimate, stretchPlan } from "../lib/budget.js";
+import { summarize, investedEstimate, stretchPlan, carryInvestment } from "../lib/budget.js";
 import { Button } from "./ui/Button.js";
 import { createAppHeader } from "./AppHeader.js";
 import { createProfileDialog } from "./ProfileDialog.js";
@@ -106,7 +106,10 @@ export function createBudgetScreen(o) {
   function values() { return form.values(); }
 
   function render() {
-    var b = values(), today = todayDate(), s = summarize(Object.assign({}, saved || {}, b), goals, today);
+    var b = values(), today = todayDate(), draft = Object.assign({}, saved || {}, b);
+    /* numbers typed and not saved yet count from today, like they will once saved */
+    var history = saved ? carryInvestment(saved, goals, draft, goals, today) : null; if (history) draft.investHistory = history;
+    var s = summarize(draft, goals, today);
     form.paint(s);
     var h = '<div class="card-lite bd-sum ' + s.status + '"><h2>' + esc(S["bd.sum.title"]) + "</h2>";
     if (s.status === "empty") h += "<p>" + esc(S["bd.sum.none"]) + "</p>";
@@ -140,7 +143,7 @@ export function createBudgetScreen(o) {
 
   q("#bd-save").addEventListener("click", function () {
     var btn = q("#bd-save"); btn.disabled = true;
-    o.budgetRepo.save(values()).then(function () { showToast(S["bd.saved"], "success"); })
+    o.budgetRepo.save(values()).then(function () { showToast(S["bd.saved"], "success"); return o.budgetRepo.load().then(function (x) { saved = x; render(); }); })
       .catch(function () { showToast(S["bd.saveFailed"]); }).then(function () { btn.disabled = false; });
   });
 
