@@ -17,7 +17,7 @@ import { createConfirm } from "./ConfirmDialog.js";
 import { markRead, markAllRead, unreadCount } from "../lib/notifications.js";
 import { showToast, showSuccess } from "./ui/Toast.js";
 
-/* "העתיד שלי": a full page opened from the menu. Everything saved so far, then a "what if" game: pick a question, set it with the bar, tap a goal on the timeline.
+/* "מה אם?" (the "future" screen): a full page opened from the menu. Everything saved so far, then a "what if" game: pick a question, set it with the bar, tap a goal on the timeline.
    Only that goal moves. A new deposit or track can be saved to the goal (from today on). o = the same services as the budget page, plus o.onBack() and o.onBudget(). */
 var TYPES = [
   { id: "extra", min: 0, max: 2000, step: 50, value: 300, unit: "fu.perMonth" },
