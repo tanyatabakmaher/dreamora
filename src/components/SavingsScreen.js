@@ -8,7 +8,7 @@ import { createInvestDialog } from "./InvestDialog.js";
 import { markRead, markAllRead, unreadCount } from "../lib/notifications.js";
 import { showToast } from "./ui/Toast.js";
 
-/* "החיסכון שלי" as a full page (wide screens; phones keep the dialog). The title and the side column stay put, the tracks and the history scroll.
+/* "החיסכון שלי" as a full page . The title stays put on every screen; see InvestDialog (page mode) for what else does.
    o = the same services as the budget page, plus o.onBack(), o.onBudget() and o.onFuture(). */
 export function createSavingsScreen(o) {
   var el = fromHTML('<div class="sv-page"><div class="wrap sv-wrap"><div class="titlebar"><h1 id="sv-title" tabindex="-1">' + esc(S["inv.title"]) + '</h1></div></div><footer class="foot">' + S["disclaimer"] + "</footer></div>");
@@ -64,5 +64,5 @@ export function createSavingsScreen(o) {
     return view.load(function () { view.el.hidden = false; });
   }).catch(function () { if (!destroyed) showToast(S["bd.loadFailed"]); });
   setTimeout(function () { var t = el.querySelector("#sv-title"); if (t) t.focus(); }, 0);
-  return { el: el, destroy: function () { destroyed = true; notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
+  return { el: el, destroy: function () { destroyed = true; view.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
 }

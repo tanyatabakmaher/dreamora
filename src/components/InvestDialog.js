@@ -19,8 +19,9 @@ import { hasOwnRate, baseRate } from "../lib/trackRates.js";
    Below, two tabs: "track" (the same track list as the goal flow: risk tag, bar with the net yearly return, average monthly interest on the side, open row = return - fee for this investment only; then the monthly deposit with a - / + stepper (up to what is left of the saving after the goals) and the start date)
    and "history" (the periods in the tracks the user went through). Switching to another track keeps the previous one as a past period.
    o.budgetRepo, o.goals() -> the goals, o.onSaved(budget). open(openerEl).
-   Wide screens have a full page instead of the dialog: o.toPage() (optional) is what open() does there, and o.page = true builds that page's content (el, load()):
-   three columns without tabs, value + deposit + save on the side, then the tracks and the history, each scrolling on its own. */
+   The app shows it as a full page: o.toPage() (optional) is what open() does then, and o.page = true builds that page's content (el, load(), destroy()).
+   Wide screens: three columns without tabs, value + deposit + save on the side, then the tracks and the history, each scrolling on its own.
+   Phones: the value panel and the tabs stay put, the explanation and the picked tab scroll. */
 function fill(t, m) { return Object.keys(m).reduce(function (s, k) { return s.split("{" + k + "}").join(m[k]); }, t); }
 function pctOf(v, total) { return total > 0 ? Math.max(0, Math.min(100, v / total * 100)) : 0; }
 
@@ -77,19 +78,39 @@ export function createInvestDialog(o) {
   root.insertBefore(hero.el, root.firstChild);
   var panel = hero.el.querySelector(".bh-panel");
   if (o.page) arrange();
-  /* the same pieces as in the dialog, laid out in columns (the title and the close button belong to the dialog only) */
+  /* The same pieces as in the dialog, as a page (the title and the close button belong to the dialog only).
+     Wide screens: three columns. Phones: the value banner and the tabs stay put, the explanation and the picked tab scroll under them. */
+  var unwatch = null;
   function arrange() {
-    root.className = "sv-cols planflow inv"; ["role", "aria-modal", "aria-labelledby"].forEach(function (a) { root.removeAttribute(a); });
+    root.className = "planflow inv"; ["role", "aria-modal", "aria-labelledby"].forEach(function (a) { root.removeAttribute(a); });
     hero.top.textContent = "";
     var box = function (cls) { var d = document.createElement("div"); d.className = cls; for (var i = 1; i < arguments.length; i++) d.appendChild(arguments[i]); return d; };
-    var track = $("#inv-pane-track"), hist = $("#inv-pane-history"), seg = $(".inv-seg"), panes = $(".inv-panes");
+    var track = $("#inv-pane-track"), hist = $("#inv-pane-history"), seg = $(".inv-seg");
     var about = fromHTML('<div class="sv-about"><b>' + esc(S["inv.about.title"]) + "</b><p>" + esc(S["inv.about.text"]) + "</p></div>");
-    var side = box("sv-side", hero.el, about, box("sv-card", $(".inv-led"), $("#inv-date-err"), $(".inv-actions")));
-    var list = box("sv-scroll", $("#inv-tracks"), $("#inv-track-err")); track.appendChild(list);
-    hist.appendChild(box("sv-scroll sv-histbox", $("#inv-hist")));
-    hist.classList.remove("off"); hist.removeAttribute("inert");
-    seg.hidden = true; panes.remove();
-    root.appendChild(side); root.appendChild(track); root.appendChild(hist);
+    var tracks = $("#inv-tracks"), trackErr = $("#inv-track-err"), led = $(".inv-led"), dateErr = $("#inv-date-err"), actions = $(".inv-actions"), inv = $("#inv-hist");
+    var card = box("sv-card"), side = box("sv-side"), list = box("sv-scroll"), histBox = box("sv-scroll sv-histbox"), body = box("sv-body");
+    $(".inv-panes").remove();
+    var add = function (host) { for (var i = 1; i < arguments.length; i++) host.appendChild(arguments[i]); };
+    function layout() {
+      var cols = wide.matches;
+      root.classList.toggle("sv-cols", cols); root.classList.toggle("sv-stack", !cols);
+      seg.hidden = cols;
+      if (cols) {
+        add(card, led, dateErr, actions); add(side, hero.el, about, card);
+        add(list, tracks, trackErr); add(track, list);
+        add(histBox, inv); add(hist, histBox);
+        add(root, side, track, hist); body.remove();
+        hist.classList.remove("off"); hist.removeAttribute("inert"); track.classList.remove("off"); track.removeAttribute("inert");
+      } else {
+        add(track, tracks, trackErr, led, dateErr, actions); add(hist, inv);
+        add(body, about, track, hist); add(root, hero.el, seg, body);
+        side.remove(); card.remove(); list.remove(); histBox.remove();
+        setTab(root.dataset.tab);
+      }
+    }
+    layout();
+    wide.addEventListener("change", layout);
+    unwatch = function () { wide.removeEventListener("change", layout); };
   }
 
   var rowBase = 0, STEP = 50, budget = null, today = todayDate(), st = null, view = null, sum = null, room = 0, saving = false;
@@ -219,11 +240,15 @@ export function createInvestDialog(o) {
     }).join("") + "</div>" + (n < 2 ? '<p class="inv-empty">' + esc(S["inv.hist.empty"]) + "</p>" : "");
   }
   function setTab(t) {
-    if (o.page) return; /* both are on the page */
+    if (o.page && wide.matches) return; /* both are on the page */
     root.dataset.tab = t;
     ["track", "history"].forEach(function (k) { var pane = $("#inv-pane-" + k); pane.classList.toggle("off", k !== t); if (k !== t) pane.setAttribute("inert", ""); else pane.removeAttribute("inert"); $("#inv-tab-" + k).setAttribute("aria-selected", String(k === t)); });
   }
-  $(".inv-seg").addEventListener("click", function (ev) { var bt = ev.target.closest("button[data-tab]"); if (bt) setTab(bt.dataset.tab); });
+  $(".inv-seg").addEventListener("click", function (ev) {
+    var bt = ev.target.closest("button[data-tab]"); if (!bt) return;
+    setTab(bt.dataset.tab);
+    var body = $(".sv-body"); if (body) body.scrollTop = 0;
+  });
 
   /* ---- save ---- */
   /* The budget as it would be saved with the track and start date picked now (without the deposit): another track from a later date turns the one before it into a past period, a date on or before the current start replaces it, and a start date typed on or after the current one drops the earlier periods. */
@@ -302,10 +327,10 @@ export function createInvestDialog(o) {
       budget = bd; init(); if (then) then();
     }).catch(function (e) { if (window.console) console.error(e); showToast(S["inv.loadFailed"]); });
   }
-  if (o.page) return { el: root, load: load };
+  if (o.page) return { el: root, load: load, destroy: function () { if (unwatch) unwatch(); } };
   return {
     open: function (openerEl) {
-      if (o.toPage && wide.matches) { o.toPage(); return; }
+      if (o.toPage) { o.toPage(); return; }
       load(function () { modal.open(openerEl, null); });
     },
     isOpen: function () { return modal.isOpen(); },
