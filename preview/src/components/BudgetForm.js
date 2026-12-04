@@ -35,6 +35,9 @@ function field(id, icon, label, cls) {
     '<span class="bd-fl-val"><span aria-hidden="true">₪</span><input class="bd-in num" id="' + id + '" type="text" inputmode="numeric" autocomplete="off" dir="ltr" placeholder="0"></span></label>';
 }
 
+/* one amount row of the ledger, for other places that edit a budget number ("income" / "expenses" icon) */
+export function budgetField(id, icon, label, cls) { return field(id, ICON[icon], label, cls); }
+
 /* o.uid: unique prefix for ids; o.onChange(): called after any edit or switch. */
 export function createBudgetForm(o) {
   var u = o.uid;

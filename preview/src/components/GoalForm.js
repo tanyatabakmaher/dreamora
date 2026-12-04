@@ -137,10 +137,13 @@ export function createGoalForm(o) {
     /* numbers typed here belong to the track, for every goal on it */
     var changes = touched.ret || touched.fee ? [{ id: goal.trackId, ret: v.ret, fee: v.fee }] : [];
     var btn = $("gf-save"); btn.disabled = true;
-    commitRates(changes, btn).then(function (done) {
+    /* a deposit that does not fit the budget is settled first */
+    (o.checkFit ? o.checkFit(goal, btn) : Promise.resolve({ ok: true, budget: null })).then(function (fit) {
+    if (!fit.ok) { btn.disabled = false; return; }
+    return commitRates(changes, btn).then(function (done) {
       if (!done.ok) { btn.disabled = false; return; }
       return (done.changed && o.onRates ? o.onRates() : Promise.resolve()).then(function () {
-        var res = o.onSave(goal, diff && hasChanges(diff) ? diff : null);
+        var res = o.onSave(goal, diff && hasChanges(diff) ? diff : null, fit.budget);
         if (res && typeof res.then === "function") {
           sharing.setError("");
           res.then(function () { modal.close(); }, function () { btn.disabled = false; sharing.setError(S["share.error.saveFailed"]); });
@@ -148,6 +151,7 @@ export function createGoalForm(o) {
         }
         modal.close();
       });
+    });
     });
   });
   $("gf-close").addEventListener("click", function () { modal.close(); });

@@ -259,10 +259,13 @@ export function createGoalPlanFlow(o) {
       isPublic: sharing ? sharing.isPublic() : false, trackId: plan.id, annualReturnPct: plan.gross, managementFeePct: plan.fee, startDate: toISODate(today), createdAt: new Date().toISOString()
     };
     var btn = $("#pln-save"); btn.disabled = true;
-    commitRates(changes, btn).then(function (done) {
+    /* a deposit that does not fit the budget is settled first */
+    (o.checkFit ? o.checkFit(goal, btn) : Promise.resolve({ ok: true, budget: null })).then(function (fit) {
+    if (!fit.ok) { btn.disabled = false; return; }
+    return commitRates(changes, btn).then(function (done) {
       if (!done.ok) { btn.disabled = false; return; }
       return (done.changed && o.onRates ? o.onRates() : Promise.resolve()).then(function () {
-        var res = o.onSave(goal, diff && hasChanges(diff) ? diff : null);
+        var res = o.onSave(goal, diff && hasChanges(diff) ? diff : null, fit.budget);
         if (res && typeof res.then === "function") {
           sharing.setError("");
           res.then(function () { saved = true; realClose(); }, function () { btn.disabled = false; sharing.setError(S["share.error.saveFailed"]); });
@@ -270,6 +273,7 @@ export function createGoalPlanFlow(o) {
         }
         saved = true; realClose();
       });
+    });
     });
   });
 

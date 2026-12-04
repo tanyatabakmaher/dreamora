@@ -3,6 +3,8 @@ import { S } from "../strings.js";
 import { Button } from "./ui/Button.js";
 import { showToast } from "./ui/Toast.js";
 import { createGoalList } from "./GoalList.js";
+import { checkFit } from "../lib/budgetFit.js";
+import { fitHtml, wireFit } from "./FitCheck.js";
 import { createGoalForm } from "./GoalForm.js";
 import { createGoalPlanFlow } from "./GoalPlanFlow.js";
 import { createGoalStartChooser } from "./GoalStartChooser.js";
@@ -115,7 +117,7 @@ export function createGoalsScreen(o) {
   function reloadGoals() {
     return o.repo.load().then(function (g) { goals = g; list.render(goals); }).catch(function () {});
   }
-  function saveGoal(g, diff) {
+  function saveGoal(g, diff, newBudget) {
     var existing = goals.find(function (x) { return x.id === g.id; });
     if (existing) { g.members = existing.members || []; g.myRole = existing.myRole; }
     /* Earlier deposit periods stay as long as the starting point is the same. */
@@ -131,6 +133,8 @@ export function createGoalsScreen(o) {
       showToast(e && e.storage ? S["error.storageFull"] : S["save.failed"]);
       throw e;
     });
+    /* the budget the user agreed to in the popup, once the goal itself is in */
+    if (newBudget) saving.then(function () { return o.budgetRepo.save(newBudget).then(function () { loadBudget(); summary.load(); }).catch(function () { showToast(S["bd.saveFailed"]); }); }, function () {});
     if (diff && o.sharing) {
       /* The goal is saved first, then the sharing changes; the dialog waits for both and stays open (draft kept) if sharing fails. */
       return saving.then(function () { return o.sharing.apply(g.id, diff); }).then(function () { return reloadGoals(); }).then(function () { sync(); });
@@ -146,7 +150,20 @@ export function createGoalsScreen(o) {
     var s = summarize(budgetData, goals.filter(function (x) { return x.id !== excludeId; }), todayDate());
     return { pool: s.poolTotal, usedInitial: s.allocated, saving: s.saving, usedMonthly: s.required };
   }
+  /* Creating or editing a goal whose deposit does not fit the budget: -> { ok, budget to save or null } */
+  var fitConfirm = createConfirm({ title: S["fit.goal.title"], body: "", yes: S["fit.goal.yes"], no: S["fu.confirm.no"], variant: "primary" });
+  function fitFor(goal, openerEl) {
+    var pass = { ok: true, budget: null };
+    if (!o.budgetRepo) return Promise.resolve(pass);
+    return o.budgetRepo.load().then(function (b) {
+      var fit = checkFit(b, goals, goal, todayDate()), toSave = null;
+      if (!fit || fit.kind === "enough") return pass;
+      return fitConfirm.ask(openerEl, { html: fitHtml(fit, b), onShow: function (body, yes) { toSave = wireFit(fit, b, body, yes); } })
+        .then(function (yes) { return yes ? { ok: true, budget: toSave() } : { ok: false, budget: null }; });
+    }).catch(function (e) { if (window.console) console.error(e); showToast(S["bd.loadFailed"]); return { ok: false, budget: null }; });
+  }
   var form = createGoalForm({
+    checkFit: fitFor,
     avail: avail,
     sharing: !!o.sharing,
     ownEmail: function () { return profile.email; },
@@ -155,7 +172,7 @@ export function createGoalsScreen(o) {
     onDelete: function (g, openerEl, closeForm) { removeGoal(g, openerEl, closeForm); }
   });
   /* Adding a goal starts with a choice: "know the deposit" continues to the existing form, "know the date" to the plan flow (which saves through the same saveGoal). */
-  var planFlow = createGoalPlanFlow({ onSave: saveGoal, onRates: reloadGoals, avail: avail, sharing: !!o.sharing, ownEmail: function () { return profile.email; } });
+  var planFlow = createGoalPlanFlow({ checkFit: fitFor, onSave: saveGoal, onRates: reloadGoals, avail: avail, sharing: !!o.sharing, ownEmail: function () { return profile.email; } });
   var chooser = createGoalStartChooser({
     onKnownDeposit: function (opener, mode) { loadBudget(); form.open(null, opener, mode); },
     onKnownDate: function (opener) { loadBudget(); planFlow.open(opener); }
