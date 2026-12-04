@@ -66,7 +66,7 @@ export function GoalCard(g, today, viewer) {
   var delBtn = canDelete ? '<button type="button" class="card-del" data-action="delete" aria-label="' + esc(S[role === "owner" ? "card.deleteAria" : "card.leaveAria"].replace("{name}", g.name)) + '">' + TrashIcon() + "</button>" : "";
   /* Pause / continue: only the goal's owner, and not once it is achieved */
   var canPause = !g.fromOthers && (g.myRole === undefined || g.myRole === "owner") && !c.achieved;
-  var pauseBtn = canPause ? '<button type="button" class="card-del ' + (paused ? "card-play" : "card-pause") + '" data-action="pause" aria-label="' + esc(S[paused ? "card.resumeAria" : "card.pauseAria"].replace("{name}", g.name)) + '">' + (paused ? PlayIcon() : PauseIcon()) + "</button>" : "";
+  var pauseBtn = canPause ? '<button type="button" class="card-del ' + (paused ? "card-play" : "card-pause") + '" data-action="pause" aria-label="' + esc(S[paused ? "card.resumeAria" : "card.pauseAria"].replace("{name}", g.name)) + '">' + (paused ? "<span>" + esc(S["resume.yes"]) + "</span>" + PlayIcon() : PauseIcon()) + "</button>" : "";
   var btns = '<span class="card-btns">' + pauseBtn + delBtn + "</span>";
   /* Sits in the cream strip under the picture: when saving started, and the delete button (owners only). */
   var foot = '<div class="card-foot"><span class="card-start">' + esc(startText) + "</span>" + btns + "</div>";
