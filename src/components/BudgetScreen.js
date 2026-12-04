@@ -9,7 +9,7 @@ import { createProfileDialog } from "./ProfileDialog.js";
 import { createNotificationsScreen } from "./NotificationsScreen.js";
 import { createInvestDialog } from "./InvestDialog.js";
 import { markRead, markAllRead, unreadCount } from "../lib/notifications.js";
-import { showToast } from "./ui/Toast.js";
+import { showToast, showSuccess } from "./ui/Toast.js";
 
 /* "התקציב שלי": a full page (not a dialog) opened from the settings menu.
    The user enters their own capital and either income and expenses (saving = what is left) or just the monthly deposit; it is checked live against the goals.
@@ -144,7 +144,7 @@ export function createBudgetScreen(o) {
 
   q("#bd-save").addEventListener("click", function () {
     var btn = q("#bd-save"); btn.disabled = true;
-    o.budgetRepo.save(values()).then(function () { showToast(S["bd.saved"], "success"); return o.budgetRepo.load().then(function (x) { saved = x; render(); }); })
+    o.budgetRepo.save(values()).then(function () { showSuccess(S["bd.saved"]); return o.budgetRepo.load().then(function (x) { saved = x; render(); }); })
       .catch(function () { showToast(S["bd.saveFailed"]); }).then(function () { btn.disabled = false; });
   });
 

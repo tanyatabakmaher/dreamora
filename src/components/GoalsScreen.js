@@ -1,7 +1,7 @@
 import { fromHTML } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { Button } from "./ui/Button.js";
-import { showToast } from "./ui/Toast.js";
+import { showToast, showSuccess } from "./ui/Toast.js";
 import { createGoalList } from "./GoalList.js";
 import { checkFit } from "../lib/budgetFit.js";
 import { fitHtml, wireFit } from "./FitCheck.js";
@@ -146,6 +146,8 @@ export function createGoalsScreen(o) {
     /* Progress that already exists when a goal is created or edited never produces notifications. */
     g.notifiedMilestonePct = currentMilestone(computeGoal(g, todayDate()).progressPct);
     var prev = goals.slice();
+    /* what to say once it is in */
+    var done = S[!existing ? "goal.created" : g.pausedAt && !existing.pausedAt ? "goal.paused" : existing.pausedAt && g.pausedAt === null ? "goal.resumed" : "fu.saved"];
     var i = goals.findIndex(function (x) { return x.id === g.id; });
     if (i >= 0) goals[i] = g; else goals.push(g);
     list.render(goals);
@@ -158,9 +160,9 @@ export function createGoalsScreen(o) {
     if (newBudget) saving.then(function () { return o.budgetRepo.save(newBudget).then(function () { loadBudget(); summary.load(); }).catch(function () { showToast(S["bd.saveFailed"]); }); }, function () {});
     if (diff && o.sharing) {
       /* The goal is saved first, then the sharing changes; the dialog waits for both and stays open (draft kept) if sharing fails. */
-      return saving.then(function () { return o.sharing.apply(g.id, diff); }).then(function () { return reloadGoals(); }).then(function () { sync(); });
+      return saving.then(function () { return o.sharing.apply(g.id, diff); }).then(function () { return reloadGoals(); }).then(function () { sync(); showSuccess(done, g); });
     }
-    saving.then(function () { sync(); }, function () {});
+    saving.then(function () { sync(); showSuccess(done, g); }, function () {});
   }
   /* Free budget for the new-goal dialogs: what the user has and saves, and what the other goals already use (null without a budget). */
   var budgetData = null;

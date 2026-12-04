@@ -7,7 +7,7 @@ import { Field, setFieldError } from "./ui/Field.js";
 import { Avatar } from "./ui/Avatar.js";
 import { CameraIcon, CloseIcon } from "./ui/Icons.js";
 import { createModal } from "./ui/Modal.js";
-import { showToast } from "./ui/Toast.js";
+import { showToast, showSuccess } from "./ui/Toast.js";
 
 /* Profile settings: photo, name, read-only email, optional phone.
    o.save(profile) -> Promise of the saved profile; o.onSaved(profile). open(profile, openerEl). Cancel / close / Esc discard. */
@@ -60,7 +60,7 @@ export function createProfileDialog(o) {
     if (!validPhone(ph)) { $("pf-phone").focus(); return; }
     var btn = $("pf-save"); btn.disabled = true;
     o.save({ name: n, photo: photo, phone: ph }).then(function (saved) {
-      btn.disabled = false; modal.close(); o.onSaved(saved); showToast(S["profile.saved"], "success");
+      btn.disabled = false; modal.close(); o.onSaved(saved); showSuccess(S["profile.saved"]);
     }).catch(function (e) {
       btn.disabled = false; showToast(e && e.storage ? S["error.storageFull"] : S["profile.saveFailed"]);
     });
