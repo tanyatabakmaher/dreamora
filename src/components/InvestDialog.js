@@ -289,13 +289,15 @@ export function createInvestDialog(o) {
   function save(pressed) {
     if (saving) return;
     var id = st.trackId; $("#inv-track-err").textContent = ""; $("#inv-date-err").textContent = "";
-    if (!id) { $("#inv-track-err").textContent = S["inv.err.track"]; $("#inv-tracks").scrollIntoView({ block: "center" }); return; }
+    /* the save button is in the title bar, so an error has to bring itself into view (from the history tab too) */
+    var dateError = function (text) { setTab("track"); $("#inv-date-err").textContent = text; $("#inv-date-err").scrollIntoView({ block: "center" }); };
+    if (!id) { setTab("track"); $("#inv-track-err").textContent = S["inv.err.track"]; $("#inv-tracks").scrollIntoView({ block: "center" }); return; }
     var t = trackById(id);
-    if (rowNet(t) === null) { st.openId = id; paintTracks(); $("#inv-track-err").textContent = S["inv.err.net"]; return; }
+    if (rowNet(t) === null) { setTab("track"); st.openId = id; paintTracks(); $("#inv-track-err").textContent = S["inv.err.net"]; $("#inv-track-err").scrollIntoView({ block: "center" }); return; }
     var d = st.dateISO, todayISO = toISODate(today);
     var floor = investFloor(budget);
-    if (!d || !parseISODate(d) || d > todayISO) { $("#inv-date-err").textContent = S["inv.err.date"]; return; }
-    if (floor && d < floor) { $("#inv-date-err").textContent = fill(S["inv.err.dateFloor"], { date: fmtDate(parseISODate(floor)) }); return; }
+    if (!d || !parseISODate(d) || d > todayISO) { dateError(S["inv.err.date"]); return; }
+    if (floor && d < floor) { dateError(fill(S["inv.err.dateFloor"], { date: fmtDate(parseISODate(floor)) })); return; }
     var changes = Object.keys(st.touched).map(function (k) { var def = trackById(k), e = st.edits[k] || {}; return { id: k, ret: "ret" in e ? e.ret : def.defaultReturnPct, fee: "fee" in e ? e.fee : def.defaultFeePct }; });
     var wasSince = budget.investSince, wasTrack = budget.investTrack, next = null;
     var btn = pressed || $("#inv-save"); setBusy(true, btn);

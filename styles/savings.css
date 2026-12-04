@@ -84,5 +84,6 @@
 .sv-help.sv-help { background: none; padding: 0; margin: 0; max-width: none; max-height: none; box-shadow: none; border: 0; animation: none; overflow: visible; }
 .sv-help .bh { margin: 0; border-radius: 18px; overflow: hidden; background: var(--bg-app); }
 .sv-help .pln-tracks, .sv-help .inv-led { margin: 0; }
-/* the same breakpoint as the three columns: there the title bar saves */
-@media (min-width: 1000px) { .sv-topsave { display: flex; } .sv-topsave[hidden] { display: none; } .sv-cols .inv-actions { display: none; } }
+/* the title bar saves, so the page has no button under the deposit */
+.sv-cols .inv-actions, .sv-stack .inv-actions { display: none; }
+@media (min-width: 1000px) { .sv-topsave .dirty-note:not([hidden]) { display: inline-flex; } }

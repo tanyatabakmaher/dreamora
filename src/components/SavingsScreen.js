@@ -13,8 +13,8 @@ import { createPageHelp } from "./PageHelp.js";
 /* "החיסכון שלי" as a full page . The title stays put on every screen; see InvestDialog (page mode) for what else does.
    o = the same services as the budget page, plus o.onBack(), o.onBudget() and o.onFuture(). */
 export function createSavingsScreen(o) {
-  var el = fromHTML('<div class="sv-page"><div class="wrap sv-wrap"><div class="titlebar"><div class="title-help"><h1 id="sv-title" tabindex="-1">' + esc(S["inv.title"]) + '</h1><button type="button" class="help-btn" id="sv-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div>' +
-    /* wide screens save from the title bar; phones keep the button under the deposit */
+  var el = fromHTML('<div class="sv-page"><div class="wrap sv-wrap"><div class="titlebar has-save"><div class="title-help"><h1 id="sv-title" tabindex="-1">' + esc(S["inv.title"]) + '</h1><button type="button" class="help-btn" id="sv-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div>' +
+    /* the page saves from the title bar */
     '<div class="top-save sv-topsave" hidden><span class="dirty-note" role="status" hidden><i aria-hidden="true"></i>' + esc(S["bd.dirty"]) + "</span>" + Button({ id: "sv-save-top", label: S["inv.save"] }) + '</div></div></div><footer class="foot">' + S["disclaimer"] + "</footer></div>");
   var profile = { name: "", email: "", photo: null, phone: "" }, notifications = [];
   var profileDialog = createProfileDialog({

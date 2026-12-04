@@ -52,12 +52,11 @@ function totalCard(al) {
 }
 export function createBudgetScreen(o) {
   var el = fromHTML('<div class="bd-page">' +
-    '<div class="wrap bd-wrap"><div class="titlebar bd-titlebar"><div><div class="title-help"><h1 id="bd-title" tabindex="-1">' + esc(S["bd.title"]) + '</h1><button type="button" class="help-btn" id="bd-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div><p class="bd-sub">' + esc(S["bd.subtitle"]) + "</p></div>" +
-    /* wide screens save from the title bar, which stays on screen; phones keep the button under the form */
+    '<div class="wrap bd-wrap"><div class="titlebar bd-titlebar has-save"><div><div class="title-help"><h1 id="bd-title" tabindex="-1">' + esc(S["bd.title"]) + '</h1><button type="button" class="help-btn" id="bd-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div><p class="bd-sub">' + esc(S["bd.subtitle"]) + "</p></div>" +
+    /* the page saves from the title bar, which stays on screen */
     '<div class="top-save bd-topsave"><span class="dirty-note" role="status" hidden><i aria-hidden="true"></i>' + esc(S["bd.dirty"]) + "</span>" + Button({ id: "bd-save-top", label: S["bd.save"] }) + "</div></div>" +
     '<div class="bd-grid"><section class="bd-hero"><div class="bd-hero-in">' +
     '<div id="bd-form"></div>' +
-    Button({ id: "bd-save", label: S["bd.save"], block: true }) +
     '</div></section><section class="bd-result" aria-live="polite"><div class="bd-result-in"><div id="bd-sum"></div><div id="bd-notice"></div></div></section></div></div></div>');
   var q = function (s) { return el.querySelector(s); };
   /* The same brand bar as the goals page; the menu marks this page as the current one. Opening a notification goes back to the goals. */
@@ -151,7 +150,6 @@ export function createBudgetScreen(o) {
 
   var help = createPageHelp({ tabs: [
     { tab: "help.tab.mine", empty: "help.mine.none", example: "mine", source: function () { var v = values(); return v.saving || v.pool || v.income ? q(".bd-hero") : null; },
-      prepare: function (copy) { var save = copy.querySelector(".bd-hero-in > button"); if (save) save.remove(); },
       items: [
         { text: "help.mine.ring", at: [".bd-donut-disc"], x: 0.9, y: 0.2 },
         { text: "help.mine.numbers", at: [".bd-tri > div"], x: 0.5, y: -0.12 },
@@ -167,15 +165,14 @@ export function createBudgetScreen(o) {
         { text: "help.fit.sum", at: [".bd-foot p"], x: 0.02 }] }
   ] });
   q("#bd-help").addEventListener("click", function () { help.open(this); });
-  var saveButtons = [q("#bd-save"), q("#bd-save-top")];
-  function setSaving(on) { saveButtons.forEach(function (b) { b.disabled = on; }); }
+  var saveButton = q("#bd-save-top");
   function save() {
-    setSaving(true);
+    saveButton.disabled = true;
     var sent = JSON.stringify(values()); /* typing while the save is on its way stays unsaved */
     o.budgetRepo.save(values()).then(function () { clean = sent; markDirty(); showSuccess(S["bd.saved"]); return o.budgetRepo.load().then(function (x) { saved = x; render(); }); })
-      .catch(function () { showToast(S["bd.saveFailed"]); }).then(function () { setSaving(false); });
+      .catch(function () { showToast(S["bd.saveFailed"]); }).then(function () { saveButton.disabled = false; });
   }
-  saveButtons.forEach(function (b) { b.addEventListener("click", save); });
+  saveButton.addEventListener("click", save);
 
   render();
   Promise.all([o.budgetRepo.load(), o.repo.load()]).then(function (r) {
