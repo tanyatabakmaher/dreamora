@@ -33,7 +33,7 @@ export function createPageHelp(o) {
       /* typed values are not part of a cloned node */
       var typed = source.querySelectorAll("input");
       Array.prototype.forEach.call(copy.querySelectorAll("input"), function (n, j) { n.value = typed[j].value; });
-      Array.prototype.forEach.call(copy.querySelectorAll("button[id], input[id]"), function (b) { b.removeAttribute("id"); });
+      Array.prototype.forEach.call(copy.querySelectorAll('button[id], input[id]:not([type="range"])'), function (b) { b.removeAttribute("id"); });
       if (t.prepare) t.prepare(copy);
       copy.removeAttribute("data-id"); copy.style.width = width + "px"; copy.style.margin = "0";
       holder.appendChild(copy); holder.style.width = width + "px"; panel.appendChild(frame);
