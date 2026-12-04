@@ -16,6 +16,7 @@ import { createInvestDialog } from "./InvestDialog.js";
 import { createConfirm } from "./ConfirmDialog.js";
 import { markRead, markAllRead, unreadCount } from "../lib/notifications.js";
 import { showToast, showSuccess } from "./ui/Toast.js";
+import { createPageHelp } from "./PageHelp.js";
 
 /* "מה אם?" (the "future" screen): a full page opened from the menu. Everything saved so far, then a "what if" game: pick a question, set it with the bar, tap a goal on the timeline.
    Only that goal moves. A new deposit or track can be saved to the goal (from today on). o = the same services as the budget page, plus o.onBack() and o.onBudget(). */
@@ -28,7 +29,7 @@ function monthYear(d) { return String(d.getMonth() + 1).padStart(2, "0") + "/" +
 function picture(g) { return g.image ? '<img src="' + esc(String(g.image).replace(/^pics\/icons\/(goal-\d+\.webp)$/, "pics/cards/$1")) + '" alt="">' : '<span aria-hidden="true">' + esc(g.emoji || "🎯") + "</span>"; }
 
 export function createFutureScreen(o) {
-  var el = fromHTML('<div class="fu-page"><div class="wrap fu-wrap"><div class="titlebar"><h1 id="fu-title" tabindex="-1">' + esc(S["fu.title"]) + '</h1></div><section class="fu-hero"><div class="fu-total" id="fu-total"></div></section>' +
+  var el = fromHTML('<div class="fu-page"><div class="wrap fu-wrap"><div class="titlebar"><div class="title-help"><h1 id="fu-title" tabindex="-1">' + esc(S["fu.title"]) + '</h1><button type="button" class="help-btn" id="fu-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div></div><section class="fu-hero"><div class="fu-total" id="fu-total"></div></section>' +
     '<div id="fu-body"></div></div><footer class="foot">' + S["disclaimer"] + "</footer></div>");
   var q = function (s) { return el.querySelector(s); };
   var profile = { name: "", email: "", photo: null, phone: "" }, notifications = [];
@@ -358,6 +359,18 @@ export function createFutureScreen(o) {
   el.addEventListener("input", function (ev) { if (ev.target.id === "fu-range") { values[type] = Math.min(Number(ev.target.value), maxFor()); paint(); }
     else if (ev.target.id === "fu-trange") { trackId = scale()[Number(ev.target.value)]; paint(); } });
 
+  var help = createPageHelp({ tabs: [
+    { tab: "help.tab.play", empty: "help.play.none", example: "play", source: function () { return q(".fu-card"); }, prepare: function (copy) { var a = copy.querySelector("#fu-act"); if (a) a.remove(); }, items: [
+      { text: "help.play.question", at: [".fu-seg"], x: 0.5, y: 0.001 },
+      { text: "help.play.value", at: [".fu-amount", ".fu-pick > div"], x: 0.12 },
+      { text: "help.play.bar", at: ["input[type=range]"], x: 0.5 }] },
+    { tab: "help.tab.result", empty: "help.result.none", example: "result", cls: "fu-line fu-help", source: function () { return q("#fu-line li.on"); }, items: [
+      { text: "help.result.date", at: [".fu-date"], x: -0.2 },
+      { text: "help.result.share", at: [".fu-pct"], x: 1.15, y: 0.3 },
+      { text: "help.result.road", at: [".fu-road"], x: 0.5 },
+      { text: "help.result.plan", at: [".fu-chips"], x: 0.02 }] }
+  ] });
+  q("#fu-help").addEventListener("click", function () { help.open(this); });
   window.addEventListener("resize", fit);
   wide.addEventListener("change", relayout);
   if (document.fonts) document.fonts.ready.then(function () { if (!destroyed) fit(); });
@@ -367,5 +380,5 @@ export function createFutureScreen(o) {
     budget = r[0]; goals = r[1] || []; render();
   }).catch(function () { if (!destroyed) showToast(S["bd.loadFailed"]); });
   setTimeout(function () { var t = q("#fu-title"); if (t) t.focus(); }, 0);
-  return { el: el, destroy: function () { destroyed = true; window.removeEventListener("resize", fit); wide.removeEventListener("change", relayout); confirm.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
+  return { el: el, destroy: function () { destroyed = true; window.removeEventListener("resize", fit); wide.removeEventListener("change", relayout); help.destroy(); confirm.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
 }

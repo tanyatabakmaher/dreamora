@@ -186,3 +186,6 @@
   .fu-page .foot { padding-block: 6px; font-size: 12px; }
   .fu-wrap { padding-bottom: 4px; }
 }
+.fu-help.fu-help { display: block; padding: 0; margin: 0; }
+.fu-help.fu-help > li { list-style: none; width: 100%; margin: 0; }
+.fu-help.fu-help > li::before, .fu-help.fu-help > li::after, .fu-help.fu-help::before, .fu-help.fu-help::after { content: none; }
