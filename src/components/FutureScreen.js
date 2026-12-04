@@ -73,7 +73,7 @@ export function createFutureScreen(o) {
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
   var goals = [], budget = null, destroyed = false, type = "extra", selected = null, trackId = null;
   var values = {}; TYPES.forEach(function (t) { values[t.id] = t.value; });
-  var invest = createInvestDialog({ budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { budget = b; render(); } });
+  var invest = createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { budget = b; render(); } });
   var confirm = createConfirm({ title: S["fu.confirm.title"], body: "", yes: S["fu.confirm.yes"], no: S["fu.confirm.no"], variant: "primary" });
 
   /* wide screens: the filters and the save button sit beside the total, and the goals are a row of picture cards */

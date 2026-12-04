@@ -21,7 +21,7 @@ export function createAppHeader(o) {
     button: el.querySelector("#ah-settings"),
     items: [{ id: "goals", label: S["menu.goals"], icon: FlagIcon(), current: !o.current || o.current === "goals", onSelect: function () { if (o.current && o.current !== "goals" && o.onGoals) o.onGoals(); } },
       { id: "budget", label: S["menu.budget"], icon: WalletIcon(), current: o.current === "budget", onSelect: function () { if (o.current !== "budget" && o.onBudget) o.onBudget(); } },
-      { id: "savings", label: S["menu.savings"], icon: SavingsIcon(), onSelect: function () { if (o.onSavings) o.onSavings(el.querySelector("#ah-settings")); } },
+      { id: "savings", label: S["menu.savings"], icon: SavingsIcon(), current: o.current === "savings", onSelect: function () { if (o.onSavings) o.onSavings(el.querySelector("#ah-settings")); } },
       { id: "future", label: S["menu.future"], icon: HourglassIcon(), current: o.current === "future", onSelect: function () { if (o.current !== "future" && o.onFuture) o.onFuture(); } },
       { id: "logout", label: S["menu.logout"], icon: LogoutIcon(), danger: true, onSelect: function () { o.onLogout(); } }]
   });

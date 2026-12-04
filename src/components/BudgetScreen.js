@@ -100,7 +100,7 @@ export function createBudgetScreen(o) {
   o.auth.getProfile().then(function (p) { profile = p; header.setProfile(p); }).catch(function () {});
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
   var goals = [], arranging = false, destroyed = false, saved = null; /* saved = the stored budget: it carries the investment fields the form does not edit */
-  var invest = createInvestDialog({ budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { saved = b; form.setValues(b); render(); } });
+  var invest = createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { saved = b; form.setValues(b); render(); } });
   var form = createBudgetForm({ uid: "bd", onChange: function () { render(); } });
   q("#bd-form").appendChild(form.el);
   function values() { return form.values(); }
