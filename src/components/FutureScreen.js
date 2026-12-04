@@ -232,7 +232,7 @@ export function createFutureScreen(o) {
   function fit() {
     var box = q("#fu-scroll"); if (!box) return;
     var items = Array.prototype.slice.call(box.querySelectorAll("li")), on = box.querySelector("li.on"), pad = parseFloat(getComputedStyle(box).paddingTop) || 0;
-    /* wide screens: rows of three, the window is one row high; narrow: three goals high */
+    /* wide screens: rows of three, the window reaches the bottom of the screen; narrow: three goals high */
     var many = !!on && items.length > 3;
     box.classList.toggle("many", many);
     if (!many) { box.style.maxHeight = ""; q("#fu-line").style.removeProperty("--row"); return; }
@@ -240,7 +240,11 @@ export function createFutureScreen(o) {
       /* every row is as high as the one with the open card, so choosing a goal never changes heights */
       var list = q("#fu-line"); list.style.removeProperty("--row");
       var h = on.offsetHeight; list.style.setProperty("--row", h + "px");
-      box.style.maxHeight = Math.ceil(h + 2 * pad) + "px"; return;
+      /* the goals take all the height left on the screen (never less than one row), and scroll inside it */
+      var one = Math.ceil(h + 2 * pad); box.style.maxHeight = one + "px";
+      var free = Math.floor(window.innerHeight - (el.querySelector(".foot").getBoundingClientRect().bottom + window.scrollY));
+      if (free > 0) box.style.maxHeight = one + free + "px";
+      return;
     }
     var closed = items.filter(function (li) { return li !== on; }), gap = parseFloat(getComputedStyle(q("#fu-line")).rowGap) || 0;
     box.style.maxHeight = Math.ceil(on.offsetHeight + closed[0].offsetHeight + closed[1].offsetHeight + 2 * gap + 2 * pad) + "px";
