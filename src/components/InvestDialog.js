@@ -83,7 +83,8 @@ export function createInvestDialog(o) {
     hero.top.textContent = "";
     var box = function (cls) { var d = document.createElement("div"); d.className = cls; for (var i = 1; i < arguments.length; i++) d.appendChild(arguments[i]); return d; };
     var track = $("#inv-pane-track"), hist = $("#inv-pane-history"), seg = $(".inv-seg"), panes = $(".inv-panes");
-    var side = box("sv-side", hero.el, box("sv-card", $(".inv-led"), $("#inv-date-err"), $(".inv-actions")));
+    var about = fromHTML('<div class="sv-about"><b>' + esc(S["inv.about.title"]) + "</b><p>" + esc(S["inv.about.text"]) + "</p></div>");
+    var side = box("sv-side", hero.el, about, box("sv-card", $(".inv-led"), $("#inv-date-err"), $(".inv-actions")));
     var list = box("sv-scroll", $("#inv-tracks"), $("#inv-track-err")); track.appendChild(list);
     hist.appendChild(box("sv-scroll sv-histbox", $("#inv-hist")));
     hist.classList.remove("off"); hist.removeAttribute("inert");
