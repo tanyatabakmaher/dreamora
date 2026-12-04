@@ -1,5 +1,5 @@
 /* The "?" popup of a page: tabs, each with a small copy of the user's own card, numbered, and what every number means.
-   o.tabs = [{ tab (string key), empty (string key), example (a saved picture in pics/help/, numbers included, shown when there is no data), source() -> the live element to copy or null, prepare(copy, source)?, items }].
+   o.tabs = [{ tab (string key), empty (string key), example (a saved picture in pics/help/, numbers included, shown when there is no data), source() -> the live element to copy or null, cls (classes its styles expect around it), prepare(copy, source)?, items }].
    items = [{ text (string key, "bold|rest"), at: [selectors, the first visible one in the copy wins], x, y (where on it the number sits, 0..1), wide: {x,y} used on the gauge }].
    open(openerEl). */
 import { S } from "../strings.js";
@@ -29,6 +29,7 @@ export function createPageHelp(o) {
       /* a copy of the real card, shrunk to fit; it cannot be used */
       var width = source.offsetWidth, copy = source.cloneNode(true);
       var frame = fromHTML('<div class="gh-frame"><div class="gh-copy" aria-hidden="true" inert></div></div>'), holder = frame.firstChild;
+      if (t.cls) holder.className += " " + t.cls;
       /* typed values are not part of a cloned node */
       var typed = source.querySelectorAll("input");
       Array.prototype.forEach.call(copy.querySelectorAll("input"), function (n, j) { n.value = typed[j].value; });
