@@ -1,3 +1,4 @@
+import { track, goalType } from "../lib/track.js";
 import { fromHTML } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { Button } from "./ui/Button.js";
@@ -86,8 +87,8 @@ export function createGoalsScreen(o) {
     canDiscover: function () { return !!o.repo.searchPublicOthers; },
     searchOthers: function (q) { return o.repo.searchPublicOthers(q); },
     viewer: function () { return { name: profile.name, photo: profile.photo }; },
-    onAdd: function (opener) { chooser.open(opener, opener.dataset.mode || null); },
-    onEdit: function (g, opener) { if (g) { loadBudget(); form.open(g, opener); } },
+    onAdd: function (opener) { track("goal_start"); chooser.open(opener, opener.dataset.mode || null); },
+    onEdit: function (g, opener) { if (g) { track("goal_open", { goal_type: goalType(g) }); loadBudget(); form.open(g, opener); } },
     onDelete: function (g, opener) { if (g) removeGoal(g, opener); },
     onPause: function (g, opener) { if (g) togglePause(g, opener); }
   });
@@ -112,6 +113,7 @@ export function createGoalsScreen(o) {
       notifications = removeForGoal(notifications, g.id); refreshBell();
       list.render(goals);
       if (closeForm) closeForm();
+      track(leaving ? "goal_leave" : "goal_delete", { goal_type: goalType(g) });
       o.notifRepo.removeForGoal(g.id).catch(function () {});
       var done = leaving ? o.sharing.leave(g.id) : o.repo.remove(g.id);
       done.catch(function () { showToast(S["save.failed"]); reloadGoals(); });
@@ -149,6 +151,7 @@ export function createGoalsScreen(o) {
     var prev = goals.slice();
     /* what to say once it is in */
     var done = S[!existing ? "goal.created" : g.pausedAt && !existing.pausedAt ? "goal.paused" : existing.pausedAt && g.pausedAt === null ? "goal.resumed" : "fu.saved"];
+    var event = !existing ? "goal_created" : g.pausedAt && !existing.pausedAt ? "goal_pause" : existing.pausedAt && g.pausedAt === null ? "goal_resume" : "goal_edit";
     var i = goals.findIndex(function (x) { return x.id === g.id; });
     if (i >= 0) goals[i] = g; else goals.push(g);
     list.render(goals);
@@ -157,6 +160,10 @@ export function createGoalsScreen(o) {
       showToast(e && e.storage ? S["error.storageFull"] : S["save.failed"]);
       throw e;
     });
+    saving.then(function () {
+      track(event, { goal_type: goalType(g, diff) });
+      if (diff && o.sharing && diff.add.length) track("invite_sent", { count: diff.add.length });
+    }, function () {});
     /* the budget the user agreed to in the popup, once the goal itself is in */
     if (newBudget) saving.then(function () { return o.budgetRepo.save(newBudget).then(function () { loadBudget(); summary.load(); }).catch(function () { showToast(S["bd.saveFailed"]); }); }, function () {});
     if (diff && o.sharing) {
@@ -214,9 +221,9 @@ export function createGoalsScreen(o) {
       { text: "help.card.actions", at: [".card-btns"], x: 1.25 }] }
   ] });
   el.querySelector("#gs-help").addEventListener("click", function () { help.open(this); });
-  el.querySelector("#gs-add").addEventListener("click", function () { chooser.open(this, null); });
+  el.querySelector("#gs-add").addEventListener("click", function () { track("goal_start"); chooser.open(this, null); });
   var fab = el.querySelector("#gs-fab");
-  fab.addEventListener("click", function () { chooser.open(this, null); });
+  fab.addEventListener("click", function () { track("goal_start"); chooser.open(this, null); });
   /* Invitations sent to this email before there was an account become notifications first, then everything loads. */
   (o.sharing ? o.sharing.syncRequests().catch(function () {}) : Promise.resolve()).then(function () { return Promise.all([
     o.repo.load().catch(function () { showToast(S["load.failed"]); return []; }),

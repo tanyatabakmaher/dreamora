@@ -1,3 +1,4 @@
+import { track } from "../lib/track.js";
 import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { money, todayDate, durText } from "../lib/format.js";
@@ -76,6 +77,8 @@ export function createFutureScreen(o) {
   o.auth.getProfile().then(function (p) { profile = p; header.setProfile(p); }).catch(function () {});
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
   var touched = false; /* the user moved the bar and has not saved it */
+  var tried = {}; /* "what if" is reported once per kind in a visit, not on every step of a slider */
+  function trackTry() { if (!tried[type]) { tried[type] = true; track("whatif_try", { kind: type }); } }
   var goals = [], budget = null, destroyed = false, type = "extra", selected = null, trackId = null;
   var values = {}; TYPES.forEach(function (t) { values[t.id] = t.value; });
   var invest = createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { budget = b; o.repo.load().then(function (g) { goals = g || []; render(); }); } });
@@ -306,6 +309,7 @@ export function createFutureScreen(o) {
         goals = goals.map(function (x) { return x.id === p.goal.id ? p.goal : x; });
         return (p.budget ? o.budgetRepo.save(p.budget) : Promise.resolve()).then(function () { return o.budgetRepo.load(); }).then(function (b) { budget = b; });
       }).then(function () {
+        track("whatif_saved", { kind: type });
         values.extra = 0; values.lump = 0; type = "extra"; trackId = null; touched = false; render();
         showSuccess(S["fu.saved"], p.goal);
       }).catch(function () { render(); showToast(S["save.failed"]); });
@@ -356,12 +360,12 @@ export function createFutureScreen(o) {
   el.addEventListener("click", function (ev) {
     var b = ev.target.closest("#fu-body button"); if (!b) return;
     if (b.dataset.type) { type = b.dataset.type; trackId = null; touched = false; render(); q('[data-type="' + type + '"]').focus(); }
-    else if (b.dataset.step) { touched = true; var ids = scale(); trackId = ids[ids.indexOf(trackId) + Number(b.dataset.step)]; paint(); if (b.disabled) q("#fu-trange").focus(); }
+    else if (b.dataset.step) { trackTry(); touched = true; var ids = scale(); trackId = ids[ids.indexOf(trackId) + Number(b.dataset.step)]; paint(); if (b.disabled) q("#fu-trange").focus(); }
     else if (b.dataset.goal && b.dataset.goal !== selected) choose(b.dataset.goal);
     else if (b.id === "fu-save") save(b);
   });
   q("#fu-top-act").addEventListener("click", function (ev) { var b = ev.target.closest("#fu-save"); if (b) save(b); });
-  el.addEventListener("input", function (ev) { if (/^fu-t?range$/.test(ev.target.id)) touched = true; if (ev.target.id === "fu-range") { values[type] = Math.min(Number(ev.target.value), maxFor()); paint(); }
+  el.addEventListener("input", function (ev) { if (/^fu-t?range$/.test(ev.target.id)) { trackTry(); touched = true; } if (ev.target.id === "fu-range") { values[type] = Math.min(Number(ev.target.value), maxFor()); paint(); }
     else if (ev.target.id === "fu-trange") { trackId = scale()[Number(ev.target.value)]; paint(); } });
 
   var help = createPageHelp({ tabs: [

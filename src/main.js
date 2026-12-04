@@ -1,3 +1,4 @@
+import { trackScreen } from "./lib/track.js";
 import { CONFIG } from "./config.js";
 import { S } from "./strings.js";
 import { createAuth } from "./services/auth.js";
@@ -33,6 +34,7 @@ function mount(screen) {
   window.scrollTo(0, 0);
 }
 function showAuth(initialError, initialMode) {
+  trackScreen("auth");
   mount(createAuthScreen({ auth: auth, demo: CONFIG.mode !== "supabase", initialError: initialError, initialMode: initialMode, onAuthed: enter }));
 }
 function logout() {
@@ -41,6 +43,7 @@ function logout() {
   auth.signOut().then(function () { showAuth(); }).catch(function () { showToast(S["error.signOutFailed"]); });
 }
 function showApp() {
+  trackScreen("goals");
   mount(createGoalsScreen({
     repo: goalsRepo(),
     notifRepo: createNotificationsRepo(CONFIG),
@@ -72,14 +75,17 @@ function start() {
 }
 
 function showBudget() {
+  trackScreen("budget");
   mount(createBudgetScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onFuture: showFuture, onSavingsPage: showSavings }));
 }
 
 function showFuture() {
+  trackScreen("what_if");
   mount(createFutureScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget, onSavingsPage: showSavings }));
 }
 
 function showSavings() {
+  trackScreen("savings");
   mount(createSavingsScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget, onFuture: showFuture }));
 }
 

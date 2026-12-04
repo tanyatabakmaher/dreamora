@@ -1,3 +1,4 @@
+import { track } from "../lib/track.js";
 import { fromHTML } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { Field, setFieldError } from "./ui/Field.js";
@@ -144,12 +145,13 @@ export function createAuthForm(o) {
     if (!ok) return;
     var btn = $("af-submit"); btn.disabled = true;
     (mode === "signup" ? o.auth.signUp(name, email, pw) : o.auth.signIn(email, pw)).then(function (r) {
+      if (mode === "signup" || (r && r.session)) track(mode === "signup" ? "sign_up" : "login", { method: "email" });
       if (r && r.session) { $("af-pw").value = ""; $("af-pw2").value = ""; o.onAuthed(); }
       else showMessage($("af-info"), S["auth.info.confirmEmail"]);
     }).catch(function (e) { showMessage($("af-err"), friendly(e)); })
       .then(function () { btn.disabled = false; });
   });
-  $("af-google").addEventListener("click", function () { clear(); o.auth.oauth("google").catch(altFail); });
+  $("af-google").addEventListener("click", function () { clear(); track("login", { method: "google" }); o.auth.oauth("google").catch(altFail); });
 
 
   setMode("login");

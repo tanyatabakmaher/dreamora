@@ -1,3 +1,4 @@
+import { track } from "../lib/track.js";
 import { fromHTML, esc } from "../lib/dom.js";
 import { todayDate } from "../lib/format.js";
 import { S } from "../strings.js";
@@ -107,7 +108,7 @@ export function createGoalList(o) {
   }
   el.addEventListener("click", function (ev) {
     var f = ev.target.closest("[data-filter]");
-    if (f) { filter = f.dataset.filter; resetSearch(); render(goals); var again = el.querySelector('[data-filter="' + filter + '"]'); if (again) again.focus(); return; }
+    if (f) { track("goal_filter", { filter: f.dataset.filter }); filter = f.dataset.filter; resetSearch(); render(goals); var again = el.querySelector('[data-filter="' + filter + '"]'); if (again) again.focus(); return; }
     var dc = ev.target.closest("[data-disc]");
     if (dc) { setQuery("", true); var inp = el.querySelector(".disc-input"); if (inp) { inp.value = ""; inp.focus(); } return; }
     var cat = ev.target.closest(".disc-pol");
