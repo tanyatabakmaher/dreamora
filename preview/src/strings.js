@@ -265,6 +265,7 @@ export const S = {
   "bs.invest.aria": "השקעה, פתיחה",
   /* the investment dialog ("החיסכון שלי") */
   "inv.title": "החיסכון שלי",
+  "inv.about.title": "מה זה החיסכון שלי?", "inv.about.text": "כאן משקיעים את הכסף שלא משויך למטרה מסוימת: מה שנשאר מההפקדה החודשית אחרי המטרות, והחלק מהסכום ההתחלתי שלא שויך.",
   "inv.l.value": "שווי היום",
   "inv.l.put": "מושקע", "inv.l.interest": "ריבית", "inv.l.perMonth": "בחודש",
   "inv.l.monthly": "הפקדה חודשית", "inv.dep.room": "עד {amount}, מה שנשאר מהחיסכון אחרי המטרות", "inv.dep.none": "אין מה שנשאר מהחיסכון אחרי המטרות", "inv.dep.less": "פחות", "inv.dep.more": "יותר",

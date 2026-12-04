@@ -8,6 +8,9 @@
 .sv-cols .inv-seg[hidden] { display: none; }
 .sv-side { display: flex; flex-direction: column; gap: var(--space-12); }
 .sv-cols .bh { flex: none; margin: 0; border-radius: 18px; overflow: hidden; background: var(--bg-app); }
+.sv-about { flex: none; padding: 12px 16px; border-radius: 18px; background: var(--surface-1); font-size: 14px; line-height: 1.5; }
+.sv-about b { color: var(--date-label); }
+.sv-about p { margin: var(--space-4) 0 0; color: var(--color-text-muted); }
 .sv-card { flex: none; padding: 10px; border-radius: 18px; background: var(--surface-1); }
 .sv-card .inv-led { margin: 0; }
 .sv-card .inv-actions { margin-top: 10px; }
@@ -27,4 +30,27 @@
 @media (min-width: 1000px) and (max-height: 860px) {
   .sv-page .foot { padding-block: 6px; font-size: 12px; }
   .sv-wrap { padding-bottom: 8px; }
+  /* the side column holds three cards: tighter, so the save button stays on screen */
+  .sv-side { gap: 8px; }
+  .sv-side .bh-top { min-height: 0; height: 0; }
+  .sv-side .bh-panel.iv-pan { margin: 8px; padding: 8px 12px; }
+  .sv-side .iv-ring, .sv-side .iv-ring svg { width: 48px; height: 48px; }
+  .sv-side .iv-big { font-size: 24px; }
+  .sv-side .iv-sub { margin-top: 4px; }
+  .sv-side .iv-hl { margin: 6px 0; }
+  .sv-about { padding: 8px 14px; font-size: 12.5px; line-height: 1.4; }
+  .sv-about p { margin-top: 2px; }
+  .sv-card { padding: 8px; }
+  .sv-card .inv-led { padding-block: 0; }
+  .sv-card .inv-fl { min-height: 46px; }
+  .sv-card .inv-actions { margin-top: 8px; }
+  .sv-card .inv-actions button { min-height: 40px; }
+}
+/* the shortest laptops */
+@media (min-width: 1000px) and (max-height: 700px) {
+  .sv-side .bh { padding: 0; min-height: 0; }
+  .sv-side .bh-panel.iv-pan { margin: 6px; padding: 4px 12px; }
+  .sv-side .iv-hl { margin: 4px 0; }
+  .sv-about { font-size: 12px; line-height: 1.35; padding-block: 6px; }
+  .sv-card .inv-fl { min-height: 42px; }
 }
