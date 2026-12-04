@@ -13,11 +13,17 @@ import { createFutureScreen } from "./components/FutureScreen.js";
 import { createSavingsScreen } from "./components/SavingsScreen.js";
 import { createBudgetRepo } from "./services/budgetRepo.js";
 import { createTrackRatesRepo } from "./services/trackRatesRepo.js";
+import { carryingBudgetRepo, carryingGoalsRepo } from "./services/investCarry.js";
 import { setupRates, loadRates, resetRates } from "./components/RateChange.js";
 
 var root = document.getElementById("app");
 var auth = createAuth(CONFIG);
 var current = null;
+/* every screen saves through these: what the investment had until today is recorded before a change of the budget or a goal */
+function plainGoals() { return createGoalsRepo(CONFIG); }
+function plainBudget() { return createBudgetRepo(CONFIG); }
+function goalsRepo() { return carryingGoalsRepo(plainGoals, plainBudget); }
+function budgetRepo() { return carryingBudgetRepo(plainBudget, plainGoals); }
 setupRates({ goals: function () { return createGoalsRepo(CONFIG); }, budget: function () { return createBudgetRepo(CONFIG); }, rates: function () { return createTrackRatesRepo(CONFIG); } });
 
 function mount(screen) {
@@ -36,11 +42,11 @@ function logout() {
 }
 function showApp() {
   mount(createGoalsScreen({
-    repo: createGoalsRepo(CONFIG),
+    repo: goalsRepo(),
     notifRepo: createNotificationsRepo(CONFIG),
     sharing: createSharingApi(CONFIG), /* null in demo mode: invitations are never simulated locally */
     auth: auth,
-    budgetRepo: createBudgetRepo(CONFIG),
+    budgetRepo: budgetRepo(),
     onBudget: showBudget,
     onFuture: showFuture,
     onSavingsPage: showSavings,
@@ -57,7 +63,7 @@ function start() {
   var seen = false;
   try { seen = window.sessionStorage.getItem("preview_budget_prompted") === "1"; } catch (e) {}
   if (seen) { showApp(); return; }
-  var repo = createBudgetRepo(CONFIG);
+  var repo = budgetRepo();
   repo.load().then(function (b) {
     try { window.sessionStorage.setItem("preview_budget_prompted", "1"); } catch (e) {}
     if (b) showApp();
@@ -66,15 +72,15 @@ function start() {
 }
 
 function showBudget() {
-  mount(createBudgetScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onFuture: showFuture, onSavingsPage: showSavings }));
+  mount(createBudgetScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onFuture: showFuture, onSavingsPage: showSavings }));
 }
 
 function showFuture() {
-  mount(createFutureScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget, onSavingsPage: showSavings }));
+  mount(createFutureScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget, onSavingsPage: showSavings }));
 }
 
 function showSavings() {
-  mount(createSavingsScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget, onFuture: showFuture }));
+  mount(createSavingsScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget, onFuture: showFuture }));
 }
 
 /* An email link that was already used or has expired comes back with an error in the address. */
