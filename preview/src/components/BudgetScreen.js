@@ -54,7 +54,7 @@ export function createBudgetScreen(o) {
   var el = fromHTML('<div class="bd-page">' +
     '<div class="wrap bd-wrap"><div class="titlebar bd-titlebar"><div><div class="title-help"><h1 id="bd-title" tabindex="-1">' + esc(S["bd.title"]) + '</h1><button type="button" class="help-btn" id="bd-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div><p class="bd-sub">' + esc(S["bd.subtitle"]) + "</p></div>" +
     /* wide screens save from the title bar, which stays on screen; phones keep the button under the form */
-    '<div class="bd-topsave"><span class="bd-dirty" role="status" hidden><i aria-hidden="true"></i>' + esc(S["bd.dirty"]) + "</span>" + Button({ id: "bd-save-top", label: S["bd.save"] }) + "</div></div>" +
+    '<div class="top-save bd-topsave"><span class="dirty-note" role="status" hidden><i aria-hidden="true"></i>' + esc(S["bd.dirty"]) + "</span>" + Button({ id: "bd-save-top", label: S["bd.save"] }) + "</div></div>" +
     '<div class="bd-grid"><section class="bd-hero"><div class="bd-hero-in">' +
     '<div id="bd-form"></div>' +
     Button({ id: "bd-save", label: S["bd.save"], block: true }) +
@@ -110,7 +110,7 @@ export function createBudgetScreen(o) {
   function values() { return form.values(); }
   /* what the form held when it was last filled or saved: anything else is not saved yet */
   var clean = JSON.stringify(values());
-  function markDirty() { q(".bd-dirty").hidden = JSON.stringify(values()) === clean; }
+  function markDirty() { q(".dirty-note").hidden = JSON.stringify(values()) === clean; }
   function fillForm(b) { form.setValues(b); clean = JSON.stringify(values()); markDirty(); }
 
   function render() {

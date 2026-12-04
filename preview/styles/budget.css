@@ -250,13 +250,5 @@ button.bs-invbtn:focus-visible { outline: 2px solid var(--accent-mint-strong); o
 .bs-gcount { font-size: 12px; font-weight: 700; color: var(--accent-gold); white-space: nowrap; }
 .bs-gmore { display: inline-block; direction: ltr; unicode-bidi: isolate; font-weight: 600; color: var(--color-text-secondary); }
 .bd-donut-big.sm { font-size: 28px; }
-/* save in the title bar from 640px, like "add goal" on the goals page */
-.bd-topsave { display: none; }
-@media (min-width: 640px) {
-  .bd-topsave { display: flex; align-items: center; gap: 14px; flex: none; }
-  .bd-topsave .btn { min-width: 116px; }
-  .bd-dirty { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--color-text-muted); }
-  .bd-dirty[hidden] { display: none; }
-  .bd-dirty i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-gold); }
-  #bd-save { display: none; }
-}
+/* from 640px the title bar saves (ui/button.css) */
+@media (min-width: 640px) { .bd-topsave { display: flex; } #bd-save { display: none; } }
