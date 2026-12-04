@@ -88,7 +88,7 @@ export function createFutureScreen(o) {
   function thumb() { return values[type] >= maxFor() ? barEnd() : values[type]; }
   function active() {
     var today = todayDate();
-    return budgetGoals(goals, today).map(function (g) { return { g: g, date: project(g, today, null).date }; })
+    return budgetGoals(goals, today).filter(function (g) { return !g.pausedAt; }).map(function (g) { return { g: g, date: project(g, today, null).date }; })
       .sort(function (a, b) { return (a.date ? a.date.getTime() : Infinity) - (b.date ? b.date.getTime() : Infinity); }).map(function (x) { return x.g; });
   }
   function current() { return active().filter(function (g) { return g.id === selected; })[0]; }
