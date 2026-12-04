@@ -10,6 +10,7 @@ import { createNotificationsScreen } from "./NotificationsScreen.js";
 import { createInvestDialog } from "./InvestDialog.js";
 import { markRead, markAllRead, unreadCount } from "../lib/notifications.js";
 import { showToast, showSuccess } from "./ui/Toast.js";
+import { createPageHelp } from "./PageHelp.js";
 
 /* "התקציב שלי": a full page (not a dialog) opened from the settings menu.
    The user enters their own capital and either income and expenses (saving = what is left) or just the monthly deposit; it is checked live against the goals.
@@ -51,7 +52,7 @@ function totalCard(al) {
 }
 export function createBudgetScreen(o) {
   var el = fromHTML('<div class="bd-page">' +
-    '<div class="wrap bd-wrap"><div class="titlebar bd-titlebar"><div><h1 id="bd-title" tabindex="-1">' + esc(S["bd.title"]) + '</h1><p class="bd-sub">' + esc(S["bd.subtitle"]) + "</p></div></div>" +
+    '<div class="wrap bd-wrap"><div class="titlebar bd-titlebar"><div><div class="title-help"><h1 id="bd-title" tabindex="-1">' + esc(S["bd.title"]) + '</h1><button type="button" class="help-btn" id="bd-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div><p class="bd-sub">' + esc(S["bd.subtitle"]) + "</p></div></div>" +
     '<div class="bd-grid"><section class="bd-hero"><div class="bd-hero-in">' +
     '<div id="bd-form"></div>' +
     Button({ id: "bd-save", label: S["bd.save"], block: true }) +
@@ -142,6 +143,24 @@ export function createBudgetScreen(o) {
     } else n.innerHTML = "";
   }
 
+  var help = createPageHelp({ tabs: [
+    { tab: "help.tab.mine", source: function () { return q(".bd-hero"); },
+      prepare: function (copy) { var save = copy.querySelector(".bd-hero-in > button"); if (save) save.remove(); },
+      items: [
+        { text: "help.mine.ring", at: [".bd-donut-disc"], x: 0.9, y: 0.2 },
+        { text: "help.mine.numbers", at: [".bd-tri > div"], x: 0.5, y: 0.001 },
+        { text: "help.mine.mode", at: [".bd-seg"], x: 0.5 },
+        { text: "help.mine.amounts", at: [".bd-ledger .bd-fl.bd-pool"], x: 0.45 }] },
+    { tab: "help.tab.fit", empty: "help.fit.none", source: function () { return q(".bd-sum:not(.empty)"); },
+      /* two goals are enough for the picture */
+      prepare: function (copy) { Array.prototype.slice.call(copy.querySelectorAll(".bd-row"), 2).forEach(function (r) { r.remove(); }); var a = copy.querySelector(".bd-arrange"); if (a) a.remove(); },
+      items: [
+        { text: "help.fit.total", at: [".bd-total .bd-rings"], x: 0.08, y: 0.15 },
+        { text: "help.fit.lines", at: [".bd-total-text span"], x: 0 },
+        { text: "help.fit.goal", at: [".bd-row"], x: 0.4 },
+        { text: "help.fit.sum", at: [".bd-foot p"], x: 0.02 }] }
+  ] });
+  q("#bd-help").addEventListener("click", function () { help.open(this); });
   q("#bd-save").addEventListener("click", function () {
     var btn = q("#bd-save"); btn.disabled = true;
     o.budgetRepo.save(values()).then(function () { showSuccess(S["bd.saved"]); return o.budgetRepo.load().then(function (x) { saved = x; render(); }); })
@@ -156,5 +175,5 @@ export function createBudgetScreen(o) {
     render();
   }).catch(function () { if (!destroyed) showToast(S["bd.loadFailed"]); });
   setTimeout(function () { var t = q("#bd-title"); if (t) t.focus(); }, 0);
-  return { el: el, destroy: function () { destroyed = true; notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
+  return { el: el, destroy: function () { destroyed = true; help.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
 }

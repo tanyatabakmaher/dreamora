@@ -1,25 +1,14 @@
-/* The "?" popup of the goals screen: two tabs (the budget card, a goal card), each with a small copy of the user's own card, numbered, and what every number means.
-   o.budgetEl() and o.cardEl() give the live elements to copy (null when there is none). open(openerEl). */
+/* The "?" popup of a page: tabs, each with a small copy of the user's own card, numbered, and what every number means.
+   o.tabs = [{ tab (string key), empty (string key), source() -> the live element to copy or null, prepare(copy, source)?, items }].
+   items = [{ text (string key, "bold|rest"), at: [selectors, the first visible one in the copy wins], x, y (where on it the number sits, 0..1), wide: {x,y} used on the gauge }].
+   open(openerEl). */
 import { S } from "../strings.js";
 import { fromHTML, esc } from "../lib/dom.js";
 import { createModal } from "./ui/Modal.js";
 import { Button, IconButton } from "./ui/Button.js";
 
-/* what is numbered: the first selector that is visible in the copy wins; x = where along it the number sits (0 = left, 1 = right) */
-var TABS = [
-  { tab: "help.tab.budget", empty: "help.budget.none", items: [
-    { text: "help.budget.status", at: [".bs-headline"], x: 0 },
-    { text: "help.budget.free", at: [".bs-bar.i"], x: 0.5 },
-    { text: "help.budget.month", at: [".bs-bar.m"], x: 0.5 },
-    { text: "help.budget.invest", at: [".bs-bar.v"], x: 0.5 }] },
-  { tab: "help.tab.card", empty: "help.card.none", items: [
-    { text: "help.card.when", at: [".vb-stamp", ".chips"], x: 1 },
-    { text: "help.card.progress", at: [".vb-bar", ".gauge"], x: 0.12 },
-    { text: "help.card.money", at: [".vb-money", ".gauge"], x: 0.34, wide: { x: 0.12, y: 0.78 } },
-    { text: "help.card.actions", at: [".card-btns"], x: 1.25 }] }
-];
-
-export function createGoalsHelp(o) {
+export function createPageHelp(o) {
+  var TABS = o.tabs;
   var sheet = fromHTML('<div class="sheet help" role="dialog" aria-modal="true" aria-labelledby="gh-title">' +
     '<div class="sheet-head"><h2 id="gh-title">' + esc(S["help.title"]) + "</h2>" + IconButton({ id: "gh-close", label: S["form.close"], glyph: "✕" }) + "</div>" +
     '<div class="gh-tabs" role="tablist">' + TABS.map(function (t, i) { return '<button type="button" role="tab" id="gh-tab-' + i + '" aria-controls="gh-panel" data-tab="' + i + '">' + esc(S[t.tab]) + "</button>"; }).join("") + "</div>" +
@@ -30,7 +19,7 @@ export function createGoalsHelp(o) {
 
   function show(i) {
     tab = Math.max(0, Math.min(TABS.length - 1, i));
-    var t = TABS[tab], source = tab === 0 ? o.budgetEl() : o.cardEl();
+    var t = TABS[tab], source = t.source();
     Array.prototype.forEach.call(sheet.querySelectorAll("[data-tab]"), function (b) { var on = Number(b.dataset.tab) === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
     sheet.querySelector("#gh-panel").setAttribute("aria-labelledby", "gh-tab-" + tab);
     next.textContent = S[tab === TABS.length - 1 ? "help.done" : "help.next"];
@@ -40,10 +29,14 @@ export function createGoalsHelp(o) {
       /* a copy of the real card, shrunk to fit; it cannot be used */
       var width = source.offsetWidth, copy = source.cloneNode(true);
       var frame = fromHTML('<div class="gh-frame"><div class="gh-copy" aria-hidden="true" inert></div></div>'), holder = frame.firstChild;
-      Array.prototype.forEach.call(copy.querySelectorAll("button[id]"), function (b) { b.removeAttribute("id"); });
+      /* typed values are not part of a cloned node */
+      var typed = source.querySelectorAll("input");
+      Array.prototype.forEach.call(copy.querySelectorAll("input"), function (n, j) { n.value = typed[j].value; });
+      Array.prototype.forEach.call(copy.querySelectorAll("button[id], input[id]"), function (b) { b.removeAttribute("id"); });
+      if (t.prepare) t.prepare(copy);
       copy.removeAttribute("data-id"); copy.style.width = width + "px"; copy.style.margin = "0";
       holder.appendChild(copy); holder.style.width = width + "px"; panel.appendChild(frame);
-      var height = holder.offsetHeight, k = Math.min(1, panel.clientWidth / width, window.innerHeight * (window.innerHeight < 700 ? 0.32 : 0.42) / height);
+      var height = holder.offsetHeight, k = Math.min(1, panel.clientWidth / width, window.innerHeight * (window.innerHeight < 700 ? 0.36 : 0.42) / height);
       holder.style.transform = "scale(" + k + ")"; frame.style.width = width * k + "px"; frame.style.height = height * k + "px";
       var box = frame.getBoundingClientRect(), n = 0;
       found = t.items.filter(function (item) {
