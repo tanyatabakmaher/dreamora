@@ -9,7 +9,7 @@ import { Field, setFieldError } from "./ui/Field.js";
 import { Button, IconButton } from "./ui/Button.js";
 import { CalendarIcon, CoinsIcon } from "./ui/Icons.js";
 import { createModal } from "./ui/Modal.js";
-import { showToast } from "./ui/Toast.js";
+import { showToast, showSuccess } from "./ui/Toast.js";
 import { createBudgetHero } from "./BudgetHero.js";
 import { commitRates } from "./RateChange.js";
 import { hasOwnRate, baseRate } from "../lib/trackRates.js";
@@ -304,7 +304,7 @@ export function createInvestDialog(o) {
         next = compose(id, d);
         next.investMonthly = st.deposit >= room ? null : st.deposit; /* null = all that is left of the saving */
         return o.budgetRepo.save(next).then(function () {
-          showToast(S["inv.saved"], "success"); if (o.onSaved) o.onSaved(next); if (!o.page) { modal.close(); return; }
+          showSuccess(S["inv.saved"]); if (o.onSaved) o.onSaved(next); if (!o.page) { modal.close(); return; }
           return o.budgetRepo.load().then(function (stored) { budget = stored || next; init(); });
         });
       });
