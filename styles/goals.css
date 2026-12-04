@@ -278,6 +278,15 @@
 .card-del { display: grid; place-items: center; width: 30px; height: 30px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; flex: none; }
 .card-del:hover { color: color-mix(in srgb, var(--danger) 65%, var(--bg-app)); background: color-mix(in srgb, var(--danger) 18%, transparent); }
 .card-del:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
+/* Pause sits next to the trash; on a paused goal it becomes a filled "continue" button */
+.card-btns { display: flex; flex: none; gap: 2px; }
+.card-pause:hover { color: var(--bg-app); background: rgba(23, 34, 46, 0.12); }
+.card .card-play, .card .card-play:hover { background: #17222e; color: #f4efe6; }
+/* A paused goal fades; the continue button stays clear */
+.card.paused .card-banner img, .card.paused .vb-pic img { filter: grayscale(1) brightness(0.8); }
+.card.paused > .gauge, .card.paused > .chips, .card.paused .vb-bar, .card.paused .vb-top { filter: grayscale(1); }
+.card.paused > .gauge, .card.paused > .chips, .card.paused .vb-cap > :not(.vb-last) { opacity: 0.55; }
+.milestone-paused .icon { width: 18px; height: 18px; }
 
 /* "Discover other people's goals": the search card under the filter row (public filter only) */
 .disc { margin-bottom: var(--space-16); padding: var(--space-16); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: linear-gradient(135deg, color-mix(in srgb, var(--aurora-4) 14%, var(--color-surface)), var(--color-surface) 70%); }
@@ -360,4 +369,9 @@
   .vb-dim { margin-top: 3px; color: #52606c; font-size: 12.5px; }
   .vb-last { flex-wrap: nowrap; margin-top: 0; min-height: 32px; }
   .vb .card-del { width: 32px; height: 32px; color: #52606c; }
+  .vb .card-play { color: #f4efe6; }
+  .card.paused { background: #cfccc6; }
+  .card.paused .vb-tape { width: 130px; margin-left: -65px; display: flex; align-items: center; justify-content: center; background: #8f99a3; color: #fff; font-size: 13px; font-weight: 600; }
+  .card.paused .vb-stamp span:first-child { background: #8f99a3; color: #fff; }
+  .vb-stamp-paused .icon { width: 22px; height: 22px; margin: 3px 0; }
 }

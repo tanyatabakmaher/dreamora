@@ -1,7 +1,7 @@
 /* In-app notifications: pure functions, no UI and no storage.
    Notification = { id, goalId, goalName, type: "milestone"|"achieved"|"shareRequest"|"goalLeft"|"goalDeleted", milestonePct?, date: "YYYY-MM-DD", read, payload? }
    "shareRequest" is reserved for the sharing phase: it can be shown, but nothing in Phase 1 creates it. */
-import { MILESTONES, computeGoal, currentMilestone, monthsFromStart, addMonths, parseISODate, toISODate } from "./calc.js";
+import { MILESTONES, computeGoal, currentMilestone, monthsFromStart, addMonths, parseISODate, toISODate, depositOf } from "./calc.js";
 import { uid } from "./dom.js";
 
 export var MAX_NOTIFICATIONS = 50;
@@ -38,7 +38,7 @@ export function syncNotifications(goals, existing, today, opts) {
     if (cur <= done && g.notifiedMilestonePct !== undefined) return g;
     MILESTONES.forEach(function (m) {
       if (m <= done || m > cur) return;
-      var r = monthsFromStart(g, today, g.targetAmount * m / 100, g.monthlyDeposit || 0), mm = r.status === "unreachable" ? null : r.months;
+      var r = monthsFromStart(g, today, g.targetAmount * m / 100, depositOf(g)), mm = r.status === "unreachable" ? null : r.months;
       var d = mm === null ? today : addMonths(parseISODate(g.startDate), mm);
       if (d > today) d = today;
       var n = { id: make(), goalId: g.id, goalName: g.name, type: m === 100 ? "achieved" : "milestone", date: toISODate(d), read: false };

@@ -61,12 +61,13 @@ function toRow(g) {
   return { id: g.id, name: g.name, emoji: g.emoji || null, image: g.image || null, target_amount: g.targetAmount, initial_amount: g.initialAmount || 0,
     monthly_deposit: g.monthlyDeposit, track_id: g.trackId, annual_return_pct: g.annualReturnPct, management_fee_pct: g.managementFeePct || 0, start_date: g.startDate, created_at: g.createdAt || new Date().toISOString(), is_public: !!g.isPublic,
     notified_milestone_pct: g.notifiedMilestonePct === undefined ? null : g.notifiedMilestonePct,
-    history: g.history || [] }; /* supabase/015 */
+    history: g.history || [], /* supabase/015 */
+    paused_at: g.pausedAt || null }; /* supabase/017 */
 }
 function fromRow(r) {
   return { id: r.id, name: r.name, emoji: r.emoji || "", image: r.image || null, targetAmount: Number(r.target_amount), initialAmount: Number(r.initial_amount),
     monthlyDeposit: Number(r.monthly_deposit), trackId: r.track_id, annualReturnPct: Number(r.annual_return_pct), managementFeePct: Number(r.management_fee_pct) || 0, startDate: r.start_date, createdAt: r.created_at,
-    members: [], myRole: "owner", isPublic: !!r.is_public,
+    members: [], myRole: "owner", isPublic: !!r.is_public, pausedAt: r.paused_at || null,
     history: Array.isArray(r.history) && r.history.length ? r.history : undefined,
     notifiedMilestonePct: r.notified_milestone_pct === null || r.notified_milestone_pct === undefined ? undefined : r.notified_milestone_pct };
 }
