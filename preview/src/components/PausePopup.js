@@ -18,9 +18,8 @@ export function pauseHtml(goal, next, goals, budget, fit, today) {
   var rows = row(S[resume ? "resume.invest" : "pause.back"], "", (resume ? "" : "+ ") + money(goal.monthlyDeposit || 0));
   if (budget && budget.saving > 0) {
     var changed = goals.map(function (g) { return g.id === goal.id ? next : g; });
-    var b = fit && fit.kind === "raise" ? fit.budget : budget;
-    /* with income and expenses that fall short, the amount depends on what is typed below */
-    if (!(fit && fit.kind === "short")) rows += row(S["pause.free"], money(investRoom(summarize(budget, goals, today))), money(investRoom(summarize(b, changed, today))));
+    /* when the budget falls short, the amount depends on what is typed below */
+    if (!fit || fit.kind === "enough") rows += row(S["pause.free"], money(investRoom(summarize(budget, goals, today))), money(investRoom(summarize(budget, changed, today))));
   }
   rows += row(S[resume ? "resume.kept" : "pause.kept"], "", money(now.balance));
   return '<span class="fu-cf-goal"><span class="fu-pic">' + picture(goal) + "</span><span><b>" + esc(goal.name) + "</b><span>" + sub + "</span></span></span>" +
