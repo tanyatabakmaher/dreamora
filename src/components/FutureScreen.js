@@ -29,7 +29,8 @@ function monthYear(d) { return String(d.getMonth() + 1).padStart(2, "0") + "/" +
 function picture(g) { return g.image ? '<img src="' + esc(String(g.image).replace(/^pics\/icons\/(goal-\d+\.webp)$/, "pics/cards/$1")) + '" alt="">' : '<span aria-hidden="true">' + esc(g.emoji || "🎯") + "</span>"; }
 
 export function createFutureScreen(o) {
-  var el = fromHTML('<div class="fu-page"><div class="wrap fu-wrap"><div class="titlebar"><div class="title-help"><h1 id="fu-title" tabindex="-1">' + esc(S["fu.title"]) + '</h1><button type="button" class="help-btn" id="fu-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div></div><section class="fu-hero"><div class="fu-total" id="fu-total"></div></section>' +
+  var el = fromHTML('<div class="fu-page"><div class="wrap fu-wrap"><div class="titlebar"><div class="title-help"><h1 id="fu-title" tabindex="-1">' + esc(S["fu.title"]) + '</h1><button type="button" class="help-btn" id="fu-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div>' +
+    '<div class="top-save fu-topsave"><span class="dirty-note" role="status" hidden><i aria-hidden="true"></i>' + esc(S["bd.dirty"]) + '</span><div id="fu-top-act"></div></div></div><section class="fu-hero"><div class="fu-total" id="fu-total"></div></section>' +
     '<div id="fu-body"></div></div><footer class="foot">' + S["disclaimer"] + "</footer></div>");
   var q = function (s) { return el.querySelector(s); };
   var profile = { name: "", email: "", photo: null, phone: "" }, notifications = [];
@@ -74,6 +75,7 @@ export function createFutureScreen(o) {
   el.insertBefore(header.el, el.firstChild);
   o.auth.getProfile().then(function (p) { profile = p; header.setProfile(p); }).catch(function () {});
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
+  var touched = false; /* the user moved the bar and has not saved it */
   var goals = [], budget = null, destroyed = false, type = "extra", selected = null, trackId = null;
   var values = {}; TYPES.forEach(function (t) { values[t.id] = t.value; });
   var invest = createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { budget = b; o.repo.load().then(function (g) { goals = g || []; render(); }); } });
@@ -126,6 +128,7 @@ export function createFutureScreen(o) {
     var total = summarize(budget || { pool: 0, saving: 0 }, goals, today).accrued;
     q("#fu-total").innerHTML = "<span>" + esc(S["fu.total"]) + "<small>" + esc(fill(S["fu.count"], { n: list.length })) + '</small></span><b class="num">' + money(total) + "</b>";
     if (!list.length) {
+      q("#fu-top-act").innerHTML = ""; q(".dirty-note").hidden = true;
       q("#fu-body").innerHTML = '<p class="fu-empty">' + esc(S["fu.empty"]) + "</p>" + Button({ id: "fu-back", label: S["fu.toGoals"], block: true });
       q("#fu-back").addEventListener("click", function () { o.onBack(); });
       return;
@@ -134,7 +137,7 @@ export function createFutureScreen(o) {
     if (!trackId) trackId = current().trackId; /* the bar opens on the goal's own track */
     var many = wide.matches, h = '<div class="fu-card">' + (many ? '<div class="fu-bar">' : "") + '<div class="fu-seg" role="group" aria-label="' + esc(S["fu.whatif"]) + '">' + TYPES.map(function (t) {
       return '<button type="button" data-type="' + t.id + '" aria-pressed="' + (t.id === type) + '">' + esc(S["fu." + t.id]) + "</button>";
-    }).join("") + "</div>" + (many ? '<div id="fu-act"></div></div>' : "") + '<div class="fu-box">';
+    }).join("") + "</div>" + (many ? "</div>" : "") + '<div class="fu-box">';
     if (type === "track") {
       var ids = scale();
       h += '<div class="fu-pick"><button type="button" class="fu-arrow" data-step="-1" aria-label="' + esc(S["fu.lower"]) + '">' + chevron("M9 5l7 7-7 7") + '</button><div><b id="fu-tname"></b><small id="fu-tinfo"></small></div>' +
@@ -230,7 +233,9 @@ export function createFutureScreen(o) {
     }).join("");
     fit();
     q("#fu-scroll").scrollTop = at;
-    var act = q("#fu-act"), canSave = (type === "extra" && values.extra > 0) || (type === "lump" && values.lump > 0) || (type === "track" && !sameTrack());
+    var act = q(wide.matches ? "#fu-top-act" : "#fu-act"), canSave = (type === "extra" && values.extra > 0) || (type === "lump" && values.lump > 0) || (type === "track" && !sameTrack());
+    if (!wide.matches) q("#fu-top-act").innerHTML = "";
+    q(".dirty-note").hidden = !(canSave && touched);
     act.innerHTML = canSave ? Button({ id: "fu-save", label: S[type === "track" ? "fu.saveTrack" : type === "lump" ? "fu.saveLump" : "fu.save"], block: true }) : "";
   }
   /* With more than three goals only the list scrolls, in a window as tall as three of them (the selected one and two closed ones); the rest of the page stays put. */
@@ -302,7 +307,7 @@ export function createFutureScreen(o) {
         goals = goals.map(function (x) { return x.id === p.goal.id ? p.goal : x; });
         return (p.budget ? o.budgetRepo.save(p.budget) : Promise.resolve()).then(function () { return o.budgetRepo.load(); }).then(function (b) { budget = b; });
       }).then(function () {
-        values.extra = 0; values.lump = 0; type = "extra"; trackId = null; render();
+        values.extra = 0; values.lump = 0; type = "extra"; trackId = null; touched = false; render();
         showSuccess(S["fu.saved"], p.goal);
       }).catch(function () { render(); showToast(S["save.failed"]); });
     });
@@ -351,12 +356,13 @@ export function createFutureScreen(o) {
   });
   el.addEventListener("click", function (ev) {
     var b = ev.target.closest("#fu-body button"); if (!b) return;
-    if (b.dataset.type) { type = b.dataset.type; trackId = null; render(); q('[data-type="' + type + '"]').focus(); }
-    else if (b.dataset.step) { var ids = scale(); trackId = ids[ids.indexOf(trackId) + Number(b.dataset.step)]; paint(); if (b.disabled) q("#fu-trange").focus(); }
+    if (b.dataset.type) { type = b.dataset.type; trackId = null; touched = false; render(); q('[data-type="' + type + '"]').focus(); }
+    else if (b.dataset.step) { touched = true; var ids = scale(); trackId = ids[ids.indexOf(trackId) + Number(b.dataset.step)]; paint(); if (b.disabled) q("#fu-trange").focus(); }
     else if (b.dataset.goal && b.dataset.goal !== selected) choose(b.dataset.goal);
     else if (b.id === "fu-save") save(b);
   });
-  el.addEventListener("input", function (ev) { if (ev.target.id === "fu-range") { values[type] = Math.min(Number(ev.target.value), maxFor()); paint(); }
+  q("#fu-top-act").addEventListener("click", function (ev) { var b = ev.target.closest("#fu-save"); if (b) save(b); });
+  el.addEventListener("input", function (ev) { if (/^fu-t?range$/.test(ev.target.id)) touched = true; if (ev.target.id === "fu-range") { values[type] = Math.min(Number(ev.target.value), maxFor()); paint(); }
     else if (ev.target.id === "fu-trange") { trackId = scale()[Number(ev.target.value)]; paint(); } });
 
   var help = createPageHelp({ tabs: [

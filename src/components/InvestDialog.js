@@ -19,7 +19,7 @@ import { hasOwnRate, baseRate } from "../lib/trackRates.js";
    Below, two tabs: "track" (the same track list as the goal flow: risk tag, bar with the net yearly return, average monthly interest on the side, open row = return - fee for this investment only; then the monthly deposit with a - / + stepper (up to what is left of the saving after the goals) and the start date)
    and "history" (the periods in the tracks the user went through). Switching to another track keeps the previous one as a past period.
    o.budgetRepo, o.goals() -> the goals, o.onSaved(budget). open(openerEl).
-   The app shows it as a full page: o.toPage() (optional) is what open() does then, and o.page = true builds that page's content (el, load(), destroy()).
+   The app shows it as a full page: o.toPage() (optional) is what open() does then, and o.page = true builds that page's content (el, load(), save(button), destroy()); o.onState(dirty, busy) tells the page what is not saved yet.
    Wide screens: three columns without tabs, value + deposit + save on the side, then the tracks and the history, each scrolling on its own.
    Phones: the value panel and the tabs stay put, the explanation and the picked tab scroll. */
 function fill(t, m) { return Object.keys(m).reduce(function (s, k) { return s.split("{" + k + "}").join(m[k]); }, t); }
@@ -133,7 +133,13 @@ export function createInvestDialog(o) {
     cap.innerHTML = t && net !== null ? '<bdi dir="ltr">+' + esc(money(monthlyInterest(net))) + "</bdi> " + esc(S["inv.cap.perMonth"]) : esc(S["inv.cap.idle"]);
   }
   /* One ring (put in = blue, interest earned = gold) with today's value in its middle, the picked track under it, then three columns: put in, interest, monthly deposit (mint). Follows the stepper and the picked track live. */
+  /* what the user can change here, to know whether something is not saved yet */
+  var clean = "";
+  function picks() { return JSON.stringify([st.trackId, st.deposit, st.dateISO, st.edits]); }
+  function tell() { if (o.onState) o.onState(picks() !== clean, saving); }
+  function setBusy(on, btn) { saving = on; $("#inv-save").disabled = on; if (btn) btn.disabled = on; tell(); }
   function paintHero() {
+    tell();
     var sv = budget.investTrack ? investmentView(fromToday(budget), sum.unallocated, today, st.deposit) : null;
     rowBase = sv ? sv.value : sum.unallocated; /* the rows show what each track would earn per month on the saved value, so they do not jump around with the picked date */
     var draft = fromToday(draftBudget());
@@ -280,7 +286,7 @@ export function createInvestDialog(o) {
     if (!id || rowNet(trackById(id)) === null || !dateOk(st.dateISO)) return budget;
     return compose(id, st.dateISO);
   }
-  function save() {
+  function save(pressed) {
     if (saving) return;
     var id = st.trackId; $("#inv-track-err").textContent = ""; $("#inv-date-err").textContent = "";
     if (!id) { $("#inv-track-err").textContent = S["inv.err.track"]; $("#inv-tracks").scrollIntoView({ block: "center" }); return; }
@@ -292,7 +298,7 @@ export function createInvestDialog(o) {
     if (floor && d < floor) { $("#inv-date-err").textContent = fill(S["inv.err.dateFloor"], { date: fmtDate(parseISODate(floor)) }); return; }
     var changes = Object.keys(st.touched).map(function (k) { var def = trackById(k), e = st.edits[k] || {}; return { id: k, ret: "ret" in e ? e.ret : def.defaultReturnPct, fee: "fee" in e ? e.fee : def.defaultFeePct }; });
     var wasSince = budget.investSince, wasTrack = budget.investTrack, next = null;
-    saving = true; var btn = $("#inv-save"); btn.disabled = true;
+    var btn = pressed || $("#inv-save"); setBusy(true, btn);
     /* new numbers for a track first (they are the user's, not only this investment's), then the investment itself on top of what that changed */
     commitRates(changes, btn).then(function (res) {
       if (!res.ok) return;
@@ -308,9 +314,9 @@ export function createInvestDialog(o) {
           return o.budgetRepo.load().then(function (stored) { budget = stored || next; init(); });
         });
       });
-    }).catch(function () { showToast(S["inv.saveFailed"]); }).then(function () { saving = false; btn.disabled = false; });
+    }).catch(function () { showToast(S["inv.saveFailed"]); }).then(function () { setBusy(false, btn); });
   }
-  $("#inv-save").addEventListener("click", save);
+  $("#inv-save").addEventListener("click", function () { save(this); });
   if (!o.page) $("#inv-close").addEventListener("click", function () { modal.close(); });
   root.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ev.target.tagName === "INPUT" && ev.target.type !== "date") ev.preventDefault(); });
 
@@ -325,6 +331,7 @@ export function createInvestDialog(o) {
     }
     saving = false; $("#inv-save").disabled = false; $("#inv-track-err").textContent = ""; $("#inv-date-err").textContent = "";
     $("#inv-date").max = toISODate(today);
+    clean = picks();
     buildTracks(); setDate(st.dateISO); paintHero(); paintHistory(); setTab("track");
   }
   function load(then) {
@@ -333,7 +340,7 @@ export function createInvestDialog(o) {
       budget = bd; init(); if (then) then();
     }).catch(function (e) { if (window.console) console.error(e); showToast(S["inv.loadFailed"]); });
   }
-  if (o.page) return { el: root, load: load, destroy: function () { if (unwatch) unwatch(); } };
+  if (o.page) return { el: root, load: load, save: save, destroy: function () { if (unwatch) unwatch(); } };
   return {
     open: function (openerEl) {
       if (o.toPage) { o.toPage(); return; }
