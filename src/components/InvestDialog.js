@@ -4,7 +4,7 @@ import { TRACKS, trackById } from "../data/tracks.js";
 import { netReturnPct, toISODate, parseISODate } from "../lib/calc.js";
 import { money, todayDate, fmtDate, durText } from "../lib/format.js";
 import { heat, mmYYYY } from "../lib/heat.js";
-import { summarize, investmentView, investDeposit, investRoom } from "../lib/budget.js";
+import { summarize, investmentView, investDeposit, investRoom, closePeriod, investFloor, carryInvestment } from "../lib/budget.js";
 import { Field, setFieldError } from "./ui/Field.js";
 import { Button, IconButton } from "./ui/Button.js";
 import { CalendarIcon, CoinsIcon } from "./ui/Icons.js";
@@ -115,6 +115,11 @@ export function createInvestDialog(o) {
 
   var rowBase = 0, STEP = 50, budget = null, today = todayDate(), st = null, view = null, sum = null, room = 0, saving = false;
 
+  /* a deposit picked with the stepper and not saved yet counts from today, like it will once saved */
+  function fromToday(b) {
+    var goals = o.goals ? o.goals() : [], h = carryInvestment(budget, goals, Object.assign({}, b, { investMonthly: st.deposit >= room ? null : st.deposit }), goals, today);
+    return h ? Object.assign({}, b, { investHistory: h }) : b;
+  }
   function col(k, label, amount, none) { return '<div class="iv-col"><span class="iv-cl"><i class="iv-d ' + k + '"></i>' + esc(label) + '</span><b class="iv-c ' + k + (none ? " none" : "") + '">' + (none ? "—" : esc(money(amount))) + "</b></div>"; }
   /* what the money earns in a month at a net yearly return (on today's value, or on the free money before a track is chosen) */
   function monthlyInterest(net) { var base = rowBase; return Math.round(base * net / 12 / 100); }
@@ -129,9 +134,9 @@ export function createInvestDialog(o) {
   }
   /* One ring (put in = blue, interest earned = gold) with today's value in its middle, the picked track under it, then three columns: put in, interest, monthly deposit (mint). Follows the stepper and the picked track live. */
   function paintHero() {
-    var sv = budget.investTrack ? investmentView(budget, sum.unallocated, today, st.deposit) : null;
+    var sv = budget.investTrack ? investmentView(fromToday(budget), sum.unallocated, today, st.deposit) : null;
     rowBase = sv ? sv.value : sum.unallocated; /* the rows show what each track would earn per month on the saved value, so they do not jump around with the picked date */
-    var draft = draftBudget();
+    var draft = fromToday(draftBudget());
     view = sum.unallocated > 0 || draft.investTrack ? investmentView(draft, sum.unallocated, today, st.deposit) : null;
     var value = view ? view.value : sum.unallocated, put = view ? view.invested : 0, earned = view ? view.earned : 0, ep = pctOf(earned, value);
     panel.hidden = false; panel.classList.add("iv-pan");
@@ -227,7 +232,7 @@ export function createInvestDialog(o) {
 
   /* ---- history ---- */
   function paintHistory() {
-    var hv = sum.unallocated > 0 || budget.investTrack ? investmentView(budget, sum.unallocated, today, st.deposit) : null, n = hv ? hv.periods.length : 0;
+    var hv = sum.unallocated > 0 || budget.investTrack ? investmentView(fromToday(budget), sum.unallocated, today, st.deposit) : null, n = hv ? hv.periods.length : 0;
     $("#inv-tab-history").textContent = S["inv.tab.history"];
     var host = $("#inv-hist");
     if (!hv) { host.innerHTML = '<p class="inv-empty">' + esc(S["inv.hist.none"]) + "</p>"; return; }
@@ -258,7 +263,7 @@ export function createInvestDialog(o) {
     var next = Object.assign({}, budget);
     if (st.dateTouched && budget.investSince && d >= budget.investSince) hist = []; /* the start date was moved later: what happened before it does not count and is dropped from the history */
     else if (budget.investTrack && budget.investTrack !== id && d > budget.investSince) {
-      hist.push({ trackId: budget.investTrack, since: budget.investSince, until: d, ret: budget.investRet === undefined ? null : budget.investRet, fee: budget.investFee === undefined ? null : budget.investFee });
+      hist = closePeriod(budget, d, investDeposit(sum, budget)); /* the months until then keep the monthly deposit they had */
     }
     /* the same track keeps what it had: new numbers typed here count from today, once saved */
     if (budget.investTrack === id) { ret = budget.investRet; fee = budget.investFee; }
@@ -266,7 +271,7 @@ export function createInvestDialog(o) {
     return next;
   }
   function dateOk(d) {
-    var hist = budget.investHistory || [], floor = hist.length ? hist[hist.length - 1].until : "";
+    var floor = investFloor(budget);
     return !!d && !!parseISODate(d) && d <= toISODate(today) && !(floor && d < floor);
   }
   /* what the hero shows: the saved investment, or the one that picking a track / date / return / fee here would make (while they are valid) */
@@ -281,8 +286,8 @@ export function createInvestDialog(o) {
     if (!id) { $("#inv-track-err").textContent = S["inv.err.track"]; $("#inv-tracks").scrollIntoView({ block: "center" }); return; }
     var t = trackById(id);
     if (rowNet(t) === null) { st.openId = id; paintTracks(); $("#inv-track-err").textContent = S["inv.err.net"]; return; }
-    var d = st.dateISO, todayISO = toISODate(today), hist = (budget.investHistory || []).slice();
-    var floor = hist.length ? hist[hist.length - 1].until : "";
+    var d = st.dateISO, todayISO = toISODate(today);
+    var floor = investFloor(budget);
     if (!d || !parseISODate(d) || d > todayISO) { $("#inv-date-err").textContent = S["inv.err.date"]; return; }
     if (floor && d < floor) { $("#inv-date-err").textContent = fill(S["inv.err.dateFloor"], { date: fmtDate(parseISODate(floor)) }); return; }
     var changes = Object.keys(st.touched).map(function (k) { var def = trackById(k), e = st.edits[k] || {}; return { id: k, ret: "ret" in e ? e.ret : def.defaultReturnPct, fee: "fee" in e ? e.fee : def.defaultFeePct }; });
@@ -299,7 +304,8 @@ export function createInvestDialog(o) {
         next = compose(id, d);
         next.investMonthly = st.deposit >= room ? null : st.deposit; /* null = all that is left of the saving */
         return o.budgetRepo.save(next).then(function () {
-          showToast(S["inv.saved"], "success"); if (o.page) { budget = next; init(); } else modal.close(); if (o.onSaved) o.onSaved(next);
+          showToast(S["inv.saved"], "success"); if (o.onSaved) o.onSaved(next); if (!o.page) { modal.close(); return; }
+          return o.budgetRepo.load().then(function (stored) { budget = stored || next; init(); });
         });
       });
     }).catch(function () { showToast(S["inv.saveFailed"]); }).then(function () { saving = false; btn.disabled = false; });

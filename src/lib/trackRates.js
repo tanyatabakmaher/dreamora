@@ -2,7 +2,7 @@
    and changing them moves the existing goals and the investment on that track from today on (what was saved until today keeps its numbers). */
 import { TRACKS, trackById } from "../data/tracks.js";
 import { changePlan, completedMonths, parseISODate, addMonths, toISODate } from "./calc.js";
-import { summarize, investDeposit } from "./budget.js";
+import { summarize, investDeposit, closePeriod } from "./budget.js";
 
 var BASE = {};
 TRACKS.forEach(function (t) { BASE[t.id] = { ret: t.defaultReturnPct, fee: t.defaultFeePct }; });
@@ -61,7 +61,7 @@ export function planRateChanges(changes, goals, budget, today) {
         if (k > 0) {
           /* the months that passed become a period of their own, with the old numbers and the monthly deposit they had */
           var until = toISODate(addMonths(since, k));
-          history.push({ trackId: budget.investTrack, since: budget.investSince, until: until, ret: now.ret, fee: now.fee, dep: investDeposit(summarize(budget, goals || [], today), budget) });
+          history = closePeriod(Object.assign({}, budget, { investHistory: history, investRet: now.ret, investFee: now.fee }), until, investDeposit(summarize(budget, goals || [], today), budget));
           next.investSince = until;
         }
         next.investRet = null; next.investFee = null;
