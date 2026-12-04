@@ -104,7 +104,7 @@
 /* wide screens */
 .fu-wrap > .titlebar h1:focus { outline: none; }
 @media (min-width: 1000px) {
-  .fu-wrap { max-width: 960px; padding-top: var(--space-16); display: grid; grid-template-columns: 370px minmax(0, 1fr); column-gap: var(--space-16); align-content: start; }
+  .fu-wrap { max-width: 960px; padding-top: var(--space-16); padding-bottom: var(--space-16); display: grid; grid-template-columns: 370px minmax(0, 1fr); column-gap: var(--space-16); align-content: start; }
   .fu-wrap > .titlebar { grid-column: 1 / -1; min-height: 77px; box-sizing: border-box; }
   }
 @media (min-width: 1024px) { .fu-wrap { max-width: 1160px; } }
