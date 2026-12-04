@@ -10,6 +10,7 @@ import { createGoalsScreen } from "./components/GoalsScreen.js";
 import { createBudgetScreen } from "./components/BudgetScreen.js";
 import { createBudgetDialog } from "./components/BudgetDialog.js";
 import { createFutureScreen } from "./components/FutureScreen.js";
+import { createSavingsScreen } from "./components/SavingsScreen.js";
 import { createBudgetRepo } from "./services/budgetRepo.js";
 
 var root = document.getElementById("app");
@@ -38,6 +39,7 @@ function showApp() {
     budgetRepo: createBudgetRepo(CONFIG),
     onBudget: showBudget,
     onFuture: showFuture,
+    onSavingsPage: showSavings,
     onLogout: logout
   }));
 }
@@ -56,11 +58,15 @@ function enter() {
 }
 
 function showBudget() {
-  mount(createBudgetScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onFuture: showFuture }));
+  mount(createBudgetScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onFuture: showFuture, onSavingsPage: showSavings }));
 }
 
 function showFuture() {
-  mount(createFutureScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget }));
+  mount(createFutureScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget, onSavingsPage: showSavings }));
+}
+
+function showSavings() {
+  mount(createSavingsScreen({ repo: createGoalsRepo(CONFIG), budgetRepo: createBudgetRepo(CONFIG), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget, onFuture: showFuture }));
 }
 
 /* An email link that was already used or has expired comes back with an error in the address. */

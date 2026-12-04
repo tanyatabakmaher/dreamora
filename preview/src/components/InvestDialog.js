@@ -16,7 +16,9 @@ import { createBudgetHero } from "./BudgetHero.js";
    Top: the budget picture fading into the sheet, a panel with the total value big next to two rings (outer: put in vs. interest earned, inner: the monthly deposit out of the monthly saving) and three coloured columns (put in, interest, per month).
    Below, two tabs: "track" (the same track list as the goal flow: risk tag, bar with the net yearly return, average monthly interest on the side, open row = return - fee for this investment only; then the monthly deposit with a - / + stepper (up to what is left of the saving after the goals) and the start date)
    and "history" (the periods in the tracks the user went through). Switching to another track keeps the previous one as a past period.
-   o.budgetRepo, o.goals() -> the goals, o.onSaved(budget). open(openerEl). */
+   o.budgetRepo, o.goals() -> the goals, o.onSaved(budget). open(openerEl).
+   Wide screens have a full page instead of the dialog: o.toPage() (optional) is what open() does there, and o.page = true builds that page's content (el, load()):
+   three columns without tabs, value + deposit + save on the side, then the tracks and the history, each scrolling on its own. */
 function fill(t, m) { return Object.keys(m).reduce(function (s, k) { return s.split("{" + k + "}").join(m[k]); }, t); }
 function pctOf(v, total) { return total > 0 ? Math.max(0, Math.min(100, v / total * 100)) : 0; }
 
@@ -65,12 +67,27 @@ export function createInvestDialog(o) {
     '<div class="inv-actions">' + Button({ id: "inv-save", label: S["inv.save"], block: true }) + "</div></section>" +
     '<section id="inv-pane-history" class="inv-pane off" inert><h3 class="inv-sl">' + esc(S["inv.hist.title"]) + '</h3><div id="inv-hist"></div></section></div></div>');
   var $ = function (sel) { return root.querySelector(sel); };
-  var modal = createModal({ sheet: root });
+  var modal = o.page ? null : createModal({ sheet: root });
+  var wide = window.matchMedia("(min-width: 1000px)");
   /* picture + title row (the panel is filled in by paintHero) */
   var hero = createBudgetHero();
   hero.top.appendChild($(".sheet-head")); /* title and close on one row, like the other popups */
   root.insertBefore(hero.el, root.firstChild);
   var panel = hero.el.querySelector(".bh-panel");
+  if (o.page) arrange();
+  /* the same pieces as in the dialog, laid out in columns (the title and the close button belong to the dialog only) */
+  function arrange() {
+    root.className = "sv-cols planflow inv"; ["role", "aria-modal", "aria-labelledby"].forEach(function (a) { root.removeAttribute(a); });
+    hero.top.textContent = "";
+    var box = function (cls) { var d = document.createElement("div"); d.className = cls; for (var i = 1; i < arguments.length; i++) d.appendChild(arguments[i]); return d; };
+    var track = $("#inv-pane-track"), hist = $("#inv-pane-history"), seg = $(".inv-seg"), panes = $(".inv-panes");
+    var side = box("sv-side", hero.el, box("sv-card", $(".inv-led"), $("#inv-date-err"), $(".inv-actions")));
+    var list = box("sv-scroll", $("#inv-tracks"), $("#inv-track-err")); track.appendChild(list);
+    hist.appendChild(box("sv-scroll sv-histbox", $("#inv-hist")));
+    hist.classList.remove("off"); hist.removeAttribute("inert");
+    seg.hidden = true; panes.remove();
+    root.appendChild(side); root.appendChild(track); root.appendChild(hist);
+  }
 
   var rowBase = 0, STEP = 50, budget = null, today = todayDate(), st = null, view = null, sum = null, room = 0, saving = false;
 
@@ -193,6 +210,7 @@ export function createInvestDialog(o) {
     }).join("") + "</div>" + (n < 2 ? '<p class="inv-empty">' + esc(S["inv.hist.empty"]) + "</p>" : "");
   }
   function setTab(t) {
+    if (o.page) return; /* both are on the page */
     root.dataset.tab = t;
     ["track", "history"].forEach(function (k) { var pane = $("#inv-pane-" + k); pane.classList.toggle("off", k !== t); if (k !== t) pane.setAttribute("inert", ""); else pane.removeAttribute("inert"); $("#inv-tab-" + k).setAttribute("aria-selected", String(k === t)); });
   }
@@ -235,11 +253,11 @@ export function createInvestDialog(o) {
     next.investMonthly = st.deposit >= room ? null : st.deposit; /* null = all that is left of the saving */
     saving = true; var btn = $("#inv-save"); btn.disabled = true;
     o.budgetRepo.save(next).then(function () {
-      showToast(S["inv.saved"], "success"); modal.close(); if (o.onSaved) o.onSaved(next);
+      showToast(S["inv.saved"], "success"); if (o.page) { budget = next; init(); } else modal.close(); if (o.onSaved) o.onSaved(next);
     }).catch(function () { showToast(S["inv.saveFailed"]); }).then(function () { saving = false; btn.disabled = false; });
   }
   $("#inv-save").addEventListener("click", save);
-  $("#inv-close").addEventListener("click", function () { modal.close(); });
+  if (!o.page) $("#inv-close").addEventListener("click", function () { modal.close(); });
   root.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ev.target.tagName === "INPUT" && ev.target.type !== "date") ev.preventDefault(); });
 
   function init() {
@@ -255,12 +273,17 @@ export function createInvestDialog(o) {
     $("#inv-date").max = toISODate(today);
     buildTracks(); setDate(st.dateISO); paintHero(); paintHistory(); setTab("track");
   }
+  function load(then) {
+    return o.budgetRepo.load().then(function (bd) {
+      if (!bd) { showToast(S["inv.loadFailed"]); return; }
+      budget = bd; init(); if (then) then();
+    }).catch(function (e) { if (window.console) console.error(e); showToast(S["inv.loadFailed"]); });
+  }
+  if (o.page) return { el: root, load: load };
   return {
     open: function (openerEl) {
-      o.budgetRepo.load().then(function (bd) {
-        if (!bd) { showToast(S["inv.loadFailed"]); return; }
-        budget = bd; init(); modal.open(openerEl, null);
-      }).catch(function (e) { if (window.console) console.error(e); showToast(S["inv.loadFailed"]); });
+      if (o.toPage && wide.matches) { o.toPage(); return; }
+      load(function () { modal.open(openerEl, null); });
     },
     isOpen: function () { return modal.isOpen(); },
     destroy: function () { modal.destroy(); }
