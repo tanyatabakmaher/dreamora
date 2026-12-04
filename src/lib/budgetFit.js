@@ -1,7 +1,7 @@
 /* Does a goal's new monthly deposit fit the monthly saving? Pure.
    -> null (nothing to check: no budget, or the deposit does not go up), or
       { kind: "enough", left, invest: [before, after] | null }  the saving covers it, the budget stays;
-      { kind: "raise", from, to, budget }                       "חיסכון חודשי": the saving goes up by what is missing;
+      { kind: "raise", from, to, budget }                       "חיסכון חודשי": the user has to raise the saving first (from -> at least to);
       { kind: "short", required, short }                        income and expenses: the user has to change them first. */
 import { depositOf } from "./calc.js";
 import { summarize, investDeposit, budgetGoals } from "./budget.js";
@@ -18,6 +18,6 @@ export function checkFit(budget, goals, goal, today) {
     var from = investDeposit(a, budget), to = investDeposit(z, budget);
     return { kind: "enough", left: -short, invest: budget.investTrack && from !== to ? [from, to] : null };
   }
-  if (budget.mode !== "ie") return { kind: "raise", from: z.saving, to: z.required, budget: Object.assign({}, budget, { saving: z.required, savingManual: z.required }) };
+  if (budget.mode !== "ie") return { kind: "raise", from: z.saving, to: z.required };
   return { kind: "short", required: z.required, short: short };
 }

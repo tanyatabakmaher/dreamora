@@ -284,7 +284,7 @@ export function createFutureScreen(o) {
     } else if (type === "lump") {
       rows = row(S["fu.cf.lumpGoal"], "", "+ " + money(values.lump)) + (p.budget ? row(S["fu.cf.pool"], money(budget.pool), money(p.budget.pool)) : "");
     } else {
-      rows = row(S["fu.cf.deposit"], money(g.monthlyDeposit), money(p.goal.monthlyDeposit)) + (p.fit && p.fit.kind === "raise" ? row(S["fu.cf.saving"], money(p.fit.from), money(p.fit.to)) : "");
+      rows = row(S["fu.cf.deposit"], money(g.monthlyDeposit), money(p.goal.monthlyDeposit));
     }
     return '<span class="fu-cf-goal"><span class="fu-pic">' + picture(g) + "</span><span><b>" + esc(g.name) + "</b><span>" + esc(S["fu.cf.date"]) + " " +
       (r.base.date && r.diff !== 0 ? '<del class="num">' + monthYear(r.base.date) + "</del> " : "") + '<b class="num">' + (r.next.date ? monthYear(r.next.date) : "—") + "</b></span></span></span>" +

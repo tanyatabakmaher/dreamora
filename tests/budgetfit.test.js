@@ -14,7 +14,7 @@ check("enough free money: the saving stays", f.kind === "enough" && f.left === 2
 f = checkFit(Object.assign({ investTrack: "sp500", investSince: "2026-12-01" }, s), goals, g("a", 2800), today);
 check("says how much less goes to the investment", f.invest[0] === 500 && f.invest[1] === 200, f);
 f = checkFit(s, goals, g("a", 3300), today);
-check("monthly saving: raised only by what is missing", f.kind === "raise" && f.to === 3300 && f.budget.savingManual === 3300, f);
+check("monthly saving: short, the user raises it by at least what is missing", f.kind === "raise" && f.to === 3300 && f.from < f.to && !f.budget, f);
 f = checkFit(ie, goals, g("a", 3500), today);
 check("income and expenses: short, nothing changed for the user", f.kind === "short" && f.short === 500 && f.required === 3500, f);
 f = checkFit(ie, goals, g("b", 800), today);
