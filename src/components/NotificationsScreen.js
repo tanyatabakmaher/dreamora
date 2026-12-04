@@ -1,3 +1,4 @@
+import { track } from "../lib/track.js";
 import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { fmtDate } from "../lib/format.js";
@@ -60,7 +61,7 @@ export function createNotificationsScreen(o) {
     var r = ev.target.closest(".nt-accept, .nt-decline");
     if (r) {
       var rn = current.find(function (x) { return x.id === r.dataset.id; });
-      if (rn && o.onRespond) { Array.prototype.forEach.call(r.parentNode.children, function (c) { c.disabled = true; }); o.onRespond(rn, r.classList.contains("nt-accept")); }
+      if (rn && o.onRespond) { track("invite_answer", { answer: r.classList.contains("nt-accept") ? "accept" : "decline" }); Array.prototype.forEach.call(r.parentNode.children, function (c) { c.disabled = true; }); o.onRespond(rn, r.classList.contains("nt-accept")); }
       return;
     }
     var b = ev.target.closest(".nt-item"); if (!b) return;

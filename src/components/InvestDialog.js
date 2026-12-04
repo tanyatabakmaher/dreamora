@@ -1,3 +1,4 @@
+import { track } from "../lib/track.js";
 import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { TRACKS, trackById } from "../data/tracks.js";
@@ -218,6 +219,7 @@ export function createInvestDialog(o) {
     if (st.openId === id) st.openId = null;
     else {
       st.openId = id; st.trackId = id; $("#inv-track-err").textContent = "";
+      track("track_select", { track_id: id });
       /* a new track starts today unless the user picked a date; going back to the current track brings back its own start */
       if (!st.dateTouched) setDate(budget.investTrack && id === budget.investTrack ? budget.investSince : toISODate(today));
     }
@@ -312,6 +314,7 @@ export function createInvestDialog(o) {
         next = compose(id, d);
         next.investMonthly = st.deposit >= room ? null : st.deposit; /* null = all that is left of the saving */
         return o.budgetRepo.save(next).then(function () {
+          track("savings_saved", { track_id: id });
           showSuccess(S["inv.saved"]); if (o.onSaved) o.onSaved(next); if (!o.page) { modal.close(); return; }
           return o.budgetRepo.load().then(function (stored) { budget = stored || next; init(); });
         });

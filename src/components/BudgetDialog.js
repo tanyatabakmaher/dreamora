@@ -1,3 +1,4 @@
+import { track } from "../lib/track.js";
 import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { Button, IconButton } from "./ui/Button.js";
@@ -25,7 +26,8 @@ export function createBudgetDialog(o) {
   q("#bdd-skip").addEventListener("click", finish);
   q("#bdd-save").addEventListener("click", function () {
     var btn = q("#bdd-save"); btn.disabled = true;
-    o.budgetRepo.save(values()).then(function () { showSuccess(S["bd.saved"]); finish(); })
+    var budgetMode = values().mode;
+    o.budgetRepo.save(values()).then(function () { track("budget_saved", { mode: budgetMode === "ie" ? "income_expenses" : "monthly_saving" }); showSuccess(S["bd.saved"]); finish(); })
       .catch(function () { showToast(S["bd.saveFailed"]); btn.disabled = false; });
   });
   form.paint(null);

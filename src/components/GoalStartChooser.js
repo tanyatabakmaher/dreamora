@@ -1,3 +1,4 @@
+import { track } from "../lib/track.js";
 import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { IconButton } from "./ui/Button.js";
@@ -27,11 +28,13 @@ export function createGoalStartChooser(o) {
   var opener = null, mode = null;
   sheet.querySelector("#gc-known-deposit").addEventListener("click", function () {
     var from = opener, m = mode;
+    track("goal_mode", { mode: "known_deposit" });
     modal.close(); /* gives focus back to the opener first, then the form takes it */
     o.onKnownDeposit(from, m);
   });
   sheet.querySelector("#gc-known-date").addEventListener("click", function () {
     var from = opener;
+    track("goal_mode", { mode: "known_date" });
     modal.close();
     o.onKnownDate(from);
   });

@@ -1,3 +1,4 @@
+import { track } from "../lib/track.js";
 import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { money, fmtDate, todayDate } from "../lib/format.js";
@@ -169,7 +170,8 @@ export function createBudgetScreen(o) {
   function save() {
     saveButton.disabled = true;
     var sent = JSON.stringify(values()); /* typing while the save is on its way stays unsaved */
-    o.budgetRepo.save(values()).then(function () { clean = sent; markDirty(); showSuccess(S["bd.saved"]); return o.budgetRepo.load().then(function (x) { saved = x; render(); }); })
+    var budgetMode = values().mode;
+    o.budgetRepo.save(values()).then(function () { track("budget_saved", { mode: budgetMode === "ie" ? "income_expenses" : "monthly_saving" }); clean = sent; markDirty(); showSuccess(S["bd.saved"]); return o.budgetRepo.load().then(function (x) { saved = x; render(); }); })
       .catch(function () { showToast(S["bd.saveFailed"]); }).then(function () { saveButton.disabled = false; });
   }
   saveButton.addEventListener("click", save);

@@ -2,6 +2,7 @@
    o.tabs = [{ tab (string key), empty (string key), example (a saved picture in pics/help/, numbers included, shown when there is no data), source() -> the live element to copy or null, cls (classes its styles expect around it), prepare(copy, source)?, items }].
    items = [{ text (string key, "bold|rest"), at: [selectors, the first visible one in the copy wins], x, y (where on it the number sits, 0..1), wide: {x,y} used on the gauge }].
    open(openerEl). */
+import { track } from "../lib/track.js";
 import { S } from "../strings.js";
 import { fromHTML, esc } from "../lib/dom.js";
 import { createModal } from "./ui/Modal.js";
@@ -74,7 +75,7 @@ export function createPageHelp(o) {
   }, { passive: true });
 
   return {
-    open: function (openerEl) { modal.open(openerEl, "#gh-close"); show(0); },
+    open: function (openerEl) { track("help_open"); modal.open(openerEl, "#gh-close"); show(0); },
     destroy: function () { modal.destroy(); }
   };
 }
