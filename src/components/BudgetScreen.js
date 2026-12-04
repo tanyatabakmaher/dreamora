@@ -10,6 +10,7 @@ import { createNotificationsScreen } from "./NotificationsScreen.js";
 import { createInvestDialog } from "./InvestDialog.js";
 import { markRead, markAllRead, unreadCount } from "../lib/notifications.js";
 import { showToast, showSuccess } from "./ui/Toast.js";
+import { createPageHelp } from "./PageHelp.js";
 
 /* "התקציב שלי": a full page (not a dialog) opened from the settings menu.
    The user enters their own capital and either income and expenses (saving = what is left) or just the monthly deposit; it is checked live against the goals.
@@ -51,10 +52,11 @@ function totalCard(al) {
 }
 export function createBudgetScreen(o) {
   var el = fromHTML('<div class="bd-page">' +
-    '<div class="wrap bd-wrap"><div class="titlebar bd-titlebar"><div><h1 id="bd-title" tabindex="-1">' + esc(S["bd.title"]) + '</h1><p class="bd-sub">' + esc(S["bd.subtitle"]) + "</p></div></div>" +
+    '<div class="wrap bd-wrap"><div class="titlebar bd-titlebar has-save"><div><div class="title-help"><h1 id="bd-title" tabindex="-1">' + esc(S["bd.title"]) + '</h1><button type="button" class="help-btn" id="bd-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div><p class="bd-sub">' + esc(S["bd.subtitle"]) + "</p></div>" +
+    /* the page saves from the title bar, which stays on screen */
+    '<div class="top-save bd-topsave"><span class="dirty-note" role="status" hidden><i aria-hidden="true"></i>' + esc(S["bd.dirty"]) + "</span>" + Button({ id: "bd-save-top", label: S["bd.save"] }) + "</div></div>" +
     '<div class="bd-grid"><section class="bd-hero"><div class="bd-hero-in">' +
     '<div id="bd-form"></div>' +
-    Button({ id: "bd-save", label: S["bd.save"], block: true }) +
     '</div></section><section class="bd-result" aria-live="polite"><div class="bd-result-in"><div id="bd-sum"></div><div id="bd-notice"></div></div></section></div></div></div>');
   var q = function (s) { return el.querySelector(s); };
   /* The same brand bar as the goals page; the menu marks this page as the current one. Opening a notification goes back to the goals. */
@@ -101,10 +103,14 @@ export function createBudgetScreen(o) {
   o.auth.getProfile().then(function (p) { profile = p; header.setProfile(p); }).catch(function () {});
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
   var goals = [], arranging = false, destroyed = false, saved = null; /* saved = the stored budget: it carries the investment fields the form does not edit */
-  var invest = createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { saved = b; form.setValues(b); o.repo.load().then(function (g) { goals = g || []; render(); }); } });
-  var form = createBudgetForm({ uid: "bd", onChange: function () { render(); } });
+  var invest = createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { saved = b; fillForm(b); o.repo.load().then(function (g) { goals = g || []; render(); }); } });
+  var form = createBudgetForm({ uid: "bd", onChange: function () { render(); markDirty(); } });
   q("#bd-form").appendChild(form.el);
   function values() { return form.values(); }
+  /* what the form held when it was last filled or saved: anything else is not saved yet */
+  var clean = JSON.stringify(values());
+  function markDirty() { q(".dirty-note").hidden = JSON.stringify(values()) === clean; }
+  function fillForm(b) { form.setValues(b); clean = JSON.stringify(values()); markDirty(); }
 
   function render() {
     var b = values(), today = todayDate(), draft = Object.assign({}, saved || {}, b);
@@ -142,19 +148,39 @@ export function createBudgetScreen(o) {
     } else n.innerHTML = "";
   }
 
-  q("#bd-save").addEventListener("click", function () {
-    var btn = q("#bd-save"); btn.disabled = true;
-    o.budgetRepo.save(values()).then(function () { showSuccess(S["bd.saved"]); return o.budgetRepo.load().then(function (x) { saved = x; render(); }); })
-      .catch(function () { showToast(S["bd.saveFailed"]); }).then(function () { btn.disabled = false; });
-  });
+  var help = createPageHelp({ tabs: [
+    { tab: "help.tab.mine", empty: "help.mine.none", example: "mine", source: function () { var v = values(); return v.saving || v.pool || v.income ? q(".bd-hero") : null; },
+      items: [
+        { text: "help.mine.ring", at: [".bd-donut-disc"], x: 0.9, y: 0.2 },
+        { text: "help.mine.numbers", at: [".bd-tri > div"], x: 0.5, y: -0.12 },
+        { text: "help.mine.mode", at: [".bd-seg"], x: 0.5 },
+        { text: "help.mine.amounts", at: [".bd-ledger .bd-fl.bd-pool"], x: 0.45 }] },
+    { tab: "help.tab.fit", empty: "help.fit.none", example: "fit", source: function () { return q(".bd-sum:not(.empty)"); },
+      /* two goals are enough for the picture */
+      prepare: function (copy) { Array.prototype.slice.call(copy.querySelectorAll(".bd-row"), 2).forEach(function (r) { r.remove(); }); var a = copy.querySelector(".bd-arrange"); if (a) a.remove(); },
+      items: [
+        { text: "help.fit.total", at: [".bd-total .bd-rings"], x: 0.08, y: 0.15 },
+        { text: "help.fit.lines", at: [".bd-total-text span"], x: 0 },
+        { text: "help.fit.goal", at: [".bd-row"], x: 0.4 },
+        { text: "help.fit.sum", at: [".bd-foot p"], x: 0.02 }] }
+  ] });
+  q("#bd-help").addEventListener("click", function () { help.open(this); });
+  var saveButton = q("#bd-save-top");
+  function save() {
+    saveButton.disabled = true;
+    var sent = JSON.stringify(values()); /* typing while the save is on its way stays unsaved */
+    o.budgetRepo.save(values()).then(function () { clean = sent; markDirty(); showSuccess(S["bd.saved"]); return o.budgetRepo.load().then(function (x) { saved = x; render(); }); })
+      .catch(function () { showToast(S["bd.saveFailed"]); }).then(function () { saveButton.disabled = false; });
+  }
+  saveButton.addEventListener("click", save);
 
   render();
   Promise.all([o.budgetRepo.load(), o.repo.load()]).then(function (r) {
     if (destroyed) return;
     var b = r[0]; goals = r[1] || []; saved = b;
-    if (b) form.setValues(b);
+    if (b) fillForm(b);
     render();
   }).catch(function () { if (!destroyed) showToast(S["bd.loadFailed"]); });
   setTimeout(function () { var t = q("#bd-title"); if (t) t.focus(); }, 0);
-  return { el: el, destroy: function () { destroyed = true; notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
+  return { el: el, destroy: function () { destroyed = true; help.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
 }

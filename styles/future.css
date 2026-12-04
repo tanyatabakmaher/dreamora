@@ -119,8 +119,6 @@
   .fu-card { grid-column: 2; margin: 0; padding: 10px; }
   .fu-bar { display: flex; align-items: stretch; gap: 10px; }
   .fu-bar .fu-seg { flex: 1; }
-  .fu-bar #fu-act { flex: none; width: 240px; display: flex; }
-  .fu-bar #fu-act button { width: 100%; height: 100%; }
   .fu-seg button { min-height: 44px; font-size: 15px; }
   .fu-box { padding: 12px 18px 6px; }
   .fu-amount b { font-size: 32px; }
@@ -186,3 +184,7 @@
   .fu-page .foot { padding-block: 6px; font-size: 12px; }
   .fu-wrap { padding-bottom: 4px; }
 }
+.fu-help.fu-help { display: block; padding: 0; margin: 0; }
+.fu-help.fu-help > li { list-style: none; width: 100%; margin: 0; }
+.fu-help.fu-help > li::before, .fu-help.fu-help > li::after, .fu-help.fu-help::before, .fu-help.fu-help::after { content: none; }
+@media (min-width: 1000px) { .fu-topsave .dirty-note:not([hidden]) { display: inline-flex; } }

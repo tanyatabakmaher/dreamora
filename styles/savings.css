@@ -80,3 +80,10 @@
   .sv-wrap, .sv-stack { flex: none; }
   .sv-body { overflow: visible; }
 }
+/* the copies inside the "?" popup keep the page's look without its sheet frame */
+.sv-help.sv-help { background: none; padding: 0; margin: 0; max-width: none; max-height: none; box-shadow: none; border: 0; animation: none; overflow: visible; }
+.sv-help .bh { margin: 0; border-radius: 18px; overflow: hidden; background: var(--bg-app); }
+.sv-help .pln-tracks, .sv-help .inv-led { margin: 0; }
+/* the title bar saves, so the page has no button under the deposit */
+.sv-cols .inv-actions, .sv-stack .inv-actions { display: none; }
+@media (min-width: 1000px) { .sv-topsave .dirty-note:not([hidden]) { display: inline-flex; } }

@@ -250,3 +250,4 @@ button.bs-invbtn:focus-visible { outline: 2px solid var(--accent-mint-strong); o
 .bs-gcount { font-size: 12px; font-weight: 700; color: var(--accent-gold); white-space: nowrap; }
 .bs-gmore { display: inline-block; direction: ltr; unicode-bidi: isolate; font-weight: 600; color: var(--color-text-secondary); }
 .bd-donut-big.sm { font-size: 28px; }
+@media (min-width: 640px) { .bd-topsave .dirty-note:not([hidden]) { display: inline-flex; } }
