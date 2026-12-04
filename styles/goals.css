@@ -290,6 +290,14 @@
 .card.paused > .gauge, .card.paused > .chips, .card.paused .vb-cap > :not(.vb-last) { opacity: 0.55; }
 .milestone-paused .icon { width: 18px; height: 18px; }
 
+/* Wide cards end right after their last row. The "achieved" strip lies on the picture, so an achieved goal does not make its whole row of cards taller. */
+@media (min-width: 640px) {
+  .card { padding-bottom: var(--space-16); }
+  .card > .success-head { position: absolute; top: 0; left: 0; right: 0; margin: 0; z-index: 4; }
+  .card.achieved > .card-banner { margin-top: calc(-1 * var(--card-pad)); padding-top: 50px; }
+  .card.achieved .card-banner .share, .card.achieved .card-banner .pa-stack { top: 50px; }
+}
+
 /* "Discover other people's goals": the search card under the filter row (public filter only) */
 .disc { margin-bottom: var(--space-16); padding: var(--space-16); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: linear-gradient(135deg, color-mix(in srgb, var(--aurora-4) 14%, var(--color-surface)), var(--color-surface) 70%); }
 .disc-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--color-text); }
