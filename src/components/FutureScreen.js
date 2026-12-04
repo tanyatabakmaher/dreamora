@@ -73,7 +73,7 @@ export function createFutureScreen(o) {
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
   var goals = [], budget = null, destroyed = false, type = "extra", selected = null, trackId = null;
   var values = {}; TYPES.forEach(function (t) { values[t.id] = t.value; });
-  var invest = createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { budget = b; render(); } });
+  var invest = createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { budget = b; o.repo.load().then(function (g) { goals = g || []; render(); }); } });
   var confirm = createConfirm({ title: S["fu.confirm.title"], body: "", yes: S["fu.confirm.yes"], no: S["fu.confirm.no"], variant: "primary" });
 
   /* wide screens: the filters and the save button sit beside the total, and the goals are a row of picture cards */
@@ -94,6 +94,8 @@ export function createFutureScreen(o) {
   /* The personal track exists only if the user already set one up (on a goal or on the investment): its return and fee, or null. */
   function personal() {
     var g = current(), own = [g].concat(goals).filter(function (x) { return x && x.trackId === "custom" && x.annualReturnPct !== null && x.annualReturnPct !== undefined; })[0];
+    var set = trackById("custom");
+    if (set.defaultReturnPct !== null) return { ret: set.defaultReturnPct, fee: set.defaultFeePct || 0 };
     if (own) return { ret: own.annualReturnPct, fee: own.managementFeePct || 0 };
     if (budget && budget.investTrack === "custom" && budget.investRet !== null && budget.investRet !== undefined) return { ret: budget.investRet, fee: budget.investFee || 0 };
     return null;

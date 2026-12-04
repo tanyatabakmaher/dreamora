@@ -7,3 +7,7 @@
 .sheet-head h2 { margin: 0; font-weight: 700; font-size: 24px; line-height: 1.3; }
 .confirm p { margin: 0 0 var(--space-16); color: var(--color-text-muted); }
 .confirm h2 { margin: 0 0 var(--space-8); font-weight: 700; font-size: 24px; line-height: 1.3; }
+/* new numbers for a track (RateChange) */
+.sheet.confirm .rc-name, .sheet.confirm .rc-note { display: block; }
+.sheet.confirm .rc-name { margin-top: var(--space-8); font-weight: 700; }
+.sheet.confirm .rc-note { margin-top: var(--space-12); }

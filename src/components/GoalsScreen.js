@@ -87,7 +87,7 @@ export function createGoalsScreen(o) {
     onDelete: function (g, opener) { if (g) removeGoal(g, opener); }
   });
   /* The budget overview sits between the title and the list; it re-renders whenever the list does. */
-  var invest = o.budgetRepo ? createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function () { summary.load(); loadBudget(); } }) : null;
+  var invest = o.budgetRepo ? createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function () { reloadGoals(); loadBudget(); } }) : null;
   var summary = createBudgetSummary({ budgetRepo: o.budgetRepo, onOpen: function () { if (o.onBudget) o.onBudget(); }, onInvest: function (opener) { if (invest) invest.open(opener); } });
   var listRender = list.render;
   list.render = function (g) { listRender.call(list, g); summary.update(g); };
@@ -151,10 +151,11 @@ export function createGoalsScreen(o) {
     sharing: !!o.sharing,
     ownEmail: function () { return profile.email; },
     onSave: saveGoal,
+    onRates: reloadGoals,
     onDelete: function (g, openerEl, closeForm) { removeGoal(g, openerEl, closeForm); }
   });
   /* Adding a goal starts with a choice: "know the deposit" continues to the existing form, "know the date" to the plan flow (which saves through the same saveGoal). */
-  var planFlow = createGoalPlanFlow({ onSave: saveGoal, avail: avail, sharing: !!o.sharing, ownEmail: function () { return profile.email; } });
+  var planFlow = createGoalPlanFlow({ onSave: saveGoal, onRates: reloadGoals, avail: avail, sharing: !!o.sharing, ownEmail: function () { return profile.email; } });
   var chooser = createGoalStartChooser({
     onKnownDeposit: function (opener, mode) { loadBudget(); form.open(null, opener, mode); },
     onKnownDate: function (opener) { loadBudget(); planFlow.open(opener); }
