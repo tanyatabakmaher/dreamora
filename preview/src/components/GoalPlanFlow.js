@@ -13,6 +13,8 @@ import { heat, mmYYYY } from "../lib/heat.js";
 import { createBudgetHero } from "./BudgetHero.js";
 import { createSharingSection } from "./SharingSection.js";
 import { diffMembers, hasChanges } from "../lib/share.js";
+import { commitRates } from "./RateChange.js";
+import { hasOwnRate, baseRate } from "../lib/trackRates.js";
 
 /* "How much to deposit?" form: one screen with the same structure as the regular goal form. Name, picture, target amount, fixed target date and an optional starting amount;
    below them every track shows the monthly deposit it needs to reach the date (the open row edits return and fee for this goal only), then a summary of the chosen track,
@@ -168,7 +170,7 @@ export function createGoalPlanFlow(o) {
       var diff = r.deposit !== null && r.defaultDeposit !== null ? r.deposit - r.defaultDeposit : 0;
       delta.textContent = r.edited && diff !== 0 ? fill(S[diff > 0 ? "plan.track.delta.up" : "plan.track.delta.down"], { amt: money(Math.abs(diff)) }) : "";
       delta.className = "pln-delta" + (diff > 0 ? " up" : diff < 0 ? " down" : "");
-      reset.hidden = !r.edited; el.querySelector(".pln-eqfoot").hidden = !r.edited;
+      reset.hidden = !r.edited && !hasOwnRate(r.id); el.querySelector(".pln-eqfoot").hidden = reset.hidden;
       setFieldError(root, "pln-ret-" + r.id, "" ); setFieldError(root, "pln-fee-" + r.id, "");
     });
     var cur = rows.find(function (r) { return r.id === st.trackId; });
@@ -211,8 +213,10 @@ export function createGoalPlanFlow(o) {
     var id = row.dataset.id;
     if (reset) {
       var t = TRACKS.find(function (x) { return x.id === id; });
-      delete st.edits[id];
-      $("#pln-ret-" + id).value = t.defaultReturnPct === null ? "" : t.defaultReturnPct; $("#pln-fee-" + id).value = t.defaultFeePct;
+      var to = hasOwnRate(id) ? baseRate(id) : { ret: t.defaultReturnPct, fee: t.defaultFeePct };
+      if (hasOwnRate(id)) st.edits[id] = { ret: to.ret, fee: to.fee }; else delete st.edits[id];
+      dirty = true;
+      $("#pln-ret-" + id).value = to.ret === null ? "" : to.ret; $("#pln-fee-" + id).value = to.fee;
       paintTracks(); return;
     }
     if (ev.target.closest(".pln-trackhead")) {
@@ -249,16 +253,24 @@ export function createGoalPlanFlow(o) {
       return;
     }
     var icon = picker.get(), diff = sharing ? diffMembers(sharing.getSaved(), sharing.getDraft()) : null;
-    var res = o.onSave({
+    var changes = Object.keys(st.edits).map(function (k) { var def = TRACKS.find(function (x) { return x.id === k; }), e = st.edits[k]; return { id: k, ret: "ret" in e ? e.ret : def.defaultReturnPct, fee: "fee" in e ? e.fee : def.defaultFeePct }; });
+    var goal = {
       id: uid(), name: r.name, emoji: icon.emoji, image: icon.image, targetAmount: st.T, initialAmount: st.P, monthlyDeposit: plan.deposit,
       isPublic: sharing ? sharing.isPublic() : false, trackId: plan.id, annualReturnPct: plan.gross, managementFeePct: plan.fee, startDate: toISODate(today), createdAt: new Date().toISOString()
-    }, diff && hasChanges(diff) ? diff : null);
-    if (res && typeof res.then === "function") {
-      var btn = $("#pln-save"); btn.disabled = true; sharing.setError("");
-      res.then(function () { saved = true; realClose(); }, function () { btn.disabled = false; sharing.setError(S["share.error.saveFailed"]); });
-      return;
-    }
-    saved = true; realClose();
+    };
+    var btn = $("#pln-save"); btn.disabled = true;
+    commitRates(changes, btn).then(function (done) {
+      if (!done.ok) { btn.disabled = false; return; }
+      return (done.changed && o.onRates ? o.onRates() : Promise.resolve()).then(function () {
+        var res = o.onSave(goal, diff && hasChanges(diff) ? diff : null);
+        if (res && typeof res.then === "function") {
+          sharing.setError("");
+          res.then(function () { saved = true; realClose(); }, function () { btn.disabled = false; sharing.setError(S["share.error.saveFailed"]); });
+          return;
+        }
+        saved = true; realClose();
+      });
+    });
   });
 
   /* ---- navigation ---- */

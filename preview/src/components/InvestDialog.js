@@ -11,6 +11,8 @@ import { CalendarIcon, CoinsIcon } from "./ui/Icons.js";
 import { createModal } from "./ui/Modal.js";
 import { showToast } from "./ui/Toast.js";
 import { createBudgetHero } from "./BudgetHero.js";
+import { commitRates } from "./RateChange.js";
+import { hasOwnRate, baseRate } from "../lib/trackRates.js";
 
 /* "ההשקעה שלי": the dialog behind the investment row of the budget summary. The money that is not allocated to a goal (plus what is left of the monthly saving after the goals) is invested in a track since a date.
    Top: the budget picture fading into the sheet, a panel with the total value big next to two rings (outer: put in vs. interest earned, inner: the monthly deposit out of the monthly saving) and three coloured columns (put in, interest, per month).
@@ -154,7 +156,7 @@ export function createInvestDialog(o) {
       var msg = el.querySelector(".pln-net"), retEmpty = $("#inv-ret-" + t.id).value === "";
       msg.hidden = net !== null; msg.textContent = net === null ? (retEmpty ? S["plan.track.needReturn"] : S["plan.track.badValues"]) : "";
       el.querySelector(".pln-netchip").textContent = net === null ? "—" : fill(S["plan.netTag"], { pct: String(net) });
-      el.querySelector(".pln-eqfoot").hidden = !e;
+      el.querySelector(".pln-eqfoot").hidden = !e && !hasOwnRate(t.id);
     });
     paintPill();
   }
@@ -171,8 +173,11 @@ export function createInvestDialog(o) {
     var r = ev.target.closest(".pln-track"); if (!r) return;
     var id = r.dataset.id, t = trackById(id);
     if (ev.target.closest(".pln-reset")) {
-      delete st.edits[id];
-      $("#inv-ret-" + id).value = t.defaultReturnPct === null ? "" : t.defaultReturnPct; $("#inv-fee-" + id).value = t.defaultFeePct;
+      /* back to the app's own numbers; when the user had changed the track before, that is a change to save */
+      var to = hasOwnRate(id) ? baseRate(id) : { ret: t.defaultReturnPct, fee: t.defaultFeePct };
+      if (hasOwnRate(id)) st.edits[id] = { ret: to.ret, fee: to.fee }; else delete st.edits[id];
+      st.touched[id] = true;
+      $("#inv-ret-" + id).value = to.ret === null ? "" : to.ret; $("#inv-fee-" + id).value = to.fee;
       paintHero(); return;
     }
     if (!ev.target.closest(".pln-trackhead")) return;
@@ -188,6 +193,7 @@ export function createInvestDialog(o) {
   $("#inv-tracks").addEventListener("input", function (ev) {
     var m = /^inv-(ret|fee)-(.+)$/.exec(ev.target.id || ""); if (!m) return;
     var id = m[2], t = trackById(id), e = st.edits[id] || (st.edits[id] = {}), val = ev.target.value;
+    st.touched[id] = true;
     if (m[1] === "ret") e.ret = val === "" ? null : Number(val); else e.fee = val === "" ? "" : Number(val);
     var sameRet = "ret" in e ? e.ret === t.defaultReturnPct : true, sameFee = "fee" in e ? (e.fee === "" ? 0 : e.fee) === t.defaultFeePct : true;
     if (sameRet && sameFee) delete st.edits[id];
@@ -203,9 +209,11 @@ export function createInvestDialog(o) {
     $("#inv-tab-history").textContent = S["inv.tab.history"];
     var host = $("#inv-hist");
     if (!hv) { host.innerHTML = '<p class="inv-empty">' + esc(S["inv.hist.none"]) + "</p>"; return; }
-    host.innerHTML = '<div class="inv-hist">' + hv.periods.map(function (p) {
+    host.innerHTML = '<div class="inv-hist">' + hv.periods.map(function (p, i) {
       var when = mmYYYY(p.since) + " " + esc(p.until ? S["inv.hist.to"] + " " + mmYYYY(p.until) : S["inv.hist.until"]);
-      return '<div class="inv-hr' + (p.current ? " cur" : "") + '"><div class="inv-hr-a"><span>' + esc(p.label) + "</span></div>" +
+      /* the same track twice in a row = its numbers changed: say which applied when */
+      var twin = [hv.periods[i - 1], hv.periods[i + 1]].some(function (x) { return x && x.trackId === p.trackId; });
+      return '<div class="inv-hr' + (p.current ? " cur" : "") + '"><div class="inv-hr-a"><span>' + esc(p.label) + (twin ? " · " + esc(fill(S["inv.track.net"], { pct: String(p.netPct) })) : "") + "</span></div>" +
         '<div class="inv-hr-b">' + when + (p.months > 0 ? " · " + esc(durText(p.months)) : "") + "</div></div>";
     }).join("") + "</div>" + (n < 2 ? '<p class="inv-empty">' + esc(S["inv.hist.empty"]) + "</p>" : "");
   }
@@ -226,6 +234,8 @@ export function createInvestDialog(o) {
     else if (budget.investTrack && budget.investTrack !== id && d > budget.investSince) {
       hist.push({ trackId: budget.investTrack, since: budget.investSince, until: d, ret: budget.investRet === undefined ? null : budget.investRet, fee: budget.investFee === undefined ? null : budget.investFee });
     }
+    /* the same track keeps what it had: new numbers typed here count from today, once saved */
+    if (budget.investTrack === id) { ret = budget.investRet; fee = budget.investFee; }
     next.investTrack = id; next.investSince = d; next.investRet = ret; next.investFee = fee; next.investHistory = hist;
     return next;
   }
@@ -249,11 +259,23 @@ export function createInvestDialog(o) {
     var floor = hist.length ? hist[hist.length - 1].until : "";
     if (!d || !parseISODate(d) || d > todayISO) { $("#inv-date-err").textContent = S["inv.err.date"]; return; }
     if (floor && d < floor) { $("#inv-date-err").textContent = fill(S["inv.err.dateFloor"], { date: fmtDate(parseISODate(floor)) }); return; }
-    var next = compose(id, d);
-    next.investMonthly = st.deposit >= room ? null : st.deposit; /* null = all that is left of the saving */
+    var changes = Object.keys(st.touched).map(function (k) { var def = trackById(k), e = st.edits[k] || {}; return { id: k, ret: "ret" in e ? e.ret : def.defaultReturnPct, fee: "fee" in e ? e.fee : def.defaultFeePct }; });
+    var wasSince = budget.investSince, wasTrack = budget.investTrack, next = null;
     saving = true; var btn = $("#inv-save"); btn.disabled = true;
-    o.budgetRepo.save(next).then(function () {
-      showToast(S["inv.saved"], "success"); if (o.page) { budget = next; init(); } else modal.close(); if (o.onSaved) o.onSaved(next);
+    /* new numbers for a track first (they are the user's, not only this investment's), then the investment itself on top of what that changed */
+    commitRates(changes, btn).then(function (res) {
+      if (!res.ok) return;
+      return (res.changed ? o.budgetRepo.load() : Promise.resolve(budget)).then(function (fresh) {
+        budget = Object.assign({}, fresh);
+        if (st.touched[id] && budget.investTrack === id) { budget.investRet = null; budget.investFee = null; }
+        if (res.changed || st.touched[id]) delete st.edits[id];
+        if (!st.dateTouched && wasTrack === id && budget.investSince !== wasSince) d = budget.investSince;
+        next = compose(id, d);
+        next.investMonthly = st.deposit >= room ? null : st.deposit; /* null = all that is left of the saving */
+        return o.budgetRepo.save(next).then(function () {
+          showToast(S["inv.saved"], "success"); if (o.page) { budget = next; init(); } else modal.close(); if (o.onSaved) o.onSaved(next);
+        });
+      });
     }).catch(function () { showToast(S["inv.saveFailed"]); }).then(function () { saving = false; btn.disabled = false; });
   }
   $("#inv-save").addEventListener("click", save);
@@ -264,7 +286,7 @@ export function createInvestDialog(o) {
     today = todayDate();
     sum = summarize(budget, o.goals ? o.goals() : [], today);
     room = investRoom(sum);
-    st = { deposit: investDeposit(sum, budget), trackId: budget.investTrack || null, openId: null, edits: {}, dateISO: budget.investSince || toISODate(today), dateTouched: false };
+    st = { deposit: investDeposit(sum, budget), trackId: budget.investTrack || null, openId: null, edits: {}, touched: {}, dateISO: budget.investSince || toISODate(today), dateTouched: false };
     if (budget.investTrack && (budget.investRet !== null && budget.investRet !== undefined || budget.investFee !== null && budget.investFee !== undefined)) {
       var t = trackById(budget.investTrack);
       st.edits[t.id] = { ret: budget.investRet !== null && budget.investRet !== undefined ? budget.investRet : t.defaultReturnPct, fee: budget.investFee !== null && budget.investFee !== undefined ? budget.investFee : t.defaultFeePct };

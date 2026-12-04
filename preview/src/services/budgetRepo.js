@@ -19,7 +19,7 @@ function clean(b) {
   function opt(v) { v = Number(v); return v === null || v === undefined || !isFinite(v) || v < 0 ? null : v; }
   function iso(v) { return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : ""; }
   var hist = Array.isArray(b.investHistory) ? b.investHistory.filter(function (h) { return h && typeof h.trackId === "string" && iso(h.since) && iso(h.until); })
-    .map(function (h) { return { trackId: h.trackId, since: h.since, until: h.until, ret: h.ret === null || h.ret === undefined ? null : opt(h.ret), fee: h.fee === null || h.fee === undefined ? null : opt(h.fee) }; }) : [];
+    .map(function (h) { var p = { trackId: h.trackId, since: h.since, until: h.until, ret: h.ret === null || h.ret === undefined ? null : opt(h.ret), fee: h.fee === null || h.fee === undefined ? null : opt(h.fee) }; if (Number(h.dep) > 0) p.dep = Number(h.dep); return p; }) : [];
   var inv = {
     investTrack: typeof b.investTrack === "string" ? b.investTrack : "", investSince: typeof b.investSince === "string" ? b.investSince : "",
     investRet: b.investRet === null || b.investRet === undefined ? null : opt(b.investRet), investFee: b.investFee === null || b.investFee === undefined ? null : opt(b.investFee), investHistory: hist

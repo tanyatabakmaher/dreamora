@@ -82,7 +82,7 @@ export function investPeriods(b) {
   var out = [];
   (b.investHistory || []).forEach(function (h) {
     var a = parseISODate(h.since), z = parseISODate(h.until);
-    if (a && z && !isNaN(a.getTime()) && !isNaN(z.getTime())) out.push({ trackId: h.trackId, since: a, until: z, ret: h.ret === undefined ? null : h.ret, fee: h.fee === undefined ? null : h.fee });
+    if (a && z && !isNaN(a.getTime()) && !isNaN(z.getTime())) out.push({ trackId: h.trackId, since: a, until: z, ret: h.ret === undefined ? null : h.ret, fee: h.fee === undefined ? null : h.fee, dep: Number(h.dep) || 0 });
   });
   var cur = parseISODate(b.investSince);
   if (!cur || isNaN(cur.getTime())) return [];
@@ -103,14 +103,14 @@ export function periodNetPct(p) {
 export function investmentView(b, base, today, deposit) {
   var periods = investPeriods(b);
   if (!periods.length) return null;
-  var amount = num(base), dep = num(deposit), value = amount, months = 0, rows = [];
+  var amount = num(base), dep = num(deposit), value = amount, months = 0, pastIn = 0, rows = [];
   periods.forEach(function (p, i) {
     var net = periodNetPct(p), end = p.until || today, k = completedMonths(p.since, end);
-    /* a past period grows the amount at its own track's return (no monthly deposit is assumed for it); the current one adds the deposit each completed month */
-    var cur = !p.until; value = balanceAfter(value, cur ? dep : 0, net, k); if (cur) months += k;
+    /* a past period grows the amount at its own track's return; no monthly deposit is assumed for it, unless it was cut off by a change of the track's numbers (p.dep). The current one adds the deposit each completed month */
+    var cur = !p.until; value = balanceAfter(value, cur ? dep : p.dep, net, k); if (cur) months += k; else pastIn += p.dep * k;
     rows.push({ trackId: p.trackId, label: trackById(p.trackId).labelHe, netPct: net, since: p.since, until: p.until, months: k, current: i === periods.length - 1 });
   });
-  var last = rows[rows.length - 1], invested = amount + dep * months, earned = Math.max(0, value - invested);
+  var last = rows[rows.length - 1], invested = amount + pastIn + dep * months, earned = Math.max(0, value - invested);
   return { trackId: last.trackId, label: last.label, netPct: last.netPct, base: amount, value: value, earned: earned, since: b.investSince, earnedSharePct: value > 0 ? earned / value * 100 : 0, invested: invested, months: months, periods: rows.slice().reverse() };
 }
 
