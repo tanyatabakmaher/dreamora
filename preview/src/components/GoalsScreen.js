@@ -11,7 +11,7 @@ import { createGoalPlanFlow } from "./GoalPlanFlow.js";
 import { createGoalStartChooser } from "./GoalStartChooser.js";
 import { createConfirm } from "./ConfirmDialog.js";
 import { createBudgetSummary } from "./BudgetSummary.js";
-import { createGoalsHelp } from "./GoalsHelp.js";
+import { createPageHelp } from "./PageHelp.js";
 import { createInvestDialog } from "./InvestDialog.js";
 import { summarize } from "../lib/budget.js";
 import { createAppHeader } from "./AppHeader.js";
@@ -201,10 +201,18 @@ export function createGoalsScreen(o) {
     onKnownDeposit: function (opener, mode) { loadBudget(); form.open(null, opener, mode); },
     onKnownDate: function (opener) { loadBudget(); planFlow.open(opener); }
   });
-  var help = createGoalsHelp({
-    budgetEl: function () { return summary.el.hidden || summary.el.querySelector(".bs-invite") ? null : summary.el; },
-    cardEl: function () { return el.querySelector("article.card:not(.achieved):not(.paused)") || el.querySelector("article.card"); }
-  });
+  var help = createPageHelp({ tabs: [
+    { tab: "help.tab.budget", empty: "help.budget.none", source: function () { return summary.el.hidden || summary.el.querySelector(".bs-invite") ? null : summary.el; }, items: [
+      { text: "help.budget.status", at: [".bs-headline"], x: 0 },
+      { text: "help.budget.free", at: [".bs-bar.i"], x: 0.5 },
+      { text: "help.budget.month", at: [".bs-bar.m"], x: 0.5 },
+      { text: "help.budget.invest", at: [".bs-bar.v"], x: 0.5 }] },
+    { tab: "help.tab.card", empty: "help.card.none", source: function () { return el.querySelector("article.card:not(.achieved):not(.paused)") || el.querySelector("article.card"); }, items: [
+      { text: "help.card.when", at: [".vb-stamp", ".chips"], x: 1 },
+      { text: "help.card.progress", at: [".vb-bar", ".gauge"], x: 0.12 },
+      { text: "help.card.money", at: [".vb-money", ".gauge"], x: 0.34, wide: { x: 0.12, y: 0.78 } },
+      { text: "help.card.actions", at: [".card-btns"], x: 1.25 }] }
+  ] });
   el.querySelector("#gs-help").addEventListener("click", function () { help.open(this); });
   el.querySelector("#gs-add").addEventListener("click", function () { chooser.open(this, null); });
   var fab = el.querySelector("#gs-fab");
