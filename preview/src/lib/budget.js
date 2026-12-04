@@ -2,7 +2,7 @@
    One savings pool: the goals' monthly deposits are compared with the monthly amount the user plans to save.
    Money that is not allocated to a goal earns nothing; the "if invested" figure is only an estimate. */
 import { TRACKS, trackById } from "../data/tracks.js";
-import { computeGoal, netReturnPct, addMonths, parseISODate, balanceAfter, completedMonths, lumpTotal, monthsFromStart, toISODate } from "./calc.js";
+import { computeGoal, netReturnPct, addMonths, parseISODate, balanceAfter, completedMonths, lumpTotal, monthsFromStart, toISODate, depositOf } from "./calc.js";
 
 function num(v) { var n = Number(v); return isFinite(n) && n > 0 ? n : 0; }
 
@@ -20,7 +20,7 @@ export function allocate(b, goals, today) {
   var left = num(b.saving), poolLeft = num(b.pool);
   var out = { rows: [], depositGot: 0, depositNeed: 0, initialGot: 0, initialNeed: 0 };
   budgetGoals(goals, today).forEach(function (g) {
-    var need = num(g.monthlyDeposit), init = num(g.initialAmount) + lumpTotal(g);
+    var need = num(depositOf(g)), init = num(g.initialAmount) + lumpTotal(g);
     var got = Math.min(need, left), igot = Math.min(init, poolLeft);
     left -= got; poolLeft -= igot;
     out.rows.push({ goal: g, need: need, got: got, initialNeed: init, initialGot: igot, depositShort: got < need - 1e-9, initialShort: igot < init - 1e-9 });
@@ -36,7 +36,7 @@ export function freeAmount(income, expenses) { return num(income) - num(expenses
    status: "empty" (no active goals) | "fits" | "over". */
 export function summarize(b, goals, today) {
   var mine = budgetGoals(goals, today);
-  var required = mine.reduce(function (s, g) { return s + num(g.monthlyDeposit); }, 0);
+  var required = mine.reduce(function (s, g) { return s + num(depositOf(g)); }, 0);
   var allocated = mine.reduce(function (s, g) { return s + num(g.initialAmount) + lumpTotal(g); }, 0);
   var income = num(b.income), expenses = num(b.expenses), saving = num(b.saving), pool = num(b.pool);
   var free = income - expenses, gap = required - saving;
@@ -126,8 +126,8 @@ export function investmentView(b, base, today, deposit) {
 /* If only `saving` per month is available: every goal gets the same share of its planned deposit, and the new target date follows.
    Returns one row per goal: { id, name, oldDate, newDate, status } (newDate is null when the goal can no longer be reached). Empty when the budget already fits. */
 export function stretchPlan(goals, saving, today) {
-  var mine = budgetGoals(goals, today);
-  var required = mine.reduce(function (s, g) { return s + num(g.monthlyDeposit); }, 0);
+  var mine = budgetGoals(goals, today).filter(function (g) { return !g.pausedAt; });
+  var required = mine.reduce(function (s, g) { return s + num(depositOf(g)); }, 0);
   if (required <= 0 || num(saving) >= required) return [];
   var factor = num(saving) / required;
   return mine.map(function (g) {

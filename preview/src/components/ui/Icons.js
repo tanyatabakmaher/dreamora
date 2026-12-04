@@ -26,4 +26,7 @@ export function MenuIcon() { return svg('<path d="M4 6h16M4 12h16M4 18h16"/>'); 
 export function SavingsIcon() { return svg('<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>'); }
 export function WalletIcon() { return svg('<path d="M20 12V8a2 2 0 0 0-2-2H5a2 2 0 0 1 0-4h13M3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/><path d="M21 12h-4a2 2 0 0 0 0 4h4z"/>'); }
 export function TrashIcon() { return svg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>'); }
+export function PauseIcon() { return svg('<path d="M9 5v14M15 5v14" stroke-width="2.2"/>'); }
+/* "continue": the triangle points left, the way forward in Hebrew */
+export function PlayIcon() { return svg('<path d="M16 5L5 12l11 7z" fill="currentColor"/>'); }
 export function PencilIcon() { return svg(`<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>`); }

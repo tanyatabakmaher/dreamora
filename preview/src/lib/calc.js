@@ -119,12 +119,19 @@ export function replayHistory(goal, k) {
   return { balance, invested, months };
 }
 
+// What actually goes into the goal each month: nothing while it is paused (monthlyDeposit keeps the amount to resume with).
+export function depositOf(goal) { return goal.pausedAt ? 0 : goal.monthlyDeposit || 0; }
+
+// Pause / resume from today on: the months until today keep what they had. The money saved stays in the goal and keeps earning.
+export function pauseGoal(goal, today) { return changePlan(goal, today, { pausedAt: toISODate(today) }); }
+export function resumeGoal(goal, today) { return changePlan(goal, today, { pausedAt: null }); }
+
 // A new deposit and/or track from today on: what was saved until today keeps its own deposit and return.
 export function changePlan(goal, today, patch) {
   const k = completedMonths(parseISODate(goal.startDate), today);
   const history = (goal.history || []).filter((h) => h.until <= k);
   const last = history.length ? history[history.length - 1].until : 0;
-  if (k > last) history.push({ until: k, deposit: goal.monthlyDeposit || 0, ret: netReturnPct(goal.annualReturnPct, goal.managementFeePct) });
+  if (k > last) history.push({ until: k, deposit: depositOf(goal), ret: netReturnPct(goal.annualReturnPct, goal.managementFeePct) });
   return Object.assign({}, goal, patch, { history });
 }
 
@@ -134,7 +141,7 @@ export function addLump(goal, today, amount) {
   const next = changePlan(goal, today, {});
   const last = next.history[next.history.length - 1];
   if (last && last.until === k) next.history[next.history.length - 1] = Object.assign({}, last, { add: (last.add || 0) + amount });
-  else next.history.push({ until: k, deposit: goal.monthlyDeposit || 0, ret: netReturnPct(goal.annualReturnPct, goal.managementFeePct), add: amount });
+  else next.history.push({ until: k, deposit: depositOf(goal), ret: netReturnPct(goal.annualReturnPct, goal.managementFeePct), add: amount });
   return next;
 }
 
@@ -152,7 +159,7 @@ export function monthsFromStart(goal, today, T, pmt) {
 export function computeGoal(goal, today) {
   const T = goal.targetAmount;
   const P = goal.initialAmount || 0;
-  const PMT = goal.monthlyDeposit || 0;
+  const PMT = depositOf(goal);
   const r = netReturnPct(goal.annualReturnPct, goal.managementFeePct);
   const start = parseISODate(goal.startDate);
   const k = completedMonths(start, today);
@@ -164,7 +171,7 @@ export function computeGoal(goal, today) {
   const achieved = balance >= T;
   const progressPct = achieved ? 100 : Math.min(100, (balance / T) * 100);
   const remaining = Math.max(T - balance, 0);
-  const targetDate = plan.months === null ? null : addMonths(start, plan.months);
+  const targetDate = plan.months === null || (goal.pausedAt && !achieved) ? null : /* a paused goal has no target date */ addMonths(start, plan.months);
   const nextMilestonePct = nextMilestone(progressPct);
   const amountToNextMilestone = nextMilestonePct === null ? 0 : Math.max(nextMilestonePct / 100 * T - balance, 0);
   return { plan, months: plan.months, targetDate, k, balance, interest, achieved, progressPct, remaining,

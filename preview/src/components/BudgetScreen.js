@@ -31,6 +31,7 @@ function polaroid(g) {
   return '<span class="bd-pol" aria-hidden="true">' + pic + "</span>";
 }
 function lackLine(r) {
+  if (r.goal.pausedAt && !r.initialShort) return '<div class="bd-lack ok">' + esc(S["card.paused"]) + "</div>";
   if (!r.depositShort && !r.initialShort) return '<div class="bd-lack ok">' + esc(S["bd.row.covered"]) + " ✓</div>";
   var t = r.depositShort ? fill(S["bd.row.lack.deposit"], { amount: "<b>" + money(r.need - r.got) + "</b>" }) + (r.initialShort ? " " + fill(S["bd.row.lack.both"], { amount: "<b>" + money(r.initialNeed - r.initialGot) + "</b>" }) : "")
     : fill(S["bd.row.lack.initial"], { amount: "<b>" + money(r.initialNeed - r.initialGot) + "</b>" });

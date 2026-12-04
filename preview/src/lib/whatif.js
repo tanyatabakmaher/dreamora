@@ -1,9 +1,9 @@
 /* "מה אם": how one change, starting today, moves a goal's target date. Pure; nothing is saved here.
    scenario = { type: "extra" | "lump" | "skip" | "track", value }; value = shekels, shekels, months, or a track object. */
-import { computeGoal, monthsToGoal, balanceAfter, netReturnPct, addMonths, parseISODate } from "./calc.js";
+import { computeGoal, monthsToGoal, balanceAfter, netReturnPct, addMonths, parseISODate, depositOf } from "./calc.js";
 
 export function project(goal, today, scenario) {
-  var c = computeGoal(goal, today), T = goal.targetAmount, pmt = goal.monthlyDeposit || 0;
+  var c = computeGoal(goal, today), T = goal.targetAmount, pmt = depositOf(goal);
   var ret = netReturnPct(goal.annualReturnPct, goal.managementFeePct), balance = c.balance, wait = 0, s = scenario || {};
   if (s.type === "extra") pmt += s.value;
   else if (s.type === "lump") balance += s.value;

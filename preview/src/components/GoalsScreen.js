@@ -5,6 +5,7 @@ import { showToast } from "./ui/Toast.js";
 import { createGoalList } from "./GoalList.js";
 import { checkFit } from "../lib/budgetFit.js";
 import { fitHtml, wireFit } from "./FitCheck.js";
+import { pauseHtml } from "./PausePopup.js";
 import { createGoalForm } from "./GoalForm.js";
 import { createGoalPlanFlow } from "./GoalPlanFlow.js";
 import { createGoalStartChooser } from "./GoalStartChooser.js";
@@ -16,7 +17,7 @@ import { createAppHeader } from "./AppHeader.js";
 import { createProfileDialog } from "./ProfileDialog.js";
 import { PlusIcon } from "./ui/Icons.js";
 import { createNotificationsScreen } from "./NotificationsScreen.js";
-import { computeGoal, currentMilestone } from "../lib/calc.js";
+import { computeGoal, currentMilestone, pauseGoal, resumeGoal, completedMonths, parseISODate, netReturnPct } from "../lib/calc.js";
 import { todayDate } from "../lib/format.js";
 import { migrateGoals, syncNotifications, unreadCount, markRead, markAllRead, removeForGoal } from "../lib/notifications.js";
 
@@ -86,7 +87,8 @@ export function createGoalsScreen(o) {
     viewer: function () { return { name: profile.name, photo: profile.photo }; },
     onAdd: function (opener) { chooser.open(opener, opener.dataset.mode || null); },
     onEdit: function (g, opener) { if (g) { loadBudget(); form.open(g, opener); } },
-    onDelete: function (g, opener) { if (g) removeGoal(g, opener); }
+    onDelete: function (g, opener) { if (g) removeGoal(g, opener); },
+    onPause: function (g, opener) { if (g) togglePause(g, opener); }
   });
   /* The budget overview sits between the title and the list; it re-renders whenever the list does. */
   var invest = o.budgetRepo ? createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function () { reloadGoals(); loadBudget(); } }) : null;
@@ -114,6 +116,19 @@ export function createGoalsScreen(o) {
       done.catch(function () { showToast(S["save.failed"]); reloadGoals(); });
     });
   }
+  /* Pause or continue after the popup that says what happens to the money. The budget itself changes only when continuing needs more than is free. */
+  var pauseConfirm = createConfirm({ title: S["pause.title"], body: "", yes: S["pause.yes"], no: S["fu.confirm.no"], variant: "primary" });
+  function togglePause(g, openerEl) {
+    var load = o.budgetRepo ? o.budgetRepo.load() : Promise.resolve(null);
+    load.then(function (b) {
+      var today = todayDate(), resume = !!g.pausedAt, next = resume ? resumeGoal(g, today) : pauseGoal(g, today);
+      var fit = resume ? checkFit(b, goals, next, today) : null, toSave = null;
+      return pauseConfirm.ask(openerEl, {
+        title: S[resume ? "resume.title" : "pause.title"], yes: S[resume ? "resume.yes" : "pause.yes"], html: pauseHtml(g, next, goals, b, fit, today),
+        onShow: function (body, yes) { yes.disabled = false; toSave = wireFit(fit, b, body, yes); }
+      }).then(function (yes) { if (yes) saveGoal(next, null, toSave()); });
+    }).catch(function (e) { if (window.console) console.error(e); showToast(S["bd.loadFailed"]); });
+  }
   function reloadGoals() {
     return o.repo.load().then(function (g) { goals = g; list.render(goals); }).catch(function () {});
   }
@@ -122,6 +137,12 @@ export function createGoalsScreen(o) {
     if (existing) { g.members = existing.members || []; g.myRole = existing.myRole; }
     /* Earlier deposit periods stay as long as the starting point is the same. */
     if (existing && existing.history && g.history === undefined && g.startDate === existing.startDate && g.initialAmount === existing.initialAmount) g.history = existing.history;
+    /* Editing a paused goal keeps it paused; if its past was reset, the months before the pause still had their deposit. */
+    if (existing && existing.pausedAt && g.pausedAt === undefined) {
+      g.pausedAt = existing.pausedAt;
+      var k = completedMonths(parseISODate(g.startDate), parseISODate(g.pausedAt));
+      if (g.history === undefined && k > 0) g.history = [{ until: k, deposit: g.monthlyDeposit || 0, ret: netReturnPct(g.annualReturnPct, g.managementFeePct) }];
+    }
     /* Progress that already exists when a goal is created or edited never produces notifications. */
     g.notifiedMilestonePct = currentMilestone(computeGoal(g, todayDate()).progressPct);
     var prev = goals.slice();
@@ -202,5 +223,5 @@ export function createGoalsScreen(o) {
     reloadGoals();
   }
   if (o.sharing) document.addEventListener("visibilitychange", onVisible);
-  return { el: el, destroy: function () { document.removeEventListener("visibilitychange", onVisible); notifScreen.destroy(); chooser.destroy(); planFlow.destroy(); form.destroy(); confirm.destroy(); profileDialog.destroy(); summary.destroy(); if (invest) invest.destroy(); header.destroy(); el.remove(); } };
+  return { el: el, destroy: function () { document.removeEventListener("visibilitychange", onVisible); notifScreen.destroy(); chooser.destroy(); planFlow.destroy(); form.destroy(); confirm.destroy(); fitConfirm.destroy(); pauseConfirm.destroy(); profileDialog.destroy(); summary.destroy(); if (invest) invest.destroy(); header.destroy(); el.remove(); } };
 }

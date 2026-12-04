@@ -116,6 +116,8 @@ export function createGoalList(o) {
     if (add) { o.onAdd(add); return; }
     var del = ev.target.closest('[data-action="delete"]');
     if (del) { ev.stopPropagation(); var dc = del.closest(".card"); if (o.onDelete && dc) o.onDelete(findGoal(dc.dataset.id), del); return; }
+    var pause = ev.target.closest('[data-action="pause"]');
+    if (pause) { ev.stopPropagation(); var pc = pause.closest(".card"); if (o.onPause && pc) o.onPause(findGoal(pc.dataset.id), pause); return; }
     var card = ev.target.closest(".card");
     if (card) o.onEdit(findGoal(card.dataset.id), card);
   });
