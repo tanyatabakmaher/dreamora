@@ -202,12 +202,12 @@ export function createGoalsScreen(o) {
     onKnownDate: function (opener) { loadBudget(); planFlow.open(opener); }
   });
   var help = createPageHelp({ tabs: [
-    { tab: "help.tab.budget", empty: "help.budget.none", source: function () { return summary.el.hidden || summary.el.querySelector(".bs-invite") ? null : summary.el; }, items: [
+    { tab: "help.tab.budget", empty: "help.budget.none", example: "budget", source: function () { return summary.el.hidden || summary.el.querySelector(".bs-invite, .bs-solo") ? null : summary.el; }, items: [
       { text: "help.budget.status", at: [".bs-headline"], x: 0 },
       { text: "help.budget.free", at: [".bs-bar.i"], x: 0.5 },
       { text: "help.budget.month", at: [".bs-bar.m"], x: 0.5 },
       { text: "help.budget.invest", at: [".bs-bar.v"], x: 0.5 }] },
-    { tab: "help.tab.card", empty: "help.card.none", source: function () { return el.querySelector("article.card:not(.achieved):not(.paused)") || el.querySelector("article.card"); }, items: [
+    { tab: "help.tab.card", empty: "help.card.none", example: "card", source: function () { return el.querySelector("article.card:not(.achieved):not(.paused)") || el.querySelector("article.card"); }, items: [
       { text: "help.card.when", at: [".vb-stamp", ".chips"], x: 1 },
       { text: "help.card.progress", at: [".vb-bar", ".gauge"], x: 0.12 },
       { text: "help.card.money", at: [".vb-money", ".gauge"], x: 0.34, wide: { x: 0.12, y: 0.78 } },
