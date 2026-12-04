@@ -23,3 +23,19 @@
 .fit-state.ok { color: var(--accent-mint); }
 .fit-state.neg { color: var(--color-error); }
 .sheet.confirm #cf-yes:disabled { opacity: .4; cursor: default; }
+
+/* "?" next to a page title, and the explanation popup it opens (GoalsHelp) */
+.title-help { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.help-btn { width: 26px; height: 26px; flex: none; padding: 0; border: 0; border-radius: 50%; background: var(--accent-gold); color: #17222e; font: inherit; font-size: 15px; font-weight: 700; line-height: 1; cursor: pointer; }
+@media (min-width: 640px) { .sheet.help { max-width: 720px; } }
+.gh-tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: var(--space-12); border-radius: 14px; background: var(--bg-app); }
+.gh-tabs button { flex: 1; min-height: 40px; border: 0; border-radius: 11px; background: none; color: var(--color-text-muted); font: inherit; font-weight: 600; cursor: pointer; }
+.gh-tabs button[aria-selected="true"] { background: #7ee3c8; color: #0f2b22; }
+.gh-panel { margin-bottom: var(--space-12); }
+.gh-frame { position: relative; margin: 0 auto var(--space-12); direction: ltr; }
+.gh-copy { position: absolute; top: 0; left: 0; transform-origin: top left; direction: rtl; pointer-events: none; }
+.gh-n { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-gold); color: #17222e; font-size: 12px; font-weight: 700; line-height: 1; }
+.gh-mark { position: absolute; z-index: 2; margin: -10px 0 0 -10px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55); }
+.gh-list { list-style: none; margin: 0; padding: 0; }
+.gh-list li { display: flex; align-items: flex-start; gap: 9px; padding: 5px 0; font-size: 14px; line-height: 1.45; }
+.gh-empty { margin: 0 0 var(--space-12); color: var(--color-text-muted); }

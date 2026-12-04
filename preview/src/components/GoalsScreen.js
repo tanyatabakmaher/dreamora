@@ -11,6 +11,7 @@ import { createGoalPlanFlow } from "./GoalPlanFlow.js";
 import { createGoalStartChooser } from "./GoalStartChooser.js";
 import { createConfirm } from "./ConfirmDialog.js";
 import { createBudgetSummary } from "./BudgetSummary.js";
+import { createGoalsHelp } from "./GoalsHelp.js";
 import { createInvestDialog } from "./InvestDialog.js";
 import { summarize } from "../lib/budget.js";
 import { createAppHeader } from "./AppHeader.js";
@@ -24,7 +25,7 @@ import { migrateGoals, syncNotifications, unreadCount, markRead, markAllRead, re
 /* The main screen: brand bar, title row, goal list, goal form, profile dialog, delete confirmation.
    o.repo = goals storage, o.notifRepo = notifications storage, o.sharing = sharing service or null (demo mode has no sharing), o.auth = auth service (getProfile / updateProfile), o.onLogout(), o.onBudget() opens the budget page */
 export function createGoalsScreen(o) {
-  var el = fromHTML('<div><div class="wrap"><div class="titlebar"><h1>' + S["home.title"] + "</h1>" +
+  var el = fromHTML('<div><div class="wrap"><div class="titlebar"><div class="title-help"><h1>' + S["home.title"] + '</h1><button type="button" class="help-btn" id="gs-help" aria-haspopup="dialog" aria-label="' + S["help.aria"] + '">?</button></div>' +
     Button({ id: "gs-add", label: S["home.addGoal"], icon: PlusIcon(), extraClass: "add-btn" }) +
     '<button type="button" class="fab" id="gs-fab" aria-label="' + S["home.addGoal"] + '"><span class="fab-pol fab-pol-back" aria-hidden="true"><img src="pics/icons/goal-5.webp" alt="" draggable="false"></span>' +
     '<span class="fab-pol fab-pol-front" aria-hidden="true"><img src="pics/icons/goal-1.webp" alt="" draggable="false"></span><span class="fab-plus" aria-hidden="true">' + PlusIcon() + "</span></button>" +
@@ -200,6 +201,11 @@ export function createGoalsScreen(o) {
     onKnownDeposit: function (opener, mode) { loadBudget(); form.open(null, opener, mode); },
     onKnownDate: function (opener) { loadBudget(); planFlow.open(opener); }
   });
+  var help = createGoalsHelp({
+    budgetEl: function () { return summary.el.hidden || summary.el.querySelector(".bs-invite") ? null : summary.el; },
+    cardEl: function () { return el.querySelector("article.card:not(.achieved):not(.paused)") || el.querySelector("article.card"); }
+  });
+  el.querySelector("#gs-help").addEventListener("click", function () { help.open(this); });
   el.querySelector("#gs-add").addEventListener("click", function () { chooser.open(this, null); });
   var fab = el.querySelector("#gs-fab");
   fab.addEventListener("click", function () { chooser.open(this, null); });
@@ -225,5 +231,5 @@ export function createGoalsScreen(o) {
     reloadGoals();
   }
   if (o.sharing) document.addEventListener("visibilitychange", onVisible);
-  return { el: el, destroy: function () { document.removeEventListener("visibilitychange", onVisible); notifScreen.destroy(); chooser.destroy(); planFlow.destroy(); form.destroy(); confirm.destroy(); fitConfirm.destroy(); pauseConfirm.destroy(); profileDialog.destroy(); summary.destroy(); if (invest) invest.destroy(); header.destroy(); el.remove(); } };
+  return { el: el, destroy: function () { document.removeEventListener("visibilitychange", onVisible); notifScreen.destroy(); chooser.destroy(); planFlow.destroy(); form.destroy(); confirm.destroy(); fitConfirm.destroy(); pauseConfirm.destroy(); help.destroy(); profileDialog.destroy(); summary.destroy(); if (invest) invest.destroy(); header.destroy(); el.remove(); } };
 }
