@@ -1,7 +1,7 @@
 import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { money, todayDate } from "../lib/format.js";
-import { summarize, investmentView, investDeposit, investRoom } from "../lib/budget.js";
+import { summarize, investmentView, investDeposit, investRoom, isEmptyBudget } from "../lib/budget.js";
 import { PencilIcon } from "./ui/Icons.js";
 
 /* A short budget overview above the goal list: how the money and the monthly saving compare with what the goals need.
@@ -46,7 +46,7 @@ export function createBudgetSummary(o) {
 
   function render() {
     if (!loaded || !goalsKnown) { el.hidden = true; return; }
-    if (!budget) { /* no budget yet: a single invitation */
+    if (isEmptyBudget(budget) && !(budget && budget.investTrack)) { /* no budget yet: a single invitation */
       el.hidden = false;
       el.innerHTML = '<div class="bs-card"><div class="bs-panel bs-invite"><span>' + esc(S["bs.none"]) + '</span><button type="button" class="bs-edit" id="bs-open">' + esc(S["bs.set"]) + "</button></div></div>";
       el.querySelector("#bs-open").addEventListener("click", function () { o.onOpen(this); });
