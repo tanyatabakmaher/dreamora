@@ -1,6 +1,6 @@
 /* All Hebrew UI text in one place. */
 export const S = {
-  appName: "יעד",
+  appName: "Keepi",
   "home.title": "המטרות שלי",
   "home.addGoal": "הוספת מטרה",
   "chooser.title": "איך תרצו להתחיל?",
@@ -534,5 +534,5 @@ export const S = {
   "auth.info.confirmEmail": "שלחנו אליך מייל לאישור. אחרי האישור אפשר להתחבר.",
   "auth.info.magicSent": "שלחנו קישור כניסה לאימייל. כדאי לבדוק גם בספאם.",
   "auth.info.demoOnly": "האפשרות הזאת תעבוד אחרי שההתחברות תחובר לשרת. כרגע אפשר להמשיך עם אימייל וסיסמה.",
-  logoLabel: "לוגו יעד"
+  logoLabel: "לוגו Keepi"
 };
