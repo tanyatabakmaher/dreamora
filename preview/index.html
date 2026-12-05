@@ -64,6 +64,8 @@
     addPersonal();
   } catch (e) {}
 })();
+/* preview/?nobudget shows the screens as someone without a budget sees them */
+if (/[?&]nobudget/.test(location.search)) { try { localStorage.removeItem("preview_savings_budget_v1"); } catch (e) {} }
 </script>
 <script type="module" src="src/main.js"></script>
 </body>

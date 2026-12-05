@@ -358,6 +358,7 @@ export const S = {
   "inv.track.local": "השינוי חל על כל מי שבמסלול הזה אצלך",
   "inv.date": "מתחילים מ־", "inv.date.aria": "תאריך התחלה במסלול",
   "inv.save": "שמירה", "inv.saved": "ההשקעה נשמרה", "inv.saveFailed": "לא הצלחנו לשמור. נסו שוב", "inv.loadFailed": "לא הצלחנו לטעון את התקציב",
+  "inv.retry": "נסו שוב", "inv.none.value": "עוד לא ידוע", "inv.none.cta": "הגדירו תקציב", "inv.none.missing": "חסרים שלושה נתונים", "inv.none.pool": "הכסף שיש לי", "inv.none.income": "הכנסה", "inv.none.expenses": "הוצאות",
   "inv.err.track": "בחרו מסלול", "inv.err.net": "הזינו תשואה צפויה למסלול", "inv.err.date": "בחרו תאריך עד היום",
   "inv.err.dateFloor": "התאריך חייב להיות אחרי תחילת התקופה הקודמת ({date})",
   "inv.hist.title": "התקופות שלך", "inv.hist.until": "עד היום", "inv.hist.to": "עד",
