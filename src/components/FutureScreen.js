@@ -33,10 +33,15 @@ function picture(g) { return g.image ? '<img src="' + esc(String(g.image).replac
 function samples() {
   var t = todayDate();
   return [
-    { id: "sample-1", name: S["fu.sample.trip"], emoji: "✈️", targetAmount: 15000, initialAmount: 2000, monthlyDeposit: 600, trackId: "equity", annualReturnPct: 9, managementFeePct: 0.6, startDate: toISODate(addMonths(t, -8)) },
-    { id: "sample-2", name: S["fu.sample.car"], emoji: "🚗", targetAmount: 60000, initialAmount: 5000, monthlyDeposit: 1500, trackId: "age50", annualReturnPct: 6.5, managementFeePct: 0.55, startDate: toISODate(addMonths(t, -2)) }
+    { id: "sample-1", name: S["fu.sample.trip"], image: "pics/icons/goal-1.webp", emoji: "✈️", targetAmount: 15000, initialAmount: 2000, monthlyDeposit: 600, trackId: "equity", annualReturnPct: 9, managementFeePct: 0.6, startDate: toISODate(addMonths(t, -8)) },
+    { id: "sample-2", name: S["fu.sample.car"], image: "pics/icons/goal-5.webp", emoji: "🚗", targetAmount: 60000, initialAmount: 5000, monthlyDeposit: 1500, trackId: "age50", annualReturnPct: 6.5, managementFeePct: 0.55, startDate: toISODate(addMonths(t, -2)) },
+    { id: "sample-3", name: S["fu.sample.home"], image: "pics/icons/goal-4.webp", emoji: "🏠", targetAmount: 200000, initialAmount: 20000, monthlyDeposit: 2500, trackId: "age50", annualReturnPct: 6.5, managementFeePct: 0.55, startDate: toISODate(addMonths(t, -4)) }
   ];
 }
+
+/* In the no-budget preview a goal without a picture borrows one from the collection (a copy: nothing is saved). */
+var PHOTO_FOR = { "✈️": 1, "🚗": 5, "🏠": 4 };
+function withPhoto(g) { return g.image ? g : Object.assign({}, g, { image: "pics/icons/goal-" + (PHOTO_FOR[g.emoji] || 10) + ".webp" }); }
 
 export function createFutureScreen(o) {
   var el = fromHTML('<div class="fu-page"><div class="wrap fu-wrap"><div class="titlebar has-save"><div class="title-help"><h1 id="fu-title" tabindex="-1">' + esc(S["fu.title"]) + '</h1><button type="button" class="help-btn" id="fu-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div>' +
@@ -104,7 +109,8 @@ export function createFutureScreen(o) {
   function thumb() { return values[type] >= maxFor() ? barEnd() : values[type]; }
   function active() {
     var list = own();
-    return locked && !list.length ? samples() : list;
+    /* with no budget, example goals fill the row up to three */
+    return locked ? list.map(withPhoto).concat(samples().slice(list.length)) : list;
   }
   function own() {
     var today = todayDate();
@@ -146,6 +152,8 @@ export function createFutureScreen(o) {
     el.classList.toggle("fu-locked", locked);
     var total = summarize(budget || { pool: 0, saving: 0 }, goals, today).accrued;
     q("#fu-total").innerHTML = "<span>" + esc(S["fu.total"]) + "<small>" + esc(fill(S["fu.count"], { n: own().length })) + '</small></span><b class="num">' + money(total) + "</b>";
+    var old_ = q(".fu-lock"); if (old_) old_.remove(); /* the budget card is the first thing under the title, above the total */
+    if (locked) q(".fu-hero").insertAdjacentHTML("beforebegin", lockHtml());
     if (!list.length) {
       q("#fu-top-act").innerHTML = ""; q(".dirty-note").hidden = true;
       q("#fu-body").innerHTML = '<p class="fu-empty">' + esc(S["fu.empty"]) + "</p>" + Button({ id: "fu-back", label: S["fu.toGoals"], block: true });
@@ -154,7 +162,7 @@ export function createFutureScreen(o) {
     }
     if (!current()) selected = list[0].id;
     if (!trackId) trackId = current().trackId; /* the bar opens on the goal's own track */
-    var many = wide.matches, h = (locked ? lockHtml() : "") + '<div class="fu-card">' + (many ? '<div class="fu-bar">' : "") + '<div class="fu-seg" role="group" aria-label="' + esc(S["fu.whatif"]) + '">' + TYPES.map(function (t) {
+    var many = wide.matches, h = '<div class="fu-card">' + (many ? '<div class="fu-bar">' : "") + '<div class="fu-seg" role="group" aria-label="' + esc(S["fu.whatif"]) + '">' + TYPES.map(function (t) {
       return '<button type="button" data-type="' + t.id + '" aria-pressed="' + (t.id === type) + '">' + esc(S["fu." + t.id]) + "</button>";
     }).join("") + "</div>" + (many ? "</div>" : "") + '<div class="fu-box">';
     if (type === "track") {
@@ -379,10 +387,10 @@ export function createFutureScreen(o) {
     r.dispatchEvent(new Event("input", { bubbles: true }));
   });
   el.addEventListener("click", function (ev) {
+    if (ev.target.closest("#fu-budget")) { o.onBudget(); return; }
     var b = ev.target.closest("#fu-body button"); if (!b) return;
     if (b.dataset.type) { type = b.dataset.type; trackId = null; touched = false; render(); q('[data-type="' + type + '"]').focus(); }
     else if (b.dataset.step) { trackTry(); touched = true; var ids = scale(); trackId = ids[ids.indexOf(trackId) + Number(b.dataset.step)]; paint(); if (b.disabled) q("#fu-trange").focus(); }
-    else if (b.id === "fu-budget") o.onBudget();
     else if (b.dataset.goal && b.dataset.goal !== selected) choose(b.dataset.goal);
     else if (b.id === "fu-save") save(b);
   });

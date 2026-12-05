@@ -189,19 +189,17 @@
 .fu-help.fu-help > li::before, .fu-help.fu-help > li::after, .fu-help.fu-help::before, .fu-help.fu-help::after { content: none; }
 @media (min-width: 1000px) { .fu-topsave .dirty-note:not([hidden]) { display: inline-flex; } }
 
-/* no budget: a card that leads to it, over a dimmed preview of the page */
-.fu-lock { margin: 4px 0 8px; }
-.fu-lockcard { display: flex; align-items: center; gap: var(--space-12); padding: 8px; margin-bottom: 8px; border-radius: 6px; background: var(--polaroid, #f4efe6); color: #17222e; }
+/* no budget: a card that leads to it, above the total, and a dimmed preview of the page. The button is the same as the title bar's. */
+.fu-lock { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-12); margin: var(--space-8) 0; padding: 10px; border-radius: 6px; background: var(--polaroid, #f4efe6); color: #17222e; }
+.fu-lockcard { display: flex; flex: 1 1 100%; min-width: 0; align-items: center; gap: var(--space-12); }
 .fu-lockcard img { flex: none; display: block; width: 68px; height: 68px; border-radius: 2px; object-fit: cover; }
 .fu-lockcard p { flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 1.35; }
 .fu-lockcard b { display: block; font-size: 16px; font-weight: 600; }
-.fu-lock > button { width: 100%; }
-.fu-locked #fu-body > .fu-card, .fu-locked #fu-body > h2, .fu-locked #fu-body > .fu-scroll, .fu-locked #fu-body > .fu-note { opacity: 0.35; filter: grayscale(0.6); pointer-events: none; }
+.fu-lock > .btn { flex: none; width: auto; min-width: 116px; margin: 0; margin-inline-start: auto; padding-inline: 20px; }
+.fu-locked #fu-body > .fu-card, .fu-locked #fu-body > h2, .fu-locked #fu-body > .fu-note { opacity: 0.35; filter: grayscale(0.6); pointer-events: none; }
+.fu-locked #fu-body > .fu-scroll { opacity: 0.7; pointer-events: none; } /* the pictures stay in colour */
 @media (min-width: 1000px) {
-  /* the total and the filters stay side by side; the card takes a full row under them */
-  .fu-lock { order: 1; grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; margin: var(--space-12) 0 0; padding: 10px; border-radius: 6px; background: var(--polaroid, #f4efe6); }
-  .fu-lockcard { flex: 1; gap: 18px; margin: 0; padding: 0; }
-  .fu-lockcard img { width: 92px; height: 92px; }
-  .fu-lock > button { width: auto; min-width: 220px; }
-  .fu-locked #fu-body > h2, .fu-locked #fu-body > .fu-scroll, .fu-locked #fu-body > .fu-note { order: 2; }
+  .fu-lock { grid-column: 1 / -1; flex-wrap: nowrap; gap: 18px; margin: var(--space-12) 0; }
+  .fu-lockcard { flex-basis: 0; gap: 18px; }
+  .fu-lockcard img { width: 80px; height: 80px; }
 }
