@@ -21,6 +21,7 @@ import { hasOwnRate, baseRate } from "../lib/trackRates.js";
    and "history" (the periods in the tracks the user went through). Switching to another track keeps the previous one as a past period.
    o.budgetRepo, o.goals() -> the goals, o.onSaved(budget). open(openerEl).
    The app shows it as a full page: o.toPage() (optional) is what open() does then, and o.page = true builds that page's content (el, load(), save(button), destroy()); o.onState(dirty, busy) tells the page what is not saved yet.
+   Page without a budget: the same page, with the banner asking for the budget (o.onBudget()), the tracks dimmed and nothing to save; hasBudget() tells which one it is. load() rejects when the budget cannot be read.
    Wide screens: three columns without tabs, value + deposit + save on the side, then the tracks and the history, each scrolling on its own.
    Phones: the value panel and the tabs stay put, the explanation and the picked tab scroll. */
 function fill(t, m) { return Object.keys(m).reduce(function (s, k) { return s.split("{" + k + "}").join(m[k]); }, t); }
@@ -114,7 +115,7 @@ export function createInvestDialog(o) {
     unwatch = function () { wide.removeEventListener("change", layout); };
   }
 
-  var rowBase = 0, STEP = 50, budget = null, today = todayDate(), st = null, view = null, sum = null, room = 0, saving = false;
+  var none = false, rowBase = 0, STEP = 50, budget = null, today = todayDate(), st = null, view = null, sum = null, room = 0, saving = false;
 
   /* a deposit picked with the stepper and not saved yet counts from today, like it will once saved */
   function fromToday(b) {
@@ -139,8 +140,19 @@ export function createInvestDialog(o) {
   function picks() { return JSON.stringify([st.trackId, st.deposit, st.dateISO, st.edits]); }
   function tell() { if (o.onState) o.onState(picks() !== clean, saving); }
   function setBusy(on, btn) { saving = on; $("#inv-save").disabled = on; if (btn) btn.disabled = on; tell(); }
+  /* no budget yet: the banner keeps its rows (so its size), with the three numbers that are missing */
+  function paintNoBudget() {
+    var item = function (k, label) { return '<button type="button" class="iv-col iv-add"><span class="iv-cl"><i class="iv-d ' + k + '"></i>' + esc(label) + '</span><b class="iv-c ' + k + '" aria-hidden="true">+</b></button>'; };
+    panel.hidden = false; panel.classList.add("iv-pan");
+    panel.innerHTML = '<div class="iv-top"><div class="bh-ring iv-ring iv-empty">' + rings(64, [], null, 8) + "</div>" +
+      '<div class="iv-tot"><span class="iv-tl">' + esc(S["inv.l.free"]) + '</span><b class="iv-big">' + esc(S["inv.none.value"]) + "</b></div></div>" +
+      '<div class="iv-sub"><button type="button" class="iv-pill iv-setup">' + esc(S["inv.none.cta"]) + '</button><span class="iv-cap">' + esc(S["inv.none.missing"]) + "</span></div>" +
+      '<div class="iv-hl"></div><div class="iv-cols">' + item("i", S["inv.none.pool"]) + item("e", S["inv.none.income"]) + item("m", S["inv.none.expenses"]) + "</div>";
+  }
+  panel.addEventListener("click", function (ev) { if (none && ev.target.closest("button") && o.onBudget) o.onBudget(); });
   function paintHero() {
     tell();
+    if (none) { paintNoBudget(); if ($("#inv-tracks").firstChild) paintTracks(); return; }
     var sv = budget.investTrack ? investmentView(fromToday(budget), sum.unallocated, today, st.deposit) : null;
     rowBase = sv ? sv.value : sum.unallocated; /* the rows show what each track would earn per month on the saved value, so they do not jump around with the picked date */
     var draft = fromToday(draftBudget());
@@ -179,7 +191,7 @@ export function createInvestDialog(o) {
       var head = el.querySelector(".pln-trackhead");
       head.setAttribute("aria-checked", String(sel)); head.setAttribute("aria-expanded", String(open));
       el.querySelector(".pln-panel").hidden = !open;
-      el.querySelector(".pln-amtnum").textContent = net === null ? S["plan.none"] : money(monthlyInterest(net));
+      el.querySelector(".pln-amtnum").textContent = net === null || none ? S["plan.none"] : money(monthlyInterest(net));
       var w = net === null || mx <= 0 ? 0 : Math.max(3, net / mx * 100), col = net === null ? "" : heat(mx > 0 ? (1 - net / mx) * 60 : 0);
       var fillEl = el.querySelector(".pln-bartrack i"); fillEl.style.width = w + "%"; fillEl.style.background = col;
       var lbl = el.querySelector(".pln-barlbl"), inside = w >= 38;
@@ -192,7 +204,7 @@ export function createInvestDialog(o) {
       el.querySelector(".pln-netchip").textContent = net === null ? "—" : fill(S["plan.netTag"], { pct: String(net) });
       el.querySelector(".pln-eqfoot").hidden = !e && !hasOwnRate(t.id);
     });
-    paintPill();
+    if (!none) paintPill();
   }
   function buildTracks() {
     $("#inv-tracks").innerHTML = TRACKS.map(trackRowHtml).join("");
@@ -341,11 +353,13 @@ export function createInvestDialog(o) {
   }
   function load(then) {
     return o.budgetRepo.load().then(function (bd) {
-      if (!bd) { showToast(S["inv.loadFailed"]); return; }
-      budget = bd; init(); if (then) then();
-    }).catch(function (e) { if (window.console) console.error(e); showToast(S["inv.loadFailed"]); });
+      if (!bd && !o.page) { showToast(S["inv.loadFailed"]); return; }
+      none = !bd; budget = bd || { pool: 0, income: 0, expenses: 0, saving: 0, investTrack: "", investSince: "", investHistory: [] };
+      root.classList.toggle("sv-nobudget", none); $("#inv-tracks").inert = none;
+      init(); if (then) then();
+    }).catch(function (e) { if (window.console) console.error(e); if (o.page) throw e; showToast(S["inv.loadFailed"]); });
   }
-  if (o.page) return { el: root, load: load, save: save, destroy: function () { if (unwatch) unwatch(); } };
+  if (o.page) return { el: root, hasBudget: function () { return !none; }, load: load, save: save, destroy: function () { if (unwatch) unwatch(); } };
   return {
     open: function (openerEl) {
       if (o.toPage) { o.toPage(); return; }

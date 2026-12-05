@@ -87,3 +87,13 @@
 /* the title bar saves, so the page has no button under the deposit */
 .sv-cols .inv-actions, .sv-stack .inv-actions { display: none; }
 @media (min-width: 1000px) { .sv-topsave .dirty-note:not([hidden]) { display: inline-flex; } }
+
+/* no budget yet: the banner asks for it, the tracks wait dimmed, there is nothing to deposit or save */
+.sv-nobudget .inv-led, .sv-nobudget .inv-actions, .sv-nobudget .sv-card { display: none; }
+.sv-nobudget .pln-tracks { opacity: .4; filter: grayscale(.6); }
+.planflow.inv.sv-nobudget .iv-add + .iv-add { border-inline-start: 1px solid rgba(56, 80, 97, 0.8); }
+.planflow.inv.sv-nobudget button.iv-pill.iv-setup { position: relative; border: 1px solid var(--accent-gold); background: var(--accent-gold); color: var(--color-on-primary); font-weight: 600; cursor: pointer; }
+.planflow.inv.sv-nobudget button.iv-add { position: relative; border: 0; background: none; padding-block: 0; font: inherit; color: inherit; line-height: inherit; cursor: pointer; }
+/* a 44px touch area without changing the size of the banner */
+.sv-nobudget .iv-setup::after, .sv-nobudget .iv-add::after { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+.sv-failed { margin: auto; padding: var(--space-24) 0; text-align: center; color: var(--color-text-muted); }
