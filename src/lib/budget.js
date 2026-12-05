@@ -195,3 +195,8 @@ export function carryInvestment(oldB, oldGoals, newB, newGoals, today) {
   }
   return hist;
 }
+
+/* No budget: nothing stored, or a stored one with nothing in it. */
+export function isEmptyBudget(b) {
+  return !b || ["pool", "income", "expenses", "saving", "savingManual"].every(function (k) { return !(Number(b[k]) > 0); });
+}

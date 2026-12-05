@@ -5,7 +5,7 @@ import { TRACKS, trackById } from "../data/tracks.js";
 import { netReturnPct, toISODate, parseISODate } from "../lib/calc.js";
 import { money, todayDate, fmtDate, durText } from "../lib/format.js";
 import { heat, mmYYYY } from "../lib/heat.js";
-import { summarize, investmentView, investDeposit, investRoom, closePeriod, investFloor, carryInvestment } from "../lib/budget.js";
+import { summarize, investmentView, investDeposit, investRoom, closePeriod, investFloor, carryInvestment, isEmptyBudget } from "../lib/budget.js";
 import { Field, setFieldError } from "./ui/Field.js";
 import { Button, IconButton } from "./ui/Button.js";
 import { CalendarIcon, CoinsIcon } from "./ui/Icons.js";
@@ -354,7 +354,7 @@ export function createInvestDialog(o) {
   function load(then) {
     return o.budgetRepo.load().then(function (bd) {
       if (!bd && !o.page) { showToast(S["inv.loadFailed"]); return; }
-      none = !bd; budget = bd || { pool: 0, income: 0, expenses: 0, saving: 0, investTrack: "", investSince: "", investHistory: [] };
+      none = o.page && isEmptyBudget(bd) && !(bd && bd.investTrack); budget = bd || { pool: 0, income: 0, expenses: 0, saving: 0, investTrack: "", investSince: "", investHistory: [] };
       root.classList.toggle("sv-nobudget", none); $("#inv-tracks").inert = none;
       init(); if (then) then();
     }).catch(function (e) { if (window.console) console.error(e); if (o.page) throw e; showToast(S["inv.loadFailed"]); });

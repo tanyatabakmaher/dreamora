@@ -14,7 +14,7 @@ import { createConfirm } from "./ConfirmDialog.js";
 import { createBudgetSummary } from "./BudgetSummary.js";
 import { createPageHelp } from "./PageHelp.js";
 import { createInvestDialog } from "./InvestDialog.js";
-import { summarize } from "../lib/budget.js";
+import { summarize, isEmptyBudget } from "../lib/budget.js";
 import { createAppHeader } from "./AppHeader.js";
 import { createProfileDialog } from "./ProfileDialog.js";
 import { PlusIcon } from "./ui/Icons.js";
@@ -208,10 +208,10 @@ export function createGoalsScreen(o) {
   var starting = false;
   function startGoal(opener, mode) {
     track("goal_start");
-    if (!o.budgetRepo || budgetData) { chooser.open(opener, mode, false); return; }
+    if (!o.budgetRepo || !isEmptyBudget(budgetData)) { chooser.open(opener, mode, false); return; }
     if (starting) return;
     starting = true;
-    o.budgetRepo.load().then(function (b) { budgetData = b || null; return !b; }, function () { return false; })
+    o.budgetRepo.load().then(function (b) { budgetData = b || null; return isEmptyBudget(b); }, function () { return false; })
       .then(function (locked) { starting = false; if (el.isConnected) chooser.open(opener, mode, locked); });
   }
   var chooser = createGoalStartChooser({
