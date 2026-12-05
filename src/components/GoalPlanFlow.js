@@ -54,6 +54,7 @@ export function createGoalPlanFlow(o) {
   root.insertBefore(hero.el, root.firstChild);
   var picker = wireIconPicker(root, EMOJI_SUGGESTED, function () { dirty = true; hero.setImage(picker.get().image); }, "plnp");
   var leave = createConfirm({ title: S["plan.leave.title"], body: S["plan.leave.body"], yes: S["plan.leave.yes"], no: S["plan.leave.no"] });
+  var over = false, busy = false; /* over = more than the budget has free: the goal cannot be saved */
   var dirty = false, saved = false, today = todayDate();
   var st = { T: NaN, months: 0, dateISO: "", P: 0, trackId: null, openId: null, edits: {} }, rows = [], tracksBuilt = false, ready = false, plan = null;
   var sharing = o.sharing ? createSharingSection({ ownEmail: function () { return o.ownEmail ? o.ownEmail() : ""; } }) : null;
@@ -70,7 +71,9 @@ export function createGoalPlanFlow(o) {
   function paintHero() {
     paintTitle();
     var cur = ready ? rows.find(function (r) { return r.id === st.trackId; }) : null;
-    hero.update(o.avail ? o.avail() : null, ready ? st.P : 0, cur && cur.deposit !== null ? cur.deposit : 0);
+    var x = hero.update(o.avail ? o.avail() : null, st.P, cur && cur.deposit !== null ? cur.deposit : 0);
+    over = x.initial || x.monthly;
+    $("#pln-save").disabled = over || busy;
   }
   root.addEventListener("input", function () { setTimeout(paintHero, 0); });
   root.addEventListener("click", function () { setTimeout(paintHero, 0); });
@@ -243,7 +246,7 @@ export function createGoalPlanFlow(o) {
 
   /* ---- save ---- */
   $("#pln-save").addEventListener("click", function () {
-    if (saved) return;
+    if (saved || busy || over) return;
     var r = readDetails(); showDetailErrors(r);
     var first = ["name", "target", "date"].find(function (k) { return r.errs[k]; });
     if (first) { $("#pln-" + first).focus(); return; }
@@ -258,17 +261,18 @@ export function createGoalPlanFlow(o) {
       id: uid(), name: r.name, emoji: icon.emoji, image: icon.image, targetAmount: st.T, initialAmount: st.P, monthlyDeposit: plan.deposit,
       isPublic: sharing ? sharing.isPublic() : false, trackId: plan.id, annualReturnPct: plan.gross, managementFeePct: plan.fee, startDate: toISODate(today), createdAt: new Date().toISOString()
     };
-    var btn = $("#pln-save"); btn.disabled = true;
+    var btn = $("#pln-save"); btn.disabled = true; busy = true;
+    function release() { busy = false; btn.disabled = over; }
     /* a deposit that does not fit the budget is settled first */
     (o.checkFit ? o.checkFit(goal, btn) : Promise.resolve({ ok: true, budget: null })).then(function (fit) {
-    if (!fit.ok) { btn.disabled = false; return; }
+    if (!fit.ok) { release(); return; }
     return commitRates(changes, btn).then(function (done) {
-      if (!done.ok) { btn.disabled = false; return; }
+      if (!done.ok) { release(); return; }
       return (done.changed && o.onRates ? o.onRates() : Promise.resolve()).then(function () {
         var res = o.onSave(goal, diff && hasChanges(diff) ? diff : null, fit.budget);
         if (res && typeof res.then === "function") {
           sharing.setError("");
-          res.then(function () { saved = true; realClose(); }, function () { btn.disabled = false; sharing.setError(S["share.error.saveFailed"]); });
+          res.then(function () { saved = true; realClose(); }, function () { release(); sharing.setError(S["share.error.saveFailed"]); });
           return;
         }
         saved = true; realClose();
@@ -283,7 +287,7 @@ export function createGoalPlanFlow(o) {
   root.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ev.target.tagName === "INPUT" && !ev.target.closest(".sharing")) ev.preventDefault(); });
 
   function reset() {
-    dirty = false; saved = false; today = todayDate();
+    dirty = false; saved = false; busy = false; over = false; today = todayDate();
     st = { T: NaN, months: 0, dateISO: "", P: 0, trackId: null, openId: null, edits: {} }; plan = null; ready = false;
     ["#pln-name", "#pln-target", "#pln-date", "#pln-initial"].forEach(function (x) { $(x).value = ""; });
     $("#pln-date").min = toISODate(addMonths(today, 1)); $("#pln-date").max = toISODate(addMonths(today, MAX_MONTHS));

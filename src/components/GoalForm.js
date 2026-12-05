@@ -36,7 +36,7 @@ export function createGoalForm(o) {
     Field({ id: IDS.start, label: S["form.startDate"], type: "date", num: true }) +
     '<div id="gf-sharing-slot"></div><p class="hint" id="gf-readonly" hidden>' + esc(S["share.readonly"]) + "</p>" +
     '<div class="summary" id="gf-summary" aria-live="polite"></div>' +
-    '<div class="actions">' + Button({ id: "gf-save", type: "submit", label: S["form.save"], grow: true }) +
+    '<div class="actions pln-actions">' + Button({ id: "gf-save", type: "submit", label: S["form.save"], grow: true }) +
     Button({ id: "gf-cancel", variant: "ghost", label: S["form.cancel"] }) +
     Button({ id: "gf-delete", variant: "danger", label: S["action.delete"], hidden: true }) + "</div></form>");
   var $ = function (id) { return form.querySelector("#" + id); };
@@ -57,6 +57,7 @@ export function createGoalForm(o) {
   var sharing = o.sharing ? createSharingSection({ ownEmail: function () { return o.ownEmail ? o.ownEmail() : ""; } }) : null;
   if (sharing) $("gf-sharing-slot").appendChild(sharing.el);
   var perms = permissionsOf(null);
+  var over = false; /* the goal asks for more than the budget has free: it cannot be saved */
   var state = null, attempted = false, touched = {}, editingNow = false;
 
   function num(v) { return v === "" || v === null || v === undefined ? NaN : Number(parseAmount(v)); }
@@ -91,7 +92,11 @@ export function createGoalForm(o) {
     ORDER.forEach(function (k) { setFieldError(form, IDS[k], errs[k] && (attempted || touched[k]) ? errs[k] : ""); });
     var core = !errs.target && !errs.initial && !errs.monthly && !errs.ret && !errs.fee && !errs.start;
     var net = core || (!errs.ret && !errs.fee) ? netReturnPct(v.ret, v.fee) : "";
-    hero.update(o.avail ? o.avail(state && state.id) : null, v.initial, v.monthly);
+    var x = hero.update(o.avail ? o.avail(state && state.id) : null, v.initial, v.monthly);
+    /* an existing goal can still be renamed or lowered: only raising an amount over the budget blocks it. A paused goal and someone else's goal do not count. */
+    var counts = !!state && !state.pausedAt && perms.canEdit && (!state.myRole || state.myRole === "owner");
+    over = counts && ((x.initial && (!editingNow || v.initial > (state.initialAmount || 0))) || (x.monthly && (!editingNow || v.monthly > (state.monthlyDeposit || 0))));
+    $("gf-save").disabled = over;
     $("gf-netchip").textContent = net === "" ? "\u2014" : S["plan.netTag"].replace("{pct}", String(net));
     var tr = trackById($("gf-track").value), start = v.start ? parseISODate(v.start) : todayDate();
     tracks.paint({ selectedId: $("gf-track").value, ready: !errs.target && !errs.initial && !errs.monthly && v.target > 0, T: v.target, P: v.initial, PMT: v.monthly, start: start,
@@ -124,6 +129,7 @@ export function createGoalForm(o) {
     ev.preventDefault();
     attempted = true;
     var r = refresh();
+    if (over) return;
     var first = ORDER.find(function (k) { return r.errs[k]; });
     if (first) { if (first === "ret" || first === "fee") tracks.open($("gf-track").value); $(IDS[first]).focus(); return; }
     if (!r.plan || r.plan.status === "unreachable" || r.plan.status === "tooFar") { $("gf-summary").scrollIntoView({ block: "nearest" }); return; }
@@ -179,7 +185,7 @@ export function createGoalForm(o) {
       perms = permissionsOf(editing ? state : null);
       Array.prototype.forEach.call(form.querySelectorAll("input:not([type=file]), select#gf-track"), function (i) { if (!i.closest(".sharing")) i.disabled = !perms.canEdit; });
       picker.setDisabled(!perms.canEdit); tracks.setDisabled(!perms.canEdit);
-      $("gf-save").hidden = !perms.canEdit; $("gf-save").disabled = false;
+      $("gf-save").hidden = !perms.canEdit;
       $("gf-readonly").hidden = perms.canEdit;
       if (sharing) { sharing.set(editing ? state.members : [], perms.canManageSharing, editing && !!state.isPublic, editing ? null : presetMode); sharing.el.hidden = !perms.canManageSharing && !(state.members && state.members.length); }
       $("gf-delete").hidden = !editing || !perms.canDelete;
