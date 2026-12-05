@@ -60,7 +60,7 @@ export function createSavingsScreen(o) {
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
   var goals = [], destroyed = false;
   var topSave = el.querySelector(".sv-topsave"), topButton = el.querySelector("#sv-save-top");
-  var view = createInvestDialog({ page: true, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onState: function (dirty, busy) {
+  var view = createInvestDialog({ page: true, onBudget: o.onBudget, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onState: function (dirty, busy) {
     topSave.querySelector(".dirty-note").hidden = !dirty; topButton.disabled = busy;
   } });
   topButton.addEventListener("click", function () { view.save(topButton); });
@@ -95,11 +95,19 @@ export function createSavingsScreen(o) {
     var tab = view.el.querySelector("#inv-tab-track"); if (tab) tab.click(); /* on phones the tracks must be on screen to be copied */
     help.open(this);
   });
-  o.repo.load().then(function (g) {
-    if (destroyed) return;
-    goals = g || [];
-    return view.load(function () { view.el.hidden = false; topSave.hidden = false; });
-  }).catch(function () { if (!destroyed) showToast(S["bd.loadFailed"]); });
+  /* a failed load is not "no budget": say so and offer another try */
+  var failed = fromHTML('<div class="sv-failed" role="alert" hidden><p>' + esc(S["inv.loadFailed"]) + "</p>" + Button({ id: "sv-retry", label: S["inv.retry"] }) + "</div>");
+  el.querySelector(".sv-wrap").appendChild(failed);
+  function load() {
+    failed.hidden = true;
+    o.repo.load().then(function (g) {
+      if (destroyed) return;
+      goals = g || [];
+      return view.load(function () { view.el.hidden = false; topSave.hidden = !view.hasBudget(); });
+    }).catch(function () { if (!destroyed) failed.hidden = false; });
+  }
+  failed.querySelector("button").addEventListener("click", load);
+  load();
   setTimeout(function () { var t = el.querySelector("#sv-title"); if (t) t.focus(); }, 0);
   return { el: el, destroy: function () { destroyed = true; help.destroy(); view.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
 }
