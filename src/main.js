@@ -27,6 +27,20 @@ function goalsRepo() { return carryingGoalsRepo(plainGoals, plainBudget); }
 function budgetRepo() { return carryingBudgetRepo(plainBudget, plainGoals); }
 setupRates({ goals: function () { return createGoalsRepo(CONFIG); }, budget: function () { return createBudgetRepo(CONFIG); }, rates: function () { return createTrackRatesRepo(CONFIG); } });
 
+/* Every page of the menu has its own address (after "#/"), so a refresh stays on it and the browser's back button moves between pages.
+   Only "#/..." is ours: the sign-in links use what follows "#" for their own keys. */
+var signedIn = false;
+function setAddress(hash, replace) {
+  if (window.location.hash === hash || (!hash && window.location.hash.indexOf("#/") !== 0)) return;
+  try { history[replace ? "replaceState" : "pushState"](null, "", window.location.pathname + window.location.search + hash); } catch (e) {}
+}
+/* the page the address asks for; anything else is the goals */
+function route() {
+  var page = { "#/budget": showBudget, "#/what-if": showFuture, "#/savings": showSavings }[window.location.hash];
+  (page || showApp)();
+}
+window.addEventListener("popstate", function () { if (signedIn) route(); });
+
 function mount(screen) {
   if (current) current.destroy();
   current = screen;
@@ -34,6 +48,8 @@ function mount(screen) {
   window.scrollTo(0, 0);
 }
 function showAuth(initialError, initialMode) {
+  signedIn = false;
+  setAddress("", true);
   trackScreen("auth");
   mount(createAuthScreen({ auth: auth, demo: CONFIG.mode !== "supabase", initialError: initialError, initialMode: initialMode, onAuthed: enter }));
 }
@@ -43,6 +59,7 @@ function logout() {
   auth.signOut().then(function () { showAuth(); }).catch(function () { showToast(S["error.signOutFailed"]); });
 }
 function showApp() {
+  setAddress("");
   trackScreen("goals");
   mount(createGoalsScreen({
     repo: goalsRepo(),
@@ -63,28 +80,33 @@ function enter() {
   loadRates().catch(function () { showToast(S["load.failed"]); }).then(start);
 }
 function start() {
+  signedIn = true;
   var seen = false;
   try { seen = window.sessionStorage.getItem("budget_prompted") === "1"; } catch (e) {}
-  if (seen) { showApp(); return; }
+  if (seen) { route(); return; }
   var repo = budgetRepo();
   repo.load().then(function (b) {
     try { window.sessionStorage.setItem("budget_prompted", "1"); } catch (e) {}
-    if (b) showApp();
-    else { showApp(); createBudgetDialog({ budgetRepo: repo, onDone: function () {} }).open(); }
-  }).catch(function () { showApp(); });
+    var home = window.location.hash.indexOf("#/") !== 0; /* the sheet belongs over the goals only */
+    route();
+    if (!b && home) createBudgetDialog({ budgetRepo: repo, onDone: function () {} }).open();
+  }).catch(function () { route(); });
 }
 
 function showBudget() {
+  setAddress("#/budget");
   trackScreen("budget");
   mount(createBudgetScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onFuture: showFuture, onSavingsPage: showSavings }));
 }
 
 function showFuture() {
+  setAddress("#/what-if");
   trackScreen("what_if");
   mount(createFutureScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget, onSavingsPage: showSavings }));
 }
 
 function showSavings() {
+  setAddress("#/savings");
   trackScreen("savings");
   mount(createSavingsScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget, onFuture: showFuture }));
 }
