@@ -5,6 +5,7 @@ export const S = {
   "home.addGoal": "הוספת מטרה",
   "chooser.title": "איך תרצו להתחיל?",
   "chooser.subtitle": "אפשר לשנות בכל שלב",
+  "chooser.lock.subtitle": "קודם תקציב, אחר כך מטרה", "chooser.lock.title": "אי אפשר ליצור מטרות בלי תקציב", "chooser.lock.sub": "התקציב מראה אם המטרה מתכנסת", "chooser.lock.cta": "הגדירו תקציב",
   "chooser.deposit.title": "מתי אגיע ליעד?",
   "chooser.deposit.sub": "אני יודעת כמה להפקיד",
   "chooser.deposit.exA": "₪1,000 בחודש",

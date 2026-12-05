@@ -87,7 +87,7 @@ export function createGoalsScreen(o) {
     canDiscover: function () { return !!o.repo.searchPublicOthers; },
     searchOthers: function (q) { return o.repo.searchPublicOthers(q); },
     viewer: function () { return { name: profile.name, photo: profile.photo }; },
-    onAdd: function (opener) { track("goal_start"); chooser.open(opener, opener.dataset.mode || null); },
+    onAdd: function (opener) { startGoal(opener, opener.dataset.mode || null); },
     onEdit: function (g, opener) { if (g) { track("goal_open", { goal_type: goalType(g) }); loadBudget(); form.open(g, opener); } },
     onDelete: function (g, opener) { if (g) removeGoal(g, opener); },
     onPause: function (g, opener) { if (g) togglePause(g, opener); }
@@ -204,7 +204,18 @@ export function createGoalsScreen(o) {
   });
   /* Adding a goal starts with a choice: "know the deposit" continues to the existing form, "know the date" to the plan flow (which saves through the same saveGoal). */
   var planFlow = createGoalPlanFlow({ checkFit: fitFor, onSave: saveGoal, onRates: reloadGoals, avail: avail, sharing: !!o.sharing, ownEmail: function () { return profile.email; } });
+  /* a new goal needs a budget. A budget that cannot be read does not lock anything */
+  var starting = false;
+  function startGoal(opener, mode) {
+    track("goal_start");
+    if (!o.budgetRepo || budgetData) { chooser.open(opener, mode, false); return; }
+    if (starting) return;
+    starting = true;
+    o.budgetRepo.load().then(function (b) { budgetData = b || null; return !b; }, function () { return false; })
+      .then(function (locked) { starting = false; if (el.isConnected) chooser.open(opener, mode, locked); });
+  }
   var chooser = createGoalStartChooser({
+    onBudget: function () { o.onBudget(); },
     onKnownDeposit: function (opener, mode) { loadBudget(); form.open(null, opener, mode); },
     onKnownDate: function (opener) { loadBudget(); planFlow.open(opener); }
   });
@@ -221,9 +232,9 @@ export function createGoalsScreen(o) {
       { text: "help.card.actions", at: [".card-btns"], x: 1.25 }] }
   ] });
   el.querySelector("#gs-help").addEventListener("click", function () { help.open(this); });
-  el.querySelector("#gs-add").addEventListener("click", function () { track("goal_start"); chooser.open(this, null); });
+  el.querySelector("#gs-add").addEventListener("click", function () { startGoal(this, null); });
   var fab = el.querySelector("#gs-fab");
-  fab.addEventListener("click", function () { track("goal_start"); chooser.open(this, null); });
+  fab.addEventListener("click", function () { startGoal(this, null); });
   /* Invitations sent to this email before there was an account become notifications first, then everything loads. */
   (o.sharing ? o.sharing.syncRequests().catch(function () {}) : Promise.resolve()).then(function () { return Promise.all([
     o.repo.load().catch(function () { showToast(S["load.failed"]); return []; }),

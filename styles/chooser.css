@@ -21,3 +21,8 @@
 .choice-ex.tone-mint { color: var(--accent-mint); }
 .choice-ex.tone-gold { color: var(--accent-gold); }
 @media (prefers-reduced-motion: reduce) { .choice { transition: none; } .choice:active { transform: none; } }
+/* no budget yet: the note and the way to the budget on top (same type sizes as the choices), the choices wait dimmed */
+.chooser-lock { margin-bottom: var(--space-12); padding-bottom: var(--space-12); border-bottom: 1px solid var(--color-border); }
+.chooser-lockrow { display: flex; align-items: center; gap: var(--space-16); padding-inline: var(--space-8); margin-bottom: var(--space-12); }
+.chooser-lock .choice-title { color: var(--date-label); }
+.chooser.locked .choice { opacity: .35; filter: grayscale(.7); cursor: default; border-color: var(--color-border); transform: none; }
