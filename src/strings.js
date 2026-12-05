@@ -177,6 +177,8 @@ export const S = {
   "menu.savings": "החיסכון שלי",
   "menu.future": "מה אם?",
   "fu.title": "מה אם?",
+  "fu.lock.title": "\"מה אם?\" מתחיל בתקציב", "fu.lock.sub": "הגדירו תקציב, צרו מטרה ובדקו מה יקרב אתכם אליה", "fu.lock.cta": "הגדירו תקציב",
+  "fu.sample.trip": "טיול ליפן · דוגמה", "fu.sample.car": "רכב חדש · דוגמה",
   "fu.total": "החיסכון הכולל שלי",
   "fu.count": "מטרות בדרך: {n}",
   "fu.whatif": "מה אם…",

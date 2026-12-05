@@ -3,10 +3,10 @@ import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { money, todayDate, durText } from "../lib/format.js";
 import { fill } from "./BudgetForm.js";
-import { summarize, budgetGoals } from "../lib/budget.js";
+import { summarize, budgetGoals, isEmptyBudget } from "../lib/budget.js";
 import { checkFit } from "../lib/budgetFit.js";
 import { fitHtml, wireFit } from "./FitCheck.js";
-import { computeGoal, changePlan, addLump, lumpTotal, netReturnPct } from "../lib/calc.js";
+import { computeGoal, changePlan, addLump, lumpTotal, netReturnPct, addMonths, toISODate } from "../lib/calc.js";
 import { compare, project } from "../lib/whatif.js";
 import { TRACKS, trackById } from "../data/tracks.js";
 import { Button } from "./ui/Button.js";
@@ -28,6 +28,15 @@ var TYPES = [
 ];
 function monthYear(d) { return String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear(); }
 function picture(g) { return g.image ? '<img src="' + esc(String(g.image).replace(/^pics\/icons\/(goal-\d+\.webp)$/, "pics/cards/$1")) + '" alt="">' : '<span aria-hidden="true">' + esc(g.emoji || "🎯") + "</span>"; }
+
+/* Shown dimmed behind the "set a budget" card to a user with no goals yet. Never saved, never counted. */
+function samples() {
+  var t = todayDate();
+  return [
+    { id: "sample-1", name: S["fu.sample.trip"], emoji: "✈️", targetAmount: 15000, initialAmount: 2000, monthlyDeposit: 600, trackId: "equity", annualReturnPct: 9, managementFeePct: 0.6, startDate: toISODate(addMonths(t, -8)) },
+    { id: "sample-2", name: S["fu.sample.car"], emoji: "🚗", targetAmount: 60000, initialAmount: 5000, monthlyDeposit: 1500, trackId: "age50", annualReturnPct: 6.5, managementFeePct: 0.55, startDate: toISODate(addMonths(t, -2)) }
+  ];
+}
 
 export function createFutureScreen(o) {
   var el = fromHTML('<div class="fu-page"><div class="wrap fu-wrap"><div class="titlebar has-save"><div class="title-help"><h1 id="fu-title" tabindex="-1">' + esc(S["fu.title"]) + '</h1><button type="button" class="help-btn" id="fu-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div>' +
@@ -79,6 +88,7 @@ export function createFutureScreen(o) {
   var touched = false; /* the user moved the bar and has not saved it */
   var tried = {}; /* "what if" is reported once per kind in a visit, not on every step of a slider */
   function trackTry() { if (!tried[type]) { tried[type] = true; track("whatif_try", { kind: type }); } }
+  var locked = false, loaded = false; /* locked = no budget: the page is a dimmed preview under a card that leads to the budget */
   var goals = [], budget = null, destroyed = false, type = "extra", selected = null, trackId = null;
   var values = {}; TYPES.forEach(function (t) { values[t.id] = t.value; });
   var invest = createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { budget = b; o.repo.load().then(function (g) { goals = g || []; render(); }); } });
@@ -86,13 +96,17 @@ export function createFutureScreen(o) {
 
   /* wide screens: the filters and the save button sit beside the total, and the goals are a row of picture cards */
   var wide = window.matchMedia("(min-width: 1000px)");
-  function relayout() { if (budget !== null || goals.length) render(); }
+  function relayout() { if (loaded) render(); }
   function def() { return TYPES.filter(function (t) { return t.id === type; })[0]; }
   /* Money can only be added up to what the selected goal still misses to reach its full target, so those two bars end there. */
   function maxFor() { return Math.max(0, Math.ceil(computeGoal(current(), todayDate()).remaining)); }
   function barEnd() { var d = def(); return Math.ceil(maxFor() / d.step) * d.step; }
   function thumb() { return values[type] >= maxFor() ? barEnd() : values[type]; }
   function active() {
+    var list = own();
+    return locked && !list.length ? samples() : list;
+  }
+  function own() {
     var today = todayDate();
     return budgetGoals(goals, today).filter(function (g) { return !g.pausedAt; }).map(function (g) { return { g: g, date: project(g, today, null).date }; })
       .sort(function (a, b) { return (a.date ? a.date.getTime() : Infinity) - (b.date ? b.date.getTime() : Infinity); }).map(function (x) { return x.g; });
@@ -127,9 +141,11 @@ export function createFutureScreen(o) {
   function amountText() { return (type === "extra" ? "+ " : "") + money(values[type]); }
 
   function render() {
+    locked = isEmptyBudget(budget);
     var today = todayDate(), list = active();
+    el.classList.toggle("fu-locked", locked);
     var total = summarize(budget || { pool: 0, saving: 0 }, goals, today).accrued;
-    q("#fu-total").innerHTML = "<span>" + esc(S["fu.total"]) + "<small>" + esc(fill(S["fu.count"], { n: list.length })) + '</small></span><b class="num">' + money(total) + "</b>";
+    q("#fu-total").innerHTML = "<span>" + esc(S["fu.total"]) + "<small>" + esc(fill(S["fu.count"], { n: own().length })) + '</small></span><b class="num">' + money(total) + "</b>";
     if (!list.length) {
       q("#fu-top-act").innerHTML = ""; q(".dirty-note").hidden = true;
       q("#fu-body").innerHTML = '<p class="fu-empty">' + esc(S["fu.empty"]) + "</p>" + Button({ id: "fu-back", label: S["fu.toGoals"], block: true });
@@ -138,7 +154,7 @@ export function createFutureScreen(o) {
     }
     if (!current()) selected = list[0].id;
     if (!trackId) trackId = current().trackId; /* the bar opens on the goal's own track */
-    var many = wide.matches, h = '<div class="fu-card">' + (many ? '<div class="fu-bar">' : "") + '<div class="fu-seg" role="group" aria-label="' + esc(S["fu.whatif"]) + '">' + TYPES.map(function (t) {
+    var many = wide.matches, h = (locked ? lockHtml() : "") + '<div class="fu-card">' + (many ? '<div class="fu-bar">' : "") + '<div class="fu-seg" role="group" aria-label="' + esc(S["fu.whatif"]) + '">' + TYPES.map(function (t) {
       return '<button type="button" data-type="' + t.id + '" aria-pressed="' + (t.id === type) + '">' + esc(S["fu." + t.id]) + "</button>";
     }).join("") + "</div>" + (many ? "</div>" : "") + '<div class="fu-box">';
     if (type === "track") {
@@ -159,7 +175,12 @@ export function createFutureScreen(o) {
     var old = q("#fu-scroll"), at = old ? old.scrollTop : 0; /* the list stays where the user scrolled it */
     q("#fu-body").innerHTML = h;
     paint();
+    if (locked) Array.prototype.forEach.call(el.querySelectorAll("#fu-body > .fu-card, #fu-body > h2, #fu-body > .fu-scroll, #fu-body > .fu-note"), function (x) { x.setAttribute("inert", ""); });
     q("#fu-scroll").scrollTop = at;
+  }
+  function lockHtml() {
+    return '<div class="fu-lock"><div class="fu-lockcard"><img src="pics/budget-bg.jpg" alt=""><p><b>' + esc(S["fu.lock.title"]) + "</b>" + esc(S["fu.lock.sub"]) + "</p></div>" +
+      Button({ id: "fu-budget", label: S["fu.lock.cta"] }) + "</div>";
   }
   function chevron(d) { return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
 
@@ -236,7 +257,7 @@ export function createFutureScreen(o) {
     }).join("");
     fit();
     q("#fu-scroll").scrollTop = at;
-    var act = q("#fu-top-act"), canSave = (type === "extra" && values.extra > 0) || (type === "lump" && values.lump > 0) || (type === "track" && !sameTrack());
+    var act = q("#fu-top-act"), canSave = !locked && ((type === "extra" && values.extra > 0) || (type === "lump" && values.lump > 0) || (type === "track" && !sameTrack()));
     q(".dirty-note").hidden = !(canSave && touched);
     act.innerHTML = canSave ? Button({ id: "fu-save", label: S[!wide.matches ? "bd.save" : type === "track" ? "fu.saveTrack" : type === "lump" ? "fu.saveLump" : "fu.save"] }) : "";
   }
@@ -361,6 +382,7 @@ export function createFutureScreen(o) {
     var b = ev.target.closest("#fu-body button"); if (!b) return;
     if (b.dataset.type) { type = b.dataset.type; trackId = null; touched = false; render(); q('[data-type="' + type + '"]').focus(); }
     else if (b.dataset.step) { trackTry(); touched = true; var ids = scale(); trackId = ids[ids.indexOf(trackId) + Number(b.dataset.step)]; paint(); if (b.disabled) q("#fu-trange").focus(); }
+    else if (b.id === "fu-budget") o.onBudget();
     else if (b.dataset.goal && b.dataset.goal !== selected) choose(b.dataset.goal);
     else if (b.id === "fu-save") save(b);
   });
@@ -386,7 +408,7 @@ export function createFutureScreen(o) {
 
   Promise.all([o.budgetRepo.load(), o.repo.load()]).then(function (r) {
     if (destroyed) return;
-    budget = r[0]; goals = r[1] || []; render();
+    budget = r[0]; goals = r[1] || []; loaded = true; render();
   }).catch(function () { if (!destroyed) showToast(S["bd.loadFailed"]); });
   setTimeout(function () { var t = q("#fu-title"); if (t) t.focus(); }, 0);
   return { el: el, destroy: function () { destroyed = true; window.removeEventListener("resize", fit); wide.removeEventListener("change", relayout); help.destroy(); confirm.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
