@@ -97,3 +97,4 @@
 /* a 44px touch area without changing the size of the banner */
 .sv-nobudget .iv-setup::after, .sv-nobudget .iv-add::after { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 44px; transform: translateY(-50%); }
 .sv-failed { margin: auto; padding: var(--space-24) 0; text-align: center; color: var(--color-text-muted); }
+.sv-nobudget .iv-sub .iv-cap { order: -1; } /* the text on the right, the button on the left */
