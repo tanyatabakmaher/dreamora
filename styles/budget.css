@@ -288,3 +288,11 @@ button.bs-invbtn:focus-visible { outline: 2px solid var(--accent-mint-strong); o
   .bd-actions-low { display: none; }
 }
 .bd-total-fix .btn { padding: 8px 18px; min-height: 0; font-size: 14px; border-radius: 12px; }
+
+/* the choice when the budget is short for the goals */
+.bd-fix-seg { display: block; margin-top: 4px; }
+.bd-fix-seg .bd-seg i { background: var(--accent-mint-strong, #79E3C8); box-shadow: none; }
+.bd-fix-seg[data-pause="1"] .bd-seg i { transform: translateX(-100%); }
+.bd-fix-seg .bd-seg button { color: var(--color-text); }
+.bd-fix-seg .bd-seg button.on { color: var(--bg-app); }
+.confirm .bd-fix-desc { font-size: 13px; line-height: 1.45; color: var(--text-secondary); }

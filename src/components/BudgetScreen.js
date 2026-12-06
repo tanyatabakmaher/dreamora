@@ -4,7 +4,7 @@ import { S } from "../strings.js";
 import { money, fmtDate, todayDate } from "../lib/format.js";
 import { createBudgetForm, fill, numOf } from "./BudgetForm.js";
 import { summarize, investedEstimate, stretchPlan, applyStretch, carryInvestment } from "../lib/budget.js";
-import { monthsUntil } from "../lib/calc.js";
+import { monthsUntil, pauseGoal } from "../lib/calc.js";
 import { Button } from "./ui/Button.js";
 import { createAppHeader } from "./AppHeader.js";
 import { createProfileDialog } from "./ProfileDialog.js";
@@ -169,12 +169,16 @@ export function createBudgetScreen(o) {
   var saveButton = q("#bd-save-top");
   /* Shrinking the budget under what the goals need is allowed, but first it shows which goals will be left short. */
   var warn = createConfirm({ title: S["bd.warn.title"], body: "", yes: S["fit.goal.yes"], no: S["fu.confirm.no"], variant: "primary" });
-  function warnHtml(s) {
-    var rows = s.alloc.rows.filter(function (r) { return r.depositShort || r.initialShort; }).map(function (r) {
+  function lackRows(s) { return s.alloc.rows.filter(function (r) { return r.depositShort || r.initialShort; }); }
+  function warnRows(s) {
+    return lackRows(s).map(function (r) {
       return '<li class="bd-warn-row">' + polaroid(r.goal) + '<span class="bd-warn-name">' + esc(r.goal.name) + "</span>" + lackLine(r) + '<span class="bd-warn-ring">' + rings(short(r.initialShort, r.initialGot, r.initialNeed), short(r.depositShort, r.got, r.need), 46, 5, false, { i: true, d: true }) + "</span></li>";
-    });
+    }).join("");
+  }
+  function warnHtml(s) {
+    var rows = lackRows(s);
     var text = rows.length === 1 ? S["bd.warn.one"] : fill(S["bd.warn.many"], { n: rows.length });
-    return '<span class="bd-warn"><span class="bd-warn-text">' + esc(text) + '</span><ul class="bd-warn-list">' + rows.join("") + '</ul><span class="bd-warn-note">' + esc(S["bd.warn.note"]) + "</span></span>";
+    return '<span class="bd-warn"><span class="bd-warn-text">' + esc(text) + '</span><ul class="bd-warn-list">' + warnRows(s) + '</ul><span class="bd-warn-note">' + esc(S["bd.warn.note"]) + "</span></span>";
   }
   /* "Arrange my goals": every goal gets the same share of the deposit it planned; the popup shows what that does and can apply it. */
   var arr = createConfirm({ title: S["bd.arr.title"], body: "", yes: S["bd.arr.yes"], no: S["bd.fix.close"], variant: "primary" });
@@ -189,20 +193,66 @@ export function createBudgetScreen(o) {
     });
     return '<span class="bd-arr"><span class="bd-arr-text">' + esc(fill(S["bd.arr.sub"], { saving: money(saving), pct: pct })) + '</span><ul class="bd-arr-list">' + rows.join("") + "</ul></span>";
   }
+  /* put the new deposits into the goals, then save the budget that was typed: that is what makes them fit */
+  function applyPlan(next, doneText) {
+    var prev = goals.slice();
+    goals = goals.map(function (g) { return next.find(function (x) { return x.id === g.id; }) || g; });
+    render();
+    Promise.all(next.map(function (g) { return o.repo.save(g); })).then(function () { doSave(doneText); }, function () {
+      goals = prev; render(); showToast(S["bd.saveFailed"]);
+      o.repo.load().then(function (g) { goals = g || []; render(); }).catch(function () {});
+    });
+  }
   function arrange(opener) {
     var plan = stretchPlan(goals, values().saving, todayDate());
     if (!plan.length) return;
     arr.ask(opener, { html: arrHtml(plan, values().saving) }).then(function (yes) {
+      if (yes) applyPlan(applyStretch(plan, todayDate()), S["bd.arr.done"]);
+    });
+  }
+  /* The saving is short for the goals: stretch every goal (and see what that does first), or pause the goals that are not covered. */
+  var fixChoice = "stretch";
+  function lackedGoals(s) { return s.alloc.rows.filter(function (r) { return r.depositShort; }); }
+  function fixHtml(s) {
+    var n = lackedGoals(s).length;
+    var seg = '<span class="bd-fix-seg"><span class="bd-seg" role="radiogroup" aria-label="' + esc(S["bd.fix.title"]) + '"><i aria-hidden="true"></i>' +
+      '<button type="button" role="radio" data-fix="stretch">' + esc(S["bd.fix.opt.stretch"]) + '</button>' +
+      '<button type="button" role="radio" data-fix="pause">' + esc(n === 1 ? S["bd.fix.opt.pause1"] : fill(S["bd.fix.opt.pause"], { n: n })) + "</button></span></span>";
+    return '<span class="bd-warn bd-fix"><span class="bd-warn-text">' + esc(fill(S["bd.fix.lead"], { gap: money(s.gap) })) + '</span><ul class="bd-warn-list">' + warnRows(s) + "</ul>" + seg + '<span class="bd-warn-note bd-fix-desc"></span></span>';
+  }
+  function wireFix(s) {
+    return function (bodyEl, yesBtn) {
+      var seg = bodyEl.querySelector(".bd-fix-seg"), desc = bodyEl.querySelector(".bd-fix-desc"), n = lackedGoals(s).length;
+      function show(c, animate) {
+        fixChoice = c;
+        seg.setAttribute("data-pause", c === "pause" ? "1" : "");
+        Array.prototype.forEach.call(seg.querySelectorAll("button"), function (b) { var on = b.getAttribute("data-fix") === c; b.classList.toggle("on", on); b.setAttribute("aria-checked", on ? "true" : "false"); });
+        desc.textContent = c === "pause" ? (n === 1 ? S["bd.fix.desc.pause1"] : fill(S["bd.fix.desc.pause"], { n: n })) : S["bd.fix.desc.stretch"];
+        yesBtn.textContent = c === "pause" ? S["fit.goal.yes"] : S["bd.fix.next"]; /* stretching shows what it does before anything is saved */
+        if (animate && desc.animate && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) desc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
+      }
+      Array.prototype.forEach.call(seg.querySelectorAll("button"), function (b) { b.addEventListener("click", function () { show(b.getAttribute("data-fix"), b.getAttribute("data-fix") !== fixChoice); }); });
+      show(fixChoice, false);
+    };
+  }
+  function pauseLacked(s) {
+    var today = todayDate(), ids = lackedGoals(s).map(function (r) { return r.goal.id; });
+    var paused = goals.filter(function (g) { return ids.indexOf(g.id) >= 0; }).map(function (g) { return pauseGoal(g, today); });
+    applyPlan(paused, ids.length === 1 ? S["bd.fix.paused1"] : S["bd.fix.paused"]);
+  }
+  function askFix(s) {
+    fixChoice = "stretch";
+    warn.ask(saveButton, {
+      title: S["bd.fix.title"], html: fixHtml(s), onShow: wireFix(s), yes: S["bd.fix.next"],
+      next: function () {
+        if (fixChoice !== "stretch") return null;
+        var saving = values().saving, plan = stretchPlan(goals, saving, todayDate());
+        return plan.length ? { title: S["bd.arr.title"], html: arrHtml(plan, saving), yes: S["bd.arr.yes"], no: S["bd.fix.back"] } : null;
+      }
+    }).then(function (yes) {
       if (!yes) return;
-      var next = applyStretch(plan, todayDate());
-      var prev = goals.slice();
-      goals = goals.map(function (g) { return next.find(function (x) { return x.id === g.id; }) || g; });
-      render();
-      /* the goals first, then the budget the person typed: it is what makes them fit */
-      Promise.all(next.map(function (g) { return o.repo.save(g); })).then(function () { doSave(S["bd.arr.done"]); }, function () {
-        goals = prev; render(); showToast(S["bd.saveFailed"]);
-        o.repo.load().then(function (g) { goals = g || []; render(); }).catch(function () {});
-      });
+      if (fixChoice === "pause") pauseLacked(s);
+      else { var plan = stretchPlan(goals, values().saving, todayDate()); if (plan.length) applyPlan(applyStretch(plan, todayDate()), S["bd.arr.done"]); else doSave(); }
     });
   }
   function save() {
@@ -210,6 +260,7 @@ export function createBudgetScreen(o) {
     var after = summarize(draft, goals, today), before = saved ? summarize(saved, goals, today) : null;
     var worse = after.status === "over" && !!before && (before.status !== "over" || after.gap > before.gap + 0.5 || after.poolShort > before.poolShort + 0.5);
     if (!worse) return doSave();
+    if (after.gap > 0 && lackedGoals(after).length) return askFix(after);
     warn.ask(saveButton, { html: warnHtml(after) }).then(function (yes) { if (yes) doSave(); });
   }
   function doSave(doneText) {
