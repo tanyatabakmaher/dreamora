@@ -251,3 +251,13 @@ button.bs-invbtn:focus-visible { outline: 2px solid var(--accent-mint-strong); o
 .bs-gmore { display: inline-block; direction: ltr; unicode-bidi: isolate; font-weight: 600; color: var(--color-text-secondary); }
 .bd-donut-big.sm { font-size: 28px; }
 @media (min-width: 640px) { .bd-topsave .dirty-note:not([hidden]) { display: inline-flex; } }
+
+/* the warning before a smaller budget is saved: the goals it leaves short */
+.confirm .bd-warn { display: flex; flex-direction: column; gap: 8px; }
+.bd-warn-text { font-size: 14px; }
+.bd-warn-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; max-height: 40vh; overflow: auto; }
+.bd-warn-row { display: grid; grid-template-columns: 44px 1fr; grid-template-areas: "pic name" "pic lack"; align-items: center; column-gap: 10px; padding: 6px 8px; border-radius: 12px; background: var(--surface-input); text-align: start; }
+.bd-warn-row .bd-pol { grid-area: pic; width: 44px; height: 44px; }
+.bd-warn-name { grid-area: name; font-size: 14.5px; font-weight: 600; }
+.bd-warn-row .bd-lack { grid-area: lack; font-size: 13px; }
+.bd-warn-note { font-size: 12px; text-align: center; color: var(--text-muted); }

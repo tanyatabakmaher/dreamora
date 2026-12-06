@@ -12,6 +12,7 @@ import { createInvestDialog } from "./InvestDialog.js";
 import { markRead, markAllRead, unreadCount } from "../lib/notifications.js";
 import { showToast, showSuccess } from "./ui/Toast.js";
 import { createPageHelp } from "./PageHelp.js";
+import { createConfirm } from "./ConfirmDialog.js";
 
 /* "התקציב שלי": a full page (not a dialog) opened from the settings menu.
    The user enters their own capital and either income and expenses (saving = what is left) or just the monthly deposit; it is checked live against the goals.
@@ -167,7 +168,23 @@ export function createBudgetScreen(o) {
   ] });
   q("#bd-help").addEventListener("click", function () { help.open(this); });
   var saveButton = q("#bd-save-top");
+  /* Shrinking the budget under what the goals need is allowed, but first it shows which goals will be left short. */
+  var warn = createConfirm({ title: S["bd.warn.title"], body: "", yes: S["fit.goal.yes"], no: S["fu.confirm.no"], variant: "primary" });
+  function warnHtml(s) {
+    var rows = s.alloc.rows.filter(function (r) { return r.depositShort || r.initialShort; }).map(function (r) {
+      return '<li class="bd-warn-row">' + polaroid(r.goal) + '<span class="bd-warn-name">' + esc(r.goal.name) + "</span>" + lackLine(r) + "</li>";
+    });
+    var text = rows.length === 1 ? S["bd.warn.one"] : fill(S["bd.warn.many"], { n: rows.length });
+    return '<span class="bd-warn"><span class="bd-warn-text">' + esc(text) + '</span><ul class="bd-warn-list">' + rows.join("") + '</ul><span class="bd-warn-note">' + esc(S["bd.warn.note"]) + "</span></span>";
+  }
   function save() {
+    var today = todayDate(), draft = Object.assign({}, saved || {}, values());
+    var after = summarize(draft, goals, today), before = saved ? summarize(saved, goals, today) : null;
+    var worse = after.status === "over" && !!before && (before.status !== "over" || after.gap > before.gap + 0.5 || after.poolShort > before.poolShort + 0.5);
+    if (!worse) return doSave();
+    warn.ask(saveButton, { html: warnHtml(after) }).then(function (yes) { if (yes) doSave(); });
+  }
+  function doSave() {
     saveButton.disabled = true;
     var sent = JSON.stringify(values()); /* typing while the save is on its way stays unsaved */
     var budgetMode = values().mode;
