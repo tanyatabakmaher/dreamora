@@ -252,12 +252,18 @@ button.bs-invbtn:focus-visible { outline: 2px solid var(--accent-mint-strong); o
 .bd-donut-big.sm { font-size: 28px; }
 @media (min-width: 640px) { .bd-topsave .dirty-note:not([hidden]) { display: inline-flex; } }
 
-/* the warning before a smaller budget is saved: the goals it leaves short */
+/* the warning before a smaller budget is saved: the goals it leaves short, in coral (the colour of "over the budget"); gold stays on the button only */
 .confirm .bd-warn { display: flex; flex-direction: column; gap: 8px; }
-.bd-warn-text { font-size: 14px; }
+.confirm .bd-warn-text { font-size: 14px; color: var(--text-secondary); }
 .bd-warn-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; max-height: 40vh; overflow: auto; }
-.bd-warn-row { display: grid; grid-template-columns: 44px 1fr; grid-template-areas: "pic name" "pic lack"; align-items: center; column-gap: 10px; padding: 6px 8px; border-radius: 12px; background: var(--surface-input); text-align: start; }
+.bd-warn-row { display: grid; grid-template-columns: 44px 1fr auto; grid-template-areas: "pic name ring" "pic lack ring"; align-items: center; column-gap: 10px; padding: 6px 8px; border-radius: 12px; background: var(--surface-input); text-align: start; }
 .bd-warn-row .bd-pol { grid-area: pic; width: 44px; height: 44px; }
-.bd-warn-name { grid-area: name; font-size: 14.5px; font-weight: 600; }
-.bd-warn-row .bd-lack { grid-area: lack; font-size: 13px; }
+.bd-warn-name { grid-area: name; font-size: 14.5px; font-weight: 600; color: var(--text-primary); }
+.bd-warn-row .bd-lack { grid-area: lack; font-size: 13px; color: var(--text-secondary); }
+.bd-warn-row .bd-lack b { color: #F2A9A5; font-weight: 600; }
+.bd-warn-ring { grid-area: ring; line-height: 0; }
+.bd-warn-ring .bd-r-i, .bd-warn-ring .bd-r-d { stroke: var(--danger); }
+.bd-warn-ring .bd-r-d { opacity: 0.65; }
+.bd-warn-ring .bd-r-track { stroke: color-mix(in srgb, var(--danger) 18%, transparent); }
+.bd-warn-ring .bd-rings { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--danger) 40%, transparent)); }
 .bd-warn-note { font-size: 12px; text-align: center; color: var(--text-muted); }

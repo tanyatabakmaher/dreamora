@@ -172,7 +172,7 @@ export function createBudgetScreen(o) {
   var warn = createConfirm({ title: S["bd.warn.title"], body: "", yes: S["fit.goal.yes"], no: S["fu.confirm.no"], variant: "primary" });
   function warnHtml(s) {
     var rows = s.alloc.rows.filter(function (r) { return r.depositShort || r.initialShort; }).map(function (r) {
-      return '<li class="bd-warn-row">' + polaroid(r.goal) + '<span class="bd-warn-name">' + esc(r.goal.name) + "</span>" + lackLine(r) + "</li>";
+      return '<li class="bd-warn-row">' + polaroid(r.goal) + '<span class="bd-warn-name">' + esc(r.goal.name) + "</span>" + lackLine(r) + '<span class="bd-warn-ring">' + rings(pct(r.initialGot, r.initialNeed), pct(r.got, r.need), 46, 5, false) + "</span></li>";
     });
     var text = rows.length === 1 ? S["bd.warn.one"] : fill(S["bd.warn.many"], { n: rows.length });
     return '<span class="bd-warn"><span class="bd-warn-text">' + esc(text) + '</span><ul class="bd-warn-list">' + rows.join("") + '</ul><span class="bd-warn-note">' + esc(S["bd.warn.note"]) + "</span></span>";
