@@ -106,9 +106,9 @@
 .bd-row.paused .bd-pol { position: relative; }
 .bd-row.paused .bd-pol img:not(.bd-pol-col) { filter: grayscale(1) brightness(0.9); }
 .bd-row.paused .bd-pol-emoji { filter: grayscale(calc(1 - var(--t) * 0.5)); }
-/* the picture gets half its colour back (from the corner) when the goal can continue */
-.bd-pol-col { position: absolute; top: 3px; left: 3px; width: calc(100% - 6px); height: calc(100% - 14px); object-fit: cover; -webkit-mask-image: linear-gradient(225deg, #000 calc(var(--t) * 52%), transparent calc(var(--t) * 52% + 2%)); mask-image: linear-gradient(225deg, #000 calc(var(--t) * 52%), transparent calc(var(--t) * 52% + 2%)); }
-.bd-row:not(.paused) .bd-pol-col { display: none; }
+/* the picture gets its colour back from the top (a soft fade down to black and white) when the goal can continue */
+.bd-pol img.bd-pol-col { position: absolute; top: 3px; left: 3px; width: calc(100% - 6px); height: calc(100% - 14px); aspect-ratio: auto; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, #000 calc(var(--t) * 15%), transparent calc(var(--t) * 15% + var(--t) * 80%)); mask-image: linear-gradient(180deg, #000 calc(var(--t) * 15%), transparent calc(var(--t) * 15% + var(--t) * 80%)); }
+.bd-row:not(.paused) .bd-pol img.bd-pol-col { display: none; }
 .bd-lack.bd-lack-paused { color: var(--text-secondary); }
 .bd-lack-paused > span:first-child { display: block; }
 .bd-l2 { display: grid; }
