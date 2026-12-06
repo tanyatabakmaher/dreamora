@@ -4,7 +4,8 @@ import { S } from "../strings.js";
 import { money, fmtDate, todayDate } from "../lib/format.js";
 import { createBudgetForm, fill, numOf } from "./BudgetForm.js";
 import { summarize, investedEstimate, stretchPlan, applyStretch, carryInvestment } from "../lib/budget.js";
-import { monthsUntil, pauseGoal, parseISODate } from "../lib/calc.js";
+import { monthsUntil, pauseGoal, resumeGoal, parseISODate } from "../lib/calc.js";
+import { pauseHtml } from "./PausePopup.js";
 import { Button } from "./ui/Button.js";
 import { createAppHeader } from "./AppHeader.js";
 import { createProfileDialog } from "./ProfileDialog.js";
@@ -33,8 +34,8 @@ function rings(pi, pm, size, sw, ok, lack) {
 /* In the warning the rings show only what is missing: a covered ring stays empty (faded), a ring that falls short is painted by the missing share. */
 function short(lack, got, need) { return lack ? Math.max(3, 100 - pct(got, need)) : 0; }
 /* The goal's own picture as a small polaroid (its emoji when it has no picture). */
-function polaroid(g) {
-  var pic = g.image ? '<img src="' + esc(g.image) + '" alt="" loading="lazy" decoding="async">' : '<span class="bd-pol-emoji" aria-hidden="true">' + esc(g.emoji || "🎯") + "</span>";
+function polaroid(g, colour) {
+  var pic = g.image ? '<img src="' + esc(g.image) + '" alt="" loading="lazy" decoding="async">' + (colour ? '<img class="bd-pol-col" src="' + esc(g.image) + '" alt="" loading="lazy" decoding="async">' : "") : '<span class="bd-pol-emoji" aria-hidden="true">' + esc(g.emoji || "🎯") + "</span>";
   return '<span class="bd-pol" aria-hidden="true">' + pic + "</span>";
 }
 /* A paused goal (no deposit, its money stays and keeps growing) looks like neither a covered nor a lacking one: stamp on the picture, grey rings with a pause sign. */
@@ -44,16 +45,23 @@ function pausedRings(size) {
   return '<span class="bd-pz-ring" style="width:' + size + "px;height:" + size + 'px"><svg viewBox="0 0 ' + size + " " + size + '" width="' + size + '" height="' + size + '" aria-hidden="true"><circle cx="' + h + '" cy="' + h + '" r="' + r1 + '"/><circle cx="' + h + '" cy="' + h + '" r="' + r2 + '"/></svg><i aria-hidden="true"><b></b><b></b></i></span>';
 }
 function lackLine(r) {
-  if (isPaused(r)) return '<div class="bd-lack bd-lack-paused">' + esc(fill(S["bd.row.pausedSince"], { date: fmtDate(parseISODate(r.goal.pausedAt)) })) + "<br>" + esc(S["bd.row.pausedNoDeposit"]) + "</div>";
+  if (isPaused(r)) {
+    /* two lines that swap when the budget has room to continue the goal: "no deposit" and "continue with X a month" */
+    var dep = Number(r.goal.monthlyDeposit) || 0;
+    return '<div class="bd-lack bd-lack-paused"><span>' + esc(fill(S["bd.row.pausedSince"], { date: fmtDate(parseISODate(r.goal.pausedAt)) })) + '</span><span class="bd-l2"><span class="a">' + esc(S["bd.row.pausedNoDeposit"]) + "</span>" +
+      (dep > 0 ? '<span class="b">' + esc(fill(S["bd.row.resumeWith"], { amount: money(dep) })) + "</span>" : "") + "</span></div>";
+  }
   if (!r.depositShort && !r.initialShort) return '<div class="bd-lack ok">' + esc(S["bd.row.covered"]) + " ✓</div>";
   var t = r.depositShort ? fill(S["bd.row.lack.deposit"], { amount: "<b>" + money(r.need - r.got) + "</b>" }) + (r.initialShort ? " " + fill(S["bd.row.lack.both"], { amount: "<b>" + money(r.initialNeed - r.initialGot) + "</b>" }) : "")
     : fill(S["bd.row.lack.initial"], { amount: "<b>" + money(r.initialNeed - r.initialGot) + "</b>" });
   return '<div class="bd-lack">' + t + "</div>";
 }
 /* A covered goal lights up; a goal that does not converge fades into the background. */
-function rowHtml(r) {
+function rowHtml(r, can, t) {
   var paused = isPaused(r), ok = !paused && !r.depositShort && !r.initialShort;
-  return '<li class="bd-row ' + (paused ? "paused" : ok ? "ok" : "dim") + '">' + (paused ? '<span class="bd-pz-stamp">' + esc(S["card.paused"]) + "</span>" : "") + polaroid(r.goal) + '<div class="bd-goal-main"><div class="bd-goal-name">' + esc(r.goal.name) + "</div>" + lackLine(r) + "</div>" +
+  /* t: 0 = paused, 1 = the budget has room to continue; the stamp, the text and the picture's colour all follow it (and animate between the two) */
+  var stamp = paused ? '<button type="button" class="bd-pz-stamp"' + (can ? ' data-resume="' + esc(r.goal.id) + '" aria-label="' + esc(fill(S["bd.row.resumeAria"], { name: r.goal.name })) + '"' : " disabled") + '><span class="a">' + esc(S["card.paused"]) + '</span><span class="b">' + esc(S["bd.row.resumeStamp"]) + '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0.5 9 5 1 9.5z"/></svg></span></button>' : "";
+  return '<li class="bd-row ' + (paused ? "paused" : ok ? "ok" : "dim") + '"' + (paused ? ' data-id="' + esc(r.goal.id) + '" style="--t:' + t + '"' : "") + ">" + stamp + polaroid(r.goal, paused) + '<div class="bd-goal-main"><div class="bd-goal-name">' + esc(r.goal.name) + "</div>" + lackLine(r) + "</div>" +
     (paused ? pausedRings(64) : rings(pct(r.initialGot, r.initialNeed), pct(r.got, r.need), 64, 7, ok)) + "</li>";
 }
 function totalCard(al, gap) {
@@ -126,6 +134,7 @@ export function createBudgetScreen(o) {
   function markDirty() { q(".dirty-note").hidden = JSON.stringify(values()) === clean; }
   function fillForm(b) { form.setValues(b); clean = JSON.stringify(values()); markDirty(); }
 
+  var shownT = {};
   function render() {
     var b = values(), today = todayDate(), draft = Object.assign({}, saved || {}, b);
     /* numbers typed and not saved yet count from today, like they will once saved */
@@ -136,7 +145,23 @@ export function createBudgetScreen(o) {
     if (s.status === "empty") h += "<p>" + esc(S["bd.sum.none"]) + "</p>";
     else {
       var al = s.alloc;
-      h += totalCard(al, s.gap) + '<ul class="bd-goals">' + al.rows.map(rowHtml).join("") + "</ul>";
+      /* paused goals the saving has room for (in the list's order, each one uses up its deposit) */
+      var room = Math.max(0, s.saving - s.required), can = {};
+      al.rows.forEach(function (r) {
+        var dep = Number(r.goal.monthlyDeposit) || 0;
+        if (isPaused(r) && dep > 0 && dep <= room + 0.5) { can[r.goal.id] = true; room -= dep; }
+      });
+      /* where each paused row is right now (it may be in the middle of moving), so a redraw while typing carries on from there */
+      var before = {}; shownT = {};
+      Array.prototype.forEach.call(el.querySelectorAll(".bd-row.paused"), function (row) {
+        var v = parseFloat(getComputedStyle(row).getPropertyValue("--t"));
+        if (!isNaN(v)) before[row.getAttribute("data-id")] = Math.round(v * 1000) / 1000;
+      });
+      h += totalCard(al, s.gap) + '<ul class="bd-goals">' + al.rows.map(function (r) {
+        var now = can[r.goal.id] ? 1 : 0;
+        if (isPaused(r)) shownT[r.goal.id] = now;
+        return rowHtml(r, now === 1, isPaused(r) && before[r.goal.id] !== undefined ? before[r.goal.id] : now);
+      }).join("") + "</ul>";
       h += '<div class="bd-foot">';
       h += "<p>" + esc(s.status === "fits" ? S["bd.sum.fits"] : s.gap > 0 ? fill(S["bd.sum.over"], { required: money(s.required), saving: money(s.saving), gap: money(s.gap) }) :
         fill(S["bd.sum.overInitial"], { need: money(s.allocated), pool: money(b.pool), gap: money(s.poolShort) })) + "</p>";
@@ -148,6 +173,15 @@ export function createBudgetScreen(o) {
     }
     q("#bd-sum").innerHTML = h + "</div>";
     Array.prototype.forEach.call(el.querySelectorAll(".bd-arrange-btn"), function (ab) { ab.addEventListener("click", function () { arrange(ab); }); });
+    Array.prototype.forEach.call(el.querySelectorAll("[data-resume]"), function (rb) { rb.addEventListener("click", function () { askResume(rb.getAttribute("data-resume"), rb); }); });
+    /* a row that was drawn in its old state moves to the new one: the transition on --t does the animation */
+    Array.prototype.forEach.call(el.querySelectorAll(".bd-row.paused"), function (row) {
+      var want = shownT[row.getAttribute("data-id")];
+      if (want !== undefined && row.style.getPropertyValue("--t") !== String(want)) {
+        void row.offsetWidth;
+        requestAnimationFrame(function () { requestAnimationFrame(function () { row.style.setProperty("--t", String(want)); }); });
+      }
+    });
     var n = q("#bd-notice");
     if (s.unallocated > 0 && !(saved && saved.investTrack)) { /* the offer to invest is only for money that has no track yet */
       var e = investedEstimate(s.unallocated);
@@ -207,6 +241,16 @@ export function createBudgetScreen(o) {
     Promise.all(next.map(function (g) { return o.repo.save(g); })).then(function () { doSave(doneText); }, function () {
       goals = prev; render(); showToast(S["bd.saveFailed"]);
       o.repo.load().then(function (g) { goals = g || []; render(); }).catch(function () {});
+    });
+  }
+  /* Continue a paused goal the saving has room for: the popup says what changes, and continuing saves the budget as it is typed. */
+  var resumeConfirm = createConfirm({ title: S["resume.title"], body: "", yes: S["resume.yes"], no: S["fu.confirm.no"], variant: "primary" });
+  function askResume(id, opener) {
+    var g = goals.find(function (x) { return x.id === id; });
+    if (!g || !g.pausedAt) return;
+    var today = todayDate(), next = resumeGoal(g, today), draft = Object.assign({}, saved || {}, values());
+    resumeConfirm.ask(opener, { html: pauseHtml(g, next, goals, draft, null, today) }).then(function (yes) {
+      if (yes) applyPlan([next], S["bd.res.done"]);
     });
   }
   function arrange(opener) {

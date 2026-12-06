@@ -100,10 +100,27 @@
 .bd-row.ok .bd-rings { filter: drop-shadow(0 0 7px rgba(121, 227, 200, 0.55)); }
 .bd-row.dim { opacity: 0.55; background: transparent; }
 .bd-row.dim .bd-pol { filter: grayscale(0.85) brightness(0.85); }
-.bd-row.paused { background: transparent; position: relative; }
-.bd-row.paused .bd-pol { filter: grayscale(1) brightness(0.9); }
+@property --t { syntax: "<number>"; inherits: true; initial-value: 0; }
+.bd-row.paused { background: transparent; position: relative; transition: --t 0.55s cubic-bezier(0.3, 0.7, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) { .bd-row.paused { transition: none; } }
+.bd-row.paused .bd-pol { position: relative; }
+.bd-row.paused .bd-pol img:not(.bd-pol-col) { filter: grayscale(1) brightness(0.9); }
+.bd-row.paused .bd-pol-emoji { filter: grayscale(calc(1 - var(--t) * 0.5)); }
+/* the picture gets half its colour back (from the corner) when the goal can continue */
+.bd-pol-col { position: absolute; top: 3px; left: 3px; width: calc(100% - 6px); height: calc(100% - 14px); object-fit: cover; -webkit-mask-image: linear-gradient(225deg, #000 calc(var(--t) * 52%), transparent calc(var(--t) * 52% + 2%)); mask-image: linear-gradient(225deg, #000 calc(var(--t) * 52%), transparent calc(var(--t) * 52% + 2%)); }
+.bd-row:not(.paused) .bd-pol-col { display: none; }
 .bd-lack.bd-lack-paused { color: var(--text-secondary); }
-.bd-pz-stamp { position: absolute; inset-inline-start: -6px; top: 6px; z-index: 2; padding: 2px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #14161d; background: var(--aurora-4); transform: rotate(-8deg); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); }
+.bd-lack-paused > span:first-child { display: block; }
+.bd-l2 { display: grid; }
+.bd-l2 > span { grid-area: 1 / 1; }
+.bd-l2 .a { opacity: clamp(0, calc(1 - var(--t) * 2), 1); }
+.bd-l2 .b { opacity: clamp(0, calc(var(--t) * 2 - 1), 1); color: var(--accent-mint-strong); font-weight: 600; }
+.bd-pz-stamp { position: absolute; inset-inline-start: -6px; top: 6px; z-index: 2; display: inline-grid; place-items: center; min-width: 74px; padding: 2px 9px; border: 0; border-radius: 6px; font: inherit; font-size: 12px; font-weight: 700; line-height: 1.5; color: #14161d; background: color-mix(in srgb, var(--accent-mint-strong) calc(var(--t) * 100%), var(--aurora-4)); transform: rotate(-8deg); box-shadow: 0 0 calc(var(--t) * 12px) rgba(120, 206, 178, calc(var(--t) * 0.55)), 0 2px 6px rgba(0, 0, 0, 0.4); cursor: pointer; }
+.bd-pz-stamp:disabled { cursor: default; color: #14161d; }
+.bd-pz-stamp > span { grid-area: 1 / 1; white-space: nowrap; display: inline-flex; align-items: center; }
+.bd-pz-stamp .a { opacity: clamp(0, calc(1 - var(--t) * 2), 1); transform: translateY(calc(var(--t) * -8px)); }
+.bd-pz-stamp .b { opacity: clamp(0, calc(var(--t) * 2 - 1), 1); transform: translateY(calc((1 - var(--t)) * 8px)); }
+.bd-pz-stamp svg { width: 9px; height: 9px; fill: currentColor; transform: scaleX(-1); margin-inline-start: 5px; }
 .bd-pz-ring { flex: none; position: relative; display: block; }
 .bd-pz-ring svg { display: block; }
 .bd-pz-ring circle { fill: none; stroke: color-mix(in srgb, var(--text-secondary) 45%, transparent); stroke-width: 7; }
