@@ -50,11 +50,13 @@ function rowHtml(r) {
   return '<li class="bd-row ' + (ok ? "ok" : "dim") + '">' + polaroid(r.goal) + '<div class="bd-goal-main"><div class="bd-goal-name">' + esc(r.goal.name) + "</div>" + lackLine(r) + "</div>" +
     rings(pct(r.initialGot, r.initialNeed), pct(r.got, r.need), 64, 7, ok) + "</li>";
 }
-function totalCard(al) {
+function totalCard(al, gap) {
   var ok = al.depositGot >= al.depositNeed && al.initialGot >= al.initialNeed;
   return '<div class="bd-total">' + rings(pct(al.initialGot, al.initialNeed), pct(al.depositGot, al.depositNeed), 104, 11, ok) + '<div class="bd-total-text"><b>' + esc(S["bd.all"]) + "</b>" +
     "<span><i class=\"d-i\"></i>" + esc(fill(S["bd.total.initial"], { got: money(al.initialGot), need: money(al.initialNeed) })) + "</span>" +
-    "<span><i class=\"d-d\"></i>" + esc(fill(S["bd.total.deposit"], { got: money(al.depositGot), need: money(al.depositNeed) })) + "</span></div></div>";
+    "<span><i class=\"d-d\"></i>" + esc(fill(S["bd.total.deposit"], { got: money(al.depositGot), need: money(al.depositNeed) })) + "</span></div>" +
+    /* on wide screens the offer to arrange sits here, next to the numbers it is about; on narrow ones it is under the list */
+    (gap > 0 ? '<div class="bd-total-fix"><span class="bd-total-gap">' + esc(fill(S["bd.sum.gapDeposit"], { gap: money(gap) })) + "</span>" + Button({ extraClass: "bd-arrange-btn", label: S["bd.fix.arrange"] }) + "</div>" : "") + "</div>";
 }
 export function createBudgetScreen(o) {
   var el = fromHTML('<div class="bd-page">' +
@@ -128,18 +130,18 @@ export function createBudgetScreen(o) {
     if (s.status === "empty") h += "<p>" + esc(S["bd.sum.none"]) + "</p>";
     else {
       var al = s.alloc;
-      h += totalCard(al) + '<ul class="bd-goals">' + al.rows.map(rowHtml).join("") + "</ul>";
+      h += totalCard(al, s.gap) + '<ul class="bd-goals">' + al.rows.map(rowHtml).join("") + "</ul>";
       h += '<div class="bd-foot">';
       h += "<p>" + esc(s.status === "fits" ? S["bd.sum.fits"] : s.gap > 0 ? fill(S["bd.sum.over"], { required: money(s.required), saving: money(s.saving), gap: money(s.gap) }) :
         fill(S["bd.sum.overInitial"], { need: money(s.allocated), pool: money(b.pool), gap: money(s.poolShort) })) + "</p>";
       if (s.status === "over") h += '<p class="bd-tip">' + esc(S["bd.row.order"]) + "</p>";
       if (s.gap > 0) {
-        h += '<div class="bd-actions">' + Button({ id: "bd-arrange", label: S["bd.fix.arrange"] }) + "</div>";
+        h += '<div class="bd-actions bd-actions-low">' + Button({ extraClass: "bd-arrange-btn", label: S["bd.fix.arrange"] }) + "</div>";
       }
       h += "</div>";
     }
     q("#bd-sum").innerHTML = h + "</div>";
-    var ab = q("#bd-arrange"); if (ab) ab.addEventListener("click", function () { arrange(ab); });
+    Array.prototype.forEach.call(el.querySelectorAll(".bd-arrange-btn"), function (ab) { ab.addEventListener("click", function () { arrange(ab); }); });
     var n = q("#bd-notice");
     if (s.unallocated > 0 && !(saved && saved.investTrack)) { /* the offer to invest is only for money that has no track yet */
       var e = investedEstimate(s.unallocated);
