@@ -20,14 +20,17 @@ import { createConfirm } from "./ConfirmDialog.js";
 export { fill, numOf };
 function pct(got, need) { return need > 0 ? Math.max(0, Math.min(100, got / need * 100)) : 100; }
 /* Double ring: the outer ring is the starting amount, the inner ring the monthly deposit. A goal that is fully covered gets two closed rings and a check mark. */
-function rings(pi, pm, size, sw, ok) {
+function rings(pi, pm, size, sw, ok, lack) {
+  lack = lack || {};
   var h = size / 2, r1 = (size - sw) / 2, r2 = r1 - sw - 3, c1 = 2 * Math.PI * r1, c2 = 2 * Math.PI * r2;
-  function arc(cls, r, c, p) { return p > 0 ? '<circle class="' + cls + '" cx="' + h + '" cy="' + h + '" r="' + r + '" fill="none" stroke-width="' + sw + '" stroke-linecap="round" stroke-dasharray="' + (c * Math.min(p, 100) / 100).toFixed(1) + " " + c.toFixed(1) + '" transform="rotate(-90 ' + h + " " + h + ')"/>' : ""; }
+  function arc(cls, r, c, p) { return p > 0 ? '<circle class="' + cls + (lack[cls === "bd-r-i" ? "i" : "d"] ? " lack" : "") + '" cx="' + h + '" cy="' + h + '" r="' + r + '" fill="none" stroke-width="' + sw + '" stroke-linecap="round" stroke-dasharray="' + (c * Math.min(p, 100) / 100).toFixed(1) + " " + c.toFixed(1) + '" transform="rotate(-90 ' + h + " " + h + ')"/>' : ""; }
   return '<svg class="bd-rings" viewBox="0 0 ' + size + " " + size + '" width="' + size + '" height="' + size + '" role="img" aria-label="' + esc(fill(S["bd.ring.aria"], { i: Math.round(pi), d: Math.round(pm) })) + '">' +
-    '<circle class="bd-r-track" cx="' + h + '" cy="' + h + '" r="' + r1 + '" fill="none" stroke-width="' + sw + '"/><circle class="bd-r-track" cx="' + h + '" cy="' + h + '" r="' + r2 + '" fill="none" stroke-width="' + sw + '"/>' +
+    '<circle class="bd-r-track' + (lack.i ? " lack" : "") + '" cx="' + h + '" cy="' + h + '" r="' + r1 + '" fill="none" stroke-width="' + sw + '"/><circle class="bd-r-track' + (lack.d ? " lack" : "") + '" cx="' + h + '" cy="' + h + '" r="' + r2 + '" fill="none" stroke-width="' + sw + '"/>' +
     arc("bd-r-i", r1, c1, pi) + arc("bd-r-d", r2, c2, pm) +
     (ok ? '<text class="bd-r-check" x="' + h + '" y="' + (h + size * 0.08) + '" text-anchor="middle" font-size="' + Math.round(size * 0.24) + '">✓</text>' : "") + "</svg>";
 }
+/* In the warning the rings show only what is missing: a covered ring stays empty (faded), a ring that falls short is painted by the missing share. */
+function short(lack, got, need) { return lack ? Math.max(3, 100 - pct(got, need)) : 0; }
 /* The goal's own picture as a small polaroid (its emoji when it has no picture). */
 function polaroid(g) {
   var pic = g.image ? '<img src="' + esc(g.image) + '" alt="" loading="lazy" decoding="async">' : '<span class="bd-pol-emoji" aria-hidden="true">' + esc(g.emoji || "🎯") + "</span>";
@@ -172,7 +175,7 @@ export function createBudgetScreen(o) {
   var warn = createConfirm({ title: S["bd.warn.title"], body: "", yes: S["fit.goal.yes"], no: S["fu.confirm.no"], variant: "primary" });
   function warnHtml(s) {
     var rows = s.alloc.rows.filter(function (r) { return r.depositShort || r.initialShort; }).map(function (r) {
-      return '<li class="bd-warn-row">' + polaroid(r.goal) + '<span class="bd-warn-name">' + esc(r.goal.name) + "</span>" + lackLine(r) + '<span class="bd-warn-ring">' + rings(pct(r.initialGot, r.initialNeed), pct(r.got, r.need), 46, 5, false) + "</span></li>";
+      return '<li class="bd-warn-row">' + polaroid(r.goal) + '<span class="bd-warn-name">' + esc(r.goal.name) + "</span>" + lackLine(r) + '<span class="bd-warn-ring">' + rings(short(r.initialShort, r.initialGot, r.initialNeed), short(r.depositShort, r.got, r.need), 46, 5, false, { i: true, d: true }) + "</span></li>";
     });
     var text = rows.length === 1 ? S["bd.warn.one"] : fill(S["bd.warn.many"], { n: rows.length });
     return '<span class="bd-warn"><span class="bd-warn-text">' + esc(text) + '</span><ul class="bd-warn-list">' + rows.join("") + '</ul><span class="bd-warn-note">' + esc(S["bd.warn.note"]) + "</span></span>";

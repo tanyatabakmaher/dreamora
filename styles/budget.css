@@ -262,8 +262,7 @@ button.bs-invbtn:focus-visible { outline: 2px solid var(--accent-mint-strong); o
 .bd-warn-row .bd-lack { grid-area: lack; font-size: 13px; color: var(--text-secondary); }
 .bd-warn-row .bd-lack b { color: #F2A9A5; font-weight: 600; }
 .bd-warn-ring { grid-area: ring; line-height: 0; }
-.bd-warn-ring .bd-r-i, .bd-warn-ring .bd-r-d { stroke: var(--danger); }
-.bd-warn-ring .bd-r-d { opacity: 0.65; }
-.bd-warn-ring .bd-r-track { stroke: color-mix(in srgb, var(--danger) 18%, transparent); }
-.bd-warn-ring .bd-rings { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--danger) 40%, transparent)); }
+/* A ring that is covered keeps its normal colour and is closed; only a ring that falls short turns coral. */
+.bd-warn-ring .bd-r-i.lack, .bd-warn-ring .bd-r-d.lack { stroke: var(--danger); }
+.bd-warn-ring .bd-r-track.lack { stroke: color-mix(in srgb, var(--danger) 34%, transparent); }
 .bd-warn-note { font-size: 12px; text-align: center; color: var(--text-muted); }
