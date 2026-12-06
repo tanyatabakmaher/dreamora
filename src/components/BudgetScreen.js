@@ -198,7 +198,8 @@ export function createBudgetScreen(o) {
       var prev = goals.slice();
       goals = goals.map(function (g) { return next.find(function (x) { return x.id === g.id; }) || g; });
       render();
-      Promise.all(next.map(function (g) { return o.repo.save(g); })).then(function () { showSuccess(S["bd.arr.done"]); }).catch(function () {
+      /* the goals first, then the budget the person typed: it is what makes them fit */
+      Promise.all(next.map(function (g) { return o.repo.save(g); })).then(function () { doSave(S["bd.arr.done"]); }, function () {
         goals = prev; render(); showToast(S["bd.saveFailed"]);
         o.repo.load().then(function (g) { goals = g || []; render(); }).catch(function () {});
       });
@@ -211,11 +212,11 @@ export function createBudgetScreen(o) {
     if (!worse) return doSave();
     warn.ask(saveButton, { html: warnHtml(after) }).then(function (yes) { if (yes) doSave(); });
   }
-  function doSave() {
+  function doSave(doneText) {
     saveButton.disabled = true;
     var sent = JSON.stringify(values()); /* typing while the save is on its way stays unsaved */
     var budgetMode = values().mode;
-    o.budgetRepo.save(values()).then(function () { track("budget_saved", { mode: budgetMode === "ie" ? "income_expenses" : "monthly_saving" }); clean = sent; markDirty(); showSuccess(S["bd.saved"]); return o.budgetRepo.load().then(function (x) { saved = x; render(); }); })
+    o.budgetRepo.save(values()).then(function () { track("budget_saved", { mode: budgetMode === "ie" ? "income_expenses" : "monthly_saving" }); clean = sent; markDirty(); showSuccess(typeof doneText === "string" ? doneText : S["bd.saved"]); return o.budgetRepo.load().then(function (x) { saved = x; render(); }); })
       .catch(function () { showToast(S["bd.saveFailed"]); }).then(function () { saveButton.disabled = false; });
   }
   saveButton.addEventListener("click", save);
