@@ -3,7 +3,8 @@ import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { money, fmtDate, todayDate } from "../lib/format.js";
 import { createBudgetForm, fill, numOf } from "./BudgetForm.js";
-import { summarize, investedEstimate, stretchPlan, carryInvestment } from "../lib/budget.js";
+import { summarize, investedEstimate, stretchPlan, applyStretch, carryInvestment } from "../lib/budget.js";
+import { monthsUntil } from "../lib/calc.js";
 import { Button } from "./ui/Button.js";
 import { createAppHeader } from "./AppHeader.js";
 import { createProfileDialog } from "./ProfileDialog.js";
@@ -107,7 +108,7 @@ export function createBudgetScreen(o) {
   el.insertBefore(header.el, el.firstChild);
   o.auth.getProfile().then(function (p) { profile = p; header.setProfile(p); }).catch(function () {});
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
-  var goals = [], arranging = false, destroyed = false, saved = null; /* saved = the stored budget: it carries the investment fields the form does not edit */
+  var goals = [], destroyed = false, saved = null; /* saved = the stored budget: it carries the investment fields the form does not edit */
   var invest = createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function (b) { saved = b; fillForm(b); o.repo.load().then(function (g) { goals = g || []; render(); }); } });
   var form = createBudgetForm({ uid: "bd", onChange: function () { render(); markDirty(); } });
   q("#bd-form").appendChild(form.el);
@@ -133,19 +134,12 @@ export function createBudgetScreen(o) {
         fill(S["bd.sum.overInitial"], { need: money(s.allocated), pool: money(b.pool), gap: money(s.poolShort) })) + "</p>";
       if (s.status === "over") h += '<p class="bd-tip">' + esc(S["bd.row.order"]) + "</p>";
       if (s.gap > 0) {
-        h += '<div class="bd-actions">' + Button({ id: "bd-arrange", label: arranging ? S["bd.fix.close"] : S["bd.fix.arrange"] }) + "</div>";
-        if (arranging) {
-          var plan = stretchPlan(goals, b.saving, today);
-          h += '<div class="bd-arrange"><h3>' + esc(fill(S["bd.arrange.title"], { saving: money(b.saving) })) + "</h3><ul>" + plan.map(function (r) {
-            var line = r.newDate ? fill(S["bd.arrange.row"], { goal: r.name, from: r.oldDate ? fmtDate(r.oldDate) : "-", to: fmtDate(r.newDate) }) : fill(S["bd.arrange.never"], { goal: r.name });
-            return "<li>" + esc(line) + "</li>";
-          }).join("") + '</ul><p class="bd-tip">' + esc(S["bd.arrange.tip"]) + "</p></div>";
-        }
+        h += '<div class="bd-actions">' + Button({ id: "bd-arrange", label: S["bd.fix.arrange"] }) + "</div>";
       }
       h += "</div>";
     }
     q("#bd-sum").innerHTML = h + "</div>";
-    var ab = q("#bd-arrange"); if (ab) ab.addEventListener("click", function () { arranging = !arranging; render(); });
+    var ab = q("#bd-arrange"); if (ab) ab.addEventListener("click", function () { arrange(ab); });
     var n = q("#bd-notice");
     if (s.unallocated > 0 && !(saved && saved.investTrack)) { /* the offer to invest is only for money that has no track yet */
       var e = investedEstimate(s.unallocated);
@@ -162,7 +156,7 @@ export function createBudgetScreen(o) {
         { text: "help.mine.amounts", at: [".bd-ledger .bd-fl.bd-pool"], x: 0.45 }] },
     { tab: "help.tab.fit", empty: "help.fit.none", example: "fit", source: function () { return q(".bd-sum:not(.empty)"); },
       /* two goals are enough for the picture */
-      prepare: function (copy) { Array.prototype.slice.call(copy.querySelectorAll(".bd-row"), 2).forEach(function (r) { r.remove(); }); var a = copy.querySelector(".bd-arrange"); if (a) a.remove(); },
+      prepare: function (copy) { Array.prototype.slice.call(copy.querySelectorAll(".bd-row"), 2).forEach(function (r) { r.remove(); }); },
       items: [
         { text: "help.fit.total", at: [".bd-total .bd-rings"], x: 0.08, y: 0.15 },
         { text: "help.fit.lines", at: [".bd-total-text span"], x: 0 },
@@ -179,6 +173,34 @@ export function createBudgetScreen(o) {
     });
     var text = rows.length === 1 ? S["bd.warn.one"] : fill(S["bd.warn.many"], { n: rows.length });
     return '<span class="bd-warn"><span class="bd-warn-text">' + esc(text) + '</span><ul class="bd-warn-list">' + rows.join("") + '</ul><span class="bd-warn-note">' + esc(S["bd.warn.note"]) + "</span></span>";
+  }
+  /* "Arrange my goals": every goal gets the same share of the deposit it planned; the popup shows what that does and can apply it. */
+  var arr = createConfirm({ title: S["bd.arr.title"], body: "", yes: S["bd.arr.yes"], no: S["bd.fix.close"], variant: "primary" });
+  function lateText(n) { return n === 1 ? S["bd.arr.late1"] : fill(S["bd.arr.late"], { n: n }); }
+  function arrHtml(plan, saving) {
+    var need = plan.reduce(function (t, r) { return t + r.oldDeposit; }, 0), pct = need > 0 ? Math.round(saving / need * 100) : 0;
+    var rows = plan.map(function (r) {
+      var dates = r.newDate
+        ? (r.oldDate ? "<del>" + esc(fmtDate(r.oldDate)) + "</del>" : "") + "<b>" + esc(fmtDate(r.newDate)) + "</b>" + (r.oldDate ? '<span class="bd-arr-late">' + esc(lateText(monthsUntil(r.oldDate, r.newDate))) + "</span>" : "")
+        : '<span class="bd-arr-never">' + esc(S["bd.arr.never"]) + "</span>";
+      return '<li class="bd-arr-row">' + polaroid(r.goal) + '<span class="bd-arr-name">' + esc(r.name) + '</span><span class="bd-arr-line bd-arr-dates">' + dates + '</span><span class="bd-arr-line">' + esc(S["bd.arr.monthly"]) + " <del>" + money(r.oldDeposit) + "</del> <b>" + money(r.newDeposit) + "</b></span></li>";
+    });
+    return '<span class="bd-arr"><span class="bd-arr-text">' + esc(fill(S["bd.arr.sub"], { saving: money(saving), pct: pct })) + '</span><ul class="bd-arr-list">' + rows.join("") + "</ul></span>";
+  }
+  function arrange(opener) {
+    var plan = stretchPlan(goals, values().saving, todayDate());
+    if (!plan.length) return;
+    arr.ask(opener, { html: arrHtml(plan, values().saving) }).then(function (yes) {
+      if (!yes) return;
+      var next = applyStretch(plan, todayDate());
+      var prev = goals.slice();
+      goals = goals.map(function (g) { return next.find(function (x) { return x.id === g.id; }) || g; });
+      render();
+      Promise.all(next.map(function (g) { return o.repo.save(g); })).then(function () { showSuccess(S["bd.arr.done"]); }).catch(function () {
+        goals = prev; render(); showToast(S["bd.saveFailed"]);
+        o.repo.load().then(function (g) { goals = g || []; render(); }).catch(function () {});
+      });
+    });
   }
   function save() {
     var today = todayDate(), draft = Object.assign({}, saved || {}, values());

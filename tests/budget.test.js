@@ -1,4 +1,4 @@
-import { allocate, summarize, freeAmount, investedEstimate, stretchPlan, budgetGoals, investmentView, investDeposit, investRoom, investPeriods } from "../src/lib/budget.js";
+import { allocate, summarize, freeAmount, investedEstimate, stretchPlan, applyStretch, budgetGoals, investmentView, investDeposit, investRoom, investPeriods } from "../src/lib/budget.js";
 import { computeGoal } from "../src/lib/calc.js";
 let fail = 0;
 function check(name, cond, info) {
@@ -37,6 +37,14 @@ check("invested estimate of nothing is 0", investedEstimate(0).perYear === 0);
 const one = [g("a")];
 let p = stretchPlan(one, 500, today);
 check("half the saving doubles the time", p.length === 1 && p[0].status === "ok" && (p[0].newDate.getFullYear() * 12 + p[0].newDate.getMonth()) - (p[0].oldDate.getFullYear() * 12 + p[0].oldDate.getMonth()) === 20);
+{
+  const two = [g("x", { monthlyDeposit: 1500 }), g("y", { monthlyDeposit: 1200 }), g("z", { monthlyDeposit: 2300 })];
+  const sp = stretchPlan(two, 4000, today), sum = sp.reduce((t, r) => t + r.newDeposit, 0);
+  check("stretch: whole shekels, together never more than the saving", sp.map((r) => r.newDeposit).join() === "1200,960,1840" && sum <= 4000, sum);
+  const ap = applyStretch(sp, today);
+  check("applying the stretch sets each deposit and keeps the rest", ap.map((x) => x.monthlyDeposit).join() === "1200,960,1840" && ap[0].targetAmount === two[0].targetAmount);
+  check("after applying, the goals fit the saving", stretchPlan(ap, 4000, today).length === 0);
+}
 check("no stretch needed when it fits", stretchPlan(one, 1000, today).length === 0);
 p = stretchPlan(one, 0, today);
 check("zero saving: goal becomes unreachable", p[0].newDate === null && p[0].status === "unreachable");

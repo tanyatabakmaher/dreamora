@@ -2,7 +2,7 @@
    One savings pool: the goals' monthly deposits are compared with the monthly amount the user plans to save.
    Money that is not allocated to a goal earns nothing; the "if invested" figure is only an estimate. */
 import { TRACKS, trackById } from "../data/tracks.js";
-import { computeGoal, netReturnPct, addMonths, parseISODate, balanceAfter, completedMonths, lumpTotal, monthsFromStart, toISODate, depositOf } from "./calc.js";
+import { computeGoal, netReturnPct, addMonths, parseISODate, balanceAfter, completedMonths, lumpTotal, monthsFromStart, toISODate, depositOf, changePlan } from "./calc.js";
 
 function num(v) { var n = Number(v); return isFinite(n) && n > 0 ? n : 0; }
 
@@ -132,13 +132,19 @@ export function stretchPlan(goals, saving, today) {
   var factor = num(saving) / required;
   return mine.map(function (g) {
     var start = parseISODate(g.startDate);
-    var old = monthsFromStart(g, today, g.targetAmount, num(g.monthlyDeposit));
-    var now = monthsFromStart(g, today, g.targetAmount, num(g.monthlyDeposit) * factor);
-    return { id: g.id, name: g.name, emoji: g.emoji || "",
+    var oldDep = num(g.monthlyDeposit), newDep = Math.floor(oldDep * factor); /* whole shekels, rounded down so that together they never pass the saving */
+    var old = monthsFromStart(g, today, g.targetAmount, oldDep);
+    var now = monthsFromStart(g, today, g.targetAmount, newDep);
+    return { id: g.id, name: g.name, emoji: g.emoji || "", oldDeposit: oldDep, newDeposit: newDep, goal: g,
       oldDate: old.months === null ? null : addMonths(start, old.months),
       newDate: now.status === "ok" ? addMonths(start, now.months) : null,
       status: now.status };
   });
+}
+
+/* The plan with the new deposits applied from today: every goal keeps what it had saved until now, and the rest follows the new deposit. */
+export function applyStretch(plan, today) {
+  return plan.map(function (r) { return changePlan(r.goal, today, { monthlyDeposit: r.newDeposit }); });
 }
 
 /* ---- changes that count from today ---- */

@@ -75,9 +75,6 @@
 .bd-sum.fits { box-shadow: inset 0 0 0 1px var(--deposit-border); }
 .bd-sum.over { box-shadow: inset 0 0 0 1px var(--date-border); }
 .bd-actions { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-16); }
-.bd-arrange { margin-top: var(--space-16); padding: var(--space-12); border-radius: var(--radius-control); background: var(--color-input-bg); }
-.bd-arrange h3 { margin: 0 0 var(--space-8); font-size: 14px; font-weight: 500; }
-.bd-arrange ul { margin: 0; padding-inline-start: var(--space-16); font-size: 14px; line-height: 1.6; }
 .bd-tip { color: var(--color-text-muted); font-size: 13px !important; }
 .bd-warn { color: var(--date-value); }
 .bd-notice { padding: var(--space-16); border-radius: var(--radius-card); background: var(--date-bg); border: 1px solid var(--date-border); }
@@ -114,7 +111,6 @@
 .bd-pol-emoji { display: grid; place-items: center; font-size: 24px; background: var(--color-surface-2); }
 .bd-titlebar h1:focus { outline: none; }
 .bd-foot { flex: none; }
-.bd-arrange { max-height: 160px; overflow-y: auto; }
 
 /* First-login sheet */
 .bd-dialog .bd-sub { margin: 0 0 var(--space-16); font-size: 14px; color: var(--color-text-muted); }
@@ -266,3 +262,19 @@ button.bs-invbtn:focus-visible { outline: 2px solid var(--accent-mint-strong); o
 .bd-warn-ring .bd-r-i.lack, .bd-warn-ring .bd-r-d.lack { stroke: var(--danger); }
 .bd-warn-ring .bd-r-track.lack { stroke: color-mix(in srgb, var(--danger) 34%, transparent); }
 .bd-warn-note { font-size: 12px; text-align: center; color: var(--text-muted); }
+
+/* "Arrange my goals" popup */
+.confirm .bd-arr { display: flex; flex-direction: column; gap: 10px; }
+.confirm .bd-arr-text { font-size: 14px; color: var(--text-secondary); }
+.bd-arr-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; max-height: 46vh; overflow: auto; }
+.bd-arr-row { display: grid; grid-template-columns: 44px 1fr; grid-template-areas: "pic name" "pic dates" "pic money"; align-items: center; column-gap: 10px; row-gap: 2px; padding: 8px; border-radius: 12px; background: var(--surface-input); text-align: start; }
+.bd-arr-row .bd-pol { grid-area: pic; width: 44px; height: 44px; align-self: center; }
+.bd-arr-name { grid-area: name; font-size: 14.5px; font-weight: 600; color: var(--text-primary); }
+.bd-arr-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 13px; color: var(--text-secondary); }
+.bd-arr-line:nth-of-type(1) { grid-area: dates; }
+.bd-arr-line:nth-of-type(2) { grid-area: money; }
+.bd-arr-line del { color: var(--text-muted); }
+.bd-arr-line b { color: var(--text-primary); font-weight: 600; }
+.bd-arr-dates del, .bd-arr-dates b { direction: ltr; unicode-bidi: isolate; }
+.bd-arr-late { padding: 1px 9px; border-radius: 99px; background: color-mix(in srgb, var(--accent-gold) 18%, transparent); color: var(--accent-gold); font-size: 12px; font-weight: 600; }
+.bd-arr-never { color: var(--text-secondary); }
