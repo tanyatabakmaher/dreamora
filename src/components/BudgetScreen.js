@@ -4,7 +4,7 @@ import { S } from "../strings.js";
 import { money, fmtDate, todayDate } from "../lib/format.js";
 import { createBudgetForm, fill, numOf } from "./BudgetForm.js";
 import { summarize, investedEstimate, stretchPlan, applyStretch, carryInvestment } from "../lib/budget.js";
-import { monthsUntil, pauseGoal } from "../lib/calc.js";
+import { monthsUntil, pauseGoal, parseISODate } from "../lib/calc.js";
 import { Button } from "./ui/Button.js";
 import { createAppHeader } from "./AppHeader.js";
 import { createProfileDialog } from "./ProfileDialog.js";
@@ -37,8 +37,14 @@ function polaroid(g) {
   var pic = g.image ? '<img src="' + esc(g.image) + '" alt="" loading="lazy" decoding="async">' : '<span class="bd-pol-emoji" aria-hidden="true">' + esc(g.emoji || "🎯") + "</span>";
   return '<span class="bd-pol" aria-hidden="true">' + pic + "</span>";
 }
+/* A paused goal (no deposit, its money stays and keeps growing) looks like neither a covered nor a lacking one: stamp on the picture, grey rings with a pause sign. */
+function isPaused(r) { return !!r.goal.pausedAt && !r.initialShort; }
+function pausedRings(size) {
+  var h = size / 2, r1 = (size - 7) / 2, r2 = r1 - 10;
+  return '<span class="bd-pz-ring" style="width:' + size + "px;height:" + size + 'px"><svg viewBox="0 0 ' + size + " " + size + '" width="' + size + '" height="' + size + '" aria-hidden="true"><circle cx="' + h + '" cy="' + h + '" r="' + r1 + '"/><circle cx="' + h + '" cy="' + h + '" r="' + r2 + '"/></svg><i aria-hidden="true"><b></b><b></b></i></span>';
+}
 function lackLine(r) {
-  if (r.goal.pausedAt && !r.initialShort) return '<div class="bd-lack ok">' + esc(S["card.paused"]) + "</div>";
+  if (isPaused(r)) return '<div class="bd-lack bd-lack-paused">' + esc(fill(S["bd.row.pausedSince"], { date: fmtDate(parseISODate(r.goal.pausedAt)) })) + "<br>" + esc(S["bd.row.pausedNoDeposit"]) + "</div>";
   if (!r.depositShort && !r.initialShort) return '<div class="bd-lack ok">' + esc(S["bd.row.covered"]) + " ✓</div>";
   var t = r.depositShort ? fill(S["bd.row.lack.deposit"], { amount: "<b>" + money(r.need - r.got) + "</b>" }) + (r.initialShort ? " " + fill(S["bd.row.lack.both"], { amount: "<b>" + money(r.initialNeed - r.initialGot) + "</b>" }) : "")
     : fill(S["bd.row.lack.initial"], { amount: "<b>" + money(r.initialNeed - r.initialGot) + "</b>" });
@@ -46,9 +52,9 @@ function lackLine(r) {
 }
 /* A covered goal lights up; a goal that does not converge fades into the background. */
 function rowHtml(r) {
-  var ok = !r.depositShort && !r.initialShort;
-  return '<li class="bd-row ' + (ok ? "ok" : "dim") + '">' + polaroid(r.goal) + '<div class="bd-goal-main"><div class="bd-goal-name">' + esc(r.goal.name) + "</div>" + lackLine(r) + "</div>" +
-    rings(pct(r.initialGot, r.initialNeed), pct(r.got, r.need), 64, 7, ok) + "</li>";
+  var paused = isPaused(r), ok = !paused && !r.depositShort && !r.initialShort;
+  return '<li class="bd-row ' + (paused ? "paused" : ok ? "ok" : "dim") + '">' + (paused ? '<span class="bd-pz-stamp">' + esc(S["card.paused"]) + "</span>" : "") + polaroid(r.goal) + '<div class="bd-goal-main"><div class="bd-goal-name">' + esc(r.goal.name) + "</div>" + lackLine(r) + "</div>" +
+    (paused ? pausedRings(64) : rings(pct(r.initialGot, r.initialNeed), pct(r.got, r.need), 64, 7, ok)) + "</li>";
 }
 function totalCard(al, gap) {
   var ok = al.depositGot >= al.depositNeed && al.initialGot >= al.initialNeed;

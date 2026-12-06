@@ -388,6 +388,8 @@ export const S = {
   "bd.total.initial": "התחלה: {got} מתוך {need}",
   "bd.total.deposit": "חודשי: {got} מתוך {need}",
   "bd.row.covered": "מכוסה במלואה",
+  "bd.row.pausedSince": "בהשהיה מ־{date}",
+  "bd.row.pausedNoDeposit": "בלי הפקדה חודשית",
   "bd.row.lack.deposit": "חסרים {amount} בחודש",
   "bd.row.lack.both": "ו-{amount} להתחלה",
   "bd.row.lack.initial": "חסרים {amount} להתחלה",

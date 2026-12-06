@@ -100,6 +100,15 @@
 .bd-row.ok .bd-rings { filter: drop-shadow(0 0 7px rgba(121, 227, 200, 0.55)); }
 .bd-row.dim { opacity: 0.55; background: transparent; }
 .bd-row.dim .bd-pol { filter: grayscale(0.85) brightness(0.85); }
+.bd-row.paused { background: transparent; position: relative; }
+.bd-row.paused .bd-pol { filter: grayscale(1) brightness(0.9); }
+.bd-lack.bd-lack-paused { color: var(--text-secondary); }
+.bd-pz-stamp { position: absolute; inset-inline-start: -6px; top: 6px; z-index: 2; padding: 2px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #14161d; background: var(--aurora-4); transform: rotate(-8deg); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); }
+.bd-pz-ring { flex: none; position: relative; display: block; }
+.bd-pz-ring svg { display: block; }
+.bd-pz-ring circle { fill: none; stroke: color-mix(in srgb, var(--text-secondary) 45%, transparent); stroke-width: 7; }
+.bd-pz-ring i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.bd-pz-ring i b { display: block; width: 5px; height: 18px; border-radius: 2px; background: var(--color-text); }
 .bd-goal-main { flex: 1; min-width: 0; }
 .bd-goal-name { font-size: 15px; font-weight: 600; margin-bottom: 2px; overflow-wrap: anywhere; }
 .bd-lack { font-size: 13px; line-height: 1.5; color: var(--date-value); }
