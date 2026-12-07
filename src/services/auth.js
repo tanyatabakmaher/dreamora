@@ -2,9 +2,11 @@
    getSession() -> {email}|null, signUp(name,email,pw), signIn(email,pw), signOut(), oauth(provider), magic(email),
    resetPassword(email) (sends the link), updatePassword(pw) (after the recovery link)
    getProfile() -> {name,email,photo,phone}, updateProfile({name,photo,phone}) -> the saved profile.
+   getConsent() -> true when the current terms version is approved, acceptTerms() records the approval now.
    signUp/signIn resolve {session:boolean}. oauth/magic reject {demo:true} in demo mode. */
 import { getClient } from "./supabaseClient.js";
 import { createImageStore } from "./imageStore.js";
+import { TERMS_VERSION } from "../terms.js";
 
 var DEMO_KEY = "savings_demo_session_v1";
 var DEMO_PROFILE_KEY = "savings_profile_v1";
@@ -21,7 +23,9 @@ function createDemoAuth() {
   }
   api = {
     getSession: function () { var v = read(); return Promise.resolve(v ? JSON.parse(v) : null); },
-    signUp: function (name, email) { write(JSON.stringify({ email: email, name: name })); return Promise.resolve({ session: true }); },
+    signUp: function (name, email) { write(JSON.stringify({ email: email, name: name, terms: TERMS_VERSION })); return Promise.resolve({ session: true }); },
+    getConsent: function () { var v = read(); return Promise.resolve(!!v && JSON.parse(v).terms === TERMS_VERSION); },
+    acceptTerms: function () { var v = read(); if (v) { v = JSON.parse(v); v.terms = TERMS_VERSION; write(JSON.stringify(v)); } return Promise.resolve(); },
     signIn: function (email) { write(JSON.stringify({ email: email })); return Promise.resolve({ session: true }); },
     signOut: function () { write(null); return Promise.resolve(); },
     getProfile: function () {
@@ -90,9 +94,34 @@ function createSupabaseAuth(config) {
         });
       });
     },
+    /* the approval is also kept with the new account, so it is recorded on the first sign-in even when the email must be confirmed first */
+    getConsent: function () {
+      return client().then(function (c) {
+        return c.auth.getSession().then(function (r) {
+          var u = r.data.session && r.data.session.user;
+          if (!u) throw new Error("no session");
+          return c.from("profiles").select("terms_version").eq("id", u.id).maybeSingle().then(function (res) {
+            if (res.error) throw res.error;
+            if (res.data && res.data.terms_version === TERMS_VERSION) return true;
+            var meta = u.user_metadata || {};
+            if (meta.terms_version !== TERMS_VERSION) return false;
+            return c.from("profiles").upsert({ id: u.id, terms_accepted_at: meta.terms_at || new Date().toISOString(), terms_version: TERMS_VERSION }).then(function (w) { if (w.error) throw w.error; return true; });
+          });
+        });
+      });
+    },
+    acceptTerms: function () {
+      return client().then(function (c) {
+        return c.auth.getSession().then(function (r) {
+          var u = r.data.session && r.data.session.user;
+          if (!u) throw new Error("no session");
+          return c.from("profiles").upsert({ id: u.id, terms_accepted_at: new Date().toISOString(), terms_version: TERMS_VERSION }).then(function (w) { if (w.error) throw w.error; });
+        });
+      });
+    },
     signUp: function (name, email, pw) {
       return client().then(function (c) {
-        return c.auth.signUp({ email: email, password: pw, options: { data: { name: name }, emailRedirectTo: back() } });
+        return c.auth.signUp({ email: email, password: pw, options: { data: { name: name, terms_version: TERMS_VERSION, terms_at: new Date().toISOString() }, emailRedirectTo: back() } });
       }).then(ok).then(function (r) { return { session: !!r.data.session }; });
     },
     signIn: function (email, pw) {

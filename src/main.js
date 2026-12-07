@@ -6,6 +6,7 @@ import { createGoalsRepo } from "./services/goalsRepo.js";
 import { createSharingApi } from "./services/sharingApi.js";
 import { createNotificationsRepo } from "./services/notificationsRepo.js";
 import { createAuthScreen } from "./components/AuthScreen.js";
+import { createConsentScreen } from "./components/ConsentScreen.js";
 import { showToast } from "./components/ui/Toast.js";
 import { createGoalsScreen } from "./components/GoalsScreen.js";
 import { createBudgetScreen } from "./components/BudgetScreen.js";
@@ -77,6 +78,14 @@ function showApp() {
 /* Right after sign-in: anyone with no budget yet (new or existing user) sees a "התקציב שלי" sheet over the goals once per browser session. */
 /* the user's own track numbers come first: every screen calculates with them */
 function enter() {
+  /* the current terms must be approved first: a new account recorded it at sign-up, anyone else sees the approval screen once */
+  auth.getConsent().then(function (ok) {
+    if (ok) { enterApp(); return; }
+    trackScreen("consent");
+    mount(createConsentScreen({ accept: function () { return auth.acceptTerms(); }, onDone: enterApp, onCancel: logout }));
+  }).catch(function () { showToast(S["load.failed"]); logout(); });
+}
+function enterApp() {
   loadRates().catch(function () { showToast(S["load.failed"]); }).then(start);
 }
 function start() {

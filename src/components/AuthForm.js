@@ -37,6 +37,7 @@ export function createAuthForm(o) {
     PasswordField({ id: "af-pw", label: S["auth.password"], hint: S["auth.password.hint"] }) +
     Button({ id: "af-forgot", variant: "link", label: S["auth.forgot"], extraClass: "auth-forgot" }) +
     PasswordField({ id: "af-pw2", label: S["auth.password2"], autocomplete: "new-password" }) +
+    '<label class="terms-check" id="af-terms-row" hidden><input type="checkbox" id="af-terms"><span class="terms-box" aria-hidden="true"></span><span class="terms-text">' + S["auth.terms.label"] + "</span></label>" +
     Message({ kind: "error", id: "af-err" }) + Message({ kind: "info", id: "af-info" }) +
     Button({ id: "af-submit", type: "submit", label: "", block: true }) +
     '<div class="divider-or" id="af-or" aria-hidden="true">' + S["auth.or"] + "</div>" +
@@ -56,6 +57,9 @@ export function createAuthForm(o) {
     hideMessage($("af-err")); hideMessage($("af-info"));
   }
   var sheet = el.querySelector(".auth-sheet"), sentEmail = "";
+  /* sign-up stays off until the terms are ticked */
+  function syncSubmit() { $("af-submit").disabled = mode === "signup" && !$("af-terms").checked; }
+  $("af-terms").addEventListener("change", syncSubmit);
   function setMode(m) {
     var wasLogin = mode === "login" || mode === "signup", special = m === "reset" || m === "sent" || m === "newpw";
     /* reset / check-email keep the height the sheet had when it opened, so the popup does not shrink */
@@ -76,7 +80,7 @@ export function createAuthForm(o) {
     $("af-pw-field").hidden = !(cred || np);
     $("af-pw2-field").hidden = !(su || np);
     $("af-forgot").hidden = m !== "login";
-    $("af-or").hidden = !cred; $("af-actions").hidden = !cred; $("af-fine").hidden = !cred; $("af-consent").hidden = !cred;
+    $("af-or").hidden = !cred; $("af-actions").hidden = !cred; $("af-fine").hidden = !cred; $("af-consent").hidden = m !== "login"; $("af-terms-row").hidden = !su; syncSubmit();
     $("af-swap-row").hidden = false;
     $("af-demo").hidden = !(o.demo && cred);
     $("af-pw").setAttribute("autocomplete", su || np ? "new-password" : "current-password");
@@ -138,6 +142,7 @@ export function createAuthForm(o) {
         .catch(function (e) { showMessage($("af-err"), friendly(e)); }).then(function () { nb.disabled = false; });
       return;
     }
+    if (mode === "signup" && !$("af-terms").checked) return;
     var email = $("af-email").value.trim(), pw = $("af-pw").value, name = $("af-name").value.trim(), ok = true;
     if (!EMAIL_RE.test(email)) { setFieldError(el, "af-email", S["auth.err.email"]); ok = false; }
     if (!pw) { setFieldError(el, "af-pw", S["auth.err.pwRequired"]); ok = false; }
@@ -150,7 +155,7 @@ export function createAuthForm(o) {
       if (r && r.session) { $("af-pw").value = ""; $("af-pw2").value = ""; o.onAuthed(); }
       else showMessage($("af-info"), S["auth.info.confirmEmail"]);
     }).catch(function (e) { showMessage($("af-err"), friendly(e)); })
-      .then(function () { btn.disabled = false; });
+      .then(function () { btn.disabled = false; syncSubmit(); });
   });
   $("af-google").addEventListener("click", function () { clear(); track("login", { method: "google" }); o.auth.oauth("google").catch(altFail); });
 
