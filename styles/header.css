@@ -39,3 +39,29 @@
 .menu-item.current { background: #2E4457; box-shadow: 0 4px 10px rgba(7, 17, 29, 0.4); font-weight: 600; }
 .menu-item.current .icon { color: var(--aurora-1); }
 .menu-item.current::after { content: ""; width: 16px; height: 16px; flex: none; background: var(--accent-mint-strong); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Wide screens (desktop): the pages are tabs in the bar, a sliding mint underline marks the current one, and the name opens the profile / sign-out menu. Phones and tablets keep the menu button. */
+.hnav { display: none; }
+.who { position: relative; }
+.pb-chev { display: none; width: 14px; height: 14px; fill: none; stroke: var(--color-text-muted, #93A6B8); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+.menu-hd { padding: 10px 12px 12px; margin-bottom: 6px; border-bottom: 1px solid var(--color-border); display: none; }
+.menu-hd b { display: block; font-size: 14px; font-weight: 600; }
+.menu-hd small { color: var(--color-text-muted, #93A6B8); font-size: 12px; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
+@media (min-width: 1024px) {
+  .appbar-in { min-height: 64px; padding-block: 0; }
+  .appbar .menu-wrap { display: none; }
+  .appbar-start { gap: 30px; }
+  .hnav { display: flex; position: relative; align-items: center; gap: 2px; align-self: stretch; }
+  .hn-tab { position: relative; z-index: 1; height: 36px; padding: 0 14px; border-radius: 9px; background: none; border: 0; color: var(--color-text-muted, #93A6B8); font-size: 15px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: color 0.2s; }
+  .hn-tab:hover, .hn-tab.on { color: #fff; }
+  .hn-ghost { position: absolute; top: 14px; height: 36px; border-radius: 9px; background: rgba(147, 166, 184, 0.13); opacity: 0; pointer-events: none; transition: inset-inline-start 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s; }
+  .hn-line { position: absolute; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--money-dep, #79E3C8); box-shadow: 0 0 14px rgba(121, 227, 200, 0.55); transition: inset-inline-start 0.35s cubic-bezier(0.3, 1.2, 0.4, 1), width 0.35s cubic-bezier(0.3, 1.2, 0.4, 1); pointer-events: none; }
+  .profile-btn { padding: 4px 6px 4px 10px; gap: 10px; border-radius: 999px; }
+  .profile-btn:hover, .profile-btn[aria-expanded="true"] { background: var(--color-surface-2); }
+  .pb-chev { display: block; }
+  .profile-btn[aria-expanded="true"] .pb-chev { transform: rotate(180deg); }
+  .who .menu { inset-inline-start: auto; inset-inline-end: 0; min-width: 230px; border-radius: 14px; top: calc(100% + 8px); animation: menu-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .who .menu-hd { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .hn-ghost, .hn-line, .who .menu { transition: none; animation: none; } }
