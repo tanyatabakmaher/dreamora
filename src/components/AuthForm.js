@@ -42,6 +42,7 @@ export function createAuthForm(o) {
     '<div class="divider-or" id="af-or" aria-hidden="true">' + S["auth.or"] + "</div>" +
     '<div class="actions-stack" id="af-actions">' + Button({ id: "af-google", variant: "ghost", label: S["auth.google"], block: true }) + "</div>" +
     '<p class="fine" id="af-fine">' + S["auth.fine"] + "</p>" +
+    '<p class="fine auth-consent" id="af-consent">' + S["auth.consent"] + "</p>" +
     '<p class="swap" id="af-swap-row"><span id="af-swap-text"></span>' + Button({ id: "af-swap", variant: "link", label: "" }) + "</p>" +
     '<p class="swap auth-sent-signup" id="af-sent-change" hidden>' + S["auth.sent.wrong"] + " " + Button({ id: "af-sent-ch", variant: "link", label: S["auth.sent.change"] }) + '</p>' +
     '<p class="swap auth-sent-signup" id="af-sent-signup" hidden>' + S["auth.sent.nohave"] + " " + Button({ id: "af-sent-su", variant: "link", label: S["auth.sent.signup"] }) + "</p></form></div></section>");
@@ -75,7 +76,7 @@ export function createAuthForm(o) {
     $("af-pw-field").hidden = !(cred || np);
     $("af-pw2-field").hidden = !(su || np);
     $("af-forgot").hidden = m !== "login";
-    $("af-or").hidden = !cred; $("af-actions").hidden = !cred; $("af-fine").hidden = !cred;
+    $("af-or").hidden = !cred; $("af-actions").hidden = !cred; $("af-fine").hidden = !cred; $("af-consent").hidden = !cred;
     $("af-swap-row").hidden = false;
     $("af-demo").hidden = !(o.demo && cred);
     $("af-pw").setAttribute("autocomplete", su || np ? "new-password" : "current-password");

@@ -76,3 +76,4 @@
 .auth-form-view[data-mode="reset"] .auth-sub, .auth-form-view[data-mode="newpw"] .auth-sub { display: block; }
 .auth-form-view[data-mode="sent"] .auth-form, .auth-form-view[data-mode="reset"] .auth-form { justify-content: flex-start; }
 .auth-sent-signup[hidden] { display: none; }
+.auth-consent a { color: inherit; text-decoration: underline; }

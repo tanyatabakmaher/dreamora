@@ -552,6 +552,7 @@ export const S = {
   "auth.magic": "שלחו לי קישור כניסה למייל",
   "auth.noAccount": "אין לך חשבון?",
   "auth.haveAccount": "כבר יש לך חשבון?",
+  "auth.consent": 'בהרשמה או בהתחברות עם Google את מאשרת את <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a> ואת <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.',
   "auth.fine": "האפליקציה היא כלי מעקב בלבד ואינה ייעוץ השקעות.",
   "auth.err.email": "יש להזין כתובת אימייל תקינה.",
   "auth.err.pwRequired": "יש להזין סיסמה.",
