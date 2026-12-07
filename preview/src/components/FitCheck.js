@@ -7,17 +7,18 @@ import { budgetField, numOf } from "./BudgetForm.js";
 
 function fill(t, m) { return Object.keys(m).reduce(function (s, k) { return s.split("{" + k + "}").join(m[k]); }, t); }
 function money(n) { return "\u20aa" + Math.round(n).toLocaleString("en-US"); }
-function amount(n) { return "<bdi><strong>" + esc(money(n)) + "</strong></bdi>"; }
+/* kind: m = the monthly deposit / saving (mint), v = money still free or invested (violet), r = what is missing (red) */
+function amount(n, kind) { return "<bdi><strong" + (kind ? ' class="fit-amt k-' + kind + '"' : "") + ">" + esc(money(n)) + "</strong></bdi>"; }
 
 export function fitHtml(fit, budget) {
   if (!fit) return "";
   var text, extra = "", fields = "";
-  if (fit.kind === "enough") text = fit.invest ? fill(esc(S["fit.enough.invest"]), { to: amount(fit.invest[1]), from: amount(fit.invest[0]) }) : fill(esc(S["fit.enough"]), { left: amount(fit.left) });
+  if (fit.kind === "enough") text = fit.invest ? fill(esc(S["fit.enough.invest"]), { to: amount(fit.invest[1], "v"), from: amount(fit.invest[0], "v") }) : fill(esc(S["fit.enough"]), { left: amount(fit.left, "v") });
   else if (fit.kind === "raise") {
-    text = fill(esc(S["fit.raise"]), { from: amount(fit.from), to: amount(fit.to), short: amount(fit.to - fit.from) });
+    text = fill(esc(S["fit.raise"]), { from: amount(fit.from, "m"), to: amount(fit.to, "m"), short: amount(fit.to - fit.from, "r") });
     fields = budgetField("fit-saving", "income", S["fit.saving"], "bd-income");
   } else {
-    text = fill(esc(S["fit.short"]), { short: amount(fit.short) });
+    text = fill(esc(S["fit.short"]), { short: amount(fit.short, "r") });
     fields = budgetField("fit-income", "income", S["bd.income"], "bd-income") + budgetField("fit-expenses", "expenses", S["bd.expenses"], "bd-expenses");
   }
   if (fields) extra = '<span class="bd-form"><span class="bd-ledger">' + fields + '</span></span><span class="fit-state" id="fit-state" role="status"></span>';

@@ -38,3 +38,17 @@
 .bd-seg button.on,.inv-seg button.on,.bd-seg button[aria-pressed="true"],.inv-seg button[aria-pressed="true"]{color:#fff!important}
 .inv-seg button[aria-selected="true"],.bd-seg button[aria-selected="true"]{color:#fff!important}
 .fu-chips .c-t b{color:var(--money-free)!important}
+
+/* Save popups: readable sizes, and the numbers use the same colour per money concept as the rest of the app. */
+.sheet.confirm .fit { font-size: 15px; line-height: 1.6; }
+.sheet.confirm .fit-title { font-size: 15px; font-weight: 600; }
+.sheet.confirm .fit-state { font-size: 15px; }
+.fit .fit-amt.k-m { color: var(--money-dep); } .fit .fit-amt.k-v { color: var(--money-free); } .fit .fit-amt.k-r { color: var(--danger); }
+.fit #fit-saving { color: var(--money-dep); }
+.confirm .fu-cf-row { font-size: 15px; padding: 11px 14px; }
+.confirm .fu-cf-goal > span:last-child { font-size: 14.5px; }
+.confirm .fu-cf-goal > span:last-child > b { font-size: 16.5px; }
+.confirm .fu-cf-note { font-size: 13.5px; line-height: 1.5; }
+.fu-cf-rows.k-m .fu-cf-row b { color: var(--money-dep) !important; }
+.fu-cf-rows.k-i .fu-cf-row b { color: var(--money-start) !important; }
+.fu-cf-rows.k-v .fu-cf-row b { color: var(--money-free) !important; }

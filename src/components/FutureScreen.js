@@ -329,7 +329,7 @@ export function createFutureScreen(o) {
     }
     return '<span class="fu-cf-goal"><span class="fu-pic">' + picture(g) + "</span><span><b>" + esc(g.name) + "</b><span>" + esc(S["fu.cf.date"]) + " " +
       (r.base.date && r.diff !== 0 ? '<del class="num">' + monthYear(r.base.date) + "</del> " : "") + '<b class="num">' + (r.next.date ? monthYear(r.next.date) : "—") + "</b></span></span></span>" +
-      '<span class="fu-cf-rows">' + rows + "</span>" + fitHtml(p.fit, budget) + '<span class="fu-cf-note">' + esc(note) + "</span>";
+      '<span class="fu-cf-rows k-' + (type === "track" ? "v" : type === "lump" ? "i" : "m") + '">' + rows + "</span>" + fitHtml(p.fit, budget) + '<span class="fu-cf-note">' + esc(note) + "</span>";
   }
 
   function save(opener) {
