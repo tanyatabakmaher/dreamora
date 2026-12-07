@@ -203,3 +203,7 @@
   .fu-lockcard { flex-basis: 0; gap: 18px; }
   .fu-lockcard img { width: 80px; height: 80px; }
 }
+/* the amount can be tapped and typed */
+.fu-val { cursor: text; border-radius: 6px; padding: 0 4px; transition: background 0.15s; }
+.fu-val:hover, .fu-val:focus-visible { background: rgba(147, 166, 184, 0.14); }
+.fu-val-in { width: 7ch; min-width: 0; font: inherit; color: inherit; text-align: center; background: transparent; border: 0; border-bottom: 2px dashed currentColor; outline: none; padding: 0; }

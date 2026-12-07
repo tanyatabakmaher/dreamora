@@ -24,8 +24,8 @@ import { createPageHelp } from "./PageHelp.js";
 /* "מה אם?" (the "future" screen): a full page opened from the menu. Everything saved so far, then a "what if" game: pick a question, set it with the bar, tap a goal on the timeline.
    Only that goal moves. A new deposit or track can be saved to the goal (from today on). o = the same services as the budget page, plus o.onBack() and o.onBudget(). */
 var TYPES = [
-  { id: "extra", min: 0, max: 2000, step: 50, value: 0, unit: "fu.perMonth" },
-  { id: "lump", min: 0, max: 50000, step: 500, value: 0, unit: "fu.once" },
+  { id: "extra", min: 0, max: 2000, step: 10, value: 0, unit: "fu.perMonth" },
+  { id: "lump", min: 0, max: 50000, step: 100, value: 0, unit: "fu.once" },
   { id: "track" }
 ];
 function monthYear(d) { return String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear(); }
@@ -180,7 +180,7 @@ export function createFutureScreen(o) {
     } else {
       var d = def();
       values[type] = Math.min(values[type], maxFor());
-      h += '<div class="fu-amount"><b class="num" id="fu-val"></b> <span>' + esc(S[d.unit]) + "</span></div>" +
+      h += '<div class="fu-amount"><b class="num fu-val" id="fu-val" role="button" tabindex="0" title="' + esc(S["fu.typeAmount"]) + '" aria-label="' + esc(S["fu.typeAmount"]) + '"></b> <span>' + esc(S[d.unit]) + "</span></div>" +
         '<input type="range" dir="ltr" id="fu-range" min="' + d.min + '" max="' + barEnd() + '" step="' + d.step + '" value="' + thumb() + '" aria-label="' + esc(S["fu." + type]) + '">';
     }
     h += '</div></div><h2>' + esc(S["fu.pick"]) + '</h2><div class="fu-scroll" id="fu-scroll"><ol class="fu-line" id="fu-line"></ol></div>' + '<p class="fu-note">' + esc(S["fu.note"]) + "</p>";
@@ -399,6 +399,26 @@ export function createFutureScreen(o) {
     else if (b.id === "fu-save") save(b);
   });
   q("#fu-top-act").addEventListener("click", function (ev) { var b = ev.target.closest("#fu-save"); if (b) save(b); });
+  /* A tap on the amount turns it into a field, so the number can be typed; it is held to the same ceiling as the bar. */
+  function editAmount() {
+    var b = q("#fu-val"); if (!b || b.querySelector("input")) return;
+    var d = def(), inp = document.createElement("input"), done = false;
+    inp.type = "text"; inp.inputMode = "numeric"; inp.dir = "ltr"; inp.className = "fu-val-in"; inp.value = String(values[type] || 0);
+    inp.setAttribute("aria-label", S["fu.typeAmount"]);
+    b.textContent = ""; b.appendChild(inp); inp.focus(); inp.select();
+    function finish(commit) {
+      if (done) return; done = true;
+      if (commit) {
+        var n = parseInt(inp.value.replace(/[^\d]/g, ""), 10);
+        if (!isNaN(n)) { trackTry(); touched = true; values[type] = Math.max(d.min, Math.min(n, maxFor())); }
+      }
+      paint(); b.focus();
+    }
+    inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); finish(true); } else if (ev.key === "Escape") { ev.stopPropagation(); finish(false); } });
+    inp.addEventListener("blur", function () { finish(true); });
+  }
+  el.addEventListener("click", function (ev) { if (ev.target.closest("#fu-val")) editAmount(); });
+  el.addEventListener("keydown", function (ev) { if ((ev.key === "Enter" || ev.key === " ") && ev.target.id === "fu-val") { ev.preventDefault(); editAmount(); } });
   el.addEventListener("input", function (ev) { if (/^fu-t?range$/.test(ev.target.id)) { trackTry(); touched = true; } if (ev.target.id === "fu-range") { values[type] = Math.min(Number(ev.target.value), maxFor()); paint(); }
     else if (ev.target.id === "fu-trange") { trackId = scale()[Number(ev.target.value)]; paint(); } });
 

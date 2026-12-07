@@ -104,6 +104,7 @@ export const S = {
   "summary.title": "סיכום",
   "loading.goals": "טוענים את המטרות שלכם",
   "loading.page": "טוענים את הנתונים שלכם",
+  "fu.typeAmount": "הקלדת סכום",
   "summary.alreadyAchieved": "הסכום ההתחלתי כבר מכסה את היעד",
   "error.unreachable": "לא ניתן להגיע ליעד עם ההפקדה והתשואה הנוכחיות. הגדילו את ההפקדה החודשית",
   "error.tooFar": "היעד רחוק מדי (מעל 50 שנה). נסו להגדיל את ההפקדה החודשית",
