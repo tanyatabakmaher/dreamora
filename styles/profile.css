@@ -26,3 +26,4 @@
 .del-sheet p b { color: var(--color-text); }
 .del-sheet .field { margin-top: var(--space-12); }
 .del-sheet .actions { margin-top: var(--space-16); }
+.pf-delete .danger-link { color: var(--color-error); }
