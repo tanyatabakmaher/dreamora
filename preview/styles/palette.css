@@ -1,0 +1,40 @@
+/* Semantic colour layer: one colour per money concept, one for selection, gold only for actions.
+   Loaded last so the meaning of a colour is defined here and not scattered across the screens. Tokens live in tokens.css. */
+/* goals summary */
+.bs-r-i{stroke:var(--money-start)} .bs-dot.i{background:var(--money-start)} .bs-bar i{background:var(--money-start)} .bs-bar.m i{background:var(--money-dep)}
+.bs-pill.ok{background:color-mix(in srgb,var(--money-start) 18%,transparent);color:var(--money-start)}
+.bs-pill.ok.m{background:color-mix(in srgb,var(--money-dep) 18%,transparent);color:var(--money-dep)}
+.bs-dot.v{background:var(--money-free)} .bs-bar.v i{background:var(--money-free)} .bs-bar.v i.e{background:color-mix(in srgb,var(--money-free) 45%,#fff)}
+.bs-pill.v{background:color-mix(in srgb,var(--money-free) 20%,transparent);color:var(--money-free)}
+.bs-nline{color:#8FA3B0} .bs-nline .p{font-weight:700} .p-i{color:var(--money-start)} .p-m{color:var(--money-dep)} .p-v{color:var(--money-free)}
+.bs-gcount,.bs-gmore{color:var(--money-hero)!important}
+/* filters, segmented, selected states -> neutral cream (gold = primary action only) */
+.filter-chip.on{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-fg)}
+.bd-seg i,.inv-seg i{background:var(--sel-bg)!important}
+.fu-seg button[aria-pressed="true"],.seg-opt[aria-pressed="true"]{background:var(--sel-bg)!important;color:var(--sel-fg)!important}
+.seg-opt[aria-pressed="true"] .icon{color:var(--sel-fg)!important}
+#fu-range::-webkit-slider-thumb,#fu-trange::-webkit-slider-thumb{background:var(--sel-bg)!important}
+/* goal card (cream) */
+.vb-int{color:var(--money-int-on-cream)!important;font-weight:700} .g-int{fill:var(--money-int)} .g-int-t{fill:var(--money-int-on-cream)}
+.vb-dim .p-m{color:var(--money-dep-on-cream);font-weight:700} .vb-sum b{font-weight:800}
+/* budget page */
+.bd-tri>div:nth-child(1) b.num{color:var(--money-hero)} .bd-tri>div:nth-child(2) b.num{color:var(--money-dep)} .bd-tri>div:nth-child(3) b.num{color:var(--money-free)}
+.bd-tri-note b{color:var(--money-int)!important}
+.bd-fl:focus-within{box-shadow:0 1px 0 0 var(--sel-bg)}
+/* savings */
+.iv-big{color:var(--money-free)!important} .iv-c.i{color:var(--money-start)} .iv-c.e{color:var(--money-int)} .iv-c.m{color:var(--money-dep)}
+.iv-d.i{background:var(--money-start)} .iv-d.e{background:var(--money-int)} .iv-d.m{background:var(--money-dep)}
+.iv-ri{stroke:var(--money-start)} .iv-re{stroke:var(--money-int)} .iv-amt,.pln-amtnum{color:var(--money-int)!important} .iv-cap.on{color:var(--money-hero)}
+.inv-fl:focus-within{box-shadow:0 1px 0 0 var(--sel-bg)}
+/* what-if */
+.fu-amount b{color:var(--money-dep)!important} .fu-chips .c-i b{color:var(--money-start)!important} .fu-pick b{color:var(--money-hero)!important} .fu-cf-row b{color:var(--money-hero)!important}
+.bd-lack b,.bd-total-gap{color:var(--danger)!important}
+/* what-if per-tab data color */
+:root:has(.fu-seg [data-type="extra"][aria-pressed="true"]) .fu-amount b{color:var(--money-dep)!important}
+:root:has(.fu-seg [data-type="lump"][aria-pressed="true"]) .fu-amount b{color:var(--money-start)!important}
+:root:has(.fu-seg [data-type="track"][aria-pressed="true"]) .fu-amount b{color:var(--money-free)!important}
+.filter-chip.on,.fu-seg button[aria-pressed="true"],.seg-opt[aria-pressed="true"]{box-shadow:none!important;border-color:var(--sel-bg)!important}
+.bd-seg i,.inv-seg i{box-shadow:none!important}
+.bd-seg button.on,.inv-seg button.on,.bd-seg button[aria-pressed="true"],.inv-seg button[aria-pressed="true"]{color:#fff!important}
+.inv-seg button[aria-selected="true"],.bd-seg button[aria-selected="true"]{color:#fff!important}
+.fu-chips .c-t b{color:var(--money-free)!important}
