@@ -26,7 +26,7 @@
   .sv-side, .sv-scroll { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
   .sv-scroll { flex: 1; }
 }
-@media (min-width: 1024px) { .sv-wrap { max-width: 1160px; } }
+@media (min-width: 1024px) { .sv-wrap { max-width: var(--page-max); } }
 @media (min-width: 1000px) and (max-height: 860px) {
   .sv-page .foot { padding-block: 6px; font-size: 12px; }
   .sv-wrap { padding-bottom: 8px; }

@@ -107,7 +107,7 @@
   .fu-wrap { max-width: 960px; padding-top: var(--space-16); padding-bottom: var(--space-16); display: grid; grid-template-columns: 370px minmax(0, 1fr); column-gap: var(--space-16); align-content: start; }
   .fu-wrap > .titlebar { grid-column: 1 / -1; min-height: 77px; box-sizing: border-box; }
   }
-@media (min-width: 1024px) { .fu-wrap { max-width: 1160px; } }
+@media (min-width: 1024px) { .fu-wrap { max-width: var(--page-max); } }
 @media (min-width: 1000px) {
   #fu-body { display: contents; }
   #fu-body > h2, #fu-body > .fu-scroll, #fu-body > .fu-note, #fu-body > .fu-empty, #fu-body > #fu-back { grid-column: 1 / -1; }

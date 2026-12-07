@@ -73,3 +73,6 @@
   --font-ui: "Fredoka", "Heebo", "Noto Sans Hebrew", Arial, sans-serif;
   color-scheme: dark;
 }
+/* One content width for the header and every desktop screen. */
+:root { --page-max: 1160px; }
+@media (min-width: 1280px) { :root { --page-max: 1360px; } }

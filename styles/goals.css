@@ -80,7 +80,7 @@
 .foot-copy { order: 3; font-size: 12.5px; }
 @media (min-width: 1024px) {
   .foot { position: fixed; inset-inline: 0; bottom: 0; z-index: 5; padding: 10px var(--space-24) calc(10px + env(safe-area-inset-bottom)); text-align: start; }
-  .foot-in { flex-direction: row; max-width: 1160px; margin: 0 auto; align-items: center; gap: 32px; }
+  .foot-in { flex-direction: row; max-width: var(--page-max); margin: 0 auto; align-items: center; gap: 32px; }
   .foot-copy { order: 0; flex: none; font-size: 13px; white-space: nowrap; }
   .foot-disc { flex: 1; margin: 0; font-size: 12.5px; line-height: 1.55; }
   .foot-links { flex: none; font-size: 13px; }
@@ -267,7 +267,7 @@
 @media (prefers-reduced-motion: reduce) { .gl-pol, .gl-pol i, .gl-dots span { animation: none; } .gl-pol i { background: #5DD3E8; } }
 
 /* Wide screens: three goals per row (the page and the app bar get wider to fit them) */
-@media (min-width: 1024px) { .wrap { max-width: 1160px; } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .wrap { max-width: var(--page-max); } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Picture picker: every picture is a small polaroid; the selected one straightens and lifts */
 .pol-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 8px; padding: 8px 4px 4px; } /* five per row: ten pictures and the upload tile fit in three short rows */
@@ -427,7 +427,6 @@
 }
 @media (min-width: 1024px) { .grid > .card { flex-basis: calc((100% - 60px) / 3); } }
 @media (min-width: 1280px) {
-  .wrap { max-width: 1360px; }
   .grid { gap: 22px; }
   .grid > .card { flex-basis: calc((100% - 66px) / 4); }
   .vb-pic { height: 140px; }
