@@ -24,8 +24,8 @@ import { createPageHelp } from "./PageHelp.js";
 /* "מה אם?" (the "future" screen): a full page opened from the menu. Everything saved so far, then a "what if" game: pick a question, set it with the bar, tap a goal on the timeline.
    Only that goal moves. A new deposit or track can be saved to the goal (from today on). o = the same services as the budget page, plus o.onBack() and o.onBudget(). */
 var TYPES = [
-  { id: "extra", min: 0, max: 2000, step: 50, value: 300, unit: "fu.perMonth" },
-  { id: "lump", min: 0, max: 50000, step: 500, value: 5000, unit: "fu.once" },
+  { id: "extra", min: 0, max: 2000, step: 50, value: 0, unit: "fu.perMonth" },
+  { id: "lump", min: 0, max: 50000, step: 500, value: 0, unit: "fu.once" },
   { id: "track" }
 ];
 function monthYear(d) { return String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear(); }
