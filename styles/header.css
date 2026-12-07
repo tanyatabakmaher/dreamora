@@ -42,6 +42,7 @@
 
 /* Wide screens (desktop): the pages are tabs in the bar, a sliding mint underline marks the current one, and the name opens the profile / sign-out menu. Phones and tablets keep the menu button. */
 .hnav { display: none; }
+.hn-tab { background: none; border: 0; padding: 0; font: inherit; color: inherit; }
 .who { position: relative; }
 .pb-chev { display: none; width: 14px; height: 14px; fill: none; stroke: var(--color-text-muted, #93A6B8); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
 .menu-hd { padding: 10px 12px 12px; margin-bottom: 6px; border-bottom: 1px solid var(--color-border); display: none; }
