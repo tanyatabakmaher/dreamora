@@ -34,6 +34,7 @@ export function createAuthForm(o) {
     Message({ kind: "info", id: "af-demo", hidden: !o.demo }) +
     Field({ id: "af-name", label: S["auth.name"], attrs: 'autocomplete="name" maxlength="40" placeholder="' + S["auth.name.placeholder"] + '"' }) +
     Field({ id: "af-email", label: S["auth.email"], type: "email", attrs: 'autocomplete="email" dir="ltr" placeholder="name@example.com"' }) +
+    Field({ id: "af-code", label: S["auth.code.label"], hidden: true, attrs: 'inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6" placeholder="••••••" style="text-align:center;letter-spacing:0.5em;font-size:24px"' }) +
     PasswordField({ id: "af-pw", label: S["auth.password"], hint: S["auth.password.hint"] }) +
     Button({ id: "af-forgot", variant: "link", label: S["auth.forgot"], extraClass: "auth-forgot" }) +
     PasswordField({ id: "af-pw2", label: S["auth.password2"], autocomplete: "new-password" }) +
@@ -61,18 +62,19 @@ export function createAuthForm(o) {
   function syncSubmit() { $("af-submit").disabled = mode === "signup" && !$("af-terms").checked; }
   $("af-terms").addEventListener("change", syncSubmit);
   function setMode(m) {
-    var wasLogin = mode === "login" || mode === "signup", special = m === "reset" || m === "sent" || m === "newpw";
+    var wasLogin = mode === "login" || mode === "signup", special = m === "reset" || m === "sent" || m === "newpw" || m === "code";
     /* reset / check-email keep the height the sheet had when it opened, so the popup does not shrink */
     if (special && wasLogin && sheet.offsetHeight) sheet.style.minHeight = sheet.offsetHeight + "px";
     if (!special) sheet.style.minHeight = "";
     mode = m; clear();
     el.dataset.mode = m;
-    var su = m === "signup", rs = m === "reset", st = m === "sent", np = m === "newpw", cred = m === "login" || su;
-    $("af-title").textContent = su ? S["auth.title.signup"] : rs ? S["auth.title.reset"] : st ? S["auth.title.sent"] : np ? S["auth.title.newpw"] : S["auth.title.login"];
-    $("af-submit").textContent = su ? S["auth.signup"] : rs ? S["auth.reset.send"] : st ? S["auth.backToLogin"].replace("→ ", "") : np ? S["auth.newpw.save"] : S["auth.login"];
-    $("af-sub").textContent = su ? S["auth.sub.signup"] : rs ? S["auth.sub.reset"] : np ? S["auth.sub.newpw"] : S["auth.sub.login"];
+    var su = m === "signup", rs = m === "reset", st = m === "sent", np = m === "newpw", cd = m === "code", cred = m === "login" || su;
+    stopWait(); $("af-code-field").hidden = !cd;
+    $("af-title").textContent = cd ? S["auth.title.code"] : su ? S["auth.title.signup"] : rs ? S["auth.title.reset"] : st ? S["auth.title.sent"] : np ? S["auth.title.newpw"] : S["auth.title.login"];
+    $("af-submit").textContent = cd ? S["auth.code.confirm"] : su ? S["auth.signup"] : rs ? S["auth.reset.send"] : st ? S["auth.backToLogin"].replace("→ ", "") : np ? S["auth.newpw.save"] : S["auth.login"];
+    $("af-sub").textContent = cd ? S["auth.sub.code"].replace("{email}", "\u2066" + sentEmail + "\u2069") : su ? S["auth.sub.signup"] : rs ? S["auth.sub.reset"] : np ? S["auth.sub.newpw"] : S["auth.sub.login"];
     $("af-sub").hidden = st;
-    $("af-sent-signup").hidden = !st; $("af-sent-change").hidden = !st;
+    $("af-sent-signup").hidden = !st; $("af-sent-change").hidden = !(st || cd);
     $("af-sent-ic").hidden = !st; $("af-sent-text").hidden = !st;
     if (st) $("af-sent-text").textContent = S["auth.sent.text"].replace("{email}", sentEmail);
     $("af-name-field").hidden = !su; $("af-pw-hint").hidden = !(su || np);
@@ -89,11 +91,23 @@ export function createAuthForm(o) {
       $("af-swap-text").textContent = su ? S["auth.haveAccount"] : S["auth.noAccount"];
       $("af-swap").textContent = su ? S["auth.login"] : S["auth.welcome.signup"];
     } else {
-      $("af-swap-text").textContent = "";
-      $("af-swap").textContent = st ? S["auth.sent.resend"] : S["auth.backToLogin"];
+      $("af-swap-text").textContent = cd ? S["auth.code.noget"] : "";
+      $("af-swap").textContent = cd ? S["auth.code.resend"] : st ? S["auth.sent.resend"] : S["auth.backToLogin"];
       $("af-swap-row").hidden = np;
     }
   }
+  /* the "send again" link of the code screen waits 60 seconds after each send (the server allows one a minute) */
+  var waitTimer = 0;
+  function stopWait() { clearInterval(waitTimer); waitTimer = 0; var b = $("af-swap"); if (b) { b.disabled = false; b.hidden = false; } }
+  function startWait() {
+    stopWait(); var left = 60, b = $("af-swap"), t = $("af-swap-text");
+    function tick() {
+      if (left <= 0) { stopWait(); b.hidden = false; t.textContent = S["auth.code.noget"]; return; }
+      b.hidden = true; t.textContent = S["auth.code.wait"].replace("{s}", String(left)); left--;
+    }
+    tick(); waitTimer = setInterval(tick, 1000);
+  }
+  function toCode(email) { sentEmail = email; setMode("code"); startWait(); $("af-code").value = ""; $("af-code").focus(); }
   function friendly(e) {
     var m = ((e && e.message) || "").toLowerCase();
     if (m.indexOf("invalid login") > -1) return S["auth.err.invalid"];
@@ -109,9 +123,14 @@ export function createAuthForm(o) {
   $("af-back").addEventListener("click", o.onBack);
   $("af-swap").addEventListener("click", function () {
     if (mode === "sent") { sendReset(true); return; }
+    if (mode === "code") {
+      o.auth.resendCode(sentEmail).then(function () { clear(); showMessage($("af-info"), S["auth.code.resent"]); startWait(); }).catch(function (e) { showMessage($("af-err"), friendly(e)); });
+      return;
+    }
     setMode(mode === "login" ? "signup" : mode === "signup" ? "login" : "login"); $("af-title").focus();
   });
-  $("af-sent-ch").addEventListener("click", function () { setMode("reset"); $("af-email").focus(); });
+  $("af-sent-ch").addEventListener("click", function () { if (mode === "code") { setMode("signup"); $("af-email").focus(); } else { setMode("reset"); $("af-email").focus(); } });
+  $("af-code").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 6); if (this.value.length === 6 && el.querySelector("form").requestSubmit) el.querySelector("form").requestSubmit(); });
   $("af-sent-su").addEventListener("click", function () { setMode("signup"); $("af-title").focus(); });
   $("af-forgot").addEventListener("click", function () {
     /* the email is already typed in the sign-in form: send the link right away; otherwise ask for it */
@@ -133,6 +152,16 @@ export function createAuthForm(o) {
     ev.preventDefault(); clear();
     if (mode === "reset") { sendReset(false); return; }
     if (mode === "sent") { setMode("login"); $("af-title").focus(); return; }
+    if (mode === "code") {
+      var code = $("af-code").value.trim();
+      if (!/^\d{6}$/.test(code)) { setFieldError(el, "af-code", S["auth.err.code"]); return; }
+      var cb = $("af-submit"); cb.disabled = true;
+      o.auth.verifyCode(sentEmail, code).then(function (r) {
+        if (r && r.session) { track("sign_up_verified", { method: "code" }); $("af-pw").value = ""; $("af-pw2").value = ""; o.onAuthed(); }
+        else showMessage($("af-err"), S["auth.err.codeWrong"]);
+      }).catch(function () { setFieldError(el, "af-code", S["auth.err.codeWrong"]); }).then(function () { cb.disabled = false; });
+      return;
+    }
     if (mode === "newpw") {
       var np1 = $("af-pw").value;
       if (np1.length < 8) { setFieldError(el, "af-pw", S["auth.err.pwShort"]); return; }
@@ -153,8 +182,13 @@ export function createAuthForm(o) {
     (mode === "signup" ? o.auth.signUp(name, email, pw) : o.auth.signIn(email, pw)).then(function (r) {
       if (mode === "signup" || (r && r.session)) track(mode === "signup" ? "sign_up" : "login", { method: "email" });
       if (r && r.session) { $("af-pw").value = ""; $("af-pw2").value = ""; o.onAuthed(); }
+      else if (mode === "signup") toCode(email);
       else showMessage($("af-info"), S["auth.info.confirmEmail"]);
-    }).catch(function (e) { showMessage($("af-err"), friendly(e)); })
+    }).catch(function (e) {
+      /* someone who signed up but never entered the code: send a new one and ask for it */
+      if (mode === "login" && /not confirmed/i.test((e && e.message) || "")) { o.auth.resendCode(email).catch(function () {}); toCode(email); return; }
+      showMessage($("af-err"), friendly(e));
+    })
       .then(function () { btn.disabled = false; syncSubmit(); });
   });
   $("af-google").addEventListener("click", function () { clear(); track("login", { method: "google" }); o.auth.oauth("google").catch(altFail); });
@@ -165,6 +199,7 @@ export function createAuthForm(o) {
     el: el, setMode: setMode,
     focus: function () { $("af-title").focus(); },
     reset: function () { el.querySelector("form").reset(); setMode("login"); },
+    destroy: function () { stopWait(); },
     showError: function (text) { showMessage($("af-err"), text); }
   };
 }

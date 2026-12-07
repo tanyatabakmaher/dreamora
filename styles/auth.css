@@ -73,7 +73,7 @@
 .auth-sent-ic svg { width: 26px; height: 26px; }
 .auth-sent-text { margin: 0; text-align: center; color: var(--color-text-muted); line-height: 1.5; }
 .auth-sent-text { overflow-wrap: anywhere; }
-.auth-form-view[data-mode="reset"] .auth-sub, .auth-form-view[data-mode="newpw"] .auth-sub { display: block; }
+.auth-form-view[data-mode="reset"] .auth-sub, .auth-form-view[data-mode="newpw"] .auth-sub, .auth-form-view[data-mode="code"] .auth-sub { display: block; }
 .auth-form-view[data-mode="sent"] .auth-form, .auth-form-view[data-mode="reset"] .auth-form { justify-content: flex-start; }
 .auth-sent-signup[hidden] { display: none; }
 .auth-consent a { color: inherit; text-decoration: underline; }

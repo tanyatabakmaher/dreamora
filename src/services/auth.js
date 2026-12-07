@@ -10,6 +10,7 @@ import { createImageStore } from "./imageStore.js";
 import { TERMS_VERSION } from "../terms.js";
 
 var DEMO_KEY = "savings_demo_session_v1";
+var pendingDemo = null;
 var DEMO_PROFILE_KEY = "savings_profile_v1";
 function clean(p) {
   return { name: String(p.name || "").trim(), photo: p.photo || null, phone: String(p.phone || "").trim() };
@@ -24,7 +25,16 @@ function createDemoAuth() {
   }
   api = {
     getSession: function () { var v = read(); return Promise.resolve(v ? JSON.parse(v) : null); },
-    signUp: function (name, email) { write(JSON.stringify({ email: email, name: name, terms: TERMS_VERSION })); return Promise.resolve({ session: true }); },
+    signUp: function (name, email) {
+      var data = JSON.stringify({ email: email, name: name, terms: TERMS_VERSION });
+      if (/\+verify@/.test(email)) { pendingDemo = data; return Promise.resolve({ session: false }); } /* demo of the confirmation code */
+      write(data); return Promise.resolve({ session: true });
+    },
+    verifyCode: function (email, code) {
+      if (code !== "123456" || !pendingDemo) return Promise.reject(new Error("invalid otp"));
+      write(pendingDemo); pendingDemo = null; return Promise.resolve({ session: true });
+    },
+    resendCode: function () { return Promise.resolve(); },
     getConsent: function () { var v = read(); return Promise.resolve(!!v && JSON.parse(v).terms === TERMS_VERSION); },
     accountKind: function () { return Promise.resolve("word"); },
     deleteAccount: function () {
@@ -155,6 +165,13 @@ function createSupabaseAuth(config) {
       return client().then(function (c) {
         return c.auth.signUp({ email: email, password: pw, options: { data: { name: name, terms_version: TERMS_VERSION, terms_at: new Date().toISOString() }, emailRedirectTo: back() } });
       }).then(ok).then(function (r) { return { session: !!r.data.session }; });
+    },
+    /* the 6-digit code from the confirmation email: confirms the address and opens the session */
+    verifyCode: function (email, code) {
+      return client().then(function (c) { return c.auth.verifyOtp({ email: email, token: code, type: "signup" }); }).then(ok).then(function (r) { return { session: !!r.data.session }; });
+    },
+    resendCode: function (email) {
+      return client().then(function (c) { return c.auth.resend({ type: "signup", email: email, options: { emailRedirectTo: back() } }); }).then(ok);
     },
     signIn: function (email, pw) {
       return client().then(function (c) { return c.auth.signInWithPassword({ email: email, password: pw }); })

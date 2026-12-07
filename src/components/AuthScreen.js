@@ -20,5 +20,5 @@ export function createAuthScreen(o) {
   show("welcome");
   if (o.initialMode === "newpw") { form.setMode("newpw"); welcome.el.hidden = true; form.el.hidden = false; foot.hidden = true; }
   else if (o.initialError) { form.setMode("login"); welcome.el.hidden = true; form.el.hidden = false; foot.hidden = true; form.showError(o.initialError); }
-  return { el: el, reset: function () { form.reset(); show("welcome"); }, destroy: function () { el.remove(); } };
+  return { el: el, reset: function () { form.reset(); show("welcome"); }, destroy: function () { if (form.destroy) form.destroy(); el.remove(); } };
 }
