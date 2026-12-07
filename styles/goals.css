@@ -431,3 +431,10 @@
   .grid > .card { flex-basis: calc((100% - 66px) / 4); }
   .vb-pic { height: 140px; }
 }
+
+/* Page loader: while a page loads, only the app bar and the loader show; the content is built out of sight (so its pictures load) and appears all at once. */
+.pg-loading > :not(.appbar):not(.pg-loader) { position: absolute; inset-inline: 0; top: 0; visibility: hidden; pointer-events: none; height: 0; overflow: hidden; }
+.pg-loader { min-height: 60vh; }
+.pg-in > :not(.appbar) { animation: pg-fade 0.28s ease-out; }
+@keyframes pg-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pg-in > :not(.appbar) { animation: none; } }

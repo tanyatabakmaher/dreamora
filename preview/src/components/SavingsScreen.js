@@ -1,3 +1,4 @@
+import { pageLoader } from "./PageLoader.js";
 import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { todayDate } from "../lib/format.js";
@@ -56,6 +57,7 @@ export function createSavingsScreen(o) {
     onLogout: function () { o.onLogout(); }
   });
   el.insertBefore(header.el, el.firstChild);
+  var pageLoad = pageLoader(el);
   o.auth.getProfile().then(function (p) { profile = p; header.setProfile(p); }).catch(function () {});
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
   var goals = [], destroyed = false;
@@ -103,8 +105,8 @@ export function createSavingsScreen(o) {
     o.repo.load().then(function (g) {
       if (destroyed) return;
       goals = g || [];
-      return view.load(function () { view.el.hidden = false; topSave.hidden = !view.hasBudget(); });
-    }).catch(function () { if (!destroyed) failed.hidden = false; });
+      return view.load(function () { view.el.hidden = false; topSave.hidden = !view.hasBudget(); pageLoad.done(); });
+    }).catch(function () { pageLoad.done(); if (!destroyed) failed.hidden = false; });
   }
   failed.querySelector("button").addEventListener("click", load);
   load();

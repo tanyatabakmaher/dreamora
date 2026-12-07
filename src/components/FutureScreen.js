@@ -1,4 +1,5 @@
 import { footerHtml } from "./Footer.js";
+import { pageLoader } from "./PageLoader.js";
 import { track } from "../lib/track.js";
 import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
@@ -90,6 +91,7 @@ export function createFutureScreen(o) {
     onLogout: function () { o.onLogout(); }
   });
   el.insertBefore(header.el, el.firstChild);
+  var pageLoad = pageLoader(el);
   o.auth.getProfile().then(function (p) { profile = p; header.setProfile(p); }).catch(function () {});
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
   var touched = false; /* the user moved the bar and has not saved it */
@@ -418,8 +420,8 @@ export function createFutureScreen(o) {
 
   Promise.all([o.budgetRepo.load(), o.repo.load()]).then(function (r) {
     if (destroyed) return;
-    budget = r[0]; goals = r[1] || []; loaded = true; render();
-  }).catch(function () { if (!destroyed) showToast(S["bd.loadFailed"]); });
+    budget = r[0]; goals = r[1] || []; loaded = true; render(); pageLoad.done();
+  }).catch(function () { pageLoad.done(); if (!destroyed) showToast(S["bd.loadFailed"]); });
   setTimeout(function () { var t = q("#fu-title"); if (t) t.focus(); }, 0);
   return { el: el, destroy: function () { destroyed = true; window.removeEventListener("resize", fit); wide.removeEventListener("change", relayout); help.destroy(); confirm.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
 }

@@ -7,6 +7,7 @@ import { summarize, stretchPlan, applyStretch, carryInvestment } from "../lib/bu
 import { monthsUntil, pauseGoal, resumeGoal, parseISODate } from "../lib/calc.js";
 import { pauseHtml } from "./PausePopup.js";
 import { footerHtml } from "./Footer.js";
+import { pageLoader } from "./PageLoader.js";
 import { Button } from "./ui/Button.js";
 import { createAppHeader } from "./AppHeader.js";
 import { createProfileDialog } from "./ProfileDialog.js";
@@ -124,6 +125,7 @@ export function createBudgetScreen(o) {
     onLogout: function () { o.onLogout(); }
   });
   el.insertBefore(header.el, el.firstChild);
+  var pageLoad = pageLoader(el);
   o.auth.getProfile().then(function (p) { profile = p; header.setProfile(p); }).catch(function () {});
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
   var goals = [], destroyed = false, saved = null; /* saved = the stored budget: it carries the investment fields the form does not edit */
@@ -329,7 +331,8 @@ export function createBudgetScreen(o) {
     var b = r[0]; goals = r[1] || []; saved = b;
     if (b) fillForm(b);
     render();
-  }).catch(function () { if (!destroyed) showToast(S["bd.loadFailed"]); });
+    pageLoad.done();
+  }).catch(function () { pageLoad.done(); if (!destroyed) showToast(S["bd.loadFailed"]); });
   setTimeout(function () { var t = q("#bd-title"); if (t) t.focus(); }, 0);
   return { el: el, destroy: function () { destroyed = true; help.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
 }

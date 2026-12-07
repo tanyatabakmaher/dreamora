@@ -116,7 +116,7 @@ export function createBudgetSummary(o) {
 
   function load() {
     var mine = ++seq;
-    o.budgetRepo.load().then(function (b) { if (mine !== seq) return; budget = b; loaded = true; render(); }).catch(function () { loaded = false; render(); });
+    return o.budgetRepo.load().then(function (b) { if (mine !== seq) return; budget = b; loaded = true; render(); }).catch(function () { loaded = false; render(); });
   }
   return { el: el, load: load, update: function (g) { goals = g || []; goalsKnown = true; render(); }, destroy: function () { seq++; el.remove(); } };
 }

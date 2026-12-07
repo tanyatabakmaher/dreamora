@@ -1,4 +1,5 @@
 import { footerHtml } from "./Footer.js";
+import { pageLoader } from "./PageLoader.js";
 import { track, goalType } from "../lib/track.js";
 import { fromHTML } from "../lib/dom.js";
 import { S } from "../strings.js";
@@ -82,6 +83,7 @@ export function createGoalsScreen(o) {
     onLogout: function () { o.onLogout(); }
   });
   el.insertBefore(header.el, el.firstChild);
+  var pageLoad = pageLoader(el, "loading.goals");
   o.auth.getProfile().then(function (p) { profile = p; header.setProfile(p); if (typeof list !== "undefined" && loaded) list.render(goals); }).catch(function () {});
   var goals = [], loaded = false; /* loaded: the first goals load has finished (until then the list shows the loader) */
   var list = createGoalList({
@@ -101,7 +103,7 @@ export function createGoalsScreen(o) {
   list.render = function (g) { listRender.call(list, g); summary.update(g); };
   el.querySelector(".wrap").appendChild(summary.el);
   el.querySelector(".wrap").appendChild(list.el);
-  if (o.budgetRepo) summary.load();
+  var summaryReady = o.budgetRepo ? summary.load() : Promise.resolve();
   var confirm = createConfirm({ title: S["delete.confirm.title"], body: S["delete.confirm.body"], yes: S["delete.confirm.yes"], no: S["delete.confirm.no"] });
   /* Delete (owner) or leave (participant) after the "are you sure" dialog; used by the card's trash button and by the edit form.
      A participant who leaves disappears from the goal's participants and the owner is notified; the owner deleting tells the participants (both done by the database). */
@@ -248,6 +250,7 @@ export function createGoalsScreen(o) {
     mig.changed.forEach(function (g) { o.repo.save(g).catch(function () {}); });
     list.render(goals);
     sync();
+    summaryReady.then(function () { pageLoad.done(); });
     /* Public goals of other users (random, up to 10) appear under the "public" filter; a failure just leaves them out. */
     if (o.repo.loadPublicOthers) o.repo.loadPublicOthers().then(function (others) { list.setOthers(others); }).catch(function () {});
   });
