@@ -9,14 +9,16 @@ export function createAuthScreen(o) {
   var welcome = createWelcome({ onSignup: function () { open("signup"); }, onLogin: function () { open("login"); } });
   var form = createAuthForm({ auth: o.auth, demo: o.demo, onAuthed: o.onAuthed, onBack: function () { show("welcome"); } });
   el.appendChild(welcome.el); el.appendChild(form.el);
-  el.appendChild(fromHTML(footerHtml()));
+  var foot = fromHTML(footerHtml());
+  el.appendChild(foot);
   function show(which) {
     welcome.el.hidden = which !== "welcome"; form.el.hidden = which !== "form";
+    foot.hidden = which !== "welcome"; /* the form sheet fills the screen and carries its own terms line */
     (which === "welcome" ? welcome : form).focus();
   }
   function open(mode) { form.setMode(mode); show("form"); }
   show("welcome");
-  if (o.initialMode === "newpw") { form.setMode("newpw"); welcome.el.hidden = true; form.el.hidden = false; }
-  else if (o.initialError) { form.setMode("login"); welcome.el.hidden = true; form.el.hidden = false; form.showError(o.initialError); }
+  if (o.initialMode === "newpw") { form.setMode("newpw"); welcome.el.hidden = true; form.el.hidden = false; foot.hidden = true; }
+  else if (o.initialError) { form.setMode("login"); welcome.el.hidden = true; form.el.hidden = false; foot.hidden = true; form.showError(o.initialError); }
   return { el: el, reset: function () { form.reset(); show("welcome"); }, destroy: function () { el.remove(); } };
 }
