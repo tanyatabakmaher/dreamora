@@ -48,20 +48,28 @@ export function createAppHeader(o) {
   hnav.addEventListener("mouseleave", function () { var a = tabOf(cur); if (a) put(ghost, a); ghost.style.opacity = "0"; });
   function tabOf(id) { return tabs.find(function (t) { return t.dataset.id === id; }); }
   function put(node, a) { var r = a.getBoundingClientRect(), n = hnav.getBoundingClientRect(); node.style.insetInlineStart = (n.right - r.right) + "px"; node.style.width = r.width + "px"; }
-  function settleLine(animate) {
+  /* The underline starts under the tab of the page we came from and slides to the current one (once); after that it only follows a change of the tab's size or place. */
+  var placed = false, shown = "";
+  function key(a) { var r = a.getBoundingClientRect(), n = hnav.getBoundingClientRect(); return Math.round(n.right - r.right) + ":" + Math.round(r.width); }
+  function layout() {
+    if (!desk.matches) return;
     var a = tabOf(cur); if (!a || !a.offsetWidth) return;
-    var from = animate && lastTab && lastTab !== cur ? tabOf(lastTab) : null;
-    if (from && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-      line.style.transition = "none"; put(line, from); line.getBoundingClientRect(); line.style.transition = "";
-      requestAnimationFrame(function () { put(line, a); });
-    } else { line.style.transition = "none"; put(line, a); line.getBoundingClientRect(); line.style.transition = ""; }
-    lastTab = cur;
+    var k = key(a);
+    if (!placed) {
+      placed = true;
+      var from = lastTab && lastTab !== cur ? tabOf(lastTab) : null;
+      lastTab = cur;
+      if (from && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        line.style.transition = "none"; put(line, from); line.getBoundingClientRect(); line.style.transition = "";
+        requestAnimationFrame(function () { requestAnimationFrame(function () { put(line, a); }); });
+      } else { line.style.transition = "none"; put(line, a); line.getBoundingClientRect(); line.style.transition = ""; }
+    } else if (k !== shown) { line.style.transition = "none"; put(line, a); line.getBoundingClientRect(); line.style.transition = ""; }
+    shown = k;
   }
-  var firstLayout = true;
-  function layout() { if (!desk.matches) return; settleLine(firstLayout); firstLayout = false; }
   requestAnimationFrame(layout);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!firstLayout) settleLine(false); else layout(); });
-  if (desk.addEventListener) desk.addEventListener("change", function () { if (desk.matches) { firstLayout = false; settleLine(false); } });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(layout); });
+  window.addEventListener("resize", layout);
+  if (desk.addEventListener) desk.addEventListener("change", layout);
   var pmenu = createMenu({ button: profileBtn, items: [
     { id: "profile", label: S["profile.title"], icon: GearIcon(), onSelect: function () { o.onProfile(profileBtn); } },
     { id: "logout", label: S["menu.logout"], icon: LogoutIcon(), danger: true, onSelect: function () { o.onLogout(); } }] });
@@ -86,5 +94,5 @@ export function createAppHeader(o) {
     profileBtn.innerHTML = '<span class="appbar-name">' + esc(p.name || "") + "</span>" + Avatar({ name: p.name || p.email, photo: p.photo }) + '<svg class="pb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   }
   setProfile({ name: "", photo: null });
-  return { el: el, setProfile: setProfile, setUnread: setUnread, destroy: function () { if (ro) ro.disconnect(); else window.removeEventListener("resize", measure); menu.destroy(); pmenu.destroy(); el.remove(); } };
+  return { el: el, setProfile: setProfile, setUnread: setUnread, destroy: function () { if (ro) ro.disconnect(); else window.removeEventListener("resize", measure); menu.destroy(); pmenu.destroy(); window.removeEventListener("resize", layout); el.remove(); } };
 }
