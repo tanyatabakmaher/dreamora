@@ -52,12 +52,12 @@
 @media (min-width: 1024px) {
   .appbar-in { min-height: 64px; padding-block: 0; }
   .appbar .menu-wrap { display: none; }
-  .appbar-start { gap: 30px; }
+  .appbar-start { gap: 30px; align-self: stretch; }
   .hnav { display: flex; position: relative; align-items: center; gap: 2px; align-self: stretch; }
   .hn-tab { position: relative; z-index: 1; height: 36px; padding: 0 14px; border-radius: 9px; background: none; border: 0; color: var(--color-text-muted, #93A6B8); font-size: 15px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: color 0.2s; }
   .hn-tab:hover, .hn-tab.on { color: #fff; }
-  .hn-ghost { position: absolute; top: 14px; height: 36px; border-radius: 9px; background: rgba(147, 166, 184, 0.13); opacity: 0; pointer-events: none; transition: inset-inline-start 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s; }
-  .hn-line { position: absolute; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--money-dep, #79E3C8); box-shadow: 0 0 14px rgba(121, 227, 200, 0.55); transition: inset-inline-start 0.35s cubic-bezier(0.3, 1.2, 0.4, 1), width 0.35s cubic-bezier(0.3, 1.2, 0.4, 1); pointer-events: none; }
+  .hn-ghost { position: absolute; top: 50%; height: 36px; margin-top: -18px; border-radius: 9px; background: rgba(147, 166, 184, 0.15); opacity: 0; pointer-events: none; transition: inset-inline-start 0.35s cubic-bezier(0.3, 1.2, 0.4, 1), width 0.35s cubic-bezier(0.3, 1.2, 0.4, 1), opacity 0.2s; }
+  .hn-line { position: absolute; bottom: -1px; z-index: 2; height: 3px; border-radius: 3px 3px 0 0; background: var(--money-dep, #79E3C8); box-shadow: 0 0 14px rgba(121, 227, 200, 0.55); transition: inset-inline-start 0.35s cubic-bezier(0.3, 1.2, 0.4, 1), width 0.35s cubic-bezier(0.3, 1.2, 0.4, 1); pointer-events: none; }
   .profile-btn { padding: 4px 6px 4px 10px; gap: 10px; border-radius: 999px; }
   .profile-btn:hover, .profile-btn[aria-expanded="true"] { background: var(--color-surface-2); }
   .pb-chev { display: block; }

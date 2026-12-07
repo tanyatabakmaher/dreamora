@@ -34,10 +34,18 @@ export function createAppHeader(o) {
     var a = document.createElement("button"); a.type = "button"; a.className = "hn-tab" + (it.id === cur ? " on" : ""); a.dataset.id = it.id; a.textContent = it.label;
     if (it.id === cur) a.setAttribute("aria-current", "page");
     a.addEventListener("click", function () { it.onSelect(); });
-    a.addEventListener("mouseenter", function () { put(ghost, a); ghost.style.opacity = "1"; });
+    a.addEventListener("mouseenter", function () { glide(a); });
     hnav.appendChild(a); tabs.push(a);
   });
-  hnav.addEventListener("mouseleave", function () { ghost.style.opacity = "0"; });
+  /* The hover highlight glides out of the current tab to the one under the pointer (same spring as the underline) and glides back when the pointer leaves. */
+  function glide(a) {
+    if (ghost.style.opacity !== "1") {
+      var from = tabOf(cur) || a;
+      ghost.style.transition = "none"; put(ghost, from); ghost.getBoundingClientRect(); ghost.style.transition = "";
+    }
+    ghost.style.opacity = "1"; put(ghost, a);
+  }
+  hnav.addEventListener("mouseleave", function () { var a = tabOf(cur); if (a) put(ghost, a); ghost.style.opacity = "0"; });
   function tabOf(id) { return tabs.find(function (t) { return t.dataset.id === id; }); }
   function put(node, a) { var r = a.getBoundingClientRect(), n = hnav.getBoundingClientRect(); node.style.insetInlineStart = (n.right - r.right) + "px"; node.style.width = r.width + "px"; }
   function settleLine(animate) {
