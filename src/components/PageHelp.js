@@ -17,9 +17,9 @@ export function createPageHelp(o) {
   var panel = sheet.querySelector("#gh-panel"), next = sheet.querySelector("#gh-next"), tab = 0;
   var modal = createModal({ sheet: sheet, onClose: function () { panel.innerHTML = ""; } });
   function seen(el) { return el && el.getClientRects().length > 0; }
-  /* desktop: when switching tabs changes the popup's height, it eases to the new height (0.22s) and the content fades in (0.16s). Not on open, not on a phone, not with reduced motion. */
+  /* when switching tabs changes the popup's height, it eases to the new height (0.22s) and the content fades in (0.16s). Not on open, not with reduced motion. */
   var ready = false, grow = 0;
-  function easy() { return ready && window.matchMedia("(min-width: 640px)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  function easy() { return ready && !window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
   function settle(h0) {
     var h1 = sheet.offsetHeight;
     panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" });
