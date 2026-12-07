@@ -164,7 +164,11 @@ function createSupabaseAuth(config) {
     signUp: function (name, email, pw) {
       return client().then(function (c) {
         return c.auth.signUp({ email: email, password: pw, options: { data: { name: name, terms_version: TERMS_VERSION, terms_at: new Date().toISOString() }, emailRedirectTo: back() } });
-      }).then(ok).then(function (r) { return { session: !!r.data.session }; });
+      }).then(ok).then(function (r) {
+        /* Supabase hides existing accounts: a fake success with no identities, and no email is sent */
+        if (r.data.user && r.data.user.identities && r.data.user.identities.length === 0) throw new Error("User already registered");
+        return { session: !!r.data.session };
+      });
     },
     /* the 6-digit code from the confirmation email: confirms the address and opens the session */
     verifyCode: function (email, code) {
