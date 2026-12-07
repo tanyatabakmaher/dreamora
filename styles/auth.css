@@ -90,3 +90,7 @@
 .consent-mid h1 { margin: 0; font-size: 24px; line-height: 1.3; font-weight: 700; text-align: center; }
 .consent-mid p { margin: 0; text-align: center; color: var(--color-text-muted); }
 .consent-mid h1:focus, .consent-mid h1:focus-visible { outline: none; box-shadow: none; }
+
+/* sign-up with an address that already has an account: a link to the login form right under the message */
+.auth-form .auth-exists { align-self: center; width: auto; margin-top: calc(var(--space-8) * -1); font-size: 14px; color: var(--accent-mint-strong); font-weight: 600; }
+.auth-form .auth-exists[hidden] { display: none; }

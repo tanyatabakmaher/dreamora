@@ -39,7 +39,7 @@ export function createAuthForm(o) {
     Button({ id: "af-forgot", variant: "link", label: S["auth.forgot"], extraClass: "auth-forgot" }) +
     PasswordField({ id: "af-pw2", label: S["auth.password2"], autocomplete: "new-password" }) +
     '<label class="terms-check" id="af-terms-row" hidden><input type="checkbox" id="af-terms"><span class="terms-box" aria-hidden="true"></span><span class="terms-text">' + S["auth.terms.label"] + "</span></label>" +
-    Message({ kind: "error", id: "af-err" }) + Message({ kind: "info", id: "af-info" }) +
+    Message({ kind: "error", id: "af-err" }) + Button({ id: "af-exists-login", variant: "link", label: S["auth.err.existsLogin"], extraClass: "auth-exists" }) + Message({ kind: "info", id: "af-info" }) +
     Button({ id: "af-submit", type: "submit", label: "", block: true }) +
     '<div class="divider-or" id="af-or" aria-hidden="true">' + S["auth.or"] + "</div>" +
     '<div class="actions-stack" id="af-actions">' + Button({ id: "af-google", variant: "ghost", label: S["auth.google"], block: true }) + "</div>" +
@@ -55,7 +55,7 @@ export function createAuthForm(o) {
 
   function clear() {
     setFieldError(el, "af-email", ""); setFieldError(el, "af-pw", ""); setFieldError(el, "af-pw2", "");
-    hideMessage($("af-err")); hideMessage($("af-info"));
+    hideMessage($("af-err")); hideMessage($("af-info")); $("af-exists-login").hidden = true;
   }
   var sheet = el.querySelector(".auth-sheet"), sentEmail = "";
   /* sign-up stays off until the terms are ticked */
@@ -131,6 +131,8 @@ export function createAuthForm(o) {
   });
   $("af-sent-ch").addEventListener("click", function () { if (mode === "code") { setMode("signup"); $("af-email").focus(); } else { setMode("reset"); $("af-email").focus(); } });
   $("af-code").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 6); if (this.value.length === 6 && el.querySelector("form").requestSubmit) el.querySelector("form").requestSubmit(); });
+  $("af-exists-login").hidden = true;
+  $("af-exists-login").addEventListener("click", function () { var em = $("af-email").value; setMode("login"); $("af-email").value = em; $("af-pw").value = ""; $("af-pw2").value = ""; $("af-pw").focus(); });
   $("af-sent-su").addEventListener("click", function () { setMode("signup"); $("af-title").focus(); });
   $("af-forgot").addEventListener("click", function () {
     /* the email is already typed in the sign-in form: send the link right away; otherwise ask for it */
@@ -188,6 +190,8 @@ export function createAuthForm(o) {
       /* someone who signed up but never entered the code: send a new one and ask for it */
       if (mode === "login" && /not confirmed/i.test((e && e.message) || "")) { o.auth.resendCode(email).catch(function () {}); toCode(email); return; }
       showMessage($("af-err"), friendly(e));
+      /* the address is already registered: a one-tap way to the login form, email kept */
+      $("af-exists-login").hidden = !(mode === "signup" && /already/i.test((e && e.message) || ""));
     })
       .then(function () { btn.disabled = false; syncSubmit(); });
   });
