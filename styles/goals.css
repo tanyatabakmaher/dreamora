@@ -417,3 +417,18 @@
   .grid::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgba(7, 17, 29, 0.62), rgba(7, 17, 29, 0.82)), url("../pics/budget-bg.jpg") center / cover; }
 }
 @media (min-width: 640px) { .grid { gap: 30px; } .vb-pic { height: 170px; } }
+/* Desktop goal grid: equal-height rows, an incomplete last row is centered. 2 / 3 / 4 cards per row. */
+@media (min-width: 640px) {
+  .grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 30px; }
+  .grid > .card { flex: 0 0 calc((100% - 30px) / 2); margin: 0; display: flex; flex-direction: column; }
+  .grid > .card > .vb { flex: 1; display: flex; flex-direction: column; }
+  .vb-cap { flex: 1; display: flex; flex-direction: column; }
+  .vb-last { margin-top: auto; }
+}
+@media (min-width: 1024px) { .grid > .card { flex-basis: calc((100% - 60px) / 3); } }
+@media (min-width: 1280px) {
+  .wrap { max-width: 1360px; }
+  .grid { gap: 22px; }
+  .grid > .card { flex-basis: calc((100% - 66px) / 4); }
+  .vb-pic { height: 140px; }
+}
