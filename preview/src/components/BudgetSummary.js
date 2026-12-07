@@ -23,6 +23,8 @@ function rings(pi, pm, size, sw, gid) {
   return '<svg class="bs-rings" viewBox="0 0 ' + size + " " + size + '" width="' + size + '" height="' + size + '" aria-hidden="true">' + arc(r1, pi, "i") + arc(r2, pm, "m") + "</svg>";
 }
 /* How much is still free: "left X of Y"; when the goals use more than there is, "allocated X of Y" (the gap itself is shown in red next to it). */
+/* the first amount in a summary line takes the colour of its concept (blue start, mint monthly, violet investment) */
+function hiAmt(html, kind) { return html.replace(/(\u200f?\d[\d,]*(?:&nbsp;|\u00a0|\s)*\u200f?₪)/, '<span class="p p-' + kind + '">$1</span>'); }
 function leftLine(have, need) {
   return need <= have ? fill(S["bs.leftOf"], { left: money(have - need), have: money(have) }) : fill(S["bs.have"], { have: money(have), need: money(need) });
 }
@@ -69,7 +71,7 @@ export function createBudgetSummary(o) {
     var rowNarrow = function (cls, label, have, need, leftKey) {
       var gap = need - have, ok = gap <= 0;
       var top = ok ? pill(true, S["bs.covered"]).replace("bs-pill ok", "bs-pill ok " + cls) : '<b class="bs-gap">-' + esc(money(gap)) + "</b>";
-      var line = esc(leftLine(have, need));
+      var line = hiAmt(esc(leftLine(have, need)), cls === "m" ? "m" : "i");
       var left = "";
       return '<div class="bs-nrow"><div class="bs-nrow-top">' + dot(cls) + "<span>" + esc(label) + "</span>" + top + '</div><div class="bs-bar ' + cls + '"><i style="width:' + pct(need, have).toFixed(0) + '%"></i></div><div class="bs-nline">' + line + "</div>" + left + "</div>";
     };
@@ -87,7 +89,7 @@ export function createBudgetSummary(o) {
         bar = '<i class="p" style="width:' + (100 - sh).toFixed(1) + '%"></i><i class="e" style="width:' + sh.toFixed(1) + '%"></i>';
         line = fill(S["bs.invest.line"], { value: money(inv.value), earned: money(inv.earned) });
       }
-      return '<div class="bs-nrow bs-invrow"><div class="bs-nrow-top">' + dot("v") + "<span>" + esc(S["bs.invest"]) + "</span>" + top + '</div><div class="bs-bar v">' + bar + '</div><div class="bs-nline">' + esc(line) + "</div></div>";
+      return '<div class="bs-nrow bs-invrow"><div class="bs-nrow-top">' + dot("v") + "<span>" + esc(S["bs.invest"]) + "</span>" + top + '</div><div class="bs-bar v">' + bar + '</div><div class="bs-nline">' + hiAmt(esc(line), "v") + "</div></div>";
     };
     var bind = function () {
       Array.prototype.forEach.call(el.querySelectorAll(".bs-edit"), function (b) { b.addEventListener("click", function () { o.onOpen(this); }); });
