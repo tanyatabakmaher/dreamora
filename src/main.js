@@ -7,6 +7,7 @@ import { createSharingApi } from "./services/sharingApi.js";
 import { createNotificationsRepo } from "./services/notificationsRepo.js";
 import { createAuthScreen } from "./components/AuthScreen.js";
 import { createConsentScreen } from "./components/ConsentScreen.js";
+import { createFarewellScreen } from "./components/FarewellScreen.js";
 import { showToast } from "./components/ui/Toast.js";
 import { createGoalsScreen } from "./components/GoalsScreen.js";
 import { createBudgetScreen } from "./components/BudgetScreen.js";
@@ -59,6 +60,14 @@ function logout() {
   try { window.sessionStorage.removeItem("budget_prompted"); } catch (e) {}
   auth.signOut().then(function () { showAuth(); }).catch(function () { showToast(S["error.signOutFailed"]); });
 }
+/* the account was deleted: nothing of it is left, so reset and say goodbye */
+function accountDeleted() {
+  resetRates();
+  try { window.sessionStorage.removeItem("budget_prompted"); } catch (e) {}
+  signedIn = false; setAddress("", true);
+  trackScreen("account_deleted");
+  mount(createFarewellScreen({ onBack: function () { showAuth(); } }));
+}
 function showApp() {
   setAddress("");
   trackScreen("goals");
@@ -71,7 +80,7 @@ function showApp() {
     onBudget: showBudget,
     onFuture: showFuture,
     onSavingsPage: showSavings,
-    onLogout: logout
+    onLogout: logout, onDeleted: accountDeleted
   }));
 }
 
@@ -105,19 +114,19 @@ function start() {
 function showBudget() {
   setAddress("#/budget");
   trackScreen("budget");
-  mount(createBudgetScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onFuture: showFuture, onSavingsPage: showSavings }));
+  mount(createBudgetScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onFuture: showFuture, onSavingsPage: showSavings }));
 }
 
 function showFuture() {
   setAddress("#/what-if");
   trackScreen("what_if");
-  mount(createFutureScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget, onSavingsPage: showSavings }));
+  mount(createFutureScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onSavingsPage: showSavings }));
 }
 
 function showSavings() {
   setAddress("#/savings");
   trackScreen("savings");
-  mount(createSavingsScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onBack: showApp, onBudget: showBudget, onFuture: showFuture }));
+  mount(createSavingsScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onFuture: showFuture }));
 }
 
 /* An email link that was already used or has expired comes back with an error in the address. */

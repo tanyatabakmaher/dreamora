@@ -16,3 +16,13 @@
   .profile-sheet { max-width: none; max-height: none; height: 100%; border-radius: 0; }
 }
 @media (min-width: 640px) { .profile-sheet { max-width: 420px; } }
+.pf-delete { margin-top: var(--space-24); padding-top: var(--space-16); border-top: 1px solid var(--color-border); display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.pf-delete h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.pf-delete p { margin: 0 0 4px; font-size: 13px; line-height: 1.5; color: var(--color-text-muted); }
+.pf-delete .linkbtn { min-height: 44px; font-size: 14.5px; font-weight: 500; }
+.del-sheet { max-width: 420px; padding: var(--space-24) var(--space-20, 20px) var(--space-16); }
+.del-sheet h2 { margin: 0 0 var(--space-12); font-size: 20px; font-weight: 700; }
+.del-sheet p { margin: 0 0 var(--space-8); font-size: 14px; line-height: 1.6; color: var(--color-text-muted); }
+.del-sheet p b { color: var(--color-text); }
+.del-sheet .field { margin-top: var(--space-12); }
+.del-sheet .actions { margin-top: var(--space-16); }

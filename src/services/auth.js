@@ -2,6 +2,7 @@
    getSession() -> {email}|null, signUp(name,email,pw), signIn(email,pw), signOut(), oauth(provider), magic(email),
    resetPassword(email) (sends the link), updatePassword(pw) (after the recovery link)
    getProfile() -> {name,email,photo,phone}, updateProfile({name,photo,phone}) -> the saved profile.
+   accountKind() -> "password" | "word" (what the user types to confirm deleting the account), deleteAccount(secret) deletes the account and its data; rejects {wrong:true} on a wrong password.
    getConsent() -> true when the current terms version is approved, acceptTerms() records the approval now.
    signUp/signIn resolve {session:boolean}. oauth/magic reject {demo:true} in demo mode. */
 import { getClient } from "./supabaseClient.js";
@@ -25,6 +26,11 @@ function createDemoAuth() {
     getSession: function () { var v = read(); return Promise.resolve(v ? JSON.parse(v) : null); },
     signUp: function (name, email) { write(JSON.stringify({ email: email, name: name, terms: TERMS_VERSION })); return Promise.resolve({ session: true }); },
     getConsent: function () { var v = read(); return Promise.resolve(!!v && JSON.parse(v).terms === TERMS_VERSION); },
+    accountKind: function () { return Promise.resolve("word"); },
+    deleteAccount: function () {
+      try { Object.keys(localStorage).filter(function (k) { return k.indexOf("savings_") === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+      mem = null; return Promise.resolve();
+    },
     acceptTerms: function () { var v = read(); if (v) { v = JSON.parse(v); v.terms = TERMS_VERSION; write(JSON.stringify(v)); } return Promise.resolve(); },
     signIn: function (email) { write(JSON.stringify({ email: email })); return Promise.resolve({ session: true }); },
     signOut: function () { write(null); return Promise.resolve(); },
@@ -106,6 +112,32 @@ function createSupabaseAuth(config) {
             var meta = u.user_metadata || {};
             if (meta.terms_version !== TERMS_VERSION) return false;
             return c.from("profiles").upsert({ id: u.id, terms_accepted_at: meta.terms_at || new Date().toISOString(), terms_version: TERMS_VERSION }).then(function (w) { if (w.error) throw w.error; return true; });
+          });
+        });
+      });
+    },
+    accountKind: function () {
+      return client().then(function (c) { return c.auth.getSession(); }).then(function (r) {
+        var u = r.data.session && r.data.session.user, prov = u && u.app_metadata && u.app_metadata.providers;
+        return !prov || prov.indexOf("email") >= 0 ? "password" : "word"; /* signed up with Google only: no password to type */
+      });
+    },
+    /* Confirms with the password (accounts with one), removes the user's pictures, then the server function deletes the account and everything of it. */
+    deleteAccount: function (secret) {
+      return client().then(function (c) {
+        return c.auth.getSession().then(function (r) {
+          var u = r.data.session && r.data.session.user;
+          if (!u) throw new Error("no session");
+          var prov = u.app_metadata && u.app_metadata.providers, withPw = !prov || prov.indexOf("email") >= 0;
+          var check = withPw ? c.auth.signInWithPassword({ email: u.email, password: secret }).then(function (x) { if (x.error) throw { wrong: true }; }) : Promise.resolve();
+          return check.then(function () {
+            return c.storage.from("images").list(u.id, { limit: 1000 }).then(function (l) {
+              var names = (l.data || []).map(function (f) { return u.id + "/" + f.name; });
+              return names.length ? c.storage.from("images").remove(names) : null;
+            }).then(function () {}, function () {}); /* best effort */
+          }).then(function () { return c.rpc("delete_my_account"); }).then(function (res) {
+            if (res.error) throw res.error;
+            return c.auth.signOut({ scope: "local" }).then(function () {}, function () {});
           });
         });
       });

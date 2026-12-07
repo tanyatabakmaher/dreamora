@@ -85,6 +85,7 @@ export function createBudgetScreen(o) {
   /* The same brand bar as the goals page; the menu marks this page as the current one. Opening a notification goes back to the goals. */
   var profile = { name: "", email: "", photo: null, phone: "" }, notifications = [];
   var profileDialog = createProfileDialog({
+    auth: o.auth, onDeleted: o.onDeleted,
     save: function (p) { return o.auth.updateProfile(p); },
     onSaved: function (p) { profile = p; header.setProfile(p); }
   });

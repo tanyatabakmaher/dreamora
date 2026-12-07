@@ -35,6 +35,7 @@ export function createGoalsScreen(o) {
     footerHtml() + "</div>");
   var profile = { name: "", email: "", photo: null, phone: "" };
   var profileDialog = createProfileDialog({
+    auth: o.auth, onDeleted: o.onDeleted,
     save: function (p) { return o.auth.updateProfile(p); },
     onSaved: function (p) { profile = p; header.setProfile(p); list.render(goals); }
   });

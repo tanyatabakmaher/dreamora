@@ -19,6 +19,7 @@ export function createSavingsScreen(o) {
     '<div class="top-save sv-topsave" hidden><span class="dirty-note" role="status" hidden><i aria-hidden="true"></i>' + esc(S["bd.dirty"]) + "</span>" + Button({ id: "sv-save-top", label: S["inv.save"] }) + '</div></div></div>' + footerHtml() + "</div>");
   var profile = { name: "", email: "", photo: null, phone: "" }, notifications = [];
   var profileDialog = createProfileDialog({
+    auth: o.auth, onDeleted: o.onDeleted,
     save: function (p) { return o.auth.updateProfile(p); },
     onSaved: function (p) { profile = p; header.setProfile(p); }
   });

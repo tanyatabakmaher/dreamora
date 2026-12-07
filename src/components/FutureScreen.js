@@ -51,6 +51,7 @@ export function createFutureScreen(o) {
   var q = function (s) { return el.querySelector(s); };
   var profile = { name: "", email: "", photo: null, phone: "" }, notifications = [];
   var profileDialog = createProfileDialog({
+    auth: o.auth, onDeleted: o.onDeleted,
     save: function (p) { return o.auth.updateProfile(p); },
     onSaved: function (p) { profile = p; header.setProfile(p); }
   });

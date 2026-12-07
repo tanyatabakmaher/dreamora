@@ -8,6 +8,7 @@ import { Avatar } from "./ui/Avatar.js";
 import { CameraIcon, CloseIcon } from "./ui/Icons.js";
 import { createModal } from "./ui/Modal.js";
 import { showToast, showSuccess } from "./ui/Toast.js";
+import { createDeleteAccountDialog } from "./DeleteAccountDialog.js";
 
 /* Profile settings: photo, name, read-only email, optional phone.
    o.save(profile) -> Promise of the saved profile; o.onSaved(profile). open(profile, openerEl). Cancel / close / Esc discard. */
@@ -24,10 +25,13 @@ export function createProfileDialog(o) {
     Field({ id: "pf-email", label: S["profile.email"], type: "email", hint: S["profile.email.note"], attrs: 'readonly tabindex="-1"' }) +
     Field({ id: "pf-phone", label: S["profile.phone"], type: "tel", attrs: 'inputmode="tel" autocomplete="tel" placeholder="' + esc(S["profile.phone.placeholder"]) + '" dir="ltr" style="text-align:right"' }) +
     '<div class="actions">' + Button({ id: "pf-save", type: "submit", label: S["profile.save"], grow: true }) +
-    Button({ id: "pf-cancel", variant: "ghost", label: S["profile.cancel"], grow: true }) + "</div></form></div>");
+    Button({ id: "pf-cancel", variant: "ghost", label: S["profile.cancel"], grow: true }) + "</div></form>" +
+    (o.auth ? '<div class="pf-delete"><h3>' + S["profile.delete.title"] + "</h3><p>" + S["profile.delete.text"] + '</p><button type="button" class="linkbtn danger-link" id="pf-delete">' + S["profile.delete.link"] + "</button></div>" : "") + "</div>");
   var modal = createModal({ sheet: sheet });
   var $ = function (id) { return sheet.querySelector("#" + id); };
   var photo = null, name = "";
+  var del = o.auth ? createDeleteAccountDialog({ auth: o.auth, onDeleted: o.onDeleted }) : null;
+  if (del) $("pf-delete").addEventListener("click", function () { var b = this; modal.close(); del.open(b); });
 
   function paintPhoto() {
     $("pf-avatar").innerHTML = Avatar({ name: $("pf-name").value || name, photo: photo }) +
@@ -73,6 +77,6 @@ export function createProfileDialog(o) {
       $("pf-photo-err").textContent = ""; $("pf-file").value = "";
       paintPhoto(); modal.open(opener, "#pf-name");
     },
-    destroy: function () { modal.destroy(); }
+    destroy: function () { modal.destroy(); if (del) del.destroy(); }
   };
 }
