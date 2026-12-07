@@ -1,3 +1,4 @@
+import { footerHtml } from "./Footer.js";
 import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { todayDate } from "../lib/format.js";
@@ -15,7 +16,7 @@ import { createPageHelp } from "./PageHelp.js";
 export function createSavingsScreen(o) {
   var el = fromHTML('<div class="sv-page"><div class="wrap sv-wrap"><div class="titlebar has-save"><div class="title-help"><h1 id="sv-title" tabindex="-1">' + esc(S["inv.title"]) + '</h1><button type="button" class="help-btn" id="sv-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div>' +
     /* the page saves from the title bar */
-    '<div class="top-save sv-topsave" hidden><span class="dirty-note" role="status" hidden><i aria-hidden="true"></i>' + esc(S["bd.dirty"]) + "</span>" + Button({ id: "sv-save-top", label: S["inv.save"] }) + '</div></div></div><footer class="foot">' + S["disclaimer"] + "</footer></div>");
+    '<div class="top-save sv-topsave" hidden><span class="dirty-note" role="status" hidden><i aria-hidden="true"></i>' + esc(S["bd.dirty"]) + "</span>" + Button({ id: "sv-save-top", label: S["inv.save"] }) + '</div></div></div>' + footerHtml() + "</div>");
   var profile = { name: "", email: "", photo: null, phone: "" }, notifications = [];
   var profileDialog = createProfileDialog({
     save: function (p) { return o.auth.updateProfile(p); },

@@ -1,6 +1,7 @@
 import { fromHTML } from "../lib/dom.js";
 import { createWelcome } from "./Welcome.js";
 import { createAuthForm } from "./AuthForm.js";
+import { footerHtml } from "./Footer.js";
 
 /* Welcome -> sign-in/sign-up. onAuthed() fires once a session exists. initialError opens sign-in with a message (e.g. used email link). */
 export function createAuthScreen(o) {
@@ -8,6 +9,7 @@ export function createAuthScreen(o) {
   var welcome = createWelcome({ onSignup: function () { open("signup"); }, onLogin: function () { open("login"); } });
   var form = createAuthForm({ auth: o.auth, demo: o.demo, onAuthed: o.onAuthed, onBack: function () { show("welcome"); } });
   el.appendChild(welcome.el); el.appendChild(form.el);
+  el.appendChild(fromHTML(footerHtml()));
   function show(which) {
     welcome.el.hidden = which !== "welcome"; form.el.hidden = which !== "form";
     (which === "welcome" ? welcome : form).focus();

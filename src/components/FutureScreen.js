@@ -1,3 +1,4 @@
+import { footerHtml } from "./Footer.js";
 import { track } from "../lib/track.js";
 import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
@@ -46,7 +47,7 @@ function withPhoto(g) { return g.image ? g : Object.assign({}, g, { image: "pics
 export function createFutureScreen(o) {
   var el = fromHTML('<div class="fu-page"><div class="wrap fu-wrap"><div class="titlebar has-save"><div class="title-help"><h1 id="fu-title" tabindex="-1">' + esc(S["fu.title"]) + '</h1><button type="button" class="help-btn" id="fu-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div>' +
     '<div class="top-save fu-topsave"><span class="dirty-note" role="status" hidden><i aria-hidden="true"></i>' + esc(S["bd.dirty"]) + '</span><div id="fu-top-act"></div></div></div><section class="fu-hero"><div class="fu-total" id="fu-total"></div></section>' +
-    '<div id="fu-body"></div></div><footer class="foot">' + S["disclaimer"] + "</footer></div>");
+    '<div id="fu-body"></div></div>' + footerHtml() + "</div>");
   var q = function (s) { return el.querySelector(s); };
   var profile = { name: "", email: "", photo: null, phone: "" }, notifications = [];
   var profileDialog = createProfileDialog({

@@ -69,6 +69,31 @@
 .empty h2 { font-weight: 700; font-size: 24px; line-height: 1.3; margin: 0 0 var(--space-8); }
 .empty p { margin: 0 0 var(--space-24); color: var(--color-text-muted); }
 .foot { position: fixed; inset-inline: 0; bottom: 0; z-index: 5; background: var(--color-canvas); border-top: 1px solid var(--color-border); padding: 10px var(--space-16) calc(10px + env(safe-area-inset-bottom)); text-align: center; font-size: 14px; font-weight: 500; color: var(--color-text-muted); }
+.foot-copy, .foot-links, .foot-full { display: none; }
+.foot-short { display: inline; }
+@media (min-width: 1024px) {
+  .foot { padding: 10px var(--space-24) calc(10px + env(safe-area-inset-bottom)); text-align: start; font-weight: 400; }
+  .foot-in { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 32px; }
+  .foot-copy { display: inline; flex: none; font-size: 13px; white-space: nowrap; }
+  .foot-disc { flex: 1; margin: 0; font-size: 12.5px; line-height: 1.55; }
+  .foot-full { display: inline; }
+  .foot-short { display: none; }
+  .foot-links { display: flex; align-items: center; gap: 4px; flex: none; font-size: 13px; }
+  .foot-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--color-text); text-decoration: none; }
+  .foot-links a:hover, .foot-links a:focus-visible { text-decoration: underline; }
+  .foot-sep { width: 1px; height: 16px; background: var(--color-border); }
+}
+/* pages that scroll as a whole and the sign-in screens keep the footer in the flow */
+.bd-page .foot { position: static; }
+.auth .foot { position: static; margin-top: var(--space-24); padding: 0; border-top: 0; background: none; text-align: center; font-weight: 400; }
+.auth .foot-in { display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: none; }
+.auth .foot-copy, .auth .foot-links { display: inline-flex; }
+.auth .foot-disc { margin: 0; font-size: 12.5px; line-height: 1.55; }
+.auth .foot-full { display: inline; }
+.auth .foot-short { display: none; }
+.auth .foot-links { font-size: 13px; gap: 4px; align-items: center; }
+.auth .foot-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--color-text); text-decoration: none; }
+.auth .foot-sep { width: 1px; height: 16px; background: var(--color-border); }
 /* goal form pieces */
 .emoji-row { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 .emoji-opt { position: relative; width: 46px; height: 46px; border-radius: var(--radius-control); border: 1px solid var(--color-input-border); background: var(--color-input-bg); font-size: 24px; display: grid; place-items: center; }

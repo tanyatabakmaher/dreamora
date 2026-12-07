@@ -6,6 +6,7 @@ import { createBudgetForm, fill, numOf } from "./BudgetForm.js";
 import { summarize, investedEstimate, stretchPlan, applyStretch, carryInvestment } from "../lib/budget.js";
 import { monthsUntil, pauseGoal, resumeGoal, parseISODate } from "../lib/calc.js";
 import { pauseHtml } from "./PausePopup.js";
+import { footerHtml } from "./Footer.js";
 import { Button } from "./ui/Button.js";
 import { createAppHeader } from "./AppHeader.js";
 import { createProfileDialog } from "./ProfileDialog.js";
@@ -79,7 +80,7 @@ export function createBudgetScreen(o) {
     '<div class="top-save bd-topsave"><span class="dirty-note" role="status" hidden><i aria-hidden="true"></i>' + esc(S["bd.dirty"]) + "</span>" + Button({ id: "bd-save-top", label: S["bd.save"] }) + "</div></div>" +
     '<div class="bd-grid"><section class="bd-hero"><div class="bd-hero-in">' +
     '<div id="bd-form"></div>' +
-    '</div></section><section class="bd-result" aria-live="polite"><div class="bd-result-in"><div id="bd-sum"></div><div id="bd-notice"></div></div></section></div></div></div>');
+    '</div></section><section class="bd-result" aria-live="polite"><div class="bd-result-in"><div id="bd-sum"></div><div id="bd-notice"></div></div></section></div></div>' + footerHtml() + "</div>");
   var q = function (s) { return el.querySelector(s); };
   /* The same brand bar as the goals page; the menu marks this page as the current one. Opening a notification goes back to the goals. */
   var profile = { name: "", email: "", photo: null, phone: "" }, notifications = [];

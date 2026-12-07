@@ -1,3 +1,4 @@
+import { footerHtml } from "./Footer.js";
 import { track, goalType } from "../lib/track.js";
 import { fromHTML } from "../lib/dom.js";
 import { S } from "../strings.js";
@@ -31,7 +32,7 @@ export function createGoalsScreen(o) {
     '<button type="button" class="fab" id="gs-fab" aria-label="' + S["home.addGoal"] + '"><span class="fab-pol fab-pol-back" aria-hidden="true"><img src="pics/icons/goal-5.webp" alt="" draggable="false"></span>' +
     '<span class="fab-pol fab-pol-front" aria-hidden="true"><img src="pics/icons/goal-1.webp" alt="" draggable="false"></span><span class="fab-plus" aria-hidden="true">' + PlusIcon() + "</span></button>" +
     '</div></div>' +
-    '<footer class="foot">' + S["disclaimer"] + "</footer></div>");
+    footerHtml() + "</div>");
   var profile = { name: "", email: "", photo: null, phone: "" };
   var profileDialog = createProfileDialog({
     save: function (p) { return o.auth.updateProfile(p); },
