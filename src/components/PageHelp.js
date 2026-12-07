@@ -17,8 +17,22 @@ export function createPageHelp(o) {
   var panel = sheet.querySelector("#gh-panel"), next = sheet.querySelector("#gh-next"), tab = 0;
   var modal = createModal({ sheet: sheet, onClose: function () { panel.innerHTML = ""; } });
   function seen(el) { return el && el.getClientRects().length > 0; }
+  /* desktop: when switching tabs changes the popup's height, it eases to the new height (0.22s) and the content fades in (0.16s). Not on open, not on a phone, not with reduced motion. */
+  var ready = false, grow = 0;
+  function easy() { return ready && window.matchMedia("(min-width: 640px)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  function settle(h0) {
+    var h1 = sheet.offsetHeight;
+    panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" });
+    if (Math.abs(h1 - h0) < 3) return;
+    clearTimeout(grow);
+    sheet.style.overflow = "hidden"; sheet.style.height = h0 + "px"; sheet.getBoundingClientRect();
+    sheet.style.transition = "height 0.22s cubic-bezier(0.2, 0.8, 0.2, 1)"; sheet.style.height = h1 + "px";
+    grow = setTimeout(function () { sheet.style.height = ""; sheet.style.transition = ""; sheet.style.overflow = ""; }, 260);
+  }
 
   function show(i) {
+    var h0 = easy() ? sheet.offsetHeight : 0;
+    if (h0) { clearTimeout(grow); sheet.style.height = ""; sheet.style.transition = ""; sheet.style.overflow = ""; h0 = sheet.offsetHeight; }
     tab = Math.max(0, Math.min(TABS.length - 1, i));
     var t = TABS[tab], source = t.source();
     Array.prototype.forEach.call(sheet.querySelectorAll("[data-tab]"), function (b) { var on = Number(b.dataset.tab) === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
@@ -56,6 +70,7 @@ export function createPageHelp(o) {
       var parts = S[item.text].split("|");
       return '<li><span class="gh-n" aria-hidden="true">' + (j + 1) + "</span><span><b>" + esc(parts[0]) + "</b> " + esc(parts[1]) + "</span></li>";
     }).join("") + "</ol>"));
+    if (h0) settle(h0);
   }
 
   sheet.querySelector("#gh-close").addEventListener("click", function () { modal.close(); });
@@ -75,7 +90,7 @@ export function createPageHelp(o) {
   }, { passive: true });
 
   return {
-    open: function (openerEl) { track("help_open"); modal.open(openerEl, "#gh-close"); show(0); },
+    open: function (openerEl) { track("help_open"); modal.open(openerEl, "#gh-close"); ready = false; show(0); ready = true; },
     destroy: function () { modal.destroy(); }
   };
 }
