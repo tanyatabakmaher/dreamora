@@ -40,7 +40,7 @@ function VisionCard(g, c, viewer, banner, startText, delBtn, paused, pausedLine)
     '<div class="vb-row vb-money"><span><b class="num">₪' + num(c.balance) + "</b> " + esc(S["card.of"].replace("{target}", num(g.targetAmount))) + "</span>" +
     (interest ? '<span class="vb-int">' + esc(S["card.interestShort"].replace("{amount}", num(interest))) + "</span>" : "") + "</div>" +
     (c.achieved ? '<div class="vb-done">' + esc(S["card.achievedBanner"]) + "</div>" : "") +
-    '<div class="vb-dim">' + esc(plan.join(" · ")) + "</div>" +
+    '<div class="vb-dim">' + plan.map(function (x, i) { return i === 1 && !c.achieved && !paused && g.monthlyDeposit > 0 ? '<span class="p-m">' + esc(x) + "</span>" : esc(x); }).join(" · ") + "</div>" +
     '<div class="vb-row vb-dim vb-last"><span>' + esc(startText) + "</span>" + delBtn + "</div></div></div>";
 }
 

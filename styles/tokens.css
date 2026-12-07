@@ -27,7 +27,16 @@
   --text-muted: #8FA3B0;
   --border: #385061;
   --border-control: #7F97A8; /* field and control outlines: lighter than --border so they keep 3:1 against the surface */
-  --danger: #E99A96;
+  --danger: #FF7A7A;
+  /* Colour by meaning: the same concept has the same colour on every screen */
+  --money-hero: #FFFFFF;      /* totals and balances */
+  --money-start: #5BB8FF;     /* starting amount */
+  --money-dep: #79E3C8;       /* monthly deposit */
+  --money-int: #5DD3E8;       /* interest */
+  --money-free: #B79CFF;      /* free money / investment / what is left to deposit */
+  --money-start-on-cream: #1B6FC2; --money-dep-on-cream: #12795A; --money-int-on-cream: #0B7D91; --money-free-on-cream: #6B46C9; /* same meanings on the light goal cards */
+  --sel-bg: #4F7396; --sel-fg: #FFFFFF; /* selection controls: tabs, chips, segmented, slider thumb */
+
   --success: #9AD8BD;
   --overlay: #07111DCC;
 
