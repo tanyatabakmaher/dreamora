@@ -31,7 +31,7 @@ export function createGoalForm(o) {
     Field({ id: IDS.initial, label: S["form.initial"], type: "text", num: true, attrs: 'inputmode="decimal" autocomplete="off"' }) + "</div>" +
     Field({ id: IDS.monthly, label: S["form.monthly"], type: "text", num: true, attrs: 'inputmode="decimal" autocomplete="off"' }) +
     '<input type="hidden" id="gf-track">' +
-    '<div id="gf-track-slot"></div>' +
+    '<div id="gf-track-slot"></div><div class="err" id="gf-track-err" role="alert"></div>' +
     '<div class="hint" id="gf-track-hint" style="margin: 6px 0 14px;" hidden></div>' +
     Field({ id: IDS.start, label: S["form.startDate"], type: "date", num: true }) +
     '<div id="gf-sharing-slot"></div><p class="hint" id="gf-readonly" hidden>' + esc(S["share.readonly"]) + "</p>" +
@@ -76,6 +76,7 @@ export function createGoalForm(o) {
     if (!(v.initial >= 0)) e.initial = S["error.positiveNumber"];
     if ($(IDS.monthly).value === "") e.monthly = S["error.required"];
     else if (!(v.monthly >= 0)) e.monthly = S["error.positiveNumber"];
+    if (!$("gf-track").value) e.track = S["form.track.required"]; /* a new goal starts with no track: the user picks one */
     if ($(IDS.ret).value === "") e.ret = S["error.required"];
     else if (!(v.ret >= 0 && v.ret <= 100)) e.ret = S["error.returnRange"];
     if (!(v.fee >= 0 && v.fee <= 10)) e.fee = S["error.feeRange"];
@@ -90,6 +91,7 @@ export function createGoalForm(o) {
     var v = read(), errs = validate(v);
     paintTitle();
     ORDER.forEach(function (k) { setFieldError(form, IDS[k], errs[k] && (attempted || touched[k]) ? errs[k] : ""); });
+    $("gf-track-err").textContent = errs.track && attempted ? errs.track : "";
     var core = !errs.target && !errs.initial && !errs.monthly && !errs.ret && !errs.fee && !errs.start;
     var net = core || (!errs.ret && !errs.fee) ? netReturnPct(v.ret, v.fee) : "";
     var x = hero.update(o.avail ? o.avail(state && state.id) : null, v.initial, v.monthly);
@@ -130,7 +132,8 @@ export function createGoalForm(o) {
     attempted = true;
     var r = refresh();
     if (over) return;
-    var first = ORDER.find(function (k) { return r.errs[k]; });
+    var first = ORDER.find(function (k) { return r.errs[k] && !(r.errs.track && (k === "ret" || k === "fee")); });
+    if (!first && r.errs.track) { $("gf-track-slot").scrollIntoView({ block: "center" }); return; }
     if (first) { if (first === "ret" || first === "fee") tracks.open($("gf-track").value); $(IDS[first]).focus(); return; }
     if (!r.plan || r.plan.status === "unreachable" || r.plan.status === "tooFar") { $("gf-summary").scrollIntoView({ block: "nearest" }); return; }
     if (!perms.canEdit) return;
@@ -170,7 +173,7 @@ export function createGoalForm(o) {
       var editing = !!goal; editingNow = editing;
       state = JSON.parse(JSON.stringify(goal || {
         id: uid(), name: "", emoji: EMOJI_SUGGESTED[0], image: PRESET_ICONS[0].src, targetAmount: "", initialAmount: "", monthlyDeposit: "",
-        trackId: "sp500", annualReturnPct: trackById("sp500").defaultReturnPct, managementFeePct: trackById("sp500").defaultFeePct, startDate: toISODate(todayDate()), createdAt: new Date().toISOString()
+        trackId: "", annualReturnPct: "", managementFeePct: "", startDate: toISODate(todayDate()), createdAt: new Date().toISOString()
       }));
       $(IDS.name).value = state.name;
       $(IDS.target).value = fmtAmountInput(state.targetAmount);

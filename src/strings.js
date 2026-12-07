@@ -94,6 +94,7 @@ export const S = {
   "form.initial": "סכום התחלתי (₪, אופציונלי)",
   "form.monthly": "הפקדה חודשית (₪)",
   "form.track": "מסלול השקעה",
+  "form.track.required": "בחרו מסלול השקעה",
   "form.return": "תשואה שנתית צפויה (%)",
   "form.fee": "דמי ניהול שנתיים (%)",
   "form.net": "תשואה נטו לחישוב: {pct}% לשנה, אחרי דמי ניהול",
