@@ -331,9 +331,9 @@
 
 /* Phones: the goal list is a vision board (taped polaroids over the cork photo). Wider screens never show .vb and keep the card above. */
 .vb { display: none; }
-@media (max-width: 639px) {
+/* The vision-board card (taped polaroid) is the goal card on every screen width. */
+@media all {
   .grid { gap: 26px; padding-top: 10px; }
-  .grid::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgba(7, 17, 29, 0.62), rgba(7, 17, 29, 0.82)), url("../pics/budget-bg.jpg") center / cover; }
   .card { gap: 0; margin: 0 6px; padding: 9px 9px 6px; border: 0; border-radius: 5px; background: var(--polaroid, #f4efe6); color: #17222e; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6); }
   .card > :not(.vb) { display: none; }
   .vb { display: block; min-width: 0; }
@@ -385,3 +385,7 @@
   .card.paused .vb-stamp span:first-child { background: #8f99a3; color: #fff; }
   .vb-stamp-paused .icon { width: 22px; height: 22px; margin: 3px 0; }
 }
+@media (max-width: 639px) {
+  .grid::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgba(7, 17, 29, 0.62), rgba(7, 17, 29, 0.82)), url("../pics/budget-bg.jpg") center / cover; }
+}
+@media (min-width: 640px) { .grid { gap: 30px; } .vb-pic { height: 170px; } }
