@@ -15,7 +15,7 @@ export function fitHtml(fit, budget) {
   var text, extra = "", fields = "";
   if (fit.kind === "enough") text = fit.invest ? fill(esc(S["fit.enough.invest"]), { to: amount(fit.invest[1], "v"), from: amount(fit.invest[0], "v") }) : fill(esc(S["fit.enough"]), { left: amount(fit.left, "v") });
   else if (fit.kind === "raise") {
-    text = fill(esc(S["fit.raise"]), { from: amount(fit.from, "m"), to: amount(fit.to, "m"), short: amount(fit.to - fit.from, "r") });
+    text = fill(esc(S["fit.raise"]), { from: amount(fit.from, "h"), to: amount(fit.to, "m"), short: amount(fit.to - fit.from, "r") });
     fields = budgetField("fit-saving", "income", S["fit.saving"], "bd-income");
   } else {
     text = fill(esc(S["fit.short"]), { short: amount(fit.short, "r") });

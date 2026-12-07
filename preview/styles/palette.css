@@ -44,7 +44,8 @@
 .sheet.confirm .fit-title { font-size: 15px; font-weight: 600; }
 .sheet.confirm .fit-state { font-size: 15px; }
 .fit .fit-amt.k-m { color: var(--money-dep); } .fit .fit-amt.k-v { color: var(--money-free); } .fit .fit-amt.k-r { color: var(--danger); }
-.fit #fit-saving { color: var(--money-dep); }
+.fit .fit-amt.k-h { color: var(--money-hero); }
+.fit #fit-saving { color: var(--money-hero); }
 .confirm .fu-cf-row { font-size: 15px; padding: 11px 14px; }
 .confirm .fu-cf-goal > span:last-child { font-size: 14.5px; }
 .confirm .fu-cf-goal > span:last-child > b { font-size: 16.5px; }
