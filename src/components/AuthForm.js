@@ -24,9 +24,16 @@ function collageHTML() {
   [0, 1, 2, 3, -1, 4].forEach(function (c) { for (var r = 3; r < 5; r++) card(COLLAGE[(n * 4 + r) % COLLAGE.length], c, r); });
   return h + '<img class="ac-card ac-center" src="pics/welcome/collage/travel.webp" alt="">';
 }
+/* Wide screens (popup): a pile of big polaroids over a sunrise gradient instead of the phone collage. Hidden by CSS on phones. */
+var PILE = [["home", 60, 34, 170, -12], ["laptop", 170, 10, 170, 7], ["grad", 285, 40, 170, -6], ["car", 395, 6, 170, 9], ["travel", 230, 80, 190, -3], ["ring", 10, 96, 130, 8], ["gym", 470, 96, 130, -9]];
+function pileHTML() {
+  return '<div class="auth-pile" aria-hidden="true">' + PILE.map(function (c, i) {
+    return '<img class="ap-card" loading="lazy" src="pics/welcome/collage/' + c[0] + '.webp" alt="" style="left:' + c[1] + 'px;top:' + c[2] + 'px;width:' + c[3] + 'px;transform:rotate(' + c[4] + 'deg);z-index:' + (i + 1) + '">';
+  }).join("") + "</div>";
+}
 export function createAuthForm(o) {
   /* Layout: a collage header of the three goal pictures (back button + Keepi logo over it) with the form sheet rising over its bottom edge. */
-  var el = fromHTML('<section class="auth-view auth-form-view"><div class="auth-hero"><div class="auth-collage" aria-hidden="true"><div class="ac-stage">' + collageHTML() + '</div></div>' +
+  var el = fromHTML('<section class="auth-view auth-form-view"><div class="auth-hero"><div class="auth-collage" aria-hidden="true"><div class="ac-stage">' + collageHTML() + '</div></div>' + pileHTML() +
     '<img class="auth-hero-logo" src="pics/welcome/keepi-logo-dark.webp" alt="' + BRAND_NAME + '" width="720" height="241"></div>' +
     '<div class="auth-sheet"><div class="auth-handle" aria-hidden="true"></div>' +
     IconButton({ id: "af-back", label: S["auth.back.aria"], glyph: "✕" }).replace('class="icon-btn"', 'class="icon-btn auth-back"') +
@@ -70,9 +77,10 @@ export function createAuthForm(o) {
     el.dataset.mode = m;
     var su = m === "signup", rs = m === "reset", st = m === "sent", np = m === "newpw", cd = m === "code", cred = m === "login" || su;
     stopWait(); $("af-code-field").hidden = !cd;
-    $("af-title").textContent = cd ? S["auth.title.code"] : su ? S["auth.title.signup"] : rs ? S["auth.title.reset"] : st ? S["auth.title.sent"] : np ? S["auth.title.newpw"] : S["auth.title.login"];
+    var desk = window.matchMedia && window.matchMedia("(min-width: 768px)").matches; /* the popup on wide screens has its own sign-up wording; phones keep theirs */
+    $("af-title").textContent = cd ? S["auth.title.code"] : su ? S[desk ? "auth.title.signupDesk" : "auth.title.signup"] : rs ? S["auth.title.reset"] : st ? S["auth.title.sent"] : np ? S["auth.title.newpw"] : S["auth.title.login"];
     $("af-submit").textContent = cd ? S["auth.code.confirm"] : su ? S["auth.signup"] : rs ? S["auth.reset.send"] : st ? S["auth.backToLogin"].replace("→ ", "") : np ? S["auth.newpw.save"] : S["auth.login"];
-    $("af-sub").textContent = cd ? S["auth.sub.code"].replace("{email}", "\u2066" + sentEmail + "\u2069") : su ? S["auth.sub.signup"] : rs ? S["auth.sub.reset"] : np ? S["auth.sub.newpw"] : S["auth.sub.login"];
+    $("af-sub").textContent = cd ? S["auth.sub.code"].replace("{email}", "\u2066" + sentEmail + "\u2069") : su ? S[desk ? "auth.sub.signupDesk" : "auth.sub.signup"] : rs ? S["auth.sub.reset"] : np ? S["auth.sub.newpw"] : S["auth.sub.login"];
     $("af-sub").hidden = st;
     $("af-sent-signup").hidden = !st; $("af-sent-change").hidden = !(st || cd);
     $("af-sent-ic").hidden = !st; $("af-sent-text").hidden = !st;
@@ -84,6 +92,7 @@ export function createAuthForm(o) {
     $("af-forgot").hidden = m !== "login";
     $("af-or").hidden = !cred; $("af-actions").hidden = !cred; $("af-fine").hidden = !cred; $("af-consent").hidden = m !== "login"; $("af-terms-row").hidden = !su; syncSubmit();
     $("af-swap-row").hidden = false;
+    $("af-fine").textContent = desk ? S["auth.fineDesk"] : S["auth.fine"];
     $("af-demo").hidden = !(o.demo && cred);
     $("af-pw").setAttribute("autocomplete", su || np ? "new-password" : "current-password");
     $("af-pw").placeholder = su || np ? S["auth.password.hint"] : ""; /* phones hide the hint line below the field, the placeholder says the same */
