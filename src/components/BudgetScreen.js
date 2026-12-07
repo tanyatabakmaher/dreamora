@@ -3,7 +3,7 @@ import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { money, fmtDate, todayDate } from "../lib/format.js";
 import { createBudgetForm, fill, numOf } from "./BudgetForm.js";
-import { summarize, investedEstimate, stretchPlan, applyStretch, carryInvestment } from "../lib/budget.js";
+import { summarize, stretchPlan, applyStretch, carryInvestment } from "../lib/budget.js";
 import { monthsUntil, pauseGoal, resumeGoal, parseISODate } from "../lib/calc.js";
 import { pauseHtml } from "./PausePopup.js";
 import { footerHtml } from "./Footer.js";
@@ -185,8 +185,7 @@ export function createBudgetScreen(o) {
     });
     var n = q("#bd-notice");
     if (s.unallocated > 0 && !(saved && saved.investTrack)) { /* the offer to invest is only for money that has no track yet */
-      var e = investedEstimate(s.unallocated);
-      n.innerHTML = '<div class="bd-notice"><b>' + esc(S["bd.notice.title"]) + "</b><p>" + esc(fill(S["bd.notice.text"], { amount: money(s.unallocated), gain: money(e.perYear), pct: e.netPct })) + "</p></div>";
+      n.innerHTML = '<div class="bd-notice"><b>' + esc(S["bd.notice.title"]) + "</b><p>" + esc(fill(S["bd.notice.text"], { amount: money(s.unallocated) })) + "</p></div>";
     } else n.innerHTML = "";
   }
 
