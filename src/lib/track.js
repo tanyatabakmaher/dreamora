@@ -9,6 +9,8 @@ export function trackScreen(name) {
   screen = name;
   send("page_view", { page_title: name, page_location: window.location.origin + "/" + name, page_path: "/" + name });
 }
+/* After the visitor accepts the cookie bar: report the screen that is already open (it could not be reported before). */
+export function replayScreen() { if (screen) trackScreen(screen); }
 export function track(name, params) { send(name, Object.assign({ screen_name: screen }, params)); }
 export function goalType(goal, diff) {
   if (goal && goal.isPublic) return "public";

@@ -11,6 +11,8 @@ export function footerHtml() {
     '<nav class="foot-links" aria-label="' + esc(S["foot.legal"]) + '">' +
     '<a href="terms.html" target="_blank" rel="noopener">' + esc(S["foot.terms"]) + "</a>" +
     '<span class="foot-sep" aria-hidden="true"></span>' +
-    '<a href="privacy.html" target="_blank" rel="noopener">' + esc(S["foot.privacy"]) + "</a></nav>" +
+    '<a href="privacy.html" target="_blank" rel="noopener">' + esc(S["foot.privacy"]) + "</a>" +
+    '<span class="foot-sep" aria-hidden="true"></span>' +
+    '<button type="button" class="foot-cookie" data-cookie-settings>' + esc(S["foot.cookies"]) + "</button></nav>" +
     "</div></footer>";
 }

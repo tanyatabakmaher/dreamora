@@ -19,7 +19,10 @@ import { createTrackRatesRepo } from "./services/trackRatesRepo.js";
 import { carryingBudgetRepo, carryingGoalsRepo } from "./services/investCarry.js";
 import { setupRates, loadRates, resetRates } from "./components/RateChange.js";
 
+import { mountCookieBar } from "./components/CookieBar.js";
+
 var root = document.getElementById("app");
+mountCookieBar();
 var auth = createAuth(CONFIG);
 var current = null;
 /* every screen saves through these: what the investment had until today is recorded before a change of the budget or a goal */

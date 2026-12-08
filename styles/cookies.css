@@ -1,0 +1,30 @@
+/* Cookie bar (src/components/CookieBar.js) and the footer link that reopens it. Sits under the popups (their backdrop is z-index 19). */
+.cookie-bar {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 15; display: flex; align-items: center; justify-content: center; gap: 18px;
+  padding: 14px 28px; background: var(--color-surface); color: var(--color-text); border-radius: 22px 22px 0 0;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.4); border-top: 1px solid var(--color-border);
+}
+.cookie-ico { font-size: 28px; line-height: 1; flex: none; }
+.cookie-text { margin: 0; max-width: 760px; font-size: 14px; line-height: 1.6; }
+.cookie-text a { color: var(--accent-mint-strong); text-decoration: underline; }
+.cookie-short { display: none; }
+.cookie-actions { display: flex; gap: 10px; flex: none; }
+.cookie-actions .btn { width: 120px; min-height: 42px; font-weight: 700; }
+.cookie-actions .cookie-no { background: var(--color-surface-2); color: var(--color-text); border-color: transparent; }
+.cookie-actions .cookie-no:hover { filter: brightness(1.12); }
+body.cookie-open #app { padding-bottom: var(--cookie-h, 0px); }
+.foot-links .foot-cookie, .auth .foot-links .foot-cookie {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; margin: 0; border: 0; background: none;
+  font: inherit; color: var(--color-text); cursor: pointer;
+}
+.foot-links .foot-cookie:hover, .foot-links .foot-cookie:focus-visible { text-decoration: underline; }
+@media (max-width: 767px) {
+  .cookie-bar { flex-wrap: wrap; gap: 10px 12px; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); align-items: flex-start; }
+  .cookie-ico { font-size: 24px; }
+  .cookie-text { flex: 1; min-width: 0; font-size: 13.5px; }
+  .cookie-full { display: none; }
+  .cookie-short { display: inline; }
+  .cookie-actions { flex: 1 0 100%; gap: 8px; }
+  .cookie-actions .btn { flex: 1; width: auto; min-height: 44px; padding: 0 8px; }
+  .foot-links .foot-cookie { padding: 0 10px; }
+}
