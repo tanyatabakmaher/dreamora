@@ -68,27 +68,31 @@
 .empty .gauge { max-width: 200px; margin-bottom: var(--space-16); opacity: .9; }
 .empty h2 { font-weight: 700; font-size: 24px; line-height: 1.3; margin: 0 0 var(--space-8); }
 .empty p { margin: 0 0 var(--space-24); color: var(--color-text-muted); }
-/* Empty "all" view with public goals of others underneath: a smaller empty state, then the inspiration row (two cards on phones, three from 640px) */
-.empty-tight { padding-block: var(--space-16) var(--space-8); }
-.empty-tight .gauge { max-width: 120px; margin-bottom: var(--space-8); }
-.empty-tight p { margin-bottom: var(--space-16); }
 .inspire { margin-top: var(--space-24); }
+/* "No goals yet" hero of the "all" view: polaroids, message and a large create button in one band (desktop); a stacked, centered version on phones (where the two-step card normally replaces it). */
+.empty-hero { max-width: none; margin: var(--space-16) 0 0; padding: var(--space-24) var(--space-32); display: flex; align-items: center; gap: var(--space-32); text-align: start; border-radius: 22px; background: color-mix(in srgb, var(--bg-bar) 74%, transparent); border: 1px solid rgba(246, 242, 233, 0.2); }
+.hero-pols { flex: none; display: flex; align-items: center; padding-inline-start: 34px; }
+.hero-pols img { width: 108px; height: 108px; object-fit: cover; border: 6px solid #F3ECDD; border-bottom-width: 18px; border-radius: 3px; margin-inline-start: -34px; position: relative; box-shadow: 0 6px 16px rgba(7, 17, 29, 0.45); }
+.hero-pols img:nth-child(1) { transform: rotate(-6deg); z-index: 1; }
+.hero-pols img:nth-child(2) { transform: rotate(4deg); z-index: 2; }
+.hero-pols img:nth-child(3) { transform: rotate(-3deg); z-index: 3; }
+.hero-text { flex: 1; min-width: 0; }
+.empty-hero h2 { font-size: 28px; font-weight: 600; margin: 0; }
+.empty-hero p { margin: var(--space-4) 0 0; font-size: 16px; }
+.hero-cta { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.empty-hero .btn { min-height: 60px; padding-inline: 36px; font-size: 19px; font-weight: 600; border-radius: 16px; gap: 10px; }
+.empty-hero .btn .icon { width: 24px; height: 24px; }
+.hero-link { background: none; border: 0; min-height: 44px; padding: 0 var(--space-8); color: var(--color-link); font-size: 14px; }
+@media (max-width: 639px) {
+  .empty-hero { flex-direction: column; text-align: center; padding: var(--space-24) var(--space-16); gap: var(--space-16); }
+  .hero-pols { display: none; }
+  .empty-hero h2 { font-size: 22px; }
+  .hero-cta { width: 100%; }
+  .empty-hero .btn { width: 100%; }
+}
 .inspire-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); margin-bottom: var(--space-16); }
 .inspire-head h2 { margin: 0; font-size: 20px; font-weight: 600; }
 @media (max-width: 639px) { .inspire .grid > .card:nth-child(n+3) { display: none; } }
-/* Empty "all" view with public goals of others: the inspiration row comes first and the empty state below it as a slim strip (desktop). On phones the old order stays: empty state, then inspiration. */
-@media (max-width: 639px) {
-  main[data-flip] { display: flex; flex-direction: column; }
-  main[data-flip] > .empty-tight { order: 1; }
-  main[data-flip] > .inspire { order: 2; }
-}
-@media (min-width: 640px) {
-  .empty-tight { max-width: none; margin: var(--space-24) 0 0; padding: var(--space-16) var(--space-24); border: 1.5px dashed rgba(255, 255, 255, 0.22); border-radius: var(--radius-card); display: grid; grid-template-columns: auto 1fr auto; column-gap: var(--space-16); align-items: center; text-align: start; }
-  .empty-tight .gauge { grid-row: 1 / 3; max-width: 64px; margin: 0; }
-  .empty-tight h2 { font-size: 20px; margin: 0; }
-  .empty-tight p { margin: 0; grid-column: 2; }
-  .empty-tight .btn { grid-column: 3; grid-row: 1 / 3; }
-}
 /* Phones, empty "all" view: a two-step card (budget, first goal) replaces the budget banner and the empty state. Hidden from 640px, where the banner and empty state stay. */
 .onb { display: none; }
 @media (max-width: 639px) {

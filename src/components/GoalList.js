@@ -6,7 +6,7 @@ import { Gauge } from "./Gauge.js";
 import { GoalCard } from "./GoalCard.js";
 import { Button } from "./ui/Button.js";
 import { filterGoals, isShared } from "../lib/share.js";
-import { LockIcon, UsersIcon, GlobeIcon, SearchIcon, CloseIcon, CheckIcon } from "./ui/Icons.js";
+import { LockIcon, UsersIcon, GlobeIcon, SearchIcon, CloseIcon, CheckIcon, PlusIcon } from "./ui/Icons.js";
 var DISC_CATS = ["travel", "car", "home", "gift", "baby", "grad"], DISC_TILT = [-3, 2.5, -1.5, 3, -2.5, 1.5];
 var FILTER_ICONS = { private: LockIcon, shared: UsersIcon, public: GlobeIcon };
 /* The grid of goal cards, or the empty state, with a filter row (all / private / shared) when o.canShare() is true or any goal is shared. render(goals) redraws; events go out through onAdd / onEdit(goal, element). */
@@ -35,6 +35,13 @@ export function createGoalList(o) {
   function emptyPublicHTML() {
     return '<section class="empty"><div class="gauge">' + Gauge({ pct: 0, bare: true, id: "empty" }) + "</div><h2>" + S["filter.empty.public.title"] + "</h2><p>" +
       S["filter.empty.public.subtitle"] + "</p>" + Button({ label: S["filter.empty.public.cta"], attrs: 'data-action="add" data-mode="public"' }) + "</section>";
+  }
+  /* The "no goals yet" state of the "all" view: three polaroids, the message and a large create button (a link scrolls to the public goals below when there are some). */
+  function heroHTML() {
+    var pics = ["goal-1", "goal-5", "goal-4"].map(function (n) { return '<img src="pics/icons/' + n + '.webp" alt="" draggable="false">'; }).join("");
+    return '<section class="empty empty-hero"><div class="hero-pols" aria-hidden="true">' + pics + '</div><div class="hero-text"><h2>' + esc(S["home.hero.title"]) + "</h2><p>" + esc(S["home.hero.subtitle"]) + "</p></div>" +
+      '<div class="hero-cta">' + Button({ label: S["home.empty.cta"], icon: PlusIcon(), attrs: 'data-action="add"' }) +
+      (others.length ? '<button type="button" class="hero-link" data-scroll=".inspire">' + esc(S["home.hero.inspire"]) + " ↓</button>" : "") + "</div></section>";
   }
   /* An empty "all" view (no goals of the user's own) shows a few public goals of others as inspiration, with a link to the public filter. */
   function inspireHTML() {
@@ -105,6 +112,7 @@ export function createGoalList(o) {
   function render(list) {
     goals = list;
     function emptyHTML(f) {
+      if (!f || f === "all") return heroHTML();
       var k = f && f !== "all" ? "filter.empty." + f : "home.empty", cta = f && f !== "all" ? "filter.empty." + f + ".cta" : "home.empty.cta";
       return '<section class="empty"><div class="gauge">' + Gauge({ pct: 0, bare: true, id: "empty" }) + "</div><h2>" + S[k + ".title"] + "</h2><p>" +
         S[k + ".subtitle"] + "</p>" + Button({ label: S[cta], attrs: 'data-action="add"' + (f === "private" || f === "shared" || f === "public" ? ' data-mode="' + (f === "shared" ? "friends" : f) + '"' : "") }) + "</section>";
@@ -112,11 +120,7 @@ export function createGoalList(o) {
     var showFilter = (o.canShare && o.canShare()) || canDiscover() || goals.some(isShared) || goals.some(function (g) { return g.isPublic; }) || others.length > 0;
     if (!showFilter) filter = "all";
     var onb = !goals.length && filter === "all" ? onboardHTML() : "";
-    function put(html, flip) {
-      el.innerHTML = onb + html;
-      if (onb) el.setAttribute("data-onb", ""); else el.removeAttribute("data-onb");
-      if (flip) el.setAttribute("data-flip", ""); else el.removeAttribute("data-flip"); /* data-flip: inspiration row, then the small empty state (CSS puts them back in the old order on phones) */
-    }
+    function put(html) { el.innerHTML = onb + html; if (onb) el.setAttribute("data-onb", ""); else el.removeAttribute("data-onb"); }
     if (!goals.length && !others.length && !showFilter) { put(emptyHTML()); return; }
     var today = todayDate();
     var discover = filter === "public" && canDiscover();
@@ -125,9 +129,8 @@ export function createGoalList(o) {
       return '<button type="button" class="filter-chip' + (filter === k ? " on" : "") + '" data-filter="' + k + '" aria-pressed="' + String(filter === k) + '">' + (FILTER_ICONS[k] ? '<span class="filter-ico" aria-hidden="true">' + FILTER_ICONS[k]() + "</span>" : "") + S["filter." + k] + "</button>";
     }).join("") + "</div>" : "";
     if (discover) { put(chips + discoverHTML() + '<div class="disc-results">' + resultsHTML() + "</div>"); return; }
-    var flip = !shown.length && filter === "all" && !goals.length && others.length > 0;
     put(chips + (shown.length ? '<div class="grid">' + shown.map(function (g) { return GoalCard(g, today, o.viewer && o.viewer()); }).join("") + "</div>"
-      : flip ? inspireHTML() + emptyHTML(filter).replace('class="empty"', 'class="empty empty-tight"') : emptyHTML(filter)), flip);
+      : filter === "all" && !goals.length && others.length ? emptyHTML(filter) + inspireHTML() : emptyHTML(filter)));
   }
   /* Bring a goal's card into view and flash it briefly (no flash with reduced motion). Returns false if the goal is not shown. */
   function reveal(id) {
@@ -147,6 +150,8 @@ export function createGoalList(o) {
     if (dc) { setQuery("", true); var inp = el.querySelector(".disc-input"); if (inp) { inp.value = ""; inp.focus(); } return; }
     var cat = ev.target.closest(".disc-pol");
     if (cat) { var cap = cat.dataset.cat, off = query === cap; setQuery(off ? "" : cap, true); var inp2 = el.querySelector(".disc-input"); if (inp2) inp2.value = off ? "" : cap; return; }
+    var sc = ev.target.closest("[data-scroll]");
+    if (sc) { var tgt = el.querySelector(sc.dataset.scroll), calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; if (tgt && tgt.scrollIntoView) tgt.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); return; }
     var bud = ev.target.closest('[data-action="budget"]');
     if (bud) { if (o.onBudget) o.onBudget(bud); return; }
     var add = ev.target.closest('[data-action="add"]');
