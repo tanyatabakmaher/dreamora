@@ -46,7 +46,6 @@ export const S = {
   "home.inspire.more": "גלו עוד מטרות",
   "home.hero.title": "עדיין אין לכם מטרות",
   "home.hero.subtitle": "הגדירו תקציב, בחרו חלום והתחילו לחסוך. אחרים כבר עושים את זה.",
-  "home.hero.inspire": "או קודם קבלו השראה",
   "onb.title.start": "מתחילים בשני צעדים",
   "onb.title.budget": "התקציב מוכן, נשאר צעד אחד",
   "onb.budget.title": "הגדרת תקציב",

@@ -36,12 +36,12 @@ export function createGoalList(o) {
     return '<section class="empty"><div class="gauge">' + Gauge({ pct: 0, bare: true, id: "empty" }) + "</div><h2>" + S["filter.empty.public.title"] + "</h2><p>" +
       S["filter.empty.public.subtitle"] + "</p>" + Button({ label: S["filter.empty.public.cta"], attrs: 'data-action="add" data-mode="public"' }) + "</section>";
   }
-  /* The "no goals yet" state of the "all" view: three polaroids, the message and a large create button (a link scrolls to the public goals below when there are some). */
+  /* The "no goals yet" state of the "all" view: three polaroids, the message and a large create button. */
   function heroHTML() {
     var pics = ["goal-1", "goal-5", "goal-4"].map(function (n) { return '<img src="pics/icons/' + n + '.webp" alt="" draggable="false">'; }).join("");
     return '<section class="empty empty-hero"><div class="hero-pols" aria-hidden="true">' + pics + '</div><div class="hero-text"><h2>' + esc(S["home.hero.title"]) + "</h2><p>" + esc(S["home.hero.subtitle"]) + "</p></div>" +
       '<div class="hero-cta">' + Button({ label: S["home.empty.cta"], icon: PlusIcon(), attrs: 'data-action="add"' }) +
-      (others.length ? '<button type="button" class="hero-link" data-scroll=".inspire">' + esc(S["home.hero.inspire"]) + " ↓</button>" : "") + "</div></section>";
+      "</div></section>";
   }
   /* An empty "all" view (no goals of the user's own) shows a few public goals of others as inspiration, with a link to the public filter. */
   function inspireHTML() {
@@ -150,8 +150,6 @@ export function createGoalList(o) {
     if (dc) { setQuery("", true); var inp = el.querySelector(".disc-input"); if (inp) { inp.value = ""; inp.focus(); } return; }
     var cat = ev.target.closest(".disc-pol");
     if (cat) { var cap = cat.dataset.cat, off = query === cap; setQuery(off ? "" : cap, true); var inp2 = el.querySelector(".disc-input"); if (inp2) inp2.value = off ? "" : cap; return; }
-    var sc = ev.target.closest("[data-scroll]");
-    if (sc) { var tgt = el.querySelector(sc.dataset.scroll), calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; if (tgt && tgt.scrollIntoView) tgt.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); return; }
     var bud = ev.target.closest('[data-action="budget"]');
     if (bud) { if (o.onBudget) o.onBudget(bud); return; }
     var add = ev.target.closest('[data-action="add"]');
