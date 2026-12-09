@@ -61,15 +61,13 @@ export function createAuthForm(o) {
   /* live checklist under the password: shown when the field is focused or typed in (sign-up and new password), each rule turns green when met */
   var RULES = [["pwr.len", function (p) { return p.length >= 8; }], ["pwr.upper", function (p) { return /[A-Z]/.test(p); }], ["pwr.lower", function (p) { return /[a-z]/.test(p); }],
     ["pwr.digit", function (p) { return /[0-9]/.test(p); }], ["pwr.symbol", function (p) { return /[!@#$%^&*()_+\-=\[\]{};':"\\|<>?,.\/`~]/.test(p); }]];
-  $("af-pw-field").insertAdjacentHTML("afterend", '<div class="pw-rules" id="af-pw-rules" hidden aria-live="polite"><p class="pw-sum" id="af-pw-sum"></p><ul>' +
-    RULES.map(function (r) { return '<li data-r="' + r[0] + '">' + S[r[0]] + "</li>"; }).join("") + "</ul></div>");
+  $("af-pw-field").insertAdjacentHTML("afterend", '<p class="pw-rules" id="af-pw-rules" hidden aria-live="polite"></p>');
   function showRules() {
-    var box = $("af-pw-rules"), p = $("af-pw").value, all = true;
+    var box = $("af-pw-rules"), p = $("af-pw").value, missing = [];
     if (mode !== "signup" && mode !== "newpw") { box.hidden = true; return; }
-    box.hidden = false;
-    RULES.forEach(function (r) { var ok = r[1](p); if (!ok) all = false; box.querySelector('[data-r="' + r[0] + '"]').classList.toggle("ok", ok); });
-    box.classList.toggle("all-ok", all);
-    $("af-pw-sum").textContent = all ? S["pwr.done"] : S["pwr.title"];
+    RULES.forEach(function (r) { if (!r[1](p)) missing.push(S[r[0]]); });
+    box.hidden = false; box.classList.toggle("all-ok", !missing.length);
+    box.textContent = missing.length ? S["pwr.title"] + " " + missing.join(", ") : S["pwr.done"];
   }
   $("af-pw").addEventListener("input", showRules); $("af-pw").addEventListener("focus", showRules);
   if (o.demo) showMessage($("af-demo"), S["auth.demoNote"]);
