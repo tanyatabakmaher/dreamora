@@ -36,6 +36,13 @@ export function createGoalList(o) {
     return '<section class="empty"><div class="gauge">' + Gauge({ pct: 0, bare: true, id: "empty" }) + "</div><h2>" + S["filter.empty.public.title"] + "</h2><p>" +
       S["filter.empty.public.subtitle"] + "</p>" + Button({ label: S["filter.empty.public.cta"], attrs: 'data-action="add" data-mode="public"' }) + "</section>";
   }
+  /* An empty "all" view (no goals of the user's own) shows a few public goals of others as inspiration, with a link to the public filter. */
+  function inspireHTML() {
+    var pick = others.slice(0, 3);
+    if (!pick.length) return "";
+    return '<section class="inspire" aria-labelledby="inspire-title"><div class="inspire-head"><h2 id="inspire-title">' + esc(S["home.inspire.title"]) + '</h2>' +
+      '<button type="button" class="disc-link" data-filter="public">' + esc(S["home.inspire.more"]) + "</button></div>" + cardsHTML(pick) + "</section>";
+  }
   function liveText() {
     if (found === null) return "";
     return found.length ? S["disc.count"].replace("{n}", String(found.length)) : S["disc.count.none"];
@@ -82,9 +89,9 @@ export function createGoalList(o) {
       return '<section class="empty"><div class="gauge">' + Gauge({ pct: 0, bare: true, id: "empty" }) + "</div><h2>" + S[k + ".title"] + "</h2><p>" +
         S[k + ".subtitle"] + "</p>" + Button({ label: S[cta], attrs: 'data-action="add"' + (f === "private" || f === "shared" || f === "public" ? ' data-mode="' + (f === "shared" ? "friends" : f) + '"' : "") }) + "</section>";
     }
-    if (!goals.length && !others.length) { el.innerHTML = emptyHTML(); return; }
+    var showFilter = (o.canShare && o.canShare()) || canDiscover() || goals.some(isShared) || goals.some(function (g) { return g.isPublic; }) || others.length > 0;
+    if (!goals.length && !others.length && !showFilter) { el.innerHTML = emptyHTML(); return; }
     var today = todayDate();
-    var showFilter = (o.canShare && o.canShare()) || goals.some(isShared) || goals.some(function (g) { return g.isPublic; }) || others.length > 0;
     if (!showFilter) filter = "all";
     var discover = filter === "public" && canDiscover();
     var shown = filter === "public" ? others : filterGoals(goals, filter); /* "public" = other people's public goals only (the user's own public goals are in "all") */
@@ -93,7 +100,7 @@ export function createGoalList(o) {
     }).join("") + "</div>" : "";
     if (discover) { el.innerHTML = chips + discoverHTML() + '<div class="disc-results">' + resultsHTML() + "</div>"; return; }
     el.innerHTML = chips + (shown.length ? '<div class="grid">' + shown.map(function (g) { return GoalCard(g, today, o.viewer && o.viewer()); }).join("") + "</div>"
-      : emptyHTML(filter));
+      : filter === "all" && !goals.length && others.length ? emptyHTML(filter).replace('class="empty"', 'class="empty empty-tight"') + inspireHTML() : emptyHTML(filter));
   }
   /* Bring a goal's card into view and flash it briefly (no flash with reduced motion). Returns false if the goal is not shown. */
   function reveal(id) {

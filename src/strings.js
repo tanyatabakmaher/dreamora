@@ -42,6 +42,8 @@ export const S = {
   "home.empty.title": "עדיין אין מטרות",
   "home.empty.subtitle": "בואו נתחיל במטרה הראשונה שלכם",
   "home.empty.cta": "יצירת מטרה ראשונה",
+  "home.inspire.title": "מטרות שאחרים חוסכים להן",
+  "home.inspire.more": "גלו עוד מטרות",
   "card.of": "מתוך {target} ₪",
   "card.interestOf": "מתוכם ריבית ₪{amount}",
   "card.target": "יעד",
