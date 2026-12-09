@@ -76,6 +76,19 @@
 .inspire-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); margin-bottom: var(--space-16); }
 .inspire-head h2 { margin: 0; font-size: 20px; font-weight: 600; }
 @media (max-width: 639px) { .inspire .grid > .card:nth-child(n+3) { display: none; } }
+/* Empty "all" view with public goals of others: the inspiration row comes first and the empty state below it as a slim strip (desktop). On phones the old order stays: empty state, then inspiration. */
+@media (max-width: 639px) {
+  main[data-flip] { display: flex; flex-direction: column; }
+  main[data-flip] > .empty-tight { order: 1; }
+  main[data-flip] > .inspire { order: 2; }
+}
+@media (min-width: 640px) {
+  .empty-tight { max-width: none; margin: var(--space-24) 0 0; padding: var(--space-16) var(--space-24); border: 1.5px dashed rgba(255, 255, 255, 0.22); border-radius: var(--radius-card); display: grid; grid-template-columns: auto 1fr auto; column-gap: var(--space-16); align-items: center; text-align: start; }
+  .empty-tight .gauge { grid-row: 1 / 3; max-width: 64px; margin: 0; }
+  .empty-tight h2 { font-size: 20px; margin: 0; }
+  .empty-tight p { margin: 0; grid-column: 2; }
+  .empty-tight .btn { grid-column: 3; grid-row: 1 / 3; }
+}
 /* Phones, empty "all" view: a two-step card (budget, first goal) replaces the budget banner and the empty state. Hidden from 640px, where the banner and empty state stay. */
 .onb { display: none; }
 @media (max-width: 639px) {

@@ -112,7 +112,11 @@ export function createGoalList(o) {
     var showFilter = (o.canShare && o.canShare()) || canDiscover() || goals.some(isShared) || goals.some(function (g) { return g.isPublic; }) || others.length > 0;
     if (!showFilter) filter = "all";
     var onb = !goals.length && filter === "all" ? onboardHTML() : "";
-    function put(html) { el.innerHTML = onb + html; if (onb) el.setAttribute("data-onb", ""); else el.removeAttribute("data-onb"); }
+    function put(html, flip) {
+      el.innerHTML = onb + html;
+      if (onb) el.setAttribute("data-onb", ""); else el.removeAttribute("data-onb");
+      if (flip) el.setAttribute("data-flip", ""); else el.removeAttribute("data-flip"); /* data-flip: inspiration row, then the small empty state (CSS puts them back in the old order on phones) */
+    }
     if (!goals.length && !others.length && !showFilter) { put(emptyHTML()); return; }
     var today = todayDate();
     var discover = filter === "public" && canDiscover();
@@ -121,8 +125,9 @@ export function createGoalList(o) {
       return '<button type="button" class="filter-chip' + (filter === k ? " on" : "") + '" data-filter="' + k + '" aria-pressed="' + String(filter === k) + '">' + (FILTER_ICONS[k] ? '<span class="filter-ico" aria-hidden="true">' + FILTER_ICONS[k]() + "</span>" : "") + S["filter." + k] + "</button>";
     }).join("") + "</div>" : "";
     if (discover) { put(chips + discoverHTML() + '<div class="disc-results">' + resultsHTML() + "</div>"); return; }
+    var flip = !shown.length && filter === "all" && !goals.length && others.length > 0;
     put(chips + (shown.length ? '<div class="grid">' + shown.map(function (g) { return GoalCard(g, today, o.viewer && o.viewer()); }).join("") + "</div>"
-      : filter === "all" && !goals.length && others.length ? emptyHTML(filter).replace('class="empty"', 'class="empty empty-tight"') + inspireHTML() : emptyHTML(filter)));
+      : flip ? inspireHTML() + emptyHTML(filter).replace('class="empty"', 'class="empty empty-tight"') : emptyHTML(filter)), flip);
   }
   /* Bring a goal's card into view and flash it briefly (no flash with reduced motion). Returns false if the goal is not shown. */
   function reveal(id) {
