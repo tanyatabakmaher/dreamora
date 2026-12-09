@@ -137,3 +137,15 @@
   .auth-form-view .auth-hero { height: 150px; }
   .auth-form-view .auth-form { margin-top: -60px; gap: 9px; }
 }
+
+/* Live password rules (AuthForm): grey until met, then green */
+.pw-rules { margin: -2px 0 2px; padding: 10px 12px; border-radius: var(--radius-control); background: color-mix(in srgb, var(--color-surface-2) 55%, transparent); font-size: 13px; }
+.pw-rules[hidden] { display: none; }
+.pw-rules .pw-sum { margin: 0 0 6px; color: var(--color-text-muted); font-weight: 500; }
+.pw-rules ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+.pw-rules li { display: flex; align-items: center; gap: 8px; color: var(--color-text-muted); transition: color .15s; }
+.pw-rules li::before { content: ""; flex: none; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid currentColor; font-size: 11px; font-weight: 800; line-height: 13px; text-align: center; }
+.pw-rules li.ok { color: var(--money-dep); }
+.pw-rules li.ok::before { content: "\2713"; background: var(--money-dep); border-color: var(--money-dep); color: #13202e; }
+.pw-rules.all-ok .pw-sum { color: var(--money-dep); font-weight: 700; }
+@media (max-width: 380px) { .pw-rules ul { grid-template-columns: 1fr; } }

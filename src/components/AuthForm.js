@@ -58,6 +58,20 @@ export function createAuthForm(o) {
   var $ = function (id) { return el.querySelector("#" + id); };
   var mode = "login";
   wirePasswordToggle(el, "af-pw"); wirePasswordToggle(el, "af-pw2");
+  /* live checklist under the password: shown when the field is focused or typed in (sign-up and new password), each rule turns green when met */
+  var RULES = [["pwr.len", function (p) { return p.length >= 8; }], ["pwr.upper", function (p) { return /[A-Z]/.test(p); }], ["pwr.lower", function (p) { return /[a-z]/.test(p); }],
+    ["pwr.digit", function (p) { return /[0-9]/.test(p); }], ["pwr.symbol", function (p) { return /[!@#$%^&*()_+\-=\[\]{};':"\\|<>?,.\/`~]/.test(p); }]];
+  $("af-pw-field").insertAdjacentHTML("afterend", '<div class="pw-rules" id="af-pw-rules" hidden aria-live="polite"><p class="pw-sum" id="af-pw-sum"></p><ul>' +
+    RULES.map(function (r) { return '<li data-r="' + r[0] + '">' + S[r[0]] + "</li>"; }).join("") + "</ul></div>");
+  function showRules() {
+    var box = $("af-pw-rules"), p = $("af-pw").value, all = true;
+    if (mode !== "signup" && mode !== "newpw") { box.hidden = true; return; }
+    box.hidden = false;
+    RULES.forEach(function (r) { var ok = r[1](p); if (!ok) all = false; box.querySelector('[data-r="' + r[0] + '"]').classList.toggle("ok", ok); });
+    box.classList.toggle("all-ok", all);
+    $("af-pw-sum").textContent = all ? S["pwr.done"] : S["pwr.title"];
+  }
+  $("af-pw").addEventListener("input", showRules); $("af-pw").addEventListener("focus", showRules);
   if (o.demo) showMessage($("af-demo"), S["auth.demoNote"]);
 
   function clear() {
@@ -95,6 +109,7 @@ export function createAuthForm(o) {
     $("af-fine").textContent = desk ? S["auth.fineDesk"] : S["auth.fine"];
     $("af-demo").hidden = !(o.demo && cred);
     $("af-pw").setAttribute("autocomplete", su || np ? "new-password" : "current-password");
+    $("af-pw-rules").hidden = true;
     $("af-pw").placeholder = su || np ? S["auth.password.hint"] : ""; /* phones hide the hint line below the field, the placeholder says the same */
     if (cred) {
       $("af-swap-text").textContent = su ? S["auth.haveAccount"] : S["auth.noAccount"];
@@ -191,8 +206,9 @@ export function createAuthForm(o) {
     if (!pw) { setFieldError(el, "af-pw", S["auth.err.pwRequired"]); ok = false; }
     else if (mode === "signup" && pwBad(pw)) { setFieldError(el, "af-pw", S["auth.err.pwShort"]); ok = false; }
     if (mode === "signup" && pw && pw !== $("af-pw2").value) { setFieldError(el, "af-pw2", S["auth.err.pwMismatch"]); ok = false; }
-    if (!ok) return;
-    var btn = $("af-submit"); btn.disabled = true;
+    if (!ok) { var bad = el.querySelector(".field.invalid input"); if (bad) bad.focus(); return; }
+    var btn = $("af-submit"), idleLabel = btn.textContent; btn.disabled = true;
+    btn.textContent = S[mode === "signup" ? "auth.busy.signup" : "auth.busy.login"]; btn.setAttribute("aria-busy", "true"); /* sending the email can take a few seconds */
     (mode === "signup" ? o.auth.signUp(name, email, pw) : o.auth.signIn(email, pw)).then(function (r) {
       if (mode === "signup" || (r && r.session)) track(mode === "signup" ? "sign_up" : "login", { method: "email" });
       if (r && r.session) { $("af-pw").value = ""; $("af-pw2").value = ""; o.onAuthed(); }
@@ -205,7 +221,7 @@ export function createAuthForm(o) {
       /* the address is already registered: a one-tap way to the login form, email kept */
       $("af-exists-login").hidden = !(mode === "signup" && /already/i.test((e && e.message) || ""));
     })
-      .then(function () { btn.disabled = false; syncSubmit(); });
+      .then(function () { btn.removeAttribute("aria-busy"); if (btn.textContent === S["auth.busy.signup"] || btn.textContent === S["auth.busy.login"]) btn.textContent = idleLabel; btn.disabled = false; syncSubmit(); });
   });
   $("af-google").addEventListener("click", function () { clear(); track("login", { method: "google" }); o.auth.oauth("google").catch(altFail); });
 
