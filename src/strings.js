@@ -578,7 +578,7 @@ export const S = {
   "auth.email": "אימייל",
   "auth.password": "סיסמה",
   "auth.password.hint": "לפחות 8 תווים",
-  "pwr.title": "חסר:", "pwr.done": "הסיסמה עומדת בכל הדרישות",
+  "pwm.ok": "הסיסמאות תואמות", "pwr.title": "חסר:", "pwr.done": "הסיסמה עומדת בכל הדרישות",
   "pwr.len": "לפחות 8 תווים", "pwr.upper": "אות גדולה באנגלית", "pwr.lower": "אות קטנה באנגלית", "pwr.digit": "ספרה", "pwr.symbol": "סימן מיוחד",
   "auth.busy.signup": "יוצרים חשבון...", "auth.busy.login": "מתחברים...",
   "auth.password2": "אימות סיסמה",

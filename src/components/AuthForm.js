@@ -70,6 +70,15 @@ export function createAuthForm(o) {
     box.textContent = missing.length ? S["pwr.title"] + " " + missing.join(", ") : S["pwr.done"];
   }
   $("af-pw").addEventListener("input", showRules); $("af-pw").addEventListener("focus", showRules);
+  /* live match line under the confirm field: red when different, green when equal, so a mismatch is never discovered only after clicking submit */
+  $("af-pw2-field").insertAdjacentHTML("afterend", '<p class="pw-rules" id="af-pw2-match" hidden aria-live="polite"></p>');
+  function showMatch() {
+    var box = $("af-pw2-match"), a = $("af-pw").value, b = $("af-pw2").value;
+    if ((mode !== "signup" && mode !== "newpw") || !b) { box.hidden = true; return; }
+    var ok = a === b; box.hidden = false; box.classList.toggle("all-ok", ok);
+    box.textContent = ok ? S["pwm.ok"] : S["auth.err.pwMismatch"];
+  }
+  $("af-pw").addEventListener("input", showMatch); $("af-pw2").addEventListener("input", showMatch);
   if (o.demo) showMessage($("af-demo"), S["auth.demoNote"]);
 
   function clear() {
@@ -107,7 +116,7 @@ export function createAuthForm(o) {
     $("af-fine").textContent = desk ? S["auth.fineDesk"] : S["auth.fine"];
     $("af-demo").hidden = !(o.demo && cred);
     $("af-pw").setAttribute("autocomplete", su || np ? "new-password" : "current-password");
-    $("af-pw-rules").hidden = true;
+    $("af-pw-rules").hidden = true; $("af-pw2-match").hidden = true;
     $("af-pw").placeholder = su || np ? S["auth.password.hint"] : ""; /* phones hide the hint line below the field, the placeholder says the same */
     if (cred) {
       $("af-swap-text").textContent = su ? S["auth.haveAccount"] : S["auth.noAccount"];
