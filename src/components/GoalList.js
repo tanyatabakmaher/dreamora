@@ -6,7 +6,7 @@ import { Gauge } from "./Gauge.js";
 import { GoalCard } from "./GoalCard.js";
 import { Button } from "./ui/Button.js";
 import { filterGoals, isShared } from "../lib/share.js";
-import { LockIcon, UsersIcon, GlobeIcon, SearchIcon, CloseIcon } from "./ui/Icons.js";
+import { LockIcon, UsersIcon, GlobeIcon, SearchIcon, CloseIcon, CheckIcon } from "./ui/Icons.js";
 var DISC_CATS = ["travel", "car", "home", "gift", "baby", "grad"], DISC_TILT = [-3, 2.5, -1.5, 3, -2.5, 1.5];
 var FILTER_ICONS = { private: LockIcon, shared: UsersIcon, public: GlobeIcon };
 /* The grid of goal cards, or the empty state, with a filter row (all / private / shared) when o.canShare() is true or any goal is shared. render(goals) redraws; events go out through onAdd / onEdit(goal, element). */
@@ -42,6 +42,26 @@ export function createGoalList(o) {
     if (!pick.length) return "";
     return '<section class="inspire" aria-labelledby="inspire-title"><div class="inspire-head"><h2 id="inspire-title">' + esc(S["home.inspire.title"]) + '</h2>' +
       '<button type="button" class="disc-link" data-filter="public">' + esc(S["home.inspire.more"]) + "</button></div>" + cardsHTML(pick) + "</section>";
+  }
+  /* Phones only (CSS hides it from 640px): the empty "all" view starts with a two-step card, replacing the budget banner and the empty state.
+     o.onboard() -> null (budget state not known yet) or { hasBudget, saving, pool }. Step 1 is the budget, step 2 the first goal (locked until there is a budget). */
+  function onboardHTML() {
+    var st = o.onboard && o.onboard();
+    if (!st) return "";
+    function sh(n) { return "₪" + Math.round(n).toLocaleString("he-IL"); }
+    var amounts = [];
+    if (st.saving > 0) amounts.push('<b class="onb-dep">' + sh(st.saving) + "</b> " + esc(S["onb.perMonth"]));
+    if (st.pool > 0) amounts.push('<b class="onb-ini">' + sh(st.pool) + "</b> " + esc(S["onb.initial"]));
+    var step1 = st.hasBudget
+      ? '<li class="onb-step done"><span class="onb-n" aria-hidden="true">' + CheckIcon() + '</span><div class="onb-t"><strong>' + esc(S["onb.budget.done"]) + "</strong>" + (amounts.length ? "<span>" + amounts.join(" · ") + "</span>" : "") +
+        '</div><button type="button" class="onb-link" data-action="budget">' + esc(S["onb.edit"]) + "</button></li>"
+      : '<li class="onb-step"><span class="onb-n" aria-hidden="true">1</span><div class="onb-t"><strong>' + esc(S["onb.budget.title"]) + "</strong><span>" + esc(S["onb.budget.sub"]) + "</span></div>" +
+        Button({ label: S["onb.budget.cta"], attrs: 'data-action="budget"' }) + "</li>";
+    var step2 = st.hasBudget
+      ? '<li class="onb-step"><span class="onb-n" aria-hidden="true">2</span><div class="onb-t"><strong>' + esc(S["onb.goal.title"]) + "</strong><span>" + esc(S["onb.goal.sub"]) + "</span></div>" +
+        Button({ label: S["onb.goal.cta"], attrs: 'data-action="add"' }) + "</li>"
+      : '<li class="onb-step locked"><span class="onb-n" aria-hidden="true">2</span><div class="onb-t"><strong>' + esc(S["onb.goal.title"]) + "</strong><span>" + esc(S["onb.goal.locked"]) + '</span></div><span class="onb-lock" aria-hidden="true">' + LockIcon() + "</span></li>";
+    return '<section class="onb" aria-labelledby="onb-title"><h2 id="onb-title">' + esc(S[st.hasBudget ? "onb.title.budget" : "onb.title.start"]) + '</h2><ol class="onb-steps">' + step1 + step2 + "</ol></section>";
   }
   function liveText() {
     if (found === null) return "";
@@ -90,17 +110,19 @@ export function createGoalList(o) {
         S[k + ".subtitle"] + "</p>" + Button({ label: S[cta], attrs: 'data-action="add"' + (f === "private" || f === "shared" || f === "public" ? ' data-mode="' + (f === "shared" ? "friends" : f) + '"' : "") }) + "</section>";
     }
     var showFilter = (o.canShare && o.canShare()) || canDiscover() || goals.some(isShared) || goals.some(function (g) { return g.isPublic; }) || others.length > 0;
-    if (!goals.length && !others.length && !showFilter) { el.innerHTML = emptyHTML(); return; }
-    var today = todayDate();
     if (!showFilter) filter = "all";
+    var onb = !goals.length && filter === "all" ? onboardHTML() : "";
+    function put(html) { el.innerHTML = onb + html; if (onb) el.setAttribute("data-onb", ""); else el.removeAttribute("data-onb"); }
+    if (!goals.length && !others.length && !showFilter) { put(emptyHTML()); return; }
+    var today = todayDate();
     var discover = filter === "public" && canDiscover();
     var shown = filter === "public" ? others : filterGoals(goals, filter); /* "public" = other people's public goals only (the user's own public goals are in "all") */
     var chips = showFilter ? '<div class="filter-row" role="group" aria-label="' + S["filter.aria"] + '">' + ["all", "private", "shared", "public"].map(function (k) {
       return '<button type="button" class="filter-chip' + (filter === k ? " on" : "") + '" data-filter="' + k + '" aria-pressed="' + String(filter === k) + '">' + (FILTER_ICONS[k] ? '<span class="filter-ico" aria-hidden="true">' + FILTER_ICONS[k]() + "</span>" : "") + S["filter." + k] + "</button>";
     }).join("") + "</div>" : "";
-    if (discover) { el.innerHTML = chips + discoverHTML() + '<div class="disc-results">' + resultsHTML() + "</div>"; return; }
-    el.innerHTML = chips + (shown.length ? '<div class="grid">' + shown.map(function (g) { return GoalCard(g, today, o.viewer && o.viewer()); }).join("") + "</div>"
-      : filter === "all" && !goals.length && others.length ? emptyHTML(filter).replace('class="empty"', 'class="empty empty-tight"') + inspireHTML() : emptyHTML(filter));
+    if (discover) { put(chips + discoverHTML() + '<div class="disc-results">' + resultsHTML() + "</div>"); return; }
+    put(chips + (shown.length ? '<div class="grid">' + shown.map(function (g) { return GoalCard(g, today, o.viewer && o.viewer()); }).join("") + "</div>"
+      : filter === "all" && !goals.length && others.length ? emptyHTML(filter).replace('class="empty"', 'class="empty empty-tight"') + inspireHTML() : emptyHTML(filter)));
   }
   /* Bring a goal's card into view and flash it briefly (no flash with reduced motion). Returns false if the goal is not shown. */
   function reveal(id) {
@@ -120,6 +142,8 @@ export function createGoalList(o) {
     if (dc) { setQuery("", true); var inp = el.querySelector(".disc-input"); if (inp) { inp.value = ""; inp.focus(); } return; }
     var cat = ev.target.closest(".disc-pol");
     if (cat) { var cap = cat.dataset.cat, off = query === cap; setQuery(off ? "" : cap, true); var inp2 = el.querySelector(".disc-input"); if (inp2) inp2.value = off ? "" : cap; return; }
+    var bud = ev.target.closest('[data-action="budget"]');
+    if (bud) { if (o.onBudget) o.onBudget(bud); return; }
     var add = ev.target.closest('[data-action="add"]');
     if (add) { o.onAdd(add); return; }
     var del = ev.target.closest('[data-action="delete"]');

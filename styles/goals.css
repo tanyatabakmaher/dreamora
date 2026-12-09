@@ -76,6 +76,30 @@
 .inspire-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); margin-bottom: var(--space-16); }
 .inspire-head h2 { margin: 0; font-size: 20px; font-weight: 600; }
 @media (max-width: 639px) { .inspire .grid > .card:nth-child(n+3) { display: none; } }
+/* Phones, empty "all" view: a two-step card (budget, first goal) replaces the budget banner and the empty state. Hidden from 640px, where the banner and empty state stay. */
+.onb { display: none; }
+@media (max-width: 639px) {
+  .onb { display: block; margin-bottom: var(--space-12); padding: var(--space-16); border-radius: var(--radius-card); background: color-mix(in srgb, var(--bg-bar) 78%, transparent); border: 1px solid rgba(246, 242, 233, 0.2); }
+  .onb h2 { margin: 0 0 var(--space-12); font-size: 19px; font-weight: 600; }
+  .onb-steps { list-style: none; margin: 0; padding: 0; }
+  .onb-step { display: flex; align-items: center; gap: var(--space-12); min-height: 44px; }
+  .onb-step + .onb-step { margin-top: var(--space-12); padding-top: var(--space-12); border-top: 1px solid rgba(246, 242, 233, 0.16); }
+  .onb-n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; background: var(--accent-mint-strong); color: var(--color-on-primary); }
+  .onb-n .icon, .onb-n svg { width: 16px; height: 16px; }
+  .onb-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .onb-t strong { font-size: 16px; font-weight: 600; }
+  .onb-t span { font-size: 13px; color: var(--color-text-muted); }
+  .onb-dep { color: var(--money-dep); font-weight: 500; }
+  .onb-ini { color: var(--money-start); font-weight: 500; }
+  .onb-step .btn { flex: none; min-height: 44px; }
+  .onb-link { flex: none; min-height: 44px; padding: 0 var(--space-4); background: none; border: 0; color: var(--color-link); font-weight: 500; font-size: 14px; }
+  .onb-step.locked .onb-n { background: transparent; border: 1.5px solid var(--text-muted); color: var(--text-secondary); }
+  .onb-step.locked .onb-t strong, .onb-step.locked .onb-t span { color: var(--text-muted); }
+  .onb-lock { flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); }
+  .onb-lock .icon, .onb-lock svg { width: 20px; height: 20px; }
+  main[data-onb] > .empty { display: none; }
+  .wrap:has(> main[data-onb]) > .bs { display: none; }
+}
 .foot { position: static; background: var(--color-canvas); border-top: 1px solid var(--color-border); padding: 14px var(--space-16) calc(18px + env(safe-area-inset-bottom)); text-align: center; font-size: 13px; font-weight: 400; color: var(--color-text-muted); }
 .foot-in { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .foot-disc { margin: 0 0 4px; font-size: 13px; line-height: 1.6; }

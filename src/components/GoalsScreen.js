@@ -94,7 +94,13 @@ export function createGoalsScreen(o) {
     onAdd: function (opener) { startGoal(opener, opener.dataset.mode || null); },
     onEdit: function (g, opener) { if (g) { track("goal_open", { goal_type: goalType(g) }); loadBudget(); form.open(g, opener); } },
     onDelete: function (g, opener) { if (g) removeGoal(g, opener); },
-    onPause: function (g, opener) { if (g) togglePause(g, opener); }
+    onPause: function (g, opener) { if (g) togglePause(g, opener); },
+    onBudget: function () { if (o.onBudget) o.onBudget(); },
+    /* phones, no goals yet: the two-step card needs to know whether a budget exists (null until that is known, or without a budget service) */
+    onboard: function () {
+      if (!o.budgetRepo || !budgetKnown) return null;
+      return { hasBudget: !isEmptyBudget(budgetData), saving: budgetData ? Number(budgetData.saving) || 0 : 0, pool: budgetData ? Number(budgetData.pool) || 0 : 0 };
+    }
   });
   /* The budget overview sits between the title and the list; it re-renders whenever the list does. */
   var invest = o.budgetRepo ? createInvestDialog({ toPage: o.onSavingsPage, budgetRepo: o.budgetRepo, goals: function () { return goals; }, onSaved: function () { reloadGoals(); loadBudget(); } }) : null;
@@ -177,8 +183,16 @@ export function createGoalsScreen(o) {
     saving.then(function () { sync(); showSuccess(done, g); }, function () {});
   }
   /* Free budget for the new-goal dialogs: what the user has and saves, and what the other goals already use (null without a budget). */
-  var budgetData = null;
-  function loadBudget() { if (o.budgetRepo) o.budgetRepo.load().then(function (b) { budgetData = b || null; }).catch(function () {}); }
+  var budgetData = null, budgetKnown = false, onbKey = "";
+  function loadBudget() {
+    if (o.budgetRepo) o.budgetRepo.load().then(function (b) {
+      budgetData = b || null; budgetKnown = true;
+      /* with no goals the two-step card depends on the budget: redraw only when what it shows changed (a redraw would reset a public-goals search) */
+      var key = isEmptyBudget(budgetData) + ":" + (budgetData ? Number(budgetData.saving) + "/" + Number(budgetData.pool) : "");
+      if (loaded && !goals.length && key !== onbKey) list.render(goals);
+      onbKey = key;
+    }).catch(function () {});
+  }
   loadBudget();
   function avail(excludeId) {
     if (!budgetData) return null;
