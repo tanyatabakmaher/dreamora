@@ -117,8 +117,11 @@ export function createAuthForm(o) {
     tick(); waitTimer = setInterval(tick, 1000);
   }
   function toCode(email) { sentEmail = email; setMode("code"); startWait(); $("af-code").value = ""; $("af-code").focus(); }
+  /* the same rule the Supabase project enforces (Auth > Email > Password requirements): 8+ characters with a lowercase letter, an uppercase letter, a digit and a symbol */
+  function pwBad(p) { return p.length < 8 || !/[a-z]/.test(p) || !/[A-Z]/.test(p) || !/[0-9]/.test(p) || !/[!@#$%^&*()_+\-=\[\]{};':"\\|<>?,.\/`~]/.test(p); }
   function friendly(e) {
     var m = ((e && e.message) || "").toLowerCase();
+    if (m.indexOf("password") > -1 && (m.indexOf("weak") > -1 || m.indexOf("should") > -1 || m.indexOf("known") > -1)) return S["auth.err.pwWeak"];
     if (m.indexOf("invalid login") > -1) return S["auth.err.invalid"];
     if (m.indexOf("already") > -1) return S["auth.err.exists"];
     if (m.indexOf("rate") > -1) return S["auth.err.rate"];
@@ -175,7 +178,7 @@ export function createAuthForm(o) {
     }
     if (mode === "newpw") {
       var np1 = $("af-pw").value;
-      if (np1.length < 8) { setFieldError(el, "af-pw", S["auth.err.pwShort"]); return; }
+      if (pwBad(np1)) { setFieldError(el, "af-pw", S["auth.err.pwShort"]); return; }
       if (np1 !== $("af-pw2").value) { setFieldError(el, "af-pw2", S["auth.err.pwMismatch"]); return; }
       var nb = $("af-submit"); nb.disabled = true;
       o.auth.updatePassword(np1).then(function () { $("af-pw").value = ""; $("af-pw2").value = ""; o.onAuthed(); })
@@ -186,7 +189,7 @@ export function createAuthForm(o) {
     var email = $("af-email").value.trim(), pw = $("af-pw").value, name = $("af-name").value.trim(), ok = true;
     if (!EMAIL_RE.test(email)) { setFieldError(el, "af-email", S["auth.err.email"]); ok = false; }
     if (!pw) { setFieldError(el, "af-pw", S["auth.err.pwRequired"]); ok = false; }
-    else if (mode === "signup" && pw.length < 8) { setFieldError(el, "af-pw", S["auth.err.pwShort"]); ok = false; }
+    else if (mode === "signup" && pwBad(pw)) { setFieldError(el, "af-pw", S["auth.err.pwShort"]); ok = false; }
     if (mode === "signup" && pw && pw !== $("af-pw2").value) { setFieldError(el, "af-pw2", S["auth.err.pwMismatch"]); ok = false; }
     if (!ok) return;
     var btn = $("af-submit"); btn.disabled = true;
