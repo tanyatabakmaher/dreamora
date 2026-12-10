@@ -1,4 +1,4 @@
-import { validPhone, initialOf } from "../src/lib/validate.js";
+import { validPhone, initialOf } from "../app/src/lib/validate.js";
 let fail = 0;
 function check(n, c) { if (!c) { fail++; console.log("FAIL", n); } else console.log("ok  ", n); }
 check("empty ok", validPhone("") && validPhone("   ") && validPhone(null));

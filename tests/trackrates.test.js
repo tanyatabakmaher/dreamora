@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applyRates, planRateChanges, realChanges } from "../src/lib/trackRates.js";
-import { computeGoal } from "../src/lib/calc.js";
-import { investmentView } from "../src/lib/budget.js";
-import { trackById } from "../src/data/tracks.js";
+import { applyRates, planRateChanges, realChanges } from "../app/src/lib/trackRates.js";
+import { computeGoal } from "../app/src/lib/calc.js";
+import { investmentView } from "../app/src/lib/budget.js";
+import { trackById } from "../app/src/data/tracks.js";
 
 const today = new Date(2026, 11, 4);
 const goal = (o) => Object.assign({ id: "a", targetAmount: 100000, initialAmount: 10000, monthlyDeposit: 1000, trackId: "sp500", annualReturnPct: 10, managementFeePct: 0.6, startDate: "2025-12-04" }, o);

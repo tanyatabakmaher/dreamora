@@ -1,4 +1,4 @@
-import * as c from "../src/lib/calc.js";
+import * as c from "../app/src/lib/calc.js";
 let fail = 0;
 function check(name, cond, info) {
   if (!cond) { fail++; console.log("FAIL", name, info === undefined ? "" : info); }

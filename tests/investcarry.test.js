@@ -1,4 +1,4 @@
-import { carryInvestment, closePeriod, investFloor, summarize, investmentView } from "../src/lib/budget.js";
+import { carryInvestment, closePeriod, investFloor, summarize, investmentView } from "../app/src/lib/budget.js";
 let fail = 0;
 function check(name, cond, info) {
   if (!cond) { fail++; console.log("FAIL", name, info === undefined ? "" : info); }

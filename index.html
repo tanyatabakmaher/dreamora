@@ -1,13 +1,29 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-theme="light">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>
+  /* This is the landing page; the app is in app/. Anyone who is on the way into the app goes there with the same address:
+     signed in already, an email or Google sign-in link, an old link to a screen, or Keepi opened from the home screen.
+     "?home" shows this page anyway to someone who is signed in. */
+  (function () {
+    var h = location.hash, s = location.search, go = /^#\/|access_token=|refresh_token=|type=recovery|error_code=|error_description=|^#error=/.test(h) || /[?&](code|error)=/.test(s);
+    if (!go && !/[?&]home\b/.test(s)) {
+      go = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+      try { go = go || !!localStorage.getItem("sb-ttiwidzjwmojuvvpwodd-auth-token"); } catch (e) {}
+    }
+    if (go) location.replace("app/" + s + h);
+  })();
+</script>
 <script>
   /* Google Analytics, on the live site only (not locally and not in /preview/), and only after the visitor accepted the cookie bar (src/lib/consent.js keeps the choice in "keepi_cookies").
      Nothing is loaded before that. The address is sent without what follows "#": sign-in links carry keys there. */
   if (/^(www\.)?keepi\.co\.il$|^tanyatabakmaher\.github\.io$/.test(location.hostname) && location.pathname.indexOf("/preview") === -1) {
     (function () {
       var ID = "G-7LYZM1DFNJ", real = null;
+      /* campaign tags only, so a visit from an ad or a shared link keeps its source */
+      var q = location.search.slice(1).split("&").filter(function (p) { return /^utm_[a-z]+=/.test(p); }).join("&");
+      var utm = q ? "?" + q : "";
       window.keepiGA = {
         enable: function () {
           window["ga-disable-" + ID] = false;
@@ -18,7 +34,7 @@
           window.gtag = real;
           real("js", new Date());
           real("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
-          real("config", ID, { send_page_view: false, page_location: location.origin + location.pathname });
+          real("config", ID, { send_page_view: false, page_location: location.origin + location.pathname + utm });
         },
         disable: function () {
           window["ga-disable-" + ID] = true; window.gtag = null;
@@ -34,52 +50,173 @@
   }
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keepi | בשביל מה אתם חוסכים?</title>
-<meta name="description" content="טיול, רכב, בית או מתנה: לכל מטרה תוכנית חיסכון, ורואים אותה מתקרבת.">
+<title>מחשבון חיסכון ואפליקציה לחיסכון בעברית | Keepi</title>
+<meta name="description" content="מחשבון חיסכון חינמי: כמה לחסוך בחודש לטיול אחרי צבא, לחתונה או לדירה, ומתי תגיעו. Keepi, אפליקציה לחיסכון בעברית, בלי חיבור לבנק.">
+<meta name="theme-color" content="#111C28">
+<link rel="canonical" href="https://keepi.co.il/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app/styles/tokens.css?v=20261210a">
+<link rel="stylesheet" href="app/styles/base.css?v=20261210a">
+<link rel="stylesheet" href="app/styles/ui/button.css?v=20261210a">
+<link rel="stylesheet" href="app/styles/ui/field.css?v=20261210a">
+<link rel="stylesheet" href="app/styles/ui/brand.css?v=20261210a">
+<link rel="stylesheet" href="app/styles/ui/modal.css?v=20261210a">
+<link rel="stylesheet" href="app/styles/goals.css?v=20261210a">
+<link rel="stylesheet" href="app/styles/planflow.css?v=20261210a">
+<link rel="stylesheet" href="app/styles/budget.css?v=20261210a">
+<link rel="stylesheet" href="app/styles/palette.css?v=20261210a">
+<link rel="stylesheet" href="app/styles/cookies.css?v=20261210a">
+<link rel="stylesheet" href="landing/landing.css?v=20261210a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="Keepi">
 <meta property="og:url" content="https://keepi.co.il/">
-<meta property="og:title" content="Keepi | בשביל מה אתם חוסכים?">
-<meta property="og:description" content="טיול, רכב, בית או מתנה: לכל מטרה תוכנית חיסכון, ורואים אותה מתקרבת.">
 <meta property="og:image" content="https://keepi.co.il/keepi-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Keepi: בשביל מה אתם חוסכים?">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#111C28">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/tokens.css?v=20261208a">
-<link rel="stylesheet" href="styles/base.css?v=20261208a">
-<link rel="stylesheet" href="styles/ui/button.css?v=20261208a">
-<link rel="stylesheet" href="styles/ui/field.css?v=20261208a">
-<link rel="stylesheet" href="styles/ui/message.css?v=20261208a">
-<link rel="stylesheet" href="styles/ui/modal.css?v=20261208a">
-<link rel="stylesheet" href="styles/ui/toast.css?v=20261208a">
-<link rel="stylesheet" href="styles/ui/brand.css?v=20261208a">
-<link rel="stylesheet" href="styles/auth.css?v=20261208a">
-<link rel="stylesheet" href="styles/goals.css?v=20261208a">
-<link rel="stylesheet" href="styles/chooser.css?v=20261208a">
-  <link rel="stylesheet" href="styles/planflow.css?v=20261208a">
-<link rel="stylesheet" href="styles/header.css?v=20261208a">
-<link rel="stylesheet" href="styles/profile.css?v=20261208a">
-<link rel="stylesheet" href="styles/notifications.css?v=20261208a">
-<link rel="stylesheet" href="styles/budget.css?v=20261208a">
-<link rel="stylesheet" href="styles/invest.css?v=20261208a">
-<link rel="stylesheet" href="styles/future.css?v=20261208a">
-<link rel="stylesheet" href="styles/savings.css?v=20261208a">
-<link rel="stylesheet" href="styles/palette.css?v=20261208a">
-<link rel="stylesheet" href="styles/cookies.css?v=20261208a">
+<meta property="og:title" content="מחשבון חיסכון ואפליקציה לחיסכון בעברית | Keepi">
+<meta property="og:description" content="מחשבון חיסכון חינמי: כמה לחסוך בחודש לטיול אחרי צבא, לחתונה או לדירה, ומתי תגיעו. Keepi, אפליקציה לחיסכון בעברית, בלי חיבור לבנק.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Keepi", "description": "מחשבון חיסכון חינמי: כמה לחסוך בחודש לטיול אחרי צבא, לחתונה או לדירה, ומתי תגיעו. Keepi, אפליקציה לחיסכון בעברית, בלי חיבור לבנק.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "he-IL", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "איך לחסוך כסף למטרה?", "acceptedAnswer": {"@type": "Answer", "text": "מתחילים בשלושה מספרים: כמה עולה המטרה, כמה כבר יש לכם וכמה אפשר לשים בצד בכל חודש. מחלקים את מה שחסר בסכום החודשי ומקבלים את מספר החודשים. מחשבון החיסכון שלמעלה עושה את זה ומראה תאריך."}}, {"@type": "Question", "name": "כמה לחסוך בחודש לטיול אחרי צבא?", "acceptedAnswer": {"@type": "Answer", "text": "למשל, לטיול גדול של 30,000 ₪, כשכבר יש 5,000 ₪ ושמים בצד 1,500 ₪ בחודש, מגיעים אחרי 17 חודשים, בלי ריבית. מענק שחרור או כסף מעבודה מועדפת אפשר להזין בתור סכום שכבר יש."}}, {"@type": "Question", "name": "כמה עולה חתונה, וכמה לחסוך לה בחודש?", "acceptedAnswer": {"@type": "Answer", "text": "העלות תלויה בעיקר באולם ובמספר המוזמנים. למשל, ליעד של 80,000 ₪, כשכבר יש 15,000 ₪ ושמים בצד 2,500 ₪ בחודש, מגיעים אחרי 26 חודשים, בלי ריבית."}}, {"@type": "Question", "name": "כמה הון עצמי צריך לדירה?", "acceptedAnswer": {"@type": "Answer", "text": "בדירה ראשונה הבנק יכול לממן עד 75% משווי הדירה, כך שצריך לפחות 25% הון עצמי, ועוד הוצאות נלוות (לפי הוראות בנק ישראל, 2026). למשל, ליעד של 200,000 ₪, כשכבר יש 50,000 ₪ ושמים בצד 3,500 ₪ בחודש, מגיעים אחרי 43 חודשים, בלי ריבית."}}, {"@type": "Question", "name": "המחשבון מחשב ריבית דריבית?", "acceptedAnswer": {"@type": "Answer", "text": "כן, כשבוחרים מסלול, למשל קרן כספית או פיקדון בנקאי. הריבית דריבית מחושבת מדי חודש, עם הפקדה בסוף כל חודש ותשואה אחרי דמי ניהול. התשואות להמחשה ואינן מובטחות."}}, {"@type": "Question", "name": "זה בחינם? צריך לחבר חשבון בנק?", "acceptedAnswer": {"@type": "Answer", "text": "בחינם, ובלי חיבור לבנק. המחשבון פתוח בלי הרשמה, והאפליקציה לחיסכון מיועדת לגיל 18 ומעלה ועובדת בדפדפן בלי התקנה. הכסף נשאר אצלכם."}}, {"@type": "Question", "name": "איך מחושבת ההתקדמות באפליקציה?", "acceptedAnswer": {"@type": "Answer", "text": "לפי התוכנית והתאריך, ולא לפי הפקדות בפועל."}}, {"@type": "Question", "name": "זה ייעוץ השקעות?", "acceptedAnswer": {"@type": "Answer", "text": "לא. התשואות הן הנחות להמחשה, ומסלולי השקעה עשויים גם להפסיד."}}]}]}</script>
 </head>
 <body>
-<div id="app"></div>
-<div class="toast" id="toast" role="status" hidden></div>
-<script type="module" src="src/main.js"></script>
+<a class="skip" href="#calculator">דילוג למחשבון</a>
+
+<header class="top">
+  <img class="top-logo" src="app/pics/welcome/keepi-logo-dark.webp" alt="Keepi" width="720" height="241">
+  <a class="top-login" href="app/#login">התחברות</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-photo">
+      <div class="hp-main"><img id="hp-bg" src="landing/pics/people/travel.webp" alt="חברים חוגגים בחוף טרופי" width="1200" height="900"></div>
+      <button type="button" class="hp-pol p1"><img alt="" width="420" height="420"></button>
+      <button type="button" class="hp-pol p2"><img alt="" width="420" height="420"></button>
+      <div class="hp-card">
+        <div class="hp-row"><b id="hp-name"></b><span class="avs" id="hp-avs" aria-hidden="true"></span></div>
+        <div class="hp-bar"><i id="hp-fill"></i></div>
+        <div class="hp-row small"><span id="hp-pct"></span><span id="hp-target"></span></div>
+      </div>
+    </div>
+    <div class="hero-text">
+      <h1>בשביל מה אתם חוסכים?</h1>
+      <p class="hero-sub">רואים מתי החלום קורה, ומתקרבים אליו חודש אחרי חודש. לבד או ביחד.</p>
+      <button type="button" class="btn btn-primary btn-block hero-cta" data-go="calculator">מתי אגיע לחלום שלי?</button>
+      <p class="trust">בחינם · בלי הרשמה למחשבון · בלי חיבור לבנק</p>
+    </div>
+  </section>
+
+  <section class="band calc" id="calculator" aria-labelledby="calc-h">
+    <h2 id="calc-h">מחשבון חיסכון: מתי אגיע לחלום שלי?</h2>
+    <p class="lead">טיול גדול, חתונה, רכב, דירה או לימודים: בוחרים, מזיזים את הסכומים ורואים את התאריך.</p>
+    <ul class="dreams" id="dreams"></ul>
+
+    <div class="calc-grid" id="calc-card">
+      <div class="result">
+        <div class="r-photo">
+          <div class="slides"><img id="r-img" src="landing/pics/people/travel.webp" alt="חברים חוגגים בחוף טרופי" style="object-position:50% 54%"></div>
+          <div class="r-days" id="r-days-box"><span>עוד</span><b class="num" id="r-days">0</b><span>ימים</span></div>
+          <div class="r-over">
+            <span id="r-name">הטיול הגדול</span>
+            <strong id="r-date" aria-live="polite">—</strong>
+            <span class="r-dur" id="r-dur"></span>
+          </div>
+        </div>
+      </div>
+
+      <form class="controls" id="calc-form" novalidate>
+        <div class="ctl"><div class="ctl-top"><label for="target">כמה עולה החלום?</label><span class="ctl-val"><input class="num" id="target" inputmode="numeric" autocomplete="off">₪</span></div>
+          <input type="range" id="target-r" min="2000" max="300000" step="1000" aria-label="סכום יעד"></div>
+        <div class="ctl m"><div class="ctl-top"><label for="monthly">כמה שמים בצד בחודש?</label><span class="ctl-val"><input class="num" id="monthly" inputmode="numeric" autocomplete="off">₪</span></div>
+          <input type="range" id="monthly-r" min="100" max="10000" step="50" aria-label="הפקדה חודשית"></div>
+        <div class="ctl i"><div class="ctl-top"><label for="initial">כבר יש לכם משהו?</label><span class="ctl-val"><input class="num" id="initial" inputmode="numeric" autocomplete="off">₪</span></div>
+          <input type="range" id="initial-r" min="0" max="100000" step="500" aria-label="סכום התחלתי"></div>
+
+      <div class="where" id="where">
+        <h3>איפה הכסף יחכה?</h3>
+        <div class="trk" id="tracks" role="radiogroup" aria-label="מסלול השקעה"></div>
+        <p class="disc">להמחשה בלבד, לא ייעוץ. התשואות אינן מובטחות, ואפשר גם להפסיד.</p>
+        <a class="btn btn-primary btn-block" id="save" href="app/#signup" data-signup="calculator">ליצור את המטרה שלי</a>
+      </div>
+      </form>
+
+      <div class="story">
+        <h3>הדרך אל החלום</h3>
+        <div class="way" id="way" aria-live="polite"></div>
+        <ul class="tri">
+          <li class="k-i"><span>יש לכם היום</span><b class="num" id="s-initial"></b></li>
+          <li class="k-d"><span>תוסיפו בדרך</span><b class="num" id="s-deposits"></b></li>
+          <li class="k-r"><span>ריבית שנצברת</span><b class="num" id="s-interest"></b></li>
+        </ul>
+        <h4>מתי תגיעו לכל שלב?</h4>
+        <ol class="miles" id="miles"></ol>
+      </div>
+
+      <div class="boost">
+        <h3>ואם עוד קצת בחודש?</h3>
+        <div class="boosts" id="boosts"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="band together" aria-labelledby="tg-title">
+    <div class="pair">
+      <figure class="shot"><img src="landing/pics/people/together.webp" alt="חברים מספרים על טיול מול לוח תמונות" width="1200" height="900" loading="lazy"></figure>
+      <div class="pair-text">
+        <h2 id="tg-title">חיסכון משותף: ביחד מגיעים רחוק</h2>
+        <p>טיול לדרום אמריקה עם החברים, החתונה שלכם או ההון העצמי לדירה: כשחוסכים ביחד, החלום מרגיש קרוב ואמיתי יותר.</p>
+        <p>פותחים מטרת חיסכון אחת, מזמינים בן זוג, משפחה או חברים, ורואים יחד כמה להפקיד בכל חודש ומתי תגיעו. אתם מחליטים מי רק צופה ומי יכול גם לערוך, בלי להסתבך בגיליונות אקסל.</p>
+        <p class="ask">אז על מה אתם חולמים ביחד?</p>
+        <a class="btn btn-primary btn-block" href="app/#signup" data-signup="shared">לפתוח מטרה משותפת</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band closing" aria-labelledby="end-title">
+    <div class="pair flip">
+      <figure class="plain"><img class="collage" src="landing/pics/people/done.webp" alt="ארבעה רגעים של יעדים שהושגו: כרטיסי טיסה, חופשה, בית חדש וסיום תואר" width="1200" height="900" loading="lazy"></figure>
+      <div class="pair-text">
+        <h2 id="end-title">החלום הבא שלכם מתחיל בתאריך.</h2>
+        <p>"יום אחד" הוא לא תאריך. כשיש סכום, הפקדה חודשית ותאריך יעד, הטיול, החתונה או הדירה מפסיקים להיות רעיון והופכים לתוכנית.</p>
+        <p>Keepi היא אפליקציה לחיסכון בעברית: קובעים מטרה, רואים כמה לשים בצד בכל חודש, ועוקבים אחרי הדרך. 25%, 50%, 75%, ובסוף החותמת "הושג!".</p>
+        <p class="ask">איזה חלום תסמנו ראשון?</p>
+        <a class="btn btn-primary btn-block" href="app/#signup" data-signup="closing">הרשמה בחינם</a>
+        <p class="trust">בלי חיבור לבנק · אין באפליקציה כסף אמיתי</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">שאלות נפוצות</h2>
+    <details><summary>איך לחסוך כסף למטרה?</summary><p>מתחילים בשלושה מספרים: כמה עולה המטרה, כמה כבר יש לכם וכמה אפשר לשים בצד בכל חודש. מחלקים את מה שחסר בסכום החודשי ומקבלים את מספר החודשים. מחשבון החיסכון שלמעלה עושה את זה ומראה תאריך.</p></details>
+    <details><summary>כמה לחסוך בחודש לטיול אחרי צבא?</summary><p>למשל, לטיול גדול של 30,000 ₪, כשכבר יש 5,000 ₪ ושמים בצד 1,500 ₪ בחודש, מגיעים אחרי 17 חודשים, בלי ריבית. מענק שחרור או כסף מעבודה מועדפת אפשר להזין בתור סכום שכבר יש.</p></details>
+    <details><summary>כמה עולה חתונה, וכמה לחסוך לה בחודש?</summary><p>העלות תלויה בעיקר באולם ובמספר המוזמנים. למשל, ליעד של 80,000 ₪, כשכבר יש 15,000 ₪ ושמים בצד 2,500 ₪ בחודש, מגיעים אחרי 26 חודשים, בלי ריבית.</p></details>
+    <details><summary>כמה הון עצמי צריך לדירה?</summary><p>בדירה ראשונה הבנק יכול לממן עד 75% משווי הדירה, כך שצריך לפחות 25% הון עצמי, ועוד הוצאות נלוות (לפי הוראות בנק ישראל, 2026). למשל, ליעד של 200,000 ₪, כשכבר יש 50,000 ₪ ושמים בצד 3,500 ₪ בחודש, מגיעים אחרי 43 חודשים, בלי ריבית.</p></details>
+    <details><summary>המחשבון מחשב ריבית דריבית?</summary><p>כן, כשבוחרים מסלול, למשל קרן כספית או פיקדון בנקאי. הריבית דריבית מחושבת מדי חודש, עם הפקדה בסוף כל חודש ותשואה אחרי דמי ניהול. התשואות להמחשה ואינן מובטחות.</p></details>
+    <details><summary>זה בחינם? צריך לחבר חשבון בנק?</summary><p>בחינם, ובלי חיבור לבנק. המחשבון פתוח בלי הרשמה, והאפליקציה לחיסכון מיועדת לגיל 18 ומעלה ועובדת בדפדפן בלי התקנה. הכסף נשאר אצלכם.</p></details>
+    <details><summary>איך מחושבת ההתקדמות באפליקציה?</summary><p>לפי התוכנית והתאריך, ולא לפי הפקדות בפועל.</p></details>
+    <details><summary>זה ייעוץ השקעות?</summary><p>לא. התשואות הן הנחות להמחשה, ומסלולי השקעה עשויים גם להפסיד.</p></details>
+  </section>
+</main>
+
+<footer class="end">
+  <nav aria-label="מידע משפטי">
+    <a href="terms.html" target="_blank" rel="noopener">תקנון ותנאי שימוש</a>
+    <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a>
+    <button type="button" class="foot-cookie" data-cookie-settings>הגדרות עוגיות</button>
+  </nav>
+  <p>© <span id="year"></span> Keepi. כל הזכויות שמורות.</p>
+</footer>
+
+<div class="sticky" id="sticky"><div class="st-in"><span class="st-when"><small>מגיעים ליעד</small><b id="st-date"></b></span><a class="btn btn-primary" id="sticky-btn" href="app/#signup" data-signup="sticky">המטרה הראשונה שלי</a></div></div>
+
+<script type="module" src="landing/page.js?v=20261210a"></script>
 </body>
 </html>

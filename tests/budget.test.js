@@ -1,5 +1,5 @@
-import { allocate, summarize, freeAmount, investedEstimate, stretchPlan, applyStretch, budgetGoals, investmentView, investDeposit, investRoom, investPeriods } from "../src/lib/budget.js";
-import { computeGoal } from "../src/lib/calc.js";
+import { allocate, summarize, freeAmount, investedEstimate, stretchPlan, applyStretch, budgetGoals, investmentView, investDeposit, investRoom, investPeriods } from "../app/src/lib/budget.js";
+import { computeGoal } from "../app/src/lib/calc.js";
 let fail = 0;
 function check(name, cond, info) {
   if (!cond) { fail++; console.log("FAIL", name, info === undefined ? "" : info); }

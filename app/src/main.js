@@ -139,10 +139,14 @@ if (/error_code=otp_expired|error=access_denied/.test(window.location.hash)) {
   try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
 }
 
+/* the landing page's buttons arrive as "#signup" or "#login": open that form (someone already signed in goes to the goals) */
+var entry = (/^#(signup|login)$/.exec(window.location.hash) || [])[1];
+if (entry) { try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {} }
+
 var recovery = /type=recovery/.test(window.location.hash); /* read before the client clears the address */
 if (linkError) showAuth(linkError);
 else if (recovery) auth.getSession().then(function (s) {
   try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
   if (s) showAuth(null, "newpw"); else showAuth(S["auth.err.linkUsed"]);
 }).catch(function () { showAuth(); });
-else auth.getSession().then(function (s) { if (s) enter(); else showAuth(); }).catch(function () { showAuth(); });
+else auth.getSession().then(function (s) { if (s) enter(); else showAuth(null, entry); }).catch(function () { showAuth(); });

@@ -1,7 +1,7 @@
-import { filterGoals, getShareIndicator, isShared, validateMemberEmail, diffMembers, hasChanges, permissionsOf, memberLabel } from "../src/lib/share.js";
-import { ShareIndicator, AvatarStack, getAvatarStack } from "../src/components/ShareIndicator.js";
-import { groupSharing } from "../src/services/sharingApi.js";
-import { NotificationItem } from "../src/components/NotificationsScreen.js";
+import { filterGoals, getShareIndicator, isShared, validateMemberEmail, diffMembers, hasChanges, permissionsOf, memberLabel } from "../app/src/lib/share.js";
+import { ShareIndicator, AvatarStack, getAvatarStack } from "../app/src/components/ShareIndicator.js";
+import { groupSharing } from "../app/src/services/sharingApi.js";
+import { NotificationItem } from "../app/src/components/NotificationsScreen.js";
 let fail = 0;
 function check(n, c, i) { if (!c) { fail++; console.log("FAIL", n, i ?? ""); } else console.log("ok  ", n); }
 const m = (n) => ({ name: n });

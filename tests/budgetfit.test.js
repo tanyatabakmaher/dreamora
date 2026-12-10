@@ -1,4 +1,4 @@
-import { checkFit } from "../src/lib/budgetFit.js";
+import { checkFit } from "../app/src/lib/budgetFit.js";
 let fail = 0;
 function check(name, cond, info) {
   if (!cond) { fail++; console.log("FAIL", name, info === undefined ? "" : info); }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { computeGoal, pauseGoal, resumeGoal, parseISODate } from "../src/lib/calc.js";
-import { summarize, stretchPlan } from "../src/lib/budget.js";
-import { checkFit } from "../src/lib/budgetFit.js";
+import { computeGoal, pauseGoal, resumeGoal, parseISODate } from "../app/src/lib/calc.js";
+import { summarize, stretchPlan } from "../app/src/lib/budget.js";
+import { checkFit } from "../app/src/lib/budgetFit.js";
 
 const d = parseISODate;
 const goal = { id: "a", name: "A", targetAmount: 30000, initialAmount: 3000, monthlyDeposit: 1000, annualReturnPct: 6, managementFeePct: 0, startDate: "2025-12-04", history: [] };

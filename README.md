@@ -7,7 +7,11 @@
 ## מבנה
 
 ```
-index.html              שלד + טעינת CSS ומודולים
+index.html              דף הנחיתה (הכתובת הראשית של האתר); מעביר ל-app/ את מי שמחובר
+landing/                הסגנון, הלוגיקה והתמונות של דף הנחיתה (משתמש בחישובים ובעיצוב של app/)
+app/                    האפליקציה (keepi.co.il/app/); כל הנתיבים שלמטה הם בתוכה
+privacy.html, terms.html  מדיניות פרטיות ותקנון
+index.html              שלד + טעינת CSS ומודולים (app/index.html)
 styles/
   tokens.css            צבעים, מרווחים, רדיוסים (Pastel Atelier). מקור האמת היחיד לעיצוב
   base.css              איפוס וטיפוגרפיה

@@ -1,5 +1,5 @@
-import { currentMilestone, milestoneMonth } from "../src/lib/calc.js";
-import { syncNotifications, migrateGoals, unreadCount, badgeText, groupByDate, markRead, markAllRead, removeForGoal } from "../src/lib/notifications.js";
+import { currentMilestone, milestoneMonth } from "../app/src/lib/calc.js";
+import { syncNotifications, migrateGoals, unreadCount, badgeText, groupByDate, markRead, markAllRead, removeForGoal } from "../app/src/lib/notifications.js";
 let fail = 0;
 function check(n, c, i) { if (!c) { fail++; console.log("FAIL", n, i === undefined ? "" : JSON.stringify(i)); } else console.log("ok  ", n); }
 const D = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
@@ -71,7 +71,7 @@ check("mark one read", markRead(l, "p")[0].read === true && markRead(l, "p")[1].
 check("mark all read", markAllRead(l).every((n) => n.read));
 check("remove for goal", removeForGoal([{ goalId: "a" }, { goalId: "b" }], "a").length === 1);
 // rendering (shareRequest is prepared for the sharing phase)
-import { NotificationItem } from "../src/components/NotificationsScreen.js";
+import { NotificationItem } from "../app/src/components/NotificationsScreen.js";
 const sr = NotificationItem({ id: "s1", goalId: null, goalName: "טיול", type: "shareRequest", date: "2026-11-14", read: false, payload: { fromName: "דנה" } });
 check("share request text", sr.includes("בקשה למטרה משותפת <b>טיול</b> מאת דנה"), sr);
 check("unread aria prefix", /aria-label="לא נקראה\. בקשה למטרה משותפת טיול מאת דנה, 14\/11\/2026"/.test(sr), sr);

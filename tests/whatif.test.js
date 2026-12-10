@@ -1,5 +1,5 @@
-import * as c from "../src/lib/calc.js";
-import { project, compare } from "../src/lib/whatif.js";
+import * as c from "../app/src/lib/calc.js";
+import { project, compare } from "../app/src/lib/whatif.js";
 let fail = 0;
 function check(name, cond, info) {
   if (!cond) { fail++; console.log("FAIL", name, info === undefined ? "" : info); }

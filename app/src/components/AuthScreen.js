@@ -31,5 +31,6 @@ export function createAuthScreen(o) {
   show("welcome");
   if (o.initialMode === "newpw") { form.setMode("newpw"); layout(true); }
   else if (o.initialError) { form.setMode("login"); layout(true); form.showError(o.initialError); }
+  else if (o.initialMode === "signup" || o.initialMode === "login") open(o.initialMode);
   return { el: el, reset: function () { form.reset(); show("welcome"); }, destroy: function () { document.removeEventListener("keydown", onKey); if (form.destroy) form.destroy(); el.remove(); } };
 }

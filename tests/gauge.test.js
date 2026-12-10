@@ -1,4 +1,4 @@
-import { pointOnArc, thickness, bandPath, Gauge } from "../src/components/Gauge.js";
+import { pointOnArc, thickness, bandPath, Gauge } from "../app/src/components/Gauge.js";
 let fail = 0;
 function check(n, c, i) { if (!c) { fail++; console.log("FAIL", n, i ?? ""); } else console.log("ok  ", n, i ?? ""); }
 const near = (a, b) => Math.abs(a - b) < 1e-6;

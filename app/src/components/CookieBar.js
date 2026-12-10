@@ -23,7 +23,7 @@ export function mountCookieBar() {
     bar.className = "cookie-bar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", S["cookie.label"]);
     bar.innerHTML = '<span class="cookie-ico" aria-hidden="true">\uD83C\uDF6A</span>' +
       '<p class="cookie-text"><span class="cookie-full">' + esc(S["cookie.full"]) + '</span><span class="cookie-short">' + esc(S["cookie.short"]) + "</span> " +
-      '<a href="privacy.html" target="_blank" rel="noopener">' + esc(S["cookie.policy"]) + "</a></p>" +
+      '<a href="/privacy.html" target="_blank" rel="noopener">' + esc(S["cookie.policy"]) + "</a></p>" +
       '<div class="cookie-actions"><button type="button" class="btn cookie-no">' + esc(S["cookie.reject"]) + '</button>' +
       '<button type="button" class="btn btn-primary cookie-yes">' + esc(S["cookie.accept"]) + "</button></div>";
     document.body.appendChild(bar);
