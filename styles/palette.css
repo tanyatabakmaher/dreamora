@@ -53,3 +53,14 @@
 .fu-cf-rows.k-m .fu-cf-row b { color: var(--money-dep) !important; }
 .fu-cf-rows.k-i .fu-cf-row b { color: var(--money-start) !important; }
 .fu-cf-rows.k-v .fu-cf-row b { color: var(--money-free) !important; }
+
+/* Goal form, the budget panel at the top: the rings, dots and amounts use the colour of what they are (starting amount blue, monthly deposit mint, over = red), and the text is as large as in the save popups */
+.bh-i, .bh-dot.i { stroke: var(--money-start); } .bh-dot.i { background: var(--money-start); }
+.bh-m, .bh-dot.m { stroke: var(--money-dep); } .bh-dot.m { background: var(--money-dep); }
+.bh-line { font-size: 14px; column-gap: 8px; }
+.bh-lbl { font-size: 13.5px; font-weight: 600; }
+.bh-left { font-size: 14.5px; }
+.bh-left b { font-size: 17px; }
+.bh-line.i .bh-left:not(.over) b { color: var(--money-start); }
+.bh-line.m .bh-left:not(.over) b { color: var(--money-dep); }
+.bh-lines { gap: 9px; }

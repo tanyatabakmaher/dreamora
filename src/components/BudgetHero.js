@@ -35,7 +35,7 @@ export function createBudgetHero() {
     bg.style.backgroundImage = 'url("' + src.replace(/"/g, "%22") + '")';
   }
   function line(cls, label, left, leftKey, overAmt, total) {
-    return '<div class="bh-line"><span class="bh-dot ' + cls + '"></span><span class="bh-lbl">' + esc(label) + "</span>" +
+    return '<div class="bh-line ' + cls + '"><span class="bh-dot ' + cls + '"></span><span class="bh-lbl">' + esc(label) + "</span>" +
       '<div class="bh-left' + (overAmt > 0 ? " over" : "") + '">' +
       (overAmt > 0 ? S["bh.over"].replace("{amount}", "<b>" + esc(money(overAmt)) + "</b>") : S[leftKey].replace("{amount}", "<b>" + esc(money(left)) + "</b>").replace("{total}", esc(money(total)))) + "</div></div>";
   }
