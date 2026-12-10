@@ -76,3 +76,16 @@ form[aria-labelledby="gf-title"] .field > .err:empty{display:none}
 form[aria-labelledby="gf-title"] .row2{margin-bottom:var(--space-12);row-gap:var(--space-12)}
 form[aria-labelledby="gf-title"] .row2 > .field{margin-bottom:0}
 .sheet.planflow .field > .err:empty{display:none}
+
+/* plan flow: a deposit above the free budget is impossible: flat red bar and amount, plus the nearest reachable date on the selected track */
+.pln-track.over .pln-bartrack i { background: var(--color-error) !important; }
+.pln-track.over .pln-barlbl.in { color: #10202C; font-weight: 700; }
+.pln-track.over .pln-amt, .pln-track.over .pln-amtnum { color: var(--color-error) !important; }
+.pln-sg { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 var(--space-12) 0; padding: 10px 0 12px; border-top: 1px solid var(--color-border); }
+.pln-sg[hidden] { display: none; }
+.pln-sg.none { display: block; font-size: 14px; line-height: 1.5; color: var(--color-text-muted); }
+.pln-sg .sg-tx { flex: 1; min-width: 130px; display: flex; flex-direction: column; }
+.pln-sg .sg-date { font-size: 22px; line-height: 1.15; font-weight: 700; color: var(--aurora-3); }
+.pln-sg .sg-sub { font-size: 13px; color: var(--color-text-muted); }
+.pln-sg .sg-dep { color: var(--money-dep); font-weight: 600; white-space: nowrap; }
+.pln-sg .sg-btn { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; min-height: 0; font-size: 14px; white-space: nowrap; }

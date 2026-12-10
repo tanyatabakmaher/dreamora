@@ -517,6 +517,8 @@ export const S = {
   "plan.s2.title": "כמה להפקיד בכל מסלול?", "plan.s2.sub": "בחרו מסלול אחד. הפס מראה כמה ההפקדה גבוהה ביחס לשאר המסלולים.",
   "plan.initial": "סכום התחלתי (₪, אופציונלי)",
   "plan.initial.saves": "חוסך {amt} בחודש לעומת בלי סכום התחלתי",
+  "plan.over.bar": "חורג ב־{amt} מהפנוי", "plan.sg.with": "עם {amt} בחודש", "plan.sg.btn": "עדכון תאריך יעד",
+  "plan.sg.far": "גם בעוד 50 שנה ההפקדה הפנויה לא תגיע ליעד. כדאי להקטין את סכום היעד.", "plan.sg.nofree": "אין כרגע כסף פנוי להפקדה חודשית, לכן אי אפשר להגיע ליעד.",
   "plan.perMonth": "בחודש", "plan.achieved": "בלי הפקדות", "plan.none": "—",
   "plan.risk.high": "תנודתי", "plan.risk.mid": "בינוני", "plan.risk.low": "יציב",
   "plan.track.return": "תשואה שנתית צפויה (%)", "plan.track.fee": "דמי ניהול שנתיים (%)",

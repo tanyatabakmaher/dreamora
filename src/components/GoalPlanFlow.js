@@ -1,7 +1,7 @@
 import { esc, fromHTML, uid } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { TRACKS, EMOJI_SUGGESTED } from "../data/tracks.js";
-import { toISODate, parseISODate, addMonths, monthsUntil, requiredDeposit, balanceAfter } from "../lib/calc.js";
+import { toISODate, parseISODate, addMonths, monthsUntil, requiredDeposit, balanceAfter, monthsToGoal } from "../lib/calc.js";
 import { planRows } from "../lib/reversePlan.js";
 import { todayDate, money, durText, fmtAmountInput, parseAmount } from "../lib/format.js";
 import { Field, setFieldError } from "./ui/Field.js";
@@ -123,6 +123,7 @@ export function createGoalPlanFlow(o) {
       (t.risk ? '<span class="pln-risk r-' + t.risk + '"><span class="pln-sig" aria-hidden="true"><i></i><i></i><i></i></span>' + esc(S["plan.risk." + t.risk]) + "</span>" : "") + "</span>" +
       '<span class="pln-side"><span class="pln-amt"><bdi class="pln-amtnum"></bdi><small>' + esc(S["plan.perMonth"]) + '</small></span></span></button>' +
       '<div class="pln-bartrack"><i aria-hidden="true"></i><span class="pln-barlbl"></span></div>' +
+      '<div class="pln-sg" hidden></div>' +
       '<div class="pln-panel" hidden><div class="pln-eq">' +
       Field({ id: "pln-ret-" + t.id, label: S["plan.track.returnShort"], type: "number", num: true, attrs: 'inputmode="decimal" min="0" max="100" step="any"' }) +
       '<span class="pln-op" aria-hidden="true">\u2212</span>' +
@@ -143,6 +144,31 @@ export function createGoalPlanFlow(o) {
   function recompute() {
     rows = planRows(st.T, st.P, st.months, st.edits);
     return rows;
+  }
+  /* A deposit above what is free is impossible: the bar turns red and says by how much; the selected track also offers the nearest date that the free deposit can reach. */
+  var CAL_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>';
+  function freeMonthly() { var a = o.avail ? o.avail() : null; return a ? Math.max(0, a.saving - a.usedMonthly) : null; }
+  function paintOver(el, r, sel, fillEl, lbl, amtEl) {
+    var free = freeMonthly(), sg = el.querySelector(".pln-sg");
+    var over = free !== null && r.deposit !== null && r.status !== "achieved" && r.deposit > free;
+    el.classList.toggle("over", over);
+    sg.hidden = true; sg.innerHTML = "";
+    if (!over) return;
+    fillEl.style.width = "100%"; fillEl.style.background = ""; amtEl.style.color = "";
+    lbl.hidden = false; lbl.classList.add("in"); lbl.style.insetInlineStart = "10px";
+    lbl.textContent = fill(S["plan.over.bar"], { amt: money(r.deposit - free) });
+    if (!sel) return;
+    var res = free > 0 && r.net !== null ? monthsToGoal(st.T, st.P, free, r.net) : { status: "unreachable" };
+    sg.hidden = false;
+    if (res.status !== "ok" || res.months < 1) {
+      sg.className = "pln-sg none";
+      sg.textContent = free > 0 ? S["plan.sg.far"] : S["plan.sg.nofree"];
+      return;
+    }
+    var d = addMonths(today, res.months);
+    sg.className = "pln-sg";
+    sg.innerHTML = '<div class="sg-tx"><b class="sg-date">' + esc(mmYYYY(d)) + '</b><span class="sg-sub">' + esc(S["plan.sg.with"]).replace("{amt}", '<span class="sg-dep">' + esc(money(free)) + "</span>") + "</span></div>" +
+      '<button type="button" class="btn btn-primary sg-btn" data-date="' + toISODate(d) + '">' + CAL_ICON + esc(S["plan.sg.btn"]) + "</button>";
   }
   function paintTracks() {
     recompute();
@@ -167,6 +193,7 @@ export function createGoalPlanFlow(o) {
       /* inside the fill the label sits at the start (right in Hebrew); only a very short bar puts it just past the fill's end */
       lbl.style.insetInlineStart = inside ? "10px" : "calc(" + w + "% + 8px)";
       lbl.style.insetInlineEnd = "auto";
+      paintOver(el, r, sel, fillEl, lbl, amtEl);
       var net = el.querySelector(".pln-net"), delta = el.querySelector(".pln-delta"), reset = el.querySelector(".pln-reset");
       var retEmpty = $("#pln-ret-" + r.id).value === "";
       net.hidden = r.net !== null; net.textContent = r.net === null ? (retEmpty ? S["plan.track.needReturn"] : S["plan.track.badValues"]) : "";
@@ -212,6 +239,12 @@ export function createGoalPlanFlow(o) {
     if (ready) paintTracks();
   });
   $("#pln-tracks").addEventListener("click", function (ev) {
+    var sgBtn = ev.target.closest(".sg-btn");
+    if (sgBtn) {
+      var dateEl = $("#pln-date"); dateEl.value = sgBtn.getAttribute("data-date");
+      dateEl.dispatchEvent(new Event("input", { bubbles: true }));
+      return;
+    }
     var reset = ev.target.closest(".pln-reset"), row = ev.target.closest(".pln-track");
     if (!row) return;
     var id = row.dataset.id;
