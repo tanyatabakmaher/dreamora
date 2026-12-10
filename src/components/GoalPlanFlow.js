@@ -10,7 +10,7 @@ import { createModal } from "./ui/Modal.js";
 import { createConfirm } from "./ConfirmDialog.js";
 import { IconPicker, wireIconPicker } from "./IconPicker.js";
 import { heat, mmYYYY } from "../lib/heat.js";
-import { createBudgetHero } from "./BudgetHero.js";
+import { createBudgetHero, paintAvailMeter } from "./BudgetHero.js";
 import { createSharingSection } from "./SharingSection.js";
 import { diffMembers, hasChanges } from "../lib/share.js";
 import { commitRates } from "./RateChange.js";
@@ -73,6 +73,7 @@ export function createGoalPlanFlow(o) {
     var cur = ready ? rows.find(function (r) { return r.id === st.trackId; }) : null;
     var x = hero.update(o.avail ? o.avail() : null, st.P, cur && cur.deposit !== null ? cur.deposit : 0);
     over = x.initial || x.monthly;
+    paintAvailMeter($("#pln-initial-field"), x.has, x.availI, x.overI);
     $("#pln-save").disabled = over || busy;
   }
   root.addEventListener("input", function () { setTimeout(paintHero, 0); });

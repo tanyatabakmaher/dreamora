@@ -75,3 +75,4 @@ form[aria-labelledby="gf-title"] .field > .err:empty{display:none}
 /* goal form: the two-column row spreads its own 12px gap; the fields inside it must not add their own bottom margin on top (that doubled the gap to 24px when stacked) */
 form[aria-labelledby="gf-title"] .row2{margin-bottom:var(--space-12);row-gap:var(--space-12)}
 form[aria-labelledby="gf-title"] .row2 > .field{margin-bottom:0}
+.sheet.planflow .field > .err:empty{display:none}

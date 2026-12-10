@@ -1,7 +1,7 @@
 import { esc, fromHTML, uid } from "../lib/dom.js";
 import { diffMembers, hasChanges, permissionsOf } from "../lib/share.js";
 import { toISODate, netReturnPct, parseISODate } from "../lib/calc.js";
-import { todayDate, fmtAmountInput, parseAmount, money } from "../lib/format.js";
+import { todayDate, fmtAmountInput, parseAmount } from "../lib/format.js";
 import { S } from "../strings.js";
 import { TRACKS, EMOJI_SUGGESTED, trackById } from "../data/tracks.js";
 import { Field, setFieldError } from "./ui/Field.js";
@@ -12,7 +12,7 @@ import { updatePlanSummary } from "./PlanSummary.js";
 import { createTrackPicker } from "./TrackPicker.js";
 import { PRESET_ICONS } from "../data/presetIcons.js";
 import { createSharingSection } from "./SharingSection.js";
-import { createBudgetHero } from "./BudgetHero.js";
+import { createBudgetHero, paintAvailMeter } from "./BudgetHero.js";
 import { commitRates } from "./RateChange.js";
 
 /* Create / edit a goal in a bottom sheet. onSave(goal, sharingDiff|null) may return a promise when sharing changed (the dialog then waits and stays open on failure),
@@ -87,20 +87,6 @@ export function createGoalForm(o) {
     var n = $(IDS.name).value.trim();
     $("gf-title").textContent = n || (editingNow ? S["form.title.edit"] : S["form.title.create"]);
   }
-  /* under the amount fields: what is still free (grey), and by how much it is exceeded (red). */
-  function paintMeter(id, has, avail, overAmt) {
-    var wrap = form.querySelector("#" + id + "-field"), m = wrap.querySelector(".over-meter");
-    if (!has) { if (m) m.hidden = true; wrap.classList.remove("over"); return; }
-    if (!m) {
-      m = fromHTML('<div class="over-meter"></div>');
-      var anchor = wrap.querySelector(".err");
-      wrap.insertBefore(m, anchor);
-    }
-    m.hidden = false;
-    m.innerHTML = '<span class="om-av">' + S["form.avail"].replace("{amount}", "<bdi>" + esc(money(avail)) + "</bdi>") + "</span>" +
-      (overAmt > 0 ? '<b class="om-over">' + S["bh.over"].replace("{amount}", "<bdi>" + esc(money(overAmt)) + "</bdi>") + "</b>" : "");
-    wrap.classList.toggle("over", overAmt > 0);
-  }
   function refresh() {
     var v = read(), errs = validate(v);
     paintTitle();
@@ -109,8 +95,8 @@ export function createGoalForm(o) {
     var core = !errs.target && !errs.initial && !errs.monthly && !errs.ret && !errs.fee && !errs.start;
     var net = core || (!errs.ret && !errs.fee) ? netReturnPct(v.ret, v.fee) : "";
     var x = hero.update(o.avail ? o.avail(state && state.id) : null, v.initial, v.monthly);
-    paintMeter(IDS.initial, x.has, x.availI, x.overI);
-    paintMeter(IDS.monthly, x.has, x.availM, x.overM);
+    paintAvailMeter(form.querySelector("#" + IDS.initial + "-field"), x.has, x.availI, x.overI);
+    paintAvailMeter(form.querySelector("#" + IDS.monthly + "-field"), x.has, x.availM, x.overM);
     /* an existing goal can still be renamed or lowered: only raising an amount over the budget blocks it. A paused goal and someone else's goal do not count. */
     var counts = !!state && !state.pausedAt && perms.canEdit && (!state.myRole || state.myRole === "owner");
     over = counts && ((x.initial && (!editingNow || v.initial > (state.initialAmount || 0))) || (x.monthly && (!editingNow || v.monthly > (state.monthlyDeposit || 0))));

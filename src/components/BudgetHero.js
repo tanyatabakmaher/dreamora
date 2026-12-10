@@ -27,6 +27,17 @@ function rings(size, outer, inner, over) {
     (over ? '<span class="bh-bang" aria-hidden="true">!</span>' : "");
 }
 
+/* Under an amount field: what is still free (grey) and, when exceeded, by how much (red). wrap = the .field element. */
+export function paintAvailMeter(wrap, has, avail, overAmt) {
+  var m = wrap.querySelector(".over-meter");
+  if (!has) { if (m) m.hidden = true; wrap.classList.remove("over"); return; }
+  if (!m) { m = fromHTML('<div class="over-meter"></div>'); wrap.insertBefore(m, wrap.querySelector(".err")); }
+  m.hidden = false;
+  m.innerHTML = '<span class="om-av">' + S["form.avail"].replace("{amount}", "<bdi>" + esc(money(avail)) + "</bdi>") + "</span>" +
+    (overAmt > 0 ? '<b class="om-over">' + S["bh.over"].replace("{amount}", "<bdi>" + esc(money(overAmt)) + "</bdi>") + "</b>" : "");
+  wrap.classList.toggle("over", overAmt > 0);
+}
+
 export function createBudgetHero() {
   var el = fromHTML('<div class="bh"><div class="bh-bg"></div><div class="bh-scrim"></div><div class="bh-top"></div><div class="bh-panel" hidden></div></div>');
   var bg = el.querySelector(".bh-bg"), panel = el.querySelector(".bh-panel");
