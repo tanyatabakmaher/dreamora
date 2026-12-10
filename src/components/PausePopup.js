@@ -7,19 +7,19 @@ import { summarize, investRoom } from "../lib/budget.js";
 import { fitHtml } from "./FitCheck.js";
 
 function money(n) { return "\u20aa" + Math.round(n).toLocaleString("en-US"); }
-function row(label, from, to) { return '<span class="fu-cf-row"><span>' + esc(label) + "</span><span>" + (from ? "<del><bdi>" + esc(from) + "</bdi></del> \u2190 " : "") + "<b><bdi>" + esc(to) + "</bdi></b></span></span>"; }
+function row(label, from, to, cls) { return '<span class="fu-cf-row' + (cls ? " " + cls : "") + '"><span>' + esc(label) + "</span><span>" + (from ? "<del><bdi>" + esc(from) + "</bdi></del> \u2190 " : "") + "<b><bdi>" + esc(to) + "</bdi></b></span></span>"; }
 function picture(g) { return g.image ? '<img src="' + esc(g.image) + '" alt="">' : '<span aria-hidden="true">' + esc(g.emoji || "🎯") + "</span>"; }
 
 /* goal = as it is now, next = after the change; budget may be null (then the free-money row is left out) */
 export function pauseHtml(goal, next, goals, budget, fit, today) {
   var resume = !!goal.pausedAt, now = computeGoal(goal, today), after = computeGoal(next, today);
   var sub = resume ? esc(S["fu.cf.date"]) + " " + (after.targetDate ? fmtDate(after.targetDate) : "—")
-    : "<bdi>" + esc(S["pause.deposit"].replace("{amount}", money(goal.monthlyDeposit || 0))) + "</bdi>";
-  var rows = row(S[resume ? "resume.invest" : "pause.back"], "", (resume ? "" : "+ ") + money(goal.monthlyDeposit || 0));
+    : esc(S["pause.deposit"]).replace("{amount}", '<bdi class="fu-amt-m">' + esc(money(goal.monthlyDeposit || 0)) + "</bdi>");
+  var rows = row(S[resume ? "resume.invest" : "pause.back"], "", (resume ? "" : "+ ") + money(goal.monthlyDeposit || 0), "m");
   if (budget && budget.saving > 0) {
     var changed = goals.map(function (g) { return g.id === goal.id ? next : g; });
     /* when the budget falls short, the amount depends on what is typed below */
-    if (!fit || fit.kind === "enough") rows += row(S["pause.free"], money(investRoom(summarize(budget, goals, today))), money(investRoom(summarize(budget, changed, today))));
+    if (!fit || fit.kind === "enough") rows += row(S["pause.free"], money(investRoom(summarize(budget, goals, today))), money(investRoom(summarize(budget, changed, today))), "v");
   }
   rows += row(S[resume ? "resume.kept" : "pause.kept"], "", money(now.balance));
   return '<span class="fu-cf-goal"><span class="fu-pic">' + picture(goal) + "</span><span><b>" + esc(goal.name) + "</b><span>" + sub + "</span></span></span>" +

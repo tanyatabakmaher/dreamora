@@ -53,3 +53,17 @@
 .fu-cf-rows.k-m .fu-cf-row b { color: var(--money-dep) !important; }
 .fu-cf-rows.k-i .fu-cf-row b { color: var(--money-start) !important; }
 .fu-cf-rows.k-v .fu-cf-row b { color: var(--money-free) !important; }
+
+/* Save popups, second pass: the lines of text were 12 to 14px; same readable sizes everywhere, and amounts in the colour of what they are (monthly deposit mint, free money violet, missing red) */
+.confirm .bd-warn-text, .confirm .bd-arr-text, .confirm .bd-done-text { font-size: 15px; line-height: 1.5; }
+.bd-warn-name, .bd-arr-name { font-size: 15.5px; }
+.bd-warn-row .bd-lack, .bd-arr-line { font-size: 14px; }
+.bd-warn-note, .confirm .bd-fix-desc { font-size: 13.5px; line-height: 1.5; }
+.confirm .bd-fix-desc { font-size: 14px; }
+.bd-arr-late { font-size: 12.5px; }
+.confirm .fit-amt.k-m { color: var(--money-dep); } .confirm .fit-amt.k-v { color: var(--money-free); } .confirm .fit-amt.k-r { color: var(--danger); }
+.confirm .fit-amt { font-weight: 700; }
+.bd-arr-line b.m { color: var(--money-dep); }
+.confirm .fu-cf-row.m b { color: var(--money-dep) !important; }
+.confirm .fu-cf-row.v b { color: var(--money-free) !important; }
+.fu-cf-goal .fu-amt-m { font-weight: 700; color: var(--money-dep-on-cream); }

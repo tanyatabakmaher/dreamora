@@ -232,9 +232,9 @@ export function createBudgetScreen(o) {
       var dates = r.newDate
         ? (r.oldDate ? "<del>" + esc(fmtDate(r.oldDate)) + "</del>" : "") + "<b>" + esc(fmtDate(r.newDate)) + "</b>" + (r.oldDate ? '<span class="bd-arr-late">' + esc(lateText(monthsUntil(r.oldDate, r.newDate))) + "</span>" : "")
         : '<span class="bd-arr-never">' + esc(S["bd.arr.never"]) + "</span>";
-      return '<li class="bd-arr-row">' + polaroid(r.goal) + '<span class="bd-arr-name">' + esc(r.name) + '</span><span class="bd-arr-line bd-arr-dates">' + dates + '</span><span class="bd-arr-line">' + esc(S["bd.arr.monthly"]) + " <del>" + money(r.oldDeposit) + "</del> <b>" + money(r.newDeposit) + "</b></span></li>";
+      return '<li class="bd-arr-row">' + polaroid(r.goal) + '<span class="bd-arr-name">' + esc(r.name) + '</span><span class="bd-arr-line bd-arr-dates">' + dates + '</span><span class="bd-arr-line">' + esc(S["bd.arr.monthly"]) + " <del>" + money(r.oldDeposit) + "</del> <b class=\"m\">" + money(r.newDeposit) + "</b></span></li>";
     });
-    return '<span class="bd-arr"><span class="bd-arr-text">' + esc(fill(S["bd.arr.sub"], { saving: money(saving), pct: pct })) + '</span><ul class="bd-arr-list">' + rows.join("") + "</ul></span>";
+    return '<span class="bd-arr"><span class="bd-arr-text">' + esc(S["bd.arr.sub"]).replace("{saving}", '<bdi><strong class="fit-amt k-m">' + esc(money(saving)) + "</strong></bdi>").replace("{pct}", esc(String(pct))) + '</span><ul class="bd-arr-list">' + rows.join("") + "</ul></span>";
   }
   /* put the new deposits into the goals, then save the budget that was typed: that is what makes them fit */
   function applyPlan(next, doneText) {
@@ -271,7 +271,7 @@ export function createBudgetScreen(o) {
     var seg = '<span class="bd-fix-seg"><span class="bd-seg" role="radiogroup" aria-label="' + esc(S["bd.fix.title"]) + '"><i aria-hidden="true"></i>' +
       '<button type="button" role="radio" data-fix="stretch">' + esc(S["bd.fix.opt.stretch"]) + '</button>' +
       '<button type="button" role="radio" data-fix="pause">' + esc(n === 1 ? S["bd.fix.opt.pause1"] : fill(S["bd.fix.opt.pause"], { n: n })) + "</button></span></span>";
-    return '<span class="bd-warn bd-fix"><span class="bd-warn-text">' + esc(fill(S["bd.fix.lead"], { gap: money(s.gap) })) + '</span><ul class="bd-warn-list">' + warnRows(s) + "</ul>" + seg + '<span class="bd-warn-note bd-fix-desc"></span></span>';
+    return '<span class="bd-warn bd-fix"><span class="bd-warn-text">' + esc(S["bd.fix.lead"]).replace("{gap}", '<bdi><strong class="fit-amt k-r">' + esc(money(s.gap)) + "</strong></bdi>") + '</span><ul class="bd-warn-list">' + warnRows(s) + "</ul>" + seg + '<span class="bd-warn-note bd-fix-desc"></span></span>';
   }
   function wireFix(s) {
     return function (bodyEl, yesBtn) {
@@ -320,9 +320,10 @@ export function createBudgetScreen(o) {
   var done = createConfirm({ title: S["bd.done.title"], body: "", yes: S["bd.done.back"], no: S["bd.done.stay"], variant: "primary" });
   function doneRow(cls, label, from, to) { return '<span class="fu-cf-row ' + cls + '"><span>' + esc(label) + "</span><span>" + (from !== null ? "<del><bdi>" + esc(money(from)) + "</bdi></del> \u2190 " : "") + "<b><bdi>" + esc(money(to)) + "</bdi></b></span></span>"; }
   function doneHtml(c) {
-    var lead = !c.from ? S["bd.done.first"] : c.diff > 0 ? fill(S["bd.done.up"], { diff: money(c.diff) }) : c.diff < 0 ? fill(S["bd.done.down"], { diff: money(-c.diff) }) : S["bd.done.same"];
+    var lead = !c.from ? S["bd.done.first"] : c.diff > 0 ? S["bd.done.up"] : c.diff < 0 ? S["bd.done.down"] : S["bd.done.same"];
+    var amt = '<bdi><strong class="fit-amt k-m">' + esc(money(Math.abs(c.diff || 0))) + "</strong></bdi>";
     var state = c.status === "fits" ? '<span class="fit-state ok">' + esc(S["bd.done.covered"]) + " \u2713</span>" : c.status === "over" && c.gap > 0 ? '<span class="fit-state neg">' + esc(fill(S["bd.sum.gapDeposit"], { gap: money(c.gap) })) + "</span>" : "";
-    return '<span class="bd-done"><span class="bd-done-text">' + esc(lead) + '</span><span class="fu-cf-rows">' + doneRow("m", S["bd.tri.total"], c.from && c.from.saving, c.to.saving) + doneRow("v", S["bd.tri.left"], c.from && c.from.left, c.to.left) + "</span>" + state + "</span>";
+    return '<span class="bd-done"><span class="bd-done-text">' + esc(lead).replace("{diff}", amt) + '</span><span class="fu-cf-rows">' + doneRow("m", S["bd.tri.total"], c.from && c.from.saving, c.to.saving) + doneRow("v", S["bd.tri.left"], c.from && c.from.left, c.to.left) + "</span>" + state + "</span>";
   }
   function afterSave(before, now) {
     var c = savedChange(before, now, goals, todayDate());
