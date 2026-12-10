@@ -126,7 +126,7 @@ export function createGoalList(o) {
     var discover = filter === "public" && canDiscover();
     var shown = filter === "public" ? others : filterGoals(goals, filter); /* "public" = other people's public goals only (the user's own public goals are in "all") */
     var chips = showFilter ? '<div class="filter-row" role="group" aria-label="' + S["filter.aria"] + '">' + ["all", "private", "shared", "public"].map(function (k) {
-      return '<button type="button" class="filter-chip' + (filter === k ? " on" : "") + '" data-filter="' + k + '" aria-pressed="' + String(filter === k) + '">' + (FILTER_ICONS[k] ? '<span class="filter-ico" aria-hidden="true">' + FILTER_ICONS[k]() + "</span>" : "") + S["filter." + k] + "</button>";
+      return '<button type="button" class="filter-chip' + (k === "public" ? " filter-pub" : "") + (filter === k ? " on" : "") + '" data-filter="' + k + '" aria-pressed="' + String(filter === k) + '">' + (FILTER_ICONS[k] ? '<span class="filter-ico" aria-hidden="true">' + FILTER_ICONS[k]() + "</span>" : "") + S["filter." + k] + "</button>";
     }).join("") + "</div>" : "";
     if (discover) { put(chips + discoverHTML() + '<div class="disc-results">' + resultsHTML() + "</div>"); return; }
     put(chips + (shown.length ? '<div class="grid">' + shown.map(function (g) { return GoalCard(g, today, o.viewer && o.viewer()); }).join("") + "</div>"

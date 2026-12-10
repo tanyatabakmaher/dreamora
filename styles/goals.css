@@ -240,6 +240,9 @@
 .filter-ico { display: inline-flex; } .filter-ico svg { width: 13px; height: 13px; }
 .filter-chip:hover { background: var(--color-surface-2); }
 .filter-chip.on { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+/* "ציבוריות" is what sets the app apart: in the app's mint when it is not selected (selected, it looks like every other filter) */
+.filter-pub:not(.on) { border-color: var(--accent-mint-strong); color: var(--accent-mint-strong); background: color-mix(in srgb, var(--accent-mint-strong) 12%, transparent); font-weight: 600; }
+.filter-pub:not(.on):hover { background: color-mix(in srgb, var(--accent-mint-strong) 20%, transparent); }
 .filter-empty { text-align: center; color: var(--color-text-muted); margin: var(--space-32) 0; }
 
 /* Phones: the four filters stay on one line (tighter chips on very narrow screens). */
