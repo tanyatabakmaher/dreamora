@@ -212,7 +212,11 @@ button.bs-invbtn:focus-visible { outline: 2px solid var(--accent-mint-strong); o
   .bs-wgoals { margin-inline-start: auto; }
 }
 .bs-narrow { display: none; }
-.bs-solo .bs-nrows { border-top: 1px solid rgba(56, 80, 97, 0.8); }
+/* the investment row alone (no goals yet): the same space above it (under the divider) as below it, and the row's label and button on one centre line */
+.bs-solo .bs-nrows { border-top: 1px solid rgba(56, 80, 97, 0.8); padding-top: 14px; }
+.bs-solo .bs-nrow-top { min-height: 28px; }
+.bs-solo .bs-nrow-top .bs-pill { line-height: 1.4; }
+.bs-solo .bs-nrow-top > span:nth-of-type(1) { line-height: 1.4; }
 /* narrow: ring + headline, then a table with the column names once */
 @media (max-width: 639px) {
   .bs-wide { display: none; }
