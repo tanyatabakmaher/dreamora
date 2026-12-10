@@ -63,3 +63,10 @@
 .bh-left b { font-size: 17px; }
 .bh-line.i .bh-left:not(.over) b { color: var(--money-start); }
 .bh-line.m .bh-left:not(.over) b { color: var(--money-dep); }
+
+/* free / over line under the amount fields of the goal form */
+.over-meter{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;line-height:1.4;margin-top:6px}
+.over-meter[hidden]{display:none}
+.om-av{color:var(--color-text-muted);font-weight:500}
+.om-over{color:var(--color-error);font-weight:600}
+.field.over:not(.invalid) .input{border-color:var(--color-error)}

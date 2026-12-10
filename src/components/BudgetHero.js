@@ -40,7 +40,7 @@ export function createBudgetHero() {
       (overAmt > 0 ? S["bh.over"].replace("{amount}", "<b>" + esc(money(overAmt)) + "</b>") : S[leftKey].replace("{amount}", "<b>" + esc(money(left)) + "</b>").replace("{total}", esc(money(total)))) + "</div></div>";
   }
   function update(avail, initial, monthly) {
-    if (!avail) { panel.hidden = true; return { initial: false, monthly: false }; }
+    if (!avail) { panel.hidden = true; return { initial: false, monthly: false, has: false }; }
     var P = Math.max(0, Number(initial) || 0), D = Math.max(0, Number(monthly) || 0);
     /* The rings show what is still free for this goal: full when nothing is typed yet, emptying as the goal uses it (out of the whole budget, same as the summary on the goals screen). */
     var leftI = avail.pool - avail.usedInitial - P, leftM = avail.saving - avail.usedMonthly - D;
@@ -51,7 +51,7 @@ export function createBudgetHero() {
         [{ p: pct(Math.max(0, leftI), avail.pool), cls: "bh-i" }],
         [{ p: pct(Math.max(0, leftM), avail.saving), cls: "bh-m" }], over) + "</div>" +
       '<div class="bh-lines">' + line("i", S["bh.initial"], leftI, "bh.left.initial", overI, avail.pool) + line("m", S["bh.monthly"], leftM, "bh.left.month", overM, avail.saving) + "</div>";
-    return { initial: overI > 0, monthly: overM > 0 }; /* which of the two goes over what is free */
+    return { initial: overI > 0, monthly: overM > 0, availI: Math.max(0, leftI + P), availM: Math.max(0, leftM + D), overI: overI, overM: overM, has: true }; /* which of the two goes over what is free */
   }
   setImage(null);
   return { el: el, top: el.querySelector(".bh-top"), setImage: setImage, update: update };

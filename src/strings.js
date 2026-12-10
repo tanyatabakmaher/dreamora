@@ -501,6 +501,7 @@ export const S = {
   "bh.left.initial": "נשארו {amount} מתוך {total}",
   "bh.left.month": "נשארו {amount} מתוך {total}",
   "bh.over": "חורג ב-{amount}",
+  "form.avail": "פנויים {amount}",
   "delete.confirm.bodyShared": "המטרה תימחק גם אצל המשתתפים שהצטרפו אליה, והם יקבלו על כך התראה. הפעולה אינה ניתנת לביטול",
   "leave.confirm.title": "לעזוב את המטרה?",
   "leave.confirm.body": "המטרה תוסר מהרשימה שלכם ומרשימת המשתתפים, ובעלי המטרה יקבלו על כך התראה",
