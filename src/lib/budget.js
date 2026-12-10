@@ -206,3 +206,15 @@ export function carryInvestment(oldB, oldGoals, newB, newGoals, today) {
 export function isEmptyBudget(b) {
   return !b || ["pool", "income", "expenses", "saving", "savingManual"].every(function (k) { return !(Number(b[k]) > 0); });
 }
+
+/* What a save of the budget page changed, for the "התקציב עודכן" popup: the monthly saving and what is left of it for deposits, before and after.
+   null when neither changed (then the page only shows the small "saved" message). before is null or empty on the first save: then from is null. */
+export function savedChange(before, after, goals, today) {
+  var a = summarize(after, goals, today);
+  var to = { saving: a.saving, left: investRoom(a) }, out = { to: to, status: a.status, gap: Math.max(0, a.gap) };
+  if (isEmptyBudget(before)) { out.from = null; return to.saving > 0 ? out : null; }
+  var b = summarize(before, goals, today), from = { saving: b.saving, left: investRoom(b) };
+  if (Math.round(from.saving) === Math.round(to.saving) && Math.round(from.left) === Math.round(to.left)) return null;
+  out.from = from; out.diff = to.saving - from.saving;
+  return out;
+}

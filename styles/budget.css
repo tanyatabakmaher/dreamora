@@ -322,3 +322,11 @@ button.bs-invbtn:focus-visible { outline: 2px solid var(--accent-mint-strong); o
 .bd-fix-seg .bd-seg button { color: var(--color-text); }
 .bd-fix-seg .bd-seg button.on { color: var(--bg-app); }
 .confirm .bd-fix-desc { font-size: 13px; line-height: 1.45; color: var(--text-secondary); }
+
+/* "התקציב עודכן" popup: the same rows as the other save popups, in the colours the budget page gives these amounts */
+.confirm .bd-done { display: flex; flex-direction: column; gap: 12px; }
+.confirm .bd-done-text { font-size: 14px; color: var(--text-secondary); }
+.confirm .bd-done .fu-cf-rows { margin-top: 0; }
+.confirm .bd-done .fu-cf-row.m b { color: var(--money-dep) !important; }
+.confirm .bd-done .fu-cf-row.v b { color: var(--money-free) !important; }
+.confirm .bd-done .fit-state { margin-top: 0; }

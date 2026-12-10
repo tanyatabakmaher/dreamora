@@ -3,7 +3,7 @@ import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { money, fmtDate, todayDate } from "../lib/format.js";
 import { createBudgetForm, fill, numOf } from "./BudgetForm.js";
-import { summarize, stretchPlan, applyStretch, carryInvestment } from "../lib/budget.js";
+import { summarize, stretchPlan, applyStretch, carryInvestment, savedChange } from "../lib/budget.js";
 import { monthsUntil, pauseGoal, resumeGoal, parseISODate } from "../lib/calc.js";
 import { pauseHtml } from "./PausePopup.js";
 import { footerHtml } from "./Footer.js";
@@ -316,11 +316,25 @@ export function createBudgetScreen(o) {
     if (after.gap > 0 && lackedGoals(after).length) return askFix(after);
     warn.ask(saveButton, { html: warnHtml(after) }).then(function (yes) { if (yes) doSave(); });
   }
+  /* After the big save button: a popup says what changed in the budget and asks whether to go back to the goals or stay. Saves that come out of another popup (arrange, pause, continue) keep the small message. */
+  var done = createConfirm({ title: S["bd.done.title"], body: "", yes: S["bd.done.back"], no: S["bd.done.stay"], variant: "primary" });
+  function doneRow(cls, label, from, to) { return '<span class="fu-cf-row ' + cls + '"><span>' + esc(label) + "</span><span>" + (from !== null ? "<del><bdi>" + esc(money(from)) + "</bdi></del> \u2190 " : "") + "<b><bdi>" + esc(money(to)) + "</bdi></b></span></span>"; }
+  function doneHtml(c) {
+    var lead = !c.from ? S["bd.done.first"] : c.diff > 0 ? fill(S["bd.done.up"], { diff: money(c.diff) }) : c.diff < 0 ? fill(S["bd.done.down"], { diff: money(-c.diff) }) : S["bd.done.same"];
+    var state = c.status === "fits" ? '<span class="fit-state ok">' + esc(S["bd.done.covered"]) + " \u2713</span>" : c.status === "over" && c.gap > 0 ? '<span class="fit-state neg">' + esc(fill(S["bd.sum.gapDeposit"], { gap: money(c.gap) })) + "</span>" : "";
+    return '<span class="bd-done"><span class="bd-done-text">' + esc(lead) + '</span><span class="fu-cf-rows">' + doneRow("m", S["bd.tri.total"], c.from && c.from.saving, c.to.saving) + doneRow("v", S["bd.tri.left"], c.from && c.from.left, c.to.left) + "</span>" + state + "</span>";
+  }
+  function afterSave(before, now) {
+    var c = savedChange(before, now, goals, todayDate());
+    if (!c) { showSuccess(S["bd.saved"]); return; }
+    done.ask(saveButton, { html: doneHtml(c) }).then(function (back) { if (back && o.onBack) o.onBack(); });
+  }
   function doSave(doneText) {
+    var before = saved;
     saveButton.disabled = true;
     var sent = JSON.stringify(values()); /* typing while the save is on its way stays unsaved */
     var budgetMode = values().mode;
-    o.budgetRepo.save(values()).then(function () { track("budget_saved", { mode: budgetMode === "ie" ? "income_expenses" : "monthly_saving" }); clean = sent; markDirty(); showSuccess(typeof doneText === "string" ? doneText : S["bd.saved"]); return o.budgetRepo.load().then(function (x) { saved = x; render(); }); })
+    o.budgetRepo.save(values()).then(function () { track("budget_saved", { mode: budgetMode === "ie" ? "income_expenses" : "monthly_saving" }); clean = sent; markDirty(); if (typeof doneText === "string") showSuccess(doneText); return o.budgetRepo.load().then(function (x) { saved = x; render(); if (typeof doneText !== "string") afterSave(before, x); }); })
       .catch(function () { showToast(S["bd.saveFailed"]); }).then(function () { saveButton.disabled = false; });
   }
   saveButton.addEventListener("click", save);
@@ -334,5 +348,5 @@ export function createBudgetScreen(o) {
     pageLoad.done();
   }).catch(function () { pageLoad.done(); if (!destroyed) showToast(S["bd.loadFailed"]); });
   setTimeout(function () { var t = q("#bd-title"); if (t) t.focus(); }, 0);
-  return { el: el, destroy: function () { destroyed = true; help.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
+  return { el: el, destroy: function () { destroyed = true; done.destroy(); help.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
 }
