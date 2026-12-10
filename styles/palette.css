@@ -65,8 +65,13 @@
 .bh-line.m .bh-left:not(.over) b { color: var(--money-dep); }
 
 /* free / over line under the amount fields of the goal form */
-.over-meter{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;line-height:1.4;margin-top:6px}
+.over-meter{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;line-height:1.4;margin:0}
 .over-meter[hidden]{display:none}
 .om-av{color:var(--color-text-muted);font-weight:500}
 .om-over{color:var(--color-error);font-weight:600}
 .field.over:not(.invalid) .input{border-color:var(--color-error)}
+/* goal form: an empty error line is a flex item and adds a hidden extra 4px gap under every field; drop it so all fields share one rhythm */
+form[aria-labelledby="gf-title"] .field > .err:empty{display:none}
+/* goal form: the two-column row spreads its own 12px gap; the fields inside it must not add their own bottom margin on top (that doubled the gap to 24px when stacked) */
+form[aria-labelledby="gf-title"] .row2{margin-bottom:var(--space-12);row-gap:var(--space-12)}
+form[aria-labelledby="gf-title"] .row2 > .field{margin-bottom:0}
