@@ -133,6 +133,16 @@ function render() {
   $("st-label").textContent = byDate ? "להפריש בחודש" : "אפשר לטוס";
   $("st-date").textContent = byDate ? money(monthly) : n === 0 ? "היום" : end ? mmyy(end) : "—";
 
+  /* the price table follows the length, the style and every change made above */
+  document.querySelectorAll(".prices tbody tr").forEach((tr) => {
+    const i = Number(tr.dataset.i);
+    tr.classList.toggle("on", i === S.dest);
+    tr.querySelectorAll("td[data-s]").forEach((td) => { td.textContent = money(DESTS[i].rate[Number(td.dataset.s)]).replace(/\s?₪/, ""); td.classList.toggle("pick", Number(td.dataset.s) === S.style); });
+    tr.querySelector(".tot b").textContent = money(cost(i).total);
+  });
+  document.querySelectorAll(".prices thead [data-s]").forEach((th) => th.classList.toggle("pick", Number(th.dataset.s) === S.style));
+  $("tot-h").textContent = monthsText(S.months) + ", הכול כלול*";
+  $("tot-style").textContent = "סגנון " + STYLES[S.style];
   slide(S.dest);
   $("tile-date-lbl").textContent = byDate ? "טסים ב" : "אפשר לטוס";
   $("tile-date").textContent = n === 0 ? "היום" : end ? mmyy(end) : "—";
@@ -180,6 +190,11 @@ function render() {
     }).join("");
   }
 }
+document.querySelector(".prices tbody").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  S.dest = Number(b.dataset.i); S.flights = DESTS[S.dest].flights; started(); track("dream_pick", { dream: DESTS[S.dest].id, place: "table" }); render();
+  $("calculator").scrollIntoView({ behavior: still.matches ? "auto" : "smooth" });
+});
 $("boosts").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.add) { stopGlide(true); track("boost"); started(); glide({ monthly: S.monthly + Number(b.dataset.add) }, 600); return; }

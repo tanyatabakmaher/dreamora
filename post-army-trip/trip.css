@@ -101,3 +101,14 @@ td { white-space: nowrap; }
 /* taller picture on a phone so the friends are not hidden behind the text */
 .r-photo > .slides { height: 290px; }
 @media (min-width: 900px) { .r-photo > .slides { height: 420px; } }
+
+/* the table: one colour per destination (the app's money colours), the chosen row and the chosen style stand out */
+.d-india { --c: var(--money-int); } .d-seasia { --c: var(--money-dep); } .d-southam { --c: var(--money-start); } .d-centam { --c: var(--money-free); }
+.prices tbody tr { background: color-mix(in srgb, var(--c) 9%, transparent); transition: background .25s; }
+.prices tbody th { border-inline-start: 4px solid var(--c); }
+.prices tbody th button { padding: 0; border: 0; background: none; color: var(--c); font: inherit; font-weight: 700; text-align: start; cursor: pointer; }
+.prices tbody tr.on { background: color-mix(in srgb, var(--c) 22%, transparent); }
+.prices td.pick, .prices thead th.pick { color: var(--text-primary); font-weight: 700; }
+.prices tbody td.pick { background: color-mix(in srgb, var(--c) 14%, transparent); }
+.prices thead th.pick { color: var(--accent-gold); }
+.prices td.tot b { color: var(--c); font-size: 1.08em; }
