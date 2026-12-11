@@ -127,3 +127,11 @@ td { white-space: nowrap; }
 @media (min-width: 900px) { .srcs { grid-template-columns: 1fr; } .money .lead { text-align: center; } .src-body p { font-size: 15.5px; max-width: 75ch; } }
 @media (prefers-reduced-motion: reduce) { .src-body, .src summary::after { animation: none; transition: none; } }
 @keyframes srcfade { from { opacity: 0; } }
+
+/* questions: one full-width row each */
+.band.faq { display: block; }
+.together .pair-text h2 { margin-bottom: 8px; }
+.together .pair-text p { font-size: 16px; line-height: 1.5; }
+.together .pair-text p.ask { font-size: 17px; margin-top: 10px; }
+.together .pair-text .btn { margin-top: 12px; }
+@media (min-width: 900px) { .together .pair { align-items: stretch; } .together .pair-text { display: flex; flex-direction: column; justify-content: center; max-height: 360px; } .together .pair h2 { font-size: 28px; } }
