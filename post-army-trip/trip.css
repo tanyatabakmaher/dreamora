@@ -109,15 +109,21 @@ td { white-space: nowrap; }
 .prices thead th.pick { color: var(--accent-gold); }
 .prices td.tot b { color: var(--c); font-size: 1.08em; }
 
-/* where the money comes from: the app's polaroids, straight; the colour of the icon says yes, maybe, no */
-.srcs { gap: 12px; }
-.src { display: flex; align-items: center; gap: 12px; padding: 8px; background: var(--polaroid, #f4efe6); color: #17222e; border-radius: 4px; box-shadow: 0 6px 14px rgba(0,0,0,.4); }
-.src-ic { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 2px; background: var(--surface-1); color: var(--c); }
-.src-tx { flex: 1; min-width: 0; }
-.src-tx h3 { margin: 0; font-size: 16.5px; font-weight: 600; line-height: 1.3; }
-.src-tx p { margin: 3px 0 0; font-size: 14.5px; line-height: 1.4; color: #52606c; }
-.src-tx a { display: inline-block; margin-top: 3px; font-size: 13px; color: var(--money-dep-on-cream); text-decoration: underline; }
+/* where the money comes from: polaroid rows that open like the questions below; the icon colour says yes, maybe, no */
+.srcs { gap: 10px; }
+.src { padding: 0; background: var(--polaroid, #f4efe6); color: #17222e; border-radius: 4px; box-shadow: 0 6px 14px rgba(0,0,0,.4); }
+.src summary { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 12px 8px 14px; cursor: pointer; list-style: none; }
+.src summary::-webkit-details-marker { display: none; }
+.src summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-inline-start: auto; border: solid #52606c; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.src details { border: 0; }
+.src details[open] summary::after { content: ""; transform: rotate(-135deg); }
+.src-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 2px; background: var(--surface-1); color: var(--c); }
+.src-ic svg { width: 22px; height: 22px; }
+.src h3 { flex: 1; min-width: 0; margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; text-align: start; }
+.src-body { padding: 0 14px 14px; padding-inline-start: 70px; animation: srcfade .25s ease-out; }
+.src-body p { margin: 0; font-size: 14.5px; line-height: 1.5; color: #52606c; }
+.src-body a { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--money-dep-on-cream); text-decoration: underline; }
 .src.yes { --c: var(--money-dep); } .src.maybe { --c: var(--accent-gold); } .src.no { --c: var(--danger); }
-@media (min-width: 900px) { .src-ic { width: 76px; height: 76px; } .src { padding: 10px; gap: 14px; } }
-@media (min-width: 900px) { .srcs { grid-template-columns: 1fr; } .money .lead { text-align: center; } .src-tx p { font-size: 15.5px; max-width: 70ch; } }
-.src { align-items: flex-start; }
+@media (min-width: 900px) { .srcs { grid-template-columns: 1fr; } .money .lead { text-align: center; } .src-body p { font-size: 15.5px; max-width: 75ch; } }
+@media (prefers-reduced-motion: reduce) { .src-body, .src summary::after { animation: none; transition: none; } }
+@keyframes srcfade { from { opacity: 0; } }
