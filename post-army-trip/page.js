@@ -136,7 +136,9 @@ function render() {
   slide(S.dest);
   $("tile-date-lbl").textContent = byDate ? "טסים ב" : "אפשר לטוס";
   $("tile-date").textContent = n === 0 ? "היום" : end ? mmyy(end) : "—";
-  $("tile-days").textContent = n === null ? "—" : n === 0 ? "0 ימים" : Math.round((end - start) / 864e5).toLocaleString("en-US") + " ימים";
+  $("tile-days").textContent = money(T);
+  const dd = n === null ? null : n === 0 ? 0 : Math.round((end - start) / 864e5);
+  $("r-days").textContent = dd === null ? "—" : dd.toLocaleString("en-US");
   $("tile-dep").textContent = money(monthly);
   const parts = { living: c.living, flights: c.flights, gear: c.gear, extra: c.extra };
   Object.keys(parts).forEach((k) => { document.querySelector(".split .c-" + k).style.width = (T ? parts[k] / T * 100 : 0) + "%"; });
