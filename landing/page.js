@@ -49,6 +49,7 @@ function setDream(i) {
   const slot = OTHERS.indexOf(i);
   if (slot >= 0) OTHERS[slot] = S.dream; // the previous dream takes its place
   else if (OTHERS.includes(S.dream)) OTHERS[OTHERS.indexOf(S.dream)] = (S.dream + 1) % DREAMS.length;
+  $("guide-line").hidden = i !== 0;
   S.dream = i; S.initial = d.initial; S.target = d.target; S.monthly = d.monthly;
   document.querySelectorAll(".dream").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.i) === i)));
   slide("r-img", d, i);
