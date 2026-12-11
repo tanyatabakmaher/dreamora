@@ -115,11 +115,12 @@ function render() {
     b.setAttribute("aria-pressed", String(i === S.dest));
     b.querySelector("i").textContent = money(DESTS[i].rate[S.style]);
   });
-  // on phones the destinations scroll sideways: keep the chosen card in view (scrolls only the row, never the page)
+  // on phones the destinations scroll sideways: bring the chosen card into view only when it is cut off (scrolls the row, never the page)
   const row = $("dests"), on = row.querySelector('.dest[aria-pressed="true"]');
   if (on && row.scrollWidth > row.clientWidth) {
     const r = row.getBoundingClientRect(), c = on.getBoundingClientRect();
-    row.scrollLeft += c.left + c.width / 2 - (r.left + r.width / 2);
+    if (c.left < r.left + 4) row.scrollLeft -= r.left + 12 - c.left;
+    else if (c.right > r.right - 4) row.scrollLeft += c.right - r.right + 12;
   }
   document.querySelectorAll("#styles button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.i) === S.style)));
   document.querySelectorAll("#modes button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === S.mode)));
@@ -247,3 +248,20 @@ let viewSent = false;
 const pageView = () => { if (!viewSent && window.gtag) { viewSent = true; track("page_view"); } };
 pageView();
 document.addEventListener("click", (e) => { if (e.target.closest(".cookie-yes")) pageView(); });
+
+// arrows next to "where to?": slide the destination row by about one card at a time (phones only; they are hidden on desktop)
+{
+  const row = $("dests"), prev = $("d-prev"), next = $("d-next");
+  const sync = () => {
+    const max = row.scrollWidth - row.clientWidth, x = Math.abs(row.scrollLeft);
+    prev.disabled = x < 2;
+    next.disabled = x > max - 2;
+  };
+  const go = (dir) => row.scrollBy({ left: dir * row.clientWidth * 0.7, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  prev.addEventListener("click", () => go(1));
+  next.addEventListener("click", () => go(-1));
+  row.addEventListener("scroll", sync, { passive: true });
+  addEventListener("resize", sync);
+  sync();
+  requestAnimationFrame(sync);
+}
