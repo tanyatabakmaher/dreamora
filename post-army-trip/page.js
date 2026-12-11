@@ -115,6 +115,12 @@ function render() {
     b.setAttribute("aria-pressed", String(i === S.dest));
     b.querySelector("i").textContent = money(DESTS[i].rate[S.style]);
   });
+  // on phones the destinations scroll sideways: keep the chosen card in view (scrolls only the row, never the page)
+  const row = $("dests"), on = row.querySelector('.dest[aria-pressed="true"]');
+  if (on && row.scrollWidth > row.clientWidth) {
+    const r = row.getBoundingClientRect(), c = on.getBoundingClientRect();
+    row.scrollLeft += c.left + c.width / 2 - (r.left + r.width / 2);
+  }
   document.querySelectorAll("#styles button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.i) === S.style)));
   document.querySelectorAll("#modes button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === S.mode)));
   $("monthly-ctl").hidden = byDate; $("until-ctl").hidden = !byDate;
