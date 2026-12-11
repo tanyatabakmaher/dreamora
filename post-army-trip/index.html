@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>
+  /* Google Analytics, on the live site only (not locally and not in /preview/), and only after the visitor accepted the cookie bar (src/lib/consent.js keeps the choice in "keepi_cookies").
+     Nothing is loaded before that. The address is sent without what follows "#": sign-in links carry keys there. */
+  if (/^(www\.)?keepi\.co\.il$|^tanyatabakmaher\.github\.io$/.test(location.hostname) && location.pathname.indexOf("/preview") === -1) {
+    (function () {
+      var ID = "G-7LYZM1DFNJ", real = null;
+      /* campaign tags only, so a visit from an ad or a shared link keeps its source */
+      var q = location.search.slice(1).split("&").filter(function (p) { return /^utm_[a-z]+=/.test(p); }).join("&");
+      var utm = q ? "?" + q : "";
+      window.keepiGA = {
+        enable: function () {
+          window["ga-disable-" + ID] = false;
+          if (real) { window.gtag = real; return; }
+          var ga = document.createElement("script"); ga.async = true; ga.src = "https://www.googletagmanager.com/gtag/js?id=" + ID; document.head.appendChild(ga);
+          window.dataLayer = window.dataLayer || [];
+          real = function () { window.dataLayer.push(arguments); };
+          window.gtag = real;
+          real("js", new Date());
+          real("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+          real("config", ID, { send_page_view: false, page_location: location.origin + location.pathname + utm });
+        },
+        disable: function () {
+          window["ga-disable-" + ID] = true; window.gtag = null;
+          var host = location.hostname.replace(/^www\./, "");
+          ["_ga", "_ga_" + ID.slice(2)].forEach(function (n) {
+            [location.hostname, host, "." + host].forEach(function (d) { document.cookie = n + "=; Max-Age=0; path=/; domain=" + d; });
+            document.cookie = n + "=; Max-Age=0; path=/";
+          });
+        }
+      };
+      try { var c = JSON.parse(localStorage.getItem("keepi_cookies") || "null"); if (c && c.v === 1 && c.analytics) window.keepiGA.enable(); } catch (e) {}
+    })();
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כמה עולה טיול אחרי צבא? מחשבון תקציב וחיסכון | Keepi</title>
+<meta name="description" content="כמה עולה טיול אחרי צבא לפי יעד, כמה לחסוך בחודש ומתי אפשר לטוס. מחשבון חינמי לטיול הגדול: הודו, המזרח, דרום ומרכז אמריקה.">
+<meta name="theme-color" content="#111C28">
+<link rel="canonical" href="https://keepi.co.il/post-army-trip/">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app/styles/tokens.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/base.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/button.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/field.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/brand.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/modal.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/goals.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/planflow.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/budget.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/palette.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/cookies.css?v=20261211j">
+<link rel="stylesheet" href="../landing/landing.css?v=20261211j">
+<link rel="stylesheet" href="trip.css?v=20261211r">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="Keepi">
+<meta property="og:url" content="https://keepi.co.il/post-army-trip/">
+<meta property="og:title" content="כמה עולה טיול אחרי צבא? מחשבון תקציב וחיסכון | Keepi">
+<meta property="og:description" content="כמה עולה טיול אחרי צבא לפי יעד, כמה לחסוך בחודש ומתי אפשר לטוס. מחשבון חינמי לטיול הגדול: הודו, המזרח, דרום ומרכז אמריקה.">
+<meta property="og:image" content="https://keepi.co.il/keepi-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "מחשבון תקציב לטיול אחרי צבא | Keepi", "url": "https://keepi.co.il/post-army-trip/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "he-IL", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "כמה עולה טיול אחרי צבא?", "acceptedAnswer": {"@type": "Answer", "text": "טיול של 4 חודשים בסגנון ממוצע עולה בהערכה שלנו בין כ-22,000 ₪ (הודו ונפאל) לכ-45,700 ₪ (מרכז אמריקה), כולל טיסות, ביטוח, ציוד וכסף לבלת\"מים."}}, {"@type": "Question", "name": "כמה כסף צריך לחודש בטיול אחרי צבא?", "acceptedAnswer": {"@type": "Answer", "text": "מחיה לאדם בלי טיסות, לפי ההערכה שלנו: בין כ-2,500 ₪ בחודש (חסכוני, הודו ונפאל) לכ-12,000 ₪ (מפנק, מרכז אמריקה). בסגנון ממוצע: כ-3,500 ₪ בהודו ונפאל, כ-6,200 ₪ בדרום מזרח אסיה, כ-6,500 ₪ בדרום אמריקה וכ-8,000 ₪ במרכז אמריקה. הסכומים כוללים לינה, אוכל, תחבורה ואטרקציות."}}, {"@type": "Question", "name": "כמה עולה טיול אחרי צבא להודו ונפאל?", "acceptedAnswer": {"@type": "Answer", "text": "מחיה בהודו ונפאל מוערכת בכ-2,500 ₪ בחודש בסגנון חסכוני, כ-3,500 ₪ בממוצע וכ-5,500 ₪ במפנק, ועוד כ-3,500 ₪ לטיסה. טיול של 4 חודשים בסגנון ממוצע, כולל טיסה, ביטוח, ציוד וכסף לבלת\"מים, מגיע לכ-22,000 ₪. טרקים בנפאל יכולים להוסיף עלויות נפרדות."}}, {"@type": "Question", "name": "כמה עולה טיול אחרי צבא בדרום אמריקה?", "acceptedAnswer": {"@type": "Answer", "text": "מחיה בדרום אמריקה מוערכת בכ-4,500 ₪ בחודש בסגנון חסכוני, כ-6,500 ₪ בממוצע וכ-10,000 ₪ במפנק, ועוד כ-7,000 ₪ לטיסה. טיול של 4 חודשים בסגנון ממוצע, כולל הכול, מגיע לכ-39,100 ₪."}}, {"@type": "Question", "name": "כמה עולה טיול אחרי צבא בתאילנד?", "acceptedAnswer": {"@type": "Answer", "text": "תאילנד נכללת אצלנו ב\"דרום מזרח אסיה\": כ-4,000 ₪ בחודש בסגנון חסכוני, כ-6,200 ₪ בממוצע וכ-9,500 ₪ במפנק, ועוד כ-3,500 ₪ לטיסה. לפי מדריך של למטייל, חודש בתאילנד כולל האיים והצפון אפשרי בכ-1,500 דולר למי שמסתפק בגסט האוס סביר, ועוד כ-400 דולר לשלוש טיסות פנים. טיול של 4 חודשים בסגנון ממוצע באזור: כ-33,900 ₪."}}, {"@type": "Question", "name": "כמה עולה טיול אחרי צבא בווייטנאם?", "acceptedAnswer": {"@type": "Answer", "text": "וייטנאם זולה יחסית. לפי Vietnam Airlines, מטייל חסכוני יכול להסתדר בכ-20 עד 30 דולר ליום, עם לינה בהוסטל ב-5 עד 15 דולר ללילה, ולפי Lonely Planet אפשר לטייל בפחות מ-40 דולר ליום, לא כולל הטיסה. אצלנו היא חלק מדרום מזרח אסיה: כ-6,200 ₪ בחודש בסגנון ממוצע."}}, {"@type": "Question", "name": "כמה עולה טיול אחרי צבא ביפן?", "acceptedAnswer": {"@type": "Answer", "text": "יפן יקרה ביחס למזרח, והיא עדיין לא יעד במחשבון שלנו, ולכן אין לנו הערכה מדויקת. מטייל ישראלי שתיעד טיול של כשלושה שבועות בלמטייל תקצב כ-1,800 ין ליום לאדם לאוכל, ונסיעה ברכבת התחתית עלתה כ-8 ₪ ויותר. כדאי לתכנן תקציב גבוה מזה של דרום מזרח אסיה ולבדוק מחירים עדכניים לפני שסוגרים."}}, {"@type": "Question", "name": "כמה עולה טיול אחרי צבא באוסטרליה?", "acceptedAnswer": {"@type": "Answer", "text": "אוסטרליה יקרה בהרבה מהמזרח והיא עדיין לא יעד במחשבון שלנו. לפי תיעוד של Nomadic Matt, טיול של 33 ימים עלה כ-3,400 דולר כולל טיסות ותחבורה, כלומר כ-100 דולר ליום. הערכה של Hostelz למטייל סולו בהוסטלים היא כ-2,769 דולר לחודש."}}, {"@type": "Question", "name": "איפה הכי זול לטייל אחרי צבא?", "acceptedAnswer": {"@type": "Answer", "text": "מבין ארבעת היעדים כאן, הודו ונפאל הם הזולים ביותר: כ-3,500 ₪ לחודש מחיה בסגנון ממוצע, בלי טיסות."}}, {"@type": "Question", "name": "כמה לחסוך בחודש לטיול של 4 חודשים בדרום אמריקה?", "acceptedAnswer": {"@type": "Answer", "text": "הטיול מוערך בכ-39,100 ₪. אם כבר יש 8,000 ₪ ורוצים לטוס בעוד שנה, צריך להפריש כ-2,592 ₪ בחודש, בלי ריבית."}}, {"@type": "Question", "name": "כמה זמן לחסוך לפני טיול אחרי צבא?", "acceptedAnswer": {"@type": "Answer", "text": "זה תלוי בסכום שכבר יש לכם ובכמה אתם מפקידים בחודש. דוגמה מהמחשבון: לטיול של 4 חודשים בדרום אמריקה (כ-39,100 ₪), עם 8,000 ₪ בהתחלה והפקדה של 2,000 ₪ בחודש, אפשר לטוס בעוד כ-16 חודשים. אפשר לשנות את הסכומים ולראות מיד את התאריך."}}, {"@type": "Question", "name": "כמה עולות הטיסות לטיול הגדול?", "acceptedAnswer": {"@type": "Answer", "text": "הערכת הטיסות במחשבון היא כ-3,500 ₪ להודו ולדרום מזרח אסיה וכ-7,000 ₪ לדרום ומרכז אמריקה. המחיר האמיתי תלוי בעונה ובמועד ההזמנה, ואפשר לעדכן אותו בעצמכם במחשבון."}}, {"@type": "Question", "name": "כמה כסף לקחת לבלת\"מים בטיול?", "acceptedAnswer": {"@type": "Answer", "text": "במחשבון מוסיפים 10% על עלות המחיה, הטיסה והציוד, כרית ביטחון להוצאות שלא תכננתם. בטיול של 4 חודשים בדרום אמריקה בסגנון ממוצע זה כ-3,600 ₪."}}, {"@type": "Question", "name": "כמה עולים הציוד והביטוח לטיול הגדול?", "acceptedAnswer": {"@type": "Answer", "text": "במחשבון: 1,500 ₪ לציוד ועוד 250 ₪ לכל חודש ביטוח, כלומר כ-2,500 ₪ ל-4 חודשים. גלובס העריך סל אביזרים לתרמילאים ב-2,000 עד 4,000 ₪, לא כולל תרופות (כ-400 ₪) וחיסונים. אפשר לעדכן את הסכום בעצמכם."}}, {"@type": "Question", "name": "אפשר להשתמש בפיקדון לטיול?", "acceptedAnswer": {"@type": "Answer", "text": "לא בחמש השנים הראשונות אחרי השחרור. בתקופה הזאת הפיקדון משמש רק ללימודים, הכשרה מקצועית, שיעורי נהיגה, פתיחת עסק, נישואין או רכישת דירה או קרקע, ורק בישראל. אחרי חמש שנים אפשר להשתמש בו לכל מטרה."}}, {"@type": "Question", "name": "ומה עם מענק השחרור?", "acceptedAnswer": {"@type": "Answer", "text": "מענק השחרור הוא כסף חופשי: הוא נכנס לחשבון הבנק ומותר להשתמש בו לכל מטרה, גם לטיול."}}, {"@type": "Question", "name": "אפשר לחסוך לטיול עם חברים?", "acceptedAnswer": {"@type": "Answer", "text": "כן. פותחים ב-Keepi מטרת טיול אחת עם תקציב משותף, מזמינים את מי שטס איתכם במייל ורואים יחד כמה להפקיד בכל חודש ומתי אפשר להזמין כרטיסים. אתם קובעים מי רק צופה בהתקדמות ומי יכול גם לערוך."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#calculator">דילוג למחשבון</a>
+
+<header class="top">
+  <a class="home" href="../?home"><img class="top-logo" src="../app/pics/welcome/keepi-logo-dark.webp" alt="Keepi, לדף הראשי" width="720" height="241"></a>
+  <a class="top-login" href="../app/#login">התחברות</a>
+</header>
+
+<main>
+  <section class="band intro">
+    <h1>כמה עולה טיול אחרי צבא, וכמה לחסוך בחודש?</h1>
+    <p class="answer">תקציב לטיול הגדול של 4 חודשים בסגנון ממוצע: <b>בין כ-22,000 ₪ לכ-45,700 ₪</b>, כולל טיסות. בחרו יעד וגלו מתי תוכלו לטוס.</p>
+    <a class="btn btn-primary hero-cta" href="../app/#signup" data-signup="hero">מתי אוכל לטוס?</a>
+  </section>
+
+  <section class="band calc" id="calculator" aria-labelledby="calc-h">
+    <h2 id="calc-h">מחשבון תקציב לטיול הגדול</h2>
+    <div class="lead pick-row"><button type="button" class="dnav" id="d-prev" aria-label="יעדים קודמים"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span>לאן טסים?</span><button type="button" class="dnav" id="d-next" aria-label="יעדים נוספים"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+    <div class="dests" id="dests"></div>
+    <div class="tp-seg" id="styles" role="group" aria-label="סגנון הטיול"></div>
+
+    <div class="calc-grid" id="calc-card">
+      <div class="result">
+        <div class="r-photo">
+          <div class="slides"><img id="r-img" src="pics/southam-group.webp" alt="חברים במאצ'ו פיצ'ו" data-i="2" style="object-position:50% 40%"></div>
+          <div class="r-days" id="r-days-box"><span>עוד</span><b class="num" id="r-days">0</b><span>ימים</span></div>
+          <div class="r-over">
+            <span id="r-name"></span>
+            <strong id="r-date" aria-live="polite">—</strong>
+            <span class="r-dur" id="r-dur"></span>
+          </div>
+        </div>
+        <div class="tiles">
+          <div class="tile date"><span id="tile-date-lbl">טסים ב</span><b class="num" id="tile-date"></b></div>
+          <div class="tile days"><span>עלות הטיול</span><b class="num" id="tile-days"></b></div>
+          <div class="tile dep"><span>בכל חודש</span><b class="num" id="tile-dep"></b></div>
+        </div>
+      </div>
+
+      <form class="controls" id="calc-form" novalidate onsubmit="return false">
+        <div class="tp-seg" id="modes" role="group" aria-label="איך לחשב">
+          <button type="button" data-mode="monthly" aria-pressed="true">לפי חיסכון חודשי</button>
+          <button type="button" data-mode="date" aria-pressed="false">לפי תאריך טיסה</button>
+        </div>
+        <div class="ctl t"><div class="ctl-top"><label for="months-r">כמה זמן הטיול?</label><span class="ctl-val" id="months-v"></span></div>
+          <input type="range" id="months-r" min="1" max="12" step="1"></div>
+        <div class="ctl m" id="monthly-ctl"><div class="ctl-top"><label for="monthly">כמה שמים בצד בחודש?</label><span class="ctl-val"><input class="num" id="monthly" inputmode="numeric" autocomplete="off">₪</span></div>
+          <input type="range" id="monthly-r" min="100" max="10000" step="50" aria-label="הפקדה חודשית"></div>
+        <div class="ctl m" id="until-ctl" hidden><div class="ctl-top"><label for="until-r">מתי רוצים לטוס?</label><span class="ctl-val" id="until-v"></span></div>
+          <input type="range" id="until-r" min="1" max="36" step="1"></div>
+        <div class="ctl i" id="initial-ctl"><div class="ctl-top"><label for="initial">כמה כבר יש? (כולל מענק)</label><span class="ctl-val"><input class="num" id="initial" inputmode="numeric" autocomplete="off">₪</span></div>
+          <input type="range" id="initial-r" min="0" max="60000" step="500" aria-label="כמה כבר יש"></div>
+
+        <div class="where" id="where">
+          <h3>כמה יעלה הטיול?</h3>
+          <div class="split" aria-hidden="true"><i class="c-living"></i><i class="c-flights"></i><i class="c-gear"></i><i class="c-extra"></i></div>
+          <dl class="cost">
+            <div><dt class="c-living" id="cost-living-lbl">מחיה</dt><dd class="num" id="cost-living"></dd></div>
+            <div><dt class="c-flights"><label for="flights">טיסות</label></dt><dd><input class="num" id="flights" inputmode="numeric" autocomplete="off">₪</dd></div>
+            <div><dt class="c-gear"><label for="gear">ציוד וביטוח</label></dt><dd><input class="num" id="gear" inputmode="numeric" autocomplete="off">₪</dd></div>
+            <div><dt class="c-extra">בלת"מים (10%)</dt><dd class="num" id="cost-extra"></dd></div>
+            <div class="sum"><dt>סך הכול</dt><dd class="num" id="cost-total"></dd></div>
+          </dl>
+          <p class="disc">הערכה בלבד. מחירי טיסות וביטוח משתנים, אפשר לעדכן אותם.</p>
+          <a class="btn btn-primary btn-block" id="save" href="../app/#signup" data-signup="calculator">ליצור מטרת טיול</a>
+        </div>
+      </form>
+
+      <div class="story">
+        <h3>הדרך אל הטיסה</h3>
+        <div class="way" id="way" aria-live="polite"></div>
+        <h4>מתי תגיעו לכל שלב?</h4>
+        <ol class="miles" id="miles"></ol>
+        <p class="disc">בלי ריבית: בטווח קצר היא כמעט לא משנה, ובהשקעה אפשר גם להפסיד.</p>
+      </div>
+
+      <div class="boost">
+        <h3 id="boost-h">ואם עוד קצת בחודש?</h3>
+        <div class="boosts" id="boosts"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band prices" aria-labelledby="prices-h">
+    <h2 id="prices-h">כמה עולה חודש בטיול אחרי צבא, לפי יעד</h2>
+    <p class="lead">מחיה לאדם: לינה, אוכל, תחבורה ואטרקציות. בשקלים, בלי טיסות.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">יעד</th><th scope="col" data-s="0">חסכוני</th><th scope="col" data-s="1">ממוצע</th><th scope="col" data-s="2">מפנק</th><th scope="col" id="tot-h">4 חודשים, הכול כלול*</th></tr></thead>
+      <tbody><tr data-i="0" class="d-india"><th scope="row"><button type="button" data-i="0">הודו ונפאל</button></th><td class="num" data-s="0">2,500</td><td class="num" data-s="1">3,500</td><td class="num" data-s="2">5,500</td><td class="num tot"><b>22,000</b></td></tr><tr data-i="1" class="d-seasia"><th scope="row"><button type="button" data-i="1">דרום מזרח אסיה</button></th><td class="num" data-s="0">4,000</td><td class="num" data-s="1">6,200</td><td class="num" data-s="2">9,500</td><td class="num tot"><b>33,900</b></td></tr><tr data-i="2" class="d-southam"><th scope="row"><button type="button" data-i="2">דרום אמריקה</button></th><td class="num" data-s="0">4,500</td><td class="num" data-s="1">6,500</td><td class="num" data-s="2">10,000</td><td class="num tot"><b>39,100</b></td></tr><tr data-i="3" class="d-centam"><th scope="row"><button type="button" data-i="3">מרכז אמריקה</button></th><td class="num" data-s="0">5,500</td><td class="num" data-s="1">8,000</td><td class="num" data-s="2">12,000</td><td class="num tot"><b>45,700</b></td></tr></tbody>
+    </table></div>
+    <p class="note">*<span id="tot-style">סגנון ממוצע</span>, כולל טיסות, ציוד, ביטוח ו-10% לבלת"מים. זו הערכה שלנו, על בסיס טווחי מחירים שפורסמו ו<a href="https://kamabizbazti.com/data" target="_blank" rel="noopener">נתוני הוצאות של מטיילים ישראלים</a>. אוסטרליה, יפן וניו זילנד יקרות משמעותית ולא נכללות כאן.</p>
+  </section>
+
+  <section class="band money" aria-labelledby="money-h">
+    <h2 id="money-h">מאיפה מגיע הכסף לטיול אחרי צבא?</h2>
+    <p class="lead">מענק שחרור, עבודה מועדפת ופיקדון: מה מהם אפשר להשתמש בו כדי לחסוך לטיול הגדול.</p>
+    <ul class="srcs">
+      <li class="src yes"><details><summary><span class="src-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1-3-5-3.5-5-1.2C7 7 9 7 12 7zM12 7c1-3 5-3.5 5-1.2C17 7 15 7 12 7z"/></svg></span><h3>מענק שחרור: אפשר להשתמש בו לטיול</h3></summary><div class="src-body"><p>מענק השחרור מועבר לחשבון הבנק של החייל המשוחרר, תוך כ-60 יום מהשחרור. זה כסף חופשי: אין הגבלה על השימוש בו, ולכן אפשר להשתמש בו כדי לממן טיול אחרי צבא, או כל מטרה אחרת.</p><a href="https://www.bizportal.co.il/guides/news/article/20039046" target="_blank" rel="noopener">מקור</a></div></details></li>
+      <li class="src maybe"><details><summary><span class="src-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/></svg></span><h3>מענק עבודה מועדפת: סכום נוסף למי שזכאי</h3></summary><div class="src-body"><p>משוחררים שעובדים בעבודה מועדפת ועומדים בתנאי הזכאות של ביטוח לאומי יכולים לקבל מענק של 11,461 ₪ ב-2026. הסכום יכול להיות נמוך יותר בחלק מהמקרים, ולכן כדאי לבדוק זכאות באתר ביטוח לאומי לפני שמתכננים עליו את הטיול.</p><a href="https://www.btl.gov.il/benefits/Demobilized_Soldier/Pages/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%94%D7%A7%D7%A6%D7%91%D7%94.aspx" target="_blank" rel="noopener">מקור</a></div></details></li>
+      <li class="src no"><details><summary><span class="src-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v9H5zM8 11V8a4 4 0 018 0v3M12 15v2"/></svg></span><h3>פיקדון לחיילים משוחררים: לא לטיול</h3></summary><div class="src-body"><p>הפיקדון האישי נעול בחמש השנים הראשונות אחרי השחרור. בתקופה הזאת מותר להשתמש בו רק ללימודים, הכשרה מקצועית, שיעורי נהיגה, פתיחת עסק, נישואין או רכישת דירה או קרקע, ורק בישראל. לכן אי אפשר לממן ממנו טיול אחרי צבא. אחרי חמש שנים הוא פתוח לכל שימוש.</p><a href="https://www.kolzchut.org.il/he/%D7%A4%D7%99%D7%A7%D7%93%D7%95%D7%9F_%D7%90%D7%99%D7%A9%D7%99_%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D_%D7%9E%D7%A9%D7%95%D7%97%D7%A8%D7%A8%D7%99%D7%9D" target="_blank" rel="noopener">מקור</a></div></details></li>
+    </ul>
+  </section>
+
+  <section class="band together" aria-labelledby="tg-title">
+    <div class="pair">
+      <figure class="shot"><img src="../landing/pics/people/together.webp" alt="חברים מתכננים טיול מול לוח תמונות" width="1200" height="900" loading="lazy"></figure>
+      <div class="pair-text">
+        <h2 id="tg-title">טסים עם חברים? חוסכים ביחד</h2>
+        <p>טיול גדול אחרי צבא הוא כמעט תמיד טיול של חבורה. פותחים מטרת טיול אחת עם תקציב משותף, מזמינים את מי שטס איתכם במייל ורואים יחד כמה להפקיד בכל חודש ומתי אפשר להזמין כרטיסים. אתם קובעים מי רק צופה ומי גם עורך.</p>
+        <p class="ask">מי טס איתכם?</p>
+        <a class="btn btn-primary btn-block" href="../app/#signup" data-signup="shared">לפתוח מטרה משותפת</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">שאלות נפוצות על תקציב לטיול אחרי צבא</h2>
+    <details><summary>כמה עולה טיול אחרי צבא?</summary><p>טיול של 4 חודשים בסגנון ממוצע עולה בהערכה שלנו בין כ-22,000 ₪ (הודו ונפאל) לכ-45,700 ₪ (מרכז אמריקה), כולל טיסות, ביטוח, ציוד וכסף לבלת"מים.</p></details>
+    <details><summary>כמה כסף צריך לחודש בטיול אחרי צבא?</summary><p>מחיה לאדם בלי טיסות, לפי ההערכה שלנו: בין כ-2,500 ₪ בחודש (חסכוני, הודו ונפאל) לכ-12,000 ₪ (מפנק, מרכז אמריקה). בסגנון ממוצע: כ-3,500 ₪ בהודו ונפאל, כ-6,200 ₪ בדרום מזרח אסיה, כ-6,500 ₪ בדרום אמריקה וכ-8,000 ₪ במרכז אמריקה. הסכומים כוללים לינה, אוכל, תחבורה ואטרקציות.</p></details>
+    <details><summary>כמה עולה טיול אחרי צבא להודו ונפאל?</summary><p>מחיה בהודו ונפאל מוערכת בכ-2,500 ₪ בחודש בסגנון חסכוני, כ-3,500 ₪ בממוצע וכ-5,500 ₪ במפנק, ועוד כ-3,500 ₪ לטיסה. טיול של 4 חודשים בסגנון ממוצע, כולל טיסה, ביטוח, ציוד וכסף לבלת"מים, מגיע לכ-22,000 ₪. טרקים בנפאל יכולים להוסיף עלויות נפרדות.</p></details>
+    <details><summary>כמה עולה טיול אחרי צבא בדרום אמריקה?</summary><p>מחיה בדרום אמריקה מוערכת בכ-4,500 ₪ בחודש בסגנון חסכוני, כ-6,500 ₪ בממוצע וכ-10,000 ₪ במפנק, ועוד כ-7,000 ₪ לטיסה. טיול של 4 חודשים בסגנון ממוצע, כולל הכול, מגיע לכ-39,100 ₪.</p></details>
+    <details><summary>כמה עולה טיול אחרי צבא בתאילנד?</summary><p>תאילנד נכללת אצלנו ב"דרום מזרח אסיה": כ-4,000 ₪ בחודש בסגנון חסכוני, כ-6,200 ₪ בממוצע וכ-9,500 ₪ במפנק, ועוד כ-3,500 ₪ לטיסה. לפי מדריך של <a href="https://www.lametayel.co.il/tips/wkge80" target="_blank" rel="noopener">למטייל</a>, חודש בתאילנד כולל האיים והצפון אפשרי בכ-1,500 דולר למי שמסתפק בגסט האוס סביר, ועוד כ-400 דולר לשלוש טיסות פנים. טיול של 4 חודשים בסגנון ממוצע באזור: כ-33,900 ₪.</p></details>
+    <details><summary>כמה עולה טיול אחרי צבא בווייטנאם?</summary><p>וייטנאם זולה יחסית. לפי Vietnam Airlines, מטייל חסכוני יכול להסתדר בכ-20 עד 30 דולר ליום, עם לינה בהוסטל ב-5 עד 15 דולר ללילה, ולפי <a href="https://www.lonelyplanet.com/articles/vietnam-on-a-budget" target="_blank" rel="noopener">Lonely Planet</a> אפשר לטייל בפחות מ-40 דולר ליום, לא כולל הטיסה. אצלנו היא חלק מדרום מזרח אסיה: כ-6,200 ₪ בחודש בסגנון ממוצע.</p></details>
+    <details><summary>כמה עולה טיול אחרי צבא ביפן?</summary><p>יפן יקרה ביחס למזרח, והיא עדיין לא יעד במחשבון שלנו, ולכן אין לנו הערכה מדויקת. מטייל ישראלי שתיעד טיול של כשלושה שבועות ב<a href="https://www.lametayel.co.il/posts/ydpdg7" target="_blank" rel="noopener">למטייל</a> תקצב כ-1,800 ין ליום לאדם לאוכל, ונסיעה ברכבת התחתית עלתה כ-8 ₪ ויותר. כדאי לתכנן תקציב גבוה מזה של דרום מזרח אסיה ולבדוק מחירים עדכניים לפני שסוגרים.</p></details>
+    <details><summary>כמה עולה טיול אחרי צבא באוסטרליה?</summary><p>אוסטרליה יקרה בהרבה מהמזרח והיא עדיין לא יעד במחשבון שלנו. לפי תיעוד של <a href="https://www.nomadicmatt.com/travel-blogs/the-cost-of-traveling-oz/" target="_blank" rel="noopener">Nomadic Matt</a>, טיול של 33 ימים עלה כ-3,400 דולר כולל טיסות ותחבורה, כלומר כ-100 דולר ליום. הערכה של Hostelz למטייל סולו בהוסטלים היא כ-2,769 דולר לחודש.</p></details>
+    <details><summary>איפה הכי זול לטייל אחרי צבא?</summary><p>מבין ארבעת היעדים כאן, הודו ונפאל הם הזולים ביותר: כ-3,500 ₪ לחודש מחיה בסגנון ממוצע, בלי טיסות.</p></details>
+    <details><summary>כמה לחסוך בחודש לטיול של 4 חודשים בדרום אמריקה?</summary><p>הטיול מוערך בכ-39,100 ₪. אם כבר יש 8,000 ₪ ורוצים לטוס בעוד שנה, צריך להפריש כ-2,592 ₪ בחודש, בלי ריבית.</p></details>
+    <details><summary>כמה זמן לחסוך לפני טיול אחרי צבא?</summary><p>זה תלוי בסכום שכבר יש לכם ובכמה אתם מפקידים בחודש. דוגמה מהמחשבון: לטיול של 4 חודשים בדרום אמריקה (כ-39,100 ₪), עם 8,000 ₪ בהתחלה והפקדה של 2,000 ₪ בחודש, אפשר לטוס בעוד כ-16 חודשים. אפשר לשנות את הסכומים ולראות מיד את התאריך.</p></details>
+    <details><summary>כמה עולות הטיסות לטיול הגדול?</summary><p>הערכת הטיסות במחשבון היא כ-3,500 ₪ להודו ולדרום מזרח אסיה וכ-7,000 ₪ לדרום ומרכז אמריקה. המחיר האמיתי תלוי בעונה ובמועד ההזמנה, ואפשר לעדכן אותו בעצמכם במחשבון.</p></details>
+    <details><summary>כמה כסף לקחת לבלת"מים בטיול?</summary><p>במחשבון מוסיפים 10% על עלות המחיה, הטיסה והציוד, כרית ביטחון להוצאות שלא תכננתם. בטיול של 4 חודשים בדרום אמריקה בסגנון ממוצע זה כ-3,600 ₪.</p></details>
+    <details><summary>כמה עולים הציוד והביטוח לטיול הגדול?</summary><p>במחשבון: 1,500 ₪ לציוד ועוד 250 ₪ לכל חודש ביטוח, כלומר כ-2,500 ₪ ל-4 חודשים. <a href="https://www.globes.co.il/news/article.aspx?did=1000414908" target="_blank" rel="noopener">גלובס</a> העריך סל אביזרים לתרמילאים ב-2,000 עד 4,000 ₪, לא כולל תרופות (כ-400 ₪) וחיסונים. אפשר לעדכן את הסכום בעצמכם.</p></details>
+    <details><summary>אפשר להשתמש בפיקדון לטיול?</summary><p>לא בחמש השנים הראשונות אחרי השחרור. בתקופה הזאת הפיקדון משמש רק ללימודים, הכשרה מקצועית, שיעורי נהיגה, פתיחת עסק, נישואין או רכישת דירה או קרקע, ורק בישראל. אחרי חמש שנים אפשר להשתמש בו לכל מטרה.</p></details>
+    <details><summary>ומה עם מענק השחרור?</summary><p>מענק השחרור הוא כסף חופשי: הוא נכנס לחשבון הבנק ומותר להשתמש בו לכל מטרה, גם לטיול.</p></details>
+    <details><summary>אפשר לחסוך לטיול עם חברים?</summary><p>כן. פותחים ב-Keepi מטרת טיול אחת עם תקציב משותף, מזמינים את מי שטס איתכם במייל ורואים יחד כמה להפקיד בכל חודש ומתי אפשר להזמין כרטיסים. אתם קובעים מי רק צופה בהתקדמות ומי יכול גם לערוך.</p></details>
+  </section>
+
+  <section class="band closing last" aria-labelledby="end-title">
+    <h2 id="end-title">לטיול שלכם מגיע תאריך.</h2>
+    <p class="lead">קובעים סכום, רואים כמה לשים בצד בכל חודש ועוקבים אחרי הדרך.</p>
+    <a class="btn btn-primary" href="../app/#signup" data-signup="closing">הרשמה בחינם</a>
+    <p class="trust">בלי חיבור לבנק · אין באפליקציה כסף אמיתי</p>
+  </section>
+</main>
+
+<footer class="end">
+  <nav aria-label="קישורים">
+    <a href="../?home">Keepi: לדף הראשי</a>
+    <a href="../terms.html">תקנון ותנאי שימוש</a>
+    <a href="../privacy.html">מדיניות פרטיות</a>
+    <button type="button" class="foot-cookie" data-cookie-settings>הגדרות עוגיות</button>
+  </nav>
+  <p>© <span id="year"></span> Keepi. כל הזכויות שמורות.</p>
+</footer>
+
+<div class="sticky" id="sticky"><div class="st-in"><span class="st-when"><small id="st-label"></small><b id="st-date"></b></span><a class="btn btn-primary" href="../app/#signup" data-signup="sticky">ליצור מטרת טיול</a></div></div>
+
+<script type="module" src="page.js?v=20261211j"></script>
+</body>
+</html>

@@ -365,3 +365,8 @@ dialog.save .draft { margin: 10px 0 0; font-size: 12px; color: var(--text-muted)
 .end .foot-cookie { min-height: 44px; padding: 0 12px; background: none; border: 0; font: inherit; color: var(--text-primary); cursor: pointer; }
 body.cookie-open { padding-bottom: var(--cookie-h, 0px); }
 body.cookie-open .sticky { display: none; }
+
+/* links to the guide pages */
+a.guide { color: var(--accent-mint-strong); text-decoration: underline; }
+.guide-line { text-align: center; margin: 0 0 12px; font-size: 15px; }
+.guide-line[hidden] { display: none; }
