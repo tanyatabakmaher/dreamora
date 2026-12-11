@@ -95,8 +95,8 @@ const GRAD = (id) => '<defs><linearGradient id="' + id + '" gradientUnits="userS
 const circle = (r, sw, cls, extra) => '<circle class="' + cls + '" cx="100" cy="100" r="' + r + '" fill="none" stroke-width="' + sw + '"' + (extra || "") + "/>";
 let drawn = false; /* the rings fill up when they first come into view */
 $("way").innerHTML = '<div class="ring-box"><svg class="big-ring" viewBox="0 0 200 200" aria-hidden="true">' + GRAD("ag") + circle(84, 17, "track") +
-  circle(84, 17, "arc", ' id="arc" stroke="url(#ag)" stroke-linecap="round" transform="rotate(-90 100 100)"') +
-  '</svg><div class="ring-mid"><span>כבר יש לכם</span><b class="num" id="pct"></b><span>מהטיול</span></div></div><p class="way-when" id="way-when"></p>';
+  circle(84, 17, "arc s-i", ' id="arc-i" transform="rotate(-90 100 100)"') + circle(84, 17, "arc s-d", ' id="arc-d" transform="rotate(-90 100 100)"') +
+  '</svg><div class="ring-mid"><span id="ring-h"></span><b class="num" id="pct"></b><span>מהטיול</span></div></div><p class="way-when" id="way-when"></p>';
 $("miles").innerHTML = [25, 50, 75, 100].map((m) => '<li id="mile-' + m + '"><div class="mini"><svg viewBox="0 0 200 200" aria-hidden="true">' + GRAD("mg" + m) + circle(86, 22, "track") +
   circle(86, 22, "fill", ' stroke="url(#mg' + m + ')" stroke-linecap="round" transform="rotate(-90 100 100)"') + '</svg><b class="num">' + m + "%</b></div><span></span></li>").join("");
 
@@ -143,12 +143,17 @@ function render() {
   const parts = { living: c.living, flights: c.flights, gear: c.gear, extra: c.extra };
   Object.keys(parts).forEach((k) => { document.querySelector(".split .c-" + k).style.width = (T ? parts[k] / T * 100 : 0) + "%"; });
 
-  const have = T > 0 ? Math.min(1, S.initial / T) : 0;
-  const len = 2 * Math.PI * 84;
-  $("arc").style.strokeDasharray = (drawn ? have * len : 0).toFixed(1) + " " + len.toFixed(1);
-  $("arc").style.opacity = have > 0 ? 1 : 0;
-  $("pct").textContent = Math.floor(have * 100) + "%";
-  $("way-when").textContent = got ? "כל הסכום אצלכם" : "חסרים " + money(T - S.initial);
+  /* the ring: what is in hand by the end of the horizon (a year, or the chosen flight date): the starting amount (blue) and the monthly deposits (mint) */
+  const H = byDate ? S.until : 12, len = 2 * Math.PI * 84;
+  const hi = T > 0 ? Math.min(1, S.initial / T) : 0, hd = T > 0 ? Math.min(1 - hi, monthly * H / T) : 0, have = hi + hd;
+  const lack = Math.max(0, T - S.initial - monthly * H);
+  $("arc-i").style.strokeDasharray = (drawn ? hi * len : 0).toFixed(1) + " " + len.toFixed(1);
+  $("arc-d").style.strokeDasharray = (drawn ? hd * len : 0).toFixed(1) + " " + len.toFixed(1);
+  $("arc-d").style.strokeDashoffset = (-hi * len).toFixed(1);
+  $("arc-i").style.opacity = hi > 0 ? 1 : 0; $("arc-d").style.opacity = hd > 0 ? 1 : 0;
+  $("ring-h").textContent = H === 12 ? "בעוד שנה" : "בעוד " + monthsText(H);
+  $("pct").textContent = Math.floor(have * 100 + 1e-6) + "%";
+  $("way-when").textContent = lack === 0 ? "הטיול מכוסה" : "יחסר עוד " + money(lack);
   [25, 50, 75, 100].forEach((m) => {
     const li = $("mile-" + m), reached = S.initial >= T * m / 100;
     const k = !reached && n ? milestoneMonth(m, T, S.initial, monthly, 0) : null;

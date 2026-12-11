@@ -56,6 +56,7 @@ td { white-space: nowrap; }
 
 /* ---------- the app's colour map (app/styles/tokens.css): gold only for actions, --sel-bg for selection, green for the sliders, blue for the starting amount, white for totals ---------- */
 .ctl { --k: var(--money-dep); }
+.ctl.t { --k: var(--money-int); }
 .ctl.i { --k: var(--money-start); }
 .ctl input[type="range"]::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -8px; background: var(--k); border: 3px solid var(--surface-1); }
 .ctl input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; background: var(--k); border: 3px solid var(--surface-1); }
@@ -90,7 +91,7 @@ td { white-space: nowrap; }
 .cost .sum dt::before { display: none; }
 
 /* rings fill, a reached milestone lands like a stamp */
-.big-ring .arc, .mini .fill { transition: stroke-dasharray .9s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+.big-ring .arc, .mini .fill { transition: stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1), stroke-dasharray .9s cubic-bezier(.2,.8,.2,1), opacity .3s; }
 .miles li.got .mini { animation: stamp .45s cubic-bezier(.2,.9,.3,1.4); }
 @keyframes stamp { from { transform: scale(1.35); opacity: 0; } }
 .idle .ctl input[type="range"]::-webkit-slider-thumb { animation: pulse 1.6s ease-out infinite; }
