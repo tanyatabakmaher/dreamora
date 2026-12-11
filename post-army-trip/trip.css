@@ -109,22 +109,13 @@ td { white-space: nowrap; }
 .prices thead th.pick { color: var(--accent-gold); }
 .prices td.tot b { color: var(--c); font-size: 1.08em; }
 
-/* where the money comes from: three calm cards in the app's tinted-tile language */
+/* where the money comes from: the app's polaroids, straight; the colour of the icon says yes, maybe, no */
 .srcs { gap: 12px; }
-.src { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-card); border-inline-start: 1px solid var(--border); box-shadow: var(--shadow-card); }
-.src-ic { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--t-bg); border: 1px solid var(--t-bd); color: var(--t-fg); }
+.src { display: flex; align-items: center; gap: 12px; padding: 8px; background: var(--polaroid, #f4efe6); color: #17222e; border-radius: 4px; box-shadow: 0 6px 14px rgba(0,0,0,.4); }
+.src-ic { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 2px; background: var(--surface-1); color: var(--c); }
 .src-tx { flex: 1; min-width: 0; }
-.src-tx b { display: block; font-size: 17px; font-weight: 600; }
-.src-tx p { margin: 2px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--text-secondary); }
-.src-tx a { display: inline-block; margin-top: 4px; font-size: 12.5px; color: var(--text-muted); text-decoration: underline; }
-.src-pill { flex: none; align-self: flex-start; padding: 3px 11px; border-radius: var(--radius-pill); background: var(--t-bg); border: 1px solid var(--t-bd); color: var(--t-fg); font-size: 13px; font-weight: 600; white-space: nowrap; }
-.src.yes { --t-bg: var(--deposit-bg); --t-bd: var(--deposit-border); --t-fg: var(--deposit-label); }
-.src.maybe { --t-bg: var(--date-bg); --t-bd: var(--date-border); --t-fg: var(--date-label); }
-.src.no { --t-bg: rgba(255,122,122,.10); --t-bd: rgba(255,122,122,.25); --t-fg: var(--danger); }
-.src.no .src-tx b { color: var(--text-secondary); }
-@media (max-width: 599px) { .src-pill { order: -1; margin-inline-start: auto; position: absolute; top: 14px; inset-inline-end: 14px; } .src-tx b { padding-inline-end: 84px; } }
-@media (min-width: 900px) {
-  .src { flex-direction: column; align-items: flex-start; text-align: start; padding: 22px 20px; gap: 12px; }
-  .src-pill { position: absolute; top: 18px; inset-inline-end: 18px; align-self: auto; }
-  .src-ic { width: 60px; height: 60px; }
-}
+.src-tx b { display: block; font-size: 16px; font-weight: 600; }
+.src-tx p { margin: 1px 0 0; font-size: 14px; line-height: 1.4; color: #52606c; }
+.src-tx a { display: inline-block; margin-top: 3px; font-size: 13px; color: var(--money-dep-on-cream); text-decoration: underline; }
+.src.yes { --c: var(--money-dep); } .src.maybe { --c: var(--accent-gold); } .src.no { --c: var(--danger); }
+@media (min-width: 900px) { .src-ic { width: 76px; height: 76px; } .src { padding: 10px; gap: 14px; } }
