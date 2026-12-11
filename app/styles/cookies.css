@@ -28,8 +28,13 @@ body.cookie-open #app { padding-bottom: var(--cookie-h, 0px); }
   .cookie-actions .btn { flex: 1; width: auto; min-height: 44px; padding: 0 8px; }
   .foot-links .foot-cookie { padding: 0 10px; }
 }
-/* Mobile: smaller footer links, each one on a single line */
+/* Mobile: a compact footer, each link on a single line */
 @media (max-width: 767px) {
+  .foot { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .foot-in, .auth .foot-in { gap: 0; }
+  .foot-disc, .auth .foot-disc { margin: 0; font-size: 12px; line-height: 1.4; }
   .foot-links, .auth .foot-links { font-size: 12px; gap: 2px; }
-  .foot-links a, .foot-links .foot-cookie, .auth .foot-links a, .auth .foot-links .foot-cookie { padding: 0 6px; white-space: nowrap; }
+  .foot-links a, .foot-links .foot-cookie, .auth .foot-links a, .auth .foot-links .foot-cookie { min-height: 32px; padding: 0 6px; white-space: nowrap; }
+  .foot-sep, .auth .foot-sep { height: 12px; }
+  .foot-copy { font-size: 12px; line-height: 1.4; }
 }
