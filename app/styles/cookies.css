@@ -28,3 +28,8 @@ body.cookie-open #app { padding-bottom: var(--cookie-h, 0px); }
   .cookie-actions .btn { flex: 1; width: auto; min-height: 44px; padding: 0 8px; }
   .foot-links .foot-cookie { padding: 0 10px; }
 }
+/* Mobile: smaller footer links, each one on a single line */
+@media (max-width: 767px) {
+  .foot-links, .auth .foot-links { font-size: 12px; gap: 2px; }
+  .foot-links a, .foot-links .foot-cookie, .auth .foot-links a, .auth .foot-links .foot-cookie { padding: 0 6px; white-space: nowrap; }
+}
