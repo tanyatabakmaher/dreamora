@@ -135,3 +135,18 @@ td { white-space: nowrap; }
 .together .pair-text p.ask { font-size: 17px; margin-top: 10px; }
 .together .pair-text .btn { margin-top: 12px; }
 @media (min-width: 900px) { .together .pair { align-items: stretch; } .together .pair-text { display: flex; flex-direction: column; justify-content: center; max-height: 360px; } .together .pair h2 { font-size: 28px; } }
+
+/* one rhythm for the whole page: same space between sections, same heading size on phone and desktop */
+.band.prices, .band.money, .band.together, .band.faq, .band.closing { padding-top: 56px; }
+.band h2, .closing h2 { font-size: 24px; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; }
+.band .lead, .band.prices > p:first-of-type { margin-top: 0; }
+.closing h2 { margin-bottom: 10px; }
+.together .pair { gap: 20px; }
+.faq h2 { margin-bottom: 14px; }
+@media (min-width: 900px) {
+  .band.prices, .band.money, .band.together, .band.faq, .band.closing { padding-top: 80px; }
+  .band h2, .closing h2, .together .pair h2 { font-size: 30px; margin-bottom: 10px; }
+  .band.calc > h2 { font-size: 30px; }
+  .faq h2 { margin-bottom: 18px; }
+  .end { padding-bottom: 32px; }
+}
