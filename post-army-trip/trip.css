@@ -195,3 +195,4 @@ td { white-space: nowrap; }
   .dnav { display: none; }
   .faq h2 { margin-bottom: 12px; }
 }
+.faq a { color: var(--accent-mint-strong); text-decoration: underline; }
