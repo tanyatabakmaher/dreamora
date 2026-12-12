@@ -148,3 +148,8 @@
 .cards li[data-g] { transition: transform .2s, box-shadow .2s; }
 .cards li[data-g].on { transform: rotate(0) translateY(-3px); box-shadow: 0 0 0 3px #b79cff, 0 10px 20px rgba(0,0,0,.45); }
 .band.ideas .cover { margin-top: 22px; }
+
+.six li { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; border-inline-start-width: 1px; border-inline-start-color: var(--border); }
+.six .ic { width: 34px; height: 34px; border-radius: 50%; background: var(--k); color: #10202f; display: flex; align-items: center; justify-content: center; }
+.six b { display: block; align-self: center; }
+.six .ds { grid-column: 1 / -1; font-size: 14px; color: var(--text-secondary); }
