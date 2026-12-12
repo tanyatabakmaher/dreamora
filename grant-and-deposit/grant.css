@@ -153,3 +153,5 @@
 .six .ic { width: 34px; height: 34px; border-radius: 50%; background: var(--k); color: #10202f; display: flex; align-items: center; justify-content: center; }
 .six b { display: block; align-self: center; }
 .six .ds { grid-column: 1 / -1; font-size: 14px; color: var(--text-secondary); }
+.six li { align-content: start; }
+.six b { line-height: 1.3; }
