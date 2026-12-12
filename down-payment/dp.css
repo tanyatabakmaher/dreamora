@@ -1,0 +1,23 @@
+/* the down-payment page: only what the grant page styles do not already cover */
+.gd-split .c-eq, i.c-eq { background: var(--money-start, #5fb0ff); }
+.gd-split .c-cl, i.c-cl { background: var(--money-dep, #7be0c0); }
+.gd-rows dt.c-eq { color: var(--money-start, #5fb0ff); } .gd-rows dt.c-cl { color: var(--money-dep, #7be0c0); }
+.gd-rows div:has(.c-eq) dd { --c: var(--money-start); } .gd-rows div:has(.c-cl) dd { --c: var(--money-dep); }
+.gd-grid .tp-seg[id] { margin-bottom: 10px; }
+.gd-grid .tp-seg button:disabled { opacity: .45; cursor: default; }
+.gd-grid h3 + .ctl { margin-top: 2px; }
+.gd-grid h3:not(:first-child) { margin-top: 14px; }
+.when-line { margin: 6px 0 8px; font-weight: 600; color: var(--text-primary, #fff); line-height: 1.45; }
+.eq .tot b, .tax td b { color: var(--money-hero); }
+.eq table { font-size: 13px; width: 100%; }
+.eq th, .eq td { padding: 10px 4px; white-space: normal; }
+.eq thead th { font-size: 11.5px; line-height: 1.25; }
+.eq tbody th { padding-inline-start: 8px; }
+@media (min-width: 600px) { .eq table { font-size: 15px; } }
+.tax table th[scope="row"] { font-weight: 500; }
+.ways .cmp td, .costs .cmp td { text-align: start; }
+@media (min-width: 600px) { .ways .cmp td, .costs .cmp td { white-space: normal; min-width: 160px; } }
+.steps li a { color: var(--money-dep, #7be0c0); border-bottom: 1px solid currentColor; text-decoration: none; }
+
+.cmp td, .cmp th { white-space: normal; }
+@media (max-width: 599px) { .cmp td { overflow-wrap: anywhere; } }

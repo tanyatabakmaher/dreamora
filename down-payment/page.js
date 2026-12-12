@@ -1,0 +1,71 @@
+/* The down-payment page: how much equity a first apartment needs, what the closing costs are, and when saving reaches it. */
+import { money } from "../app/src/lib/format.js";
+import { mountCookieBar } from "../app/src/components/CookieBar.js";
+
+const $ = (id) => document.getElementById(id);
+const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "down_payment" }, params)); };
+
+/* 2026 single-apartment purchase tax brackets (frozen until January 2028): [upper limit, rate] */
+export const TAX = [[1978745, 0], [2347040, 0.035], [6055070, 0.05], [20183565, 0.08], [Infinity, 0.10]];
+export const EQUITY = 0.25; /* a bank may finance up to 75% of a single apartment */
+export const VAT = 1.18;
+export function purchaseTax(price) {
+  let tax = 0, lo = 0;
+  for (const [hi, rate] of TAX) { if (price > lo) tax += (Math.min(price, hi) - lo) * rate; lo = hi; }
+  return Math.round(tax);
+}
+export function closing(price, contractor, broker) {
+  const law = contractor ? 6000 : Math.round(price * 0.0075 * VAT);
+  const br = !contractor && broker ? Math.round(price * 0.015 * VAT) : 0;
+  const tax = purchaseTax(price), cons = 7500, appr = 4500;
+  return { tax, law, broker: br, cons, appr, sum: tax + law + br + cons + appr };
+}
+
+const S = { price: 2000000, have: 0, mon: 3000, contractor: 0, broker: 1 };
+let didStart = false;
+const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
+const range = (id, key) => $(id).addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); });
+range("price-r", "price"); range("have-r", "have"); range("mon-r", "mon");
+const seg = (id, key) => $(id).addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S[key] = Number(b.dataset.v); started(); track(key + "_pick", { v: S[key] }); render(); });
+seg("kind", "contractor"); seg("broker", "broker");
+
+const fill = (r, v) => { r.value = v; r.style.setProperty("--p", (v - r.min) / (r.max - r.min) * 100 + "%"); };
+function whenText(need) {
+  const left = need - S.have;
+  if (left <= 0) return "כבר יש לכם את הסכום.";
+  const m = Math.ceil(left / S.mon), y = Math.floor(m / 12), r = m % 12;
+  const t = [y ? (y === 1 ? "שנה" : y + " שנים") : "", r ? (r === 1 ? "חודש" : r + " חודשים") : ""].filter(Boolean).join(" ו-");
+  return "בחיסכון של " + money(S.mon) + " בחודש, בלי ריבית, תגיעו לסכום אחרי כ-" + t + ".";
+}
+function render() {
+  fill($("price-r"), S.price); fill($("have-r"), S.have); fill($("mon-r"), S.mon);
+  $("price-v").textContent = money(S.price); $("have-v").textContent = money(S.have); $("mon-v").textContent = money(S.mon);
+  document.querySelectorAll("#kind button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === S.contractor)));
+  document.querySelectorAll("#broker button").forEach((b) => { b.setAttribute("aria-pressed", String(Number(b.dataset.v) === S.broker && !S.contractor)); b.disabled = !!S.contractor; });
+  const eq = Math.round(S.price * EQUITY), c = closing(S.price, S.contractor, S.broker), total = eq + c.sum;
+  $("o-total").textContent = money(total); $("st-total").textContent = money(total);
+  $("o-eq").textContent = money(eq); $("o-cl").textContent = money(c.sum);
+  $("o-mort").textContent = money(S.price - eq);
+  $("o-cl-sub").textContent = "מס רכישה " + money(c.tax) + ", עורך דין " + money(c.law) + (c.broker ? ", מתווך " + money(c.broker) : "") + ", ועוד " + money(c.cons + c.appr) + " יועץ ושמאי";
+  $("b-eq").style.width = eq / total * 100 + "%"; $("b-cl").style.width = c.sum / total * 100 + "%";
+  $("o-when").textContent = whenText(total);
+}
+render();
+
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+document.querySelectorAll("[data-signup]").forEach((a) => a.addEventListener("click", () => track("signup_click", { place: a.dataset.signup })));
+document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $(a.dataset.go).scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); }));
+let calcSeen = false, saveSeen = false, topSeen = true, endSeen = false;
+function paintSticky() { $("sticky").classList.toggle("on", calcSeen && !saveSeen && !topSeen && !endSeen); }
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver((es) => { calcSeen = es[0].isIntersecting; paintSticky(); }, { rootMargin: "0px 0px -30% 0px" }).observe($("calc-card"));
+  new IntersectionObserver((es) => { saveSeen = es[0].isIntersecting; paintSticky(); }).observe($("save"));
+  new IntersectionObserver((es) => { endSeen = es[0].isIntersecting; paintSticky(); }).observe(document.querySelector(".closing .btn"));
+  new IntersectionObserver((es) => { topSeen = es[0].isIntersecting; paintSticky(); }).observe(document.querySelector(".intro .hero-cta"));
+}
+$("year").textContent = new Date().getFullYear();
+mountCookieBar();
+let viewSent = false;
+const pageView = () => { if (!viewSent && window.gtag) { viewSent = true; track("page_view"); } };
+pageView();
+document.addEventListener("click", (e) => { if (e.target.closest(".cookie-yes")) pageView(); });
