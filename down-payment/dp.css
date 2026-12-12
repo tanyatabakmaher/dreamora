@@ -173,3 +173,13 @@
   .head-pair .hp-cta { width: auto; align-self: flex-start; min-width: 240px; margin-top: 0; }
   .head-pair .dp-img img { height: 100%; aspect-ratio: 4 / 3; }
 }
+
+/* phone: no city chips, a smaller ring and calendar that are in proportion */
+@media (max-width: 899px) {
+  #city-chips { display: none; }
+  .way-top .ring-box { width: 138px; height: 138px; }
+  .way-top .ring-mid { inset: 22px; } .way-top .ring-mid b { font-size: 25px; } .way-top .ring-mid span { font-size: 10px; }
+  .cal { gap: 6px; }
+  .cal .r-days { min-width: 72px; padding: 0 6px 3px; } .cal .r-days span:first-child { margin: 0 -6px; font-size: 11px; } .cal .r-days b { font-size: 22px; } .cal .r-days span:last-child { font-size: 11px; }
+  .cal-date small { font-size: 11px; } .cal-date b { font-size: 14px; }
+}
