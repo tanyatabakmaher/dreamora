@@ -63,3 +63,37 @@
   .head-pair .dp-img { width: 400px; flex: none; }
   .head-pair .dp-img img { aspect-ratio: 4 / 3; }
 }
+
+/* colour and emphasis: key numbers and headings carry the page, grey text stays quiet */
+:root { --hl-a: #f5c26b; --hl-v: #b79cff; --hl-m: #7be0c0; --hl-c: #5ccfe6; --hl-p: #ff9ec7; --hl-b: #5fb0ff; --hl-y: #ecc97e; }
+.hl-a { color: var(--hl-a); } .hl-v { color: var(--hl-v); } .hl-m { color: var(--hl-m); } .hl-c { color: var(--hl-c); } .hl-p { color: var(--hl-p); } .hl-y { color: var(--hl-y); }
+.intro .answer b { font-size: 1.08em; }
+.lead b, .note b, .when-line b { color: var(--hl-y); font-weight: 700; }
+.when-line { font-size: 16px; padding: 10px 12px; border-radius: 12px; background: rgba(123, 224, 192, .08); border: 1px solid rgba(123, 224, 192, .28); }
+.when-line b.hl-m { color: var(--hl-m); }
+.gd-rows .r-mort dt { color: var(--hl-c); font-weight: 600; } .gd-rows .r-mort dd { --c: var(--hl-c); }
+.gd-rows .r-pay dt { color: var(--hl-p); font-weight: 600; } .gd-rows .r-pay dd { --c: var(--hl-p); font-size: 24px; }
+.gd-rows dt.c-eq, .gd-rows dt.c-cl { font-weight: 600; }
+.gd-grid h3 { color: var(--hl-y); }
+.legend .k-i b { color: var(--hl-b); } .legend .k-d b { color: var(--hl-m); }
+.ring-mid b { color: var(--hl-y); }
+/* a short accent bar under every section title, one colour per section */
+.calc { --h: var(--hl-a); } .eq { --h: var(--hl-b); } .mort { --h: var(--hl-c); } .tax { --h: var(--hl-v); } .costs { --h: var(--hl-p); } .ways { --h: var(--hl-m); } .ideas { --h: var(--hl-a); } .when { --h: var(--hl-b); } .faq { --h: var(--hl-v); }
+.band[class*=" "]:not(.intro):not(.closing):not(.together) h2::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; margin: 9px auto 0; background: var(--h, var(--hl-y)); }
+@media (min-width: 900px) { .head-pair .hp-text h2::after { margin-inline: 0; } }
+/* tables */
+.eq thead th:nth-child(2), .eq td:nth-child(2) { color: var(--hl-a); } .eq thead th:nth-child(3), .eq td:nth-child(3), .eq thead th:nth-child(4), .eq td:nth-child(4) { color: var(--hl-v); }
+.eq td.tot b, .mort td.tot b { color: var(--hl-m); } .eq tbody th, .mort tbody th { color: var(--hl-y); font-weight: 700; }
+.mort thead th:nth-child(2), .mort td:nth-child(2) { color: var(--hl-c); } .mort thead th:nth-child(3), .mort td:nth-child(3), .mort thead th:nth-child(4), .mort td:nth-child(4) { color: var(--hl-p); }
+.tax tbody tr:nth-child(1) td b { color: var(--hl-m); } .tax tbody tr:nth-child(2) td { color: var(--hl-c); } .tax tbody tr:nth-child(3) td { color: var(--hl-a); } .tax tbody tr:nth-child(4) td { color: var(--hl-p); } .tax tbody tr:nth-child(5) td { color: var(--hl-v); }
+.tax td { font-weight: 700; font-size: 17px; }
+.tax tbody th { color: var(--text-primary, #fff); }
+.cmp tbody tr:nth-child(1) { --k: var(--hl-c); } .cmp tbody tr:nth-child(2) { --k: var(--hl-a); } .cmp tbody tr:nth-child(3) { --k: var(--hl-p); } .cmp tbody tr:nth-child(4) { --k: var(--hl-m); } .cmp tbody tr:nth-child(5) { --k: var(--hl-v); } .cmp tbody tr:nth-child(6) { --k: var(--hl-b); } .cmp tbody tr:nth-child(7) { --k: var(--hl-y); }
+.cmp tbody th { color: var(--k); font-weight: 700; }
+.cmp thead th:nth-child(2) { color: var(--hl-c); } .cmp thead th:nth-child(3) { color: var(--hl-a); }
+.cmp td[data-l="בכמה"]::before, .cmp td[data-l="איך משלמים"]::before { color: var(--hl-c); } .cmp td[data-l="שימו לב"]::before { color: var(--hl-a); }
+@media (max-width: 599px) { .cmp tbody tr { border-inline-start: 3px solid var(--k); } }
+@media (min-width: 600px) { .cmp tbody th { border-inline-start: 3px solid var(--k); } }
+.faq summary { color: var(--text-primary, #fff); }
+.faq details[open] summary { color: var(--hl-y); }
+.note a, .lead a { color: var(--hl-m); }

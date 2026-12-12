@@ -84,7 +84,7 @@
   <section class="band intro intro-split">
     <div class="intro-text">
     <h1>הון עצמי לדירה ראשונה: כמה צריך, וכמה עולות ההוצאות הנלוות?</h1>
-      <p class="answer">לדירה של <b>2,000,000 ₪</b> צריך הון עצמי של לפחות <b>500,000 ₪</b> (25%), ועוד כ-<b>65,844 ₪</b> של מס רכישה, עורך דין, מתווך ושמאי. ביחד כ-<b>565,844 ₪</b> לפני שיפוץ וריהוט.</p>
+      <p class="answer">לדירה של <b class="hl-a">2,000,000 ₪</b> צריך הון עצמי של לפחות <b class="hl-a">500,000 ₪</b> (25%), ועוד כ-<b class="hl-v">65,844 ₪</b> של מס רכישה, עורך דין, מתווך ושמאי. ביחד כ-<b class="hl-m">565,844 ₪</b> לפני שיפוץ וריהוט.</p>
       <a class="btn btn-primary hero-cta" href="../app/#signup" data-signup="hero">לגלות מתי אגיע לדירה שלי</a>
       <p class="hero-alt"><a href="#calculator" data-go="calculator">או קודם לחשב לפי המחיר שלי</a></p>
       <p class="stamp">לפי כללי בנק ישראל ומדרגות מס הרכישה של 2026 ומחירים משוערים. עודכן ב-12.12.2026. הערכה בלבד, לא ייעוץ.</p>
@@ -130,8 +130,8 @@
           <div class="sub"><dt>הבנק מממן עד 75% בדירה יחידה</dt></div>
           <div><dt class="c-cl">הוצאות נלוות</dt><dd class="num" id="o-cl"></dd></div>
           <div class="sub"><dt id="o-cl-sub"></dt></div>
-          <div><dt>משכנתא שתצטרכו</dt><dd class="num" id="o-mort"></dd></div>
-          <div><dt>החזר חודשי משוער</dt><dd class="num" id="o-pay"></dd></div>
+          <div class="r-mort"><dt>משכנתא שתצטרכו</dt><dd class="num" id="o-mort"></dd></div>
+          <div class="r-pay"><dt>החזר חודשי משוער</dt><dd class="num" id="o-pay"></dd></div>
           <div class="sub"><dt id="o-pay-sub"></dt></div>
         </dl>
         <div class="dp-way">
@@ -165,7 +165,7 @@
 
   <section class="band mort" aria-labelledby="mort-h">
     <h2 id="mort-h">כמה תשלמו בחודש על המשכנתא?</h2>
-    <p class="lead">בריבית ממוצעת של 4.9% במסלול קבוע לא צמוד, כל מיליון שקל עולה כ-5,307 ₪ בחודש ל-30 שנה. בריבית של 5.5% זה כ-5,678 ₪. כך זה נראה לפי מחיר הדירה, כשמממנים 75%:</p>
+    <p class="lead">בריבית ממוצעת של 4.9% במסלול קבוע לא צמוד, כל מיליון שקל עולה כ-<b>5,307 ₪</b> בחודש ל-30 שנה. בריבית של 5.5% זה כ-<b>5,678 ₪</b>. כך זה נראה לפי מחיר הדירה, כשמממנים 75%:</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">מחיר הדירה (₪)</th><th scope="col">משכנתא 75%</th><th scope="col">החזר ל-30 שנה</th><th scope="col">החזר ל-25 שנה</th><th scope="col">הכנסה נדרשת**</th></tr></thead>
       <tbody>
@@ -182,7 +182,7 @@
 
   <section class="band tax" aria-labelledby="tax-h">
     <h2 id="tax-h">מס רכישה לדירה יחידה ב-2026</h2>
-    <p class="lead">המס מחושב במדרגות, כך שמשלמים כל שיעור רק על החלק שבתוך המדרגה. המדרגות מוקפאות עד ינואר 2028.</p>
+    <p class="lead">המס מחושב במדרגות, כך שמשלמים כל שיעור רק על החלק שבתוך המדרגה. המדרגות מוקפאות <b>עד ינואר 2028</b>.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">החלק מהמחיר</th><th scope="col">שיעור המס</th></tr></thead>
       <tbody>
@@ -200,11 +200,11 @@
     <div class="head-pair">
       <div class="hp-text">
           <h2 id="costs-h">הוצאות נלוות: על מה משלמים, ובכמה</h2>
-          <p class="lead">לפי הפרסומים של 2026, ההוצאות הנלוות מגיעות בדרך כלל ל-4% עד 9% ממחיר הדירה, ואם מוסיפים שיפוץ וריהוט אפילו ל-10%.</p>
+          <p class="lead">לפי הפרסומים של 2026, ההוצאות הנלוות מגיעות בדרך כלל ל-<b>4% עד 9%</b> ממחיר הדירה, ואם מוסיפים שיפוץ וריהוט אפילו ל-<b>10%</b>.</p>
       </div>
       <figure class="dp-img" style="--pos:50% 38%"><img src="pics/dp-contract.webp" alt="זוג חותם על חוזה רכישת דירה במשרד עורכת דין" width="1200" height="900" loading="lazy"></figure>
     </div>
-    <div class="table-wrap"><table class="cmp">
+    <div class="table-wrap"><table class="cmp cmp-costs">
       <thead><tr><th scope="col">הוצאה</th><th scope="col">בכמה</th><th scope="col">שימו לב</th></tr></thead>
       <tbody>
         <tr><th scope="row">מס רכישה</th><td data-l="בכמה">לפי המדרגות למעלה</td><td data-l="שימו לב">בדירה יחידה עד כ-1.98 מיליון ₪ פטור</td></tr>

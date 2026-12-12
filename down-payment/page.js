@@ -37,7 +37,7 @@ function whenText(need) {
   if (left <= 0) return "כבר יש לכם את הסכום.";
   const m = Math.ceil(left / S.mon), y = Math.floor(m / 12), r = m % 12;
   const t = [y ? (y === 1 ? "שנה" : y + " שנים") : "", r ? (r === 1 ? "חודש" : r + " חודשים") : ""].filter(Boolean).join(" ו-");
-  return "בחיסכון של " + money(S.mon) + " בחודש, בלי ריבית, תגיעו לסכום אחרי כ-" + t + ".";
+  return "בחיסכון של <b class=\"hl-y\">" + money(S.mon) + "</b> בחודש, בלי ריבית, תגיעו לסכום אחרי כ-<b class=\"hl-m\">" + t + "</b>.";
 }
 function render() {
   fill($("price-r"), S.price); fill($("have-r"), S.have); fill($("mon-r"), S.mon);
@@ -53,7 +53,7 @@ function render() {
   $("o-pay-sub").textContent = "ריבית 4.9% קבועה ל-" + S.years + " שנה. הכנסה נטו משותפת של כ-" + money(pay * 2) + " ומעלה";
   $("o-cl-sub").textContent = "מס רכישה " + money(c.tax) + ", עורך דין " + money(c.law) + (c.broker ? ", מתווך " + money(c.broker) : "") + ", ועוד " + money(c.cons + c.appr) + " יועץ ושמאי";
   $("b-eq").style.width = eq / total * 100 + "%"; $("b-cl").style.width = c.sum / total * 100 + "%";
-  $("o-when").textContent = whenText(total);
+  $("o-when").innerHTML = whenText(total);
   /* the ring: what is in hand (blue), what a year of saving adds (mint), the rest is the track */
   const C = 2 * Math.PI * 84, haveShare = Math.min(1, S.have / total), yearShare = Math.min(1 - haveShare, S.mon * 12 / total);
   const arc = (id, from, share) => { const e = $(id); e.setAttribute("stroke-dasharray", share * C + " " + C); e.setAttribute("stroke-dashoffset", String(-from * C)); e.style.opacity = share > 0 ? 1 : 0; };
