@@ -247,4 +247,4 @@ pageView();
 document.addEventListener("click", (e) => {
   if (e.target.closest(".cookie-yes")) pageView();
 });
-document.querySelector(".top-login").addEventListener("click", () => track("login_click"));
+document.querySelectorAll(".top-login, .hero-cta").forEach((a) => a.addEventListener("click", () => track("login_click")));
