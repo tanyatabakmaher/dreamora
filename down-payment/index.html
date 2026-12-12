@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>
+  /* Google Analytics, on the live site only (not locally and not in /preview/), and only after the visitor accepted the cookie bar (src/lib/consent.js keeps the choice in "keepi_cookies").
+     Nothing is loaded before that. The address is sent without what follows "#": sign-in links carry keys there. */
+  if (/^(www\.)?keepi\.co\.il$|^tanyatabakmaher\.github\.io$/.test(location.hostname) && location.pathname.indexOf("/preview") === -1) {
+    (function () {
+      var ID = "G-7LYZM1DFNJ", real = null;
+      /* campaign tags only, so a visit from an ad or a shared link keeps its source */
+      var q = location.search.slice(1).split("&").filter(function (p) { return /^utm_[a-z]+=/.test(p); }).join("&");
+      var utm = q ? "?" + q : "";
+      window.keepiGA = {
+        enable: function () {
+          window["ga-disable-" + ID] = false;
+          if (real) { window.gtag = real; return; }
+          var ga = document.createElement("script"); ga.async = true; ga.src = "https://www.googletagmanager.com/gtag/js?id=" + ID; document.head.appendChild(ga);
+          window.dataLayer = window.dataLayer || [];
+          real = function () { window.dataLayer.push(arguments); };
+          window.gtag = real;
+          real("js", new Date());
+          real("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+          real("config", ID, { send_page_view: false, page_location: location.origin + location.pathname + utm });
+        },
+        disable: function () {
+          window["ga-disable-" + ID] = true; window.gtag = null;
+          var host = location.hostname.replace(/^www\./, "");
+          ["_ga", "_ga_" + ID.slice(2)].forEach(function (n) {
+            [location.hostname, host, "." + host].forEach(function (d) { document.cookie = n + "=; Max-Age=0; path=/; domain=" + d; });
+            document.cookie = n + "=; Max-Age=0; path=/";
+          });
+        }
+      };
+      try { var c = JSON.parse(localStorage.getItem("keepi_cookies") || "null"); if (c && c.v === 1 && c.analytics) window.keepiGA.enable(); } catch (e) {}
+    })();
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הון עצמי לדירה ראשונה 2026: כמה צריך והוצאות נלוות | מחשבון | Keepi</title>
+<meta name="description" content="כמה הון עצמי צריך לדירה ראשונה, כמה עולים מס רכישה, עורך דין, מתווך ושמאי, ומתי תגיעו לסכום. מחשבון חינמי, מחירים וכללים של 2026.">
+<meta name="theme-color" content="#111C28">
+<link rel="canonical" href="https://keepi.co.il/down-payment/">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app/styles/tokens.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/base.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/button.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/field.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/brand.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/modal.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/goals.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/planflow.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/budget.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/palette.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/cookies.css?v=20261211j">
+<link rel="stylesheet" href="../landing/landing.css?v=20261211j">
+<link rel="stylesheet" href="../post-army-trip/trip.css?v=20261212a">
+<link rel="stylesheet" href="../grant-and-deposit/grant.css?v=20261212b">
+<link rel="stylesheet" href="dp.css?v=20261212a">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="Keepi">
+<meta property="og:url" content="https://keepi.co.il/down-payment/">
+<meta property="og:title" content="הון עצמי לדירה ראשונה 2026: כמה צריך והוצאות נלוות | מחשבון | Keepi">
+<meta property="og:description" content="כמה הון עצמי צריך לדירה ראשונה, כמה עולים מס רכישה, עורך דין, מתווך ושמאי, ומתי תגיעו לסכום. מחשבון חינמי, מחירים וכללים של 2026.">
+<meta property="og:image" content="https://keepi.co.il/keepi-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "מחשבון הון עצמי לדירה ראשונה | Keepi", "url": "https://keepi.co.il/down-payment/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "he-IL", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}}, {"@type": "Article", "headline": "הון עצמי לדירה ראשונה: כמה צריך והוצאות נלוות", "inLanguage": "he-IL", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Keepi"}, "publisher": {"@type": "Organization", "name": "Keepi"}, "mainEntityOfPage": "https://keepi.co.il/down-payment/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "כמה הון עצמי צריך לדירה ראשונה?", "acceptedAnswer": {"@type": "Answer", "text": "בדירה יחידה בנק ישראל מתיר מימון של עד 75% ממחיר הדירה, ולכן צריך לפחות 25% הון עצמי. לדירה של 2,000,000 ₪ זה 500,000 ₪. מעבר לכך צריך כסף לעלויות הנלוות, ראו למטה."}}, {"@type": "Question", "name": "מה ההוצאות הנלוות ברכישת דירה?", "acceptedAnswer": {"@type": "Answer", "text": "מס רכישה, שכר טרחת עורך דין, דמי תיווך אם יש מתווך, יועץ משכנתאות, שמאי ובדק בית, אגרות ועמלות, ואחרי המפתח גם שיפוץ, ריהוט והובלה. בהערכה, העלויות הנלוות מוסיפות כמה אחוזים בודדים עד כ-10% ממחיר הדירה, לפי המקורות שמובאים בדף."}}, {"@type": "Question", "name": "כמה מס רכישה משלמים על דירה ראשונה?", "acceptedAnswer": {"@type": "Answer", "text": "בדירה יחידה ב-2026 פטור ממס רכישה על החלק עד 1,978,745 ₪, 3.5% על החלק עד 2,347,040 ₪, 5% עד 6,055,070 ₪ ו-8% עד 20,183,565 ₪. למשל, על דירה של 2,000,000 ₪ משלמים 744 ₪. המדרגות מוקפאות ולא עודכנו ב-2026."}}, {"@type": "Question", "name": "כמה עולה עורך דין לרכישת דירה?", "acceptedAnswer": {"@type": "Answer", "text": "אין תעריף קבוע בחוק. השיעור המקובל הוא בין 0.5% ל-1% ממחיר הדירה, בתוספת מע\"מ, ולרוב עם סכום מינימום. במחשבון אנחנו מחשבים 0.75% ועוד מע\"מ. ברכישה מקבלן קיימת גם השתתפות מוגבלת של הקבלן בשכר הטרחה."}}, {"@type": "Question", "name": "כמה עולה מתווך?", "acceptedAnswer": {"@type": "Answer", "text": "דמי תיווך נקבעים במשא ומתן, ובדרך כלל נעים בין 1% ל-2% ממחיר הדירה בתוספת מע\"מ. במחשבון אנחנו מחשבים 1.5% ועוד מע\"מ, ואפשר לכבות את השורה אם אין מתווך."}}, {"@type": "Question", "name": "האם אפשר לקבל כסף מההורים להון העצמי?", "acceptedAnswer": {"@type": "Answer", "text": "כן. כסף מההורים מתקבל כמתנה, עם מכתב מתנה חתום שבו כתוב שהכסף אינו הלוואה. הלוואה שנלקחת כדי להשלים הון עצמי נכנסת ליחס ההחזר ומקטינה את המשכנתא. מומלץ להתייעץ עם עורך דין או יועץ משכנתאות."}}, {"@type": "Question", "name": "אפשר להשתמש בפיקדון האישי של חייל משוחרר לדירה?", "acceptedAnswer": {"@type": "Answer", "text": "כן. רכישת דירה, בית או קרקע בישראל היא אחת משש המטרות שהפיקדון האישי מיועד להן, והוא ניתן למימוש מהיום ה-14 אחרי השחרור. מענק השחרור פתוח לכל שימוש. את הסכומים לפי סוג שירות אפשר לחשב בדף מענק שחרור ופיקדון אישי."}}, {"@type": "Question", "name": "מה עדיף לחייל משוחרר: דירה או טיול?", "acceptedAnswer": {"@type": "Answer", "text": "אין תשובה אחת. מענק השחרור פתוח לכל שימוש, והפיקדון האישי מיועד למטרות שקבע החוק, ובהן דירה אך לא טיול בחמש השנים הראשונות. אפשר לבדוק כמה עולה טיול בדף טיול אחרי צבא, כמה כסף מגיע לכם בדף מענק שחרור ופיקדון אישי, ולפתוח ב-Keepi כמה מטרות במקביל."}}, {"@type": "Question", "name": "מה זה הלוואת זכאות ומי מקבל אותה?", "acceptedAnswer": {"@type": "Answer", "text": "הלוואת זכאות היא הלוואה מסובסדת של משרד הבינוי והשיכון, בריבית נמוכה מריבית השוק, לזכאים שרוכשים דירה ראשונה, למשל זוגות צעירים וחיילים משוחררים. היא ניתנת דרך בנק למשכנתאות, והסכום תלוי בנקודות הזכאות. הזכאות והסכום נבדקים מול משרד השיכון והבנק."}}, {"@type": "Question", "name": "האם כדאי להירשם להגרלת דירה בהנחה?", "acceptedAnswer": {"@type": "Answer", "text": "ההרשמה חינמית למי שמחזיק באישור זכאות, ואין לה מחיר מעבר לזמן. זכייה אינה דירה מוכנה: היא זכות להתקדם לרכישה בפרויקט, והמסירה לוקחת זמן. בתוכנית יש גם הגבלות מכירה. כדאי להמשיך לחסוך במקביל, כי ההון העצמי נדרש גם בזכייה."}}, {"@type": "Question", "name": "מה ההבדל בין דירה יד שנייה לדירה מקבלן?", "acceptedAnswer": {"@type": "Answer", "text": "ביד שנייה מקבלים דירה מוכנה ונפרדים ממחיר קבוע ביום החתימה. ברכישה מקבלן התשלומים נפרסים לאורך הבנייה וצמודים למדד תשומות הבנייה, שמייקר את היתרה, והבנק אינו מממן את תוספת ההצמדה. לכן כדאי לשמור כרית כספית גם מעבר להון העצמי."}}, {"@type": "Question", "name": "כמה זמן ייקח לחסוך הון עצמי?", "acceptedAnswer": {"@type": "Answer", "text": "זה תלוי במחיר ובסכום החודשי. למשל, כדי להגיע ל-565,844 ₪ (הון עצמי ועלויות נלוות לדירה של 2,000,000 ₪), מי שחוסך 3,000 ₪ בחודש בלי ריבית מגיע אחרי כ-189 חודשים. המחשבון מחשב את זה לפי המספרים שלכם."}}, {"@type": "Question", "name": "כמה עולה משכנתא בחודש?", "acceptedAnswer": {"@type": "Answer", "text": "בריבית ממוצעת של 4.9% קבועה ולא צמודה ל-30 שנה, כל מיליון שקל עולה כ-5,307 ₪ בחודש, ובריבית של 5.5% כ-5,678 ₪. לדירה של 2,000,000 ₪ עם משכנתא של 75% ההחזר הוא כ-7,961 ₪ בחודש. ההחזר בפועל תלוי בבנק, במסלול ובתקופה, וההחזר המותר מוגבל ל-50% מההכנסה."}}, {"@type": "Question", "name": "איך חוסכים את הסכום ב-Keepi?", "acceptedAnswer": {"@type": "Answer", "text": "פותחים מטרה בשם הדירה, מזינים סכום, מה שכבר יש והפקדה חודשית, ורואים את התאריך. אפשר להתחיל מהמענק והפיקדון, ולפתוח עוד מטרות במקביל. האפליקציה חינמית, עובדת בדפדפן ואינה מתחברת לחשבון הבנק."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#calculator">דילוג למחשבון</a>
+
+<header class="top">
+  <a class="home" href="../?home"><img class="top-logo" src="../app/pics/welcome/keepi-logo-dark.webp" alt="Keepi, לדף הראשי" width="720" height="241"></a>
+  <a class="top-login" href="../app/#login">התחברות</a>
+</header>
+
+<main>
+  <section class="band intro intro-split">
+    <div class="intro-text">
+    <h1>הון עצמי לדירה ראשונה: כמה צריך, וכמה עולות ההוצאות הנלוות?</h1>
+      <p class="answer">לדירה של <b class="hl-a">2,000,000 ₪</b> צריך הון עצמי של לפחות <b class="hl-a">500,000 ₪</b> (25%), ועוד כ-<b class="hl-v">65,844 ₪</b> של מס רכישה, עורך דין, מתווך ושמאי. ביחד כ-<b class="hl-m">565,844 ₪</b> לפני שיפוץ וריהוט.</p>
+      <a class="btn btn-primary hero-cta" href="../app/#signup" data-signup="hero">לגלות מתי אגיע לדירה שלי</a>
+      <p class="hero-alt"><a href="#calculator" data-go="calculator">או קודם לחשב לפי המחיר שלי</a></p>
+      <p class="stamp">לפי כללי בנק ישראל ומדרגות מס הרכישה של 2026 ומחירים משוערים. עודכן ב-12.12.2026. הערכה בלבד, לא ייעוץ.</p>
+    </div>
+    <figure class="dp-img" style="--pos:50% 22%"><img src="pics/dp-keys.webp" alt="זוג צעיר מחזיק מפתח בכניסה לדירה הראשונה שלו" width="1200" height="900"></figure>
+  </section>
+
+  <section class="band calc" id="calculator" aria-labelledby="calc-h">
+    <h2 id="calc-h">מחשבון הון עצמי והוצאות נלוות</h2>
+    <p class="lead">בוחרים מחיר דירה ורואים כמה כסף צריך, ומתי תגיעו אליו.</p>
+
+    <div class="gd-grid dp-grid" id="calc-card">
+      <form class="controls dp-card dp-inputs" id="calc-form" novalidate onsubmit="return false">
+        <div class="dp-two">
+          <div class="dp-col">
+      <h3><span class="stp">1</span> הדירה והמשכנתא</h3>
+              <div class="ctl p"><div class="ctl-top"><label for="price-r">מחיר הדירה</label><span class="ctl-val" id="price-v"></span></div>
+                <input type="range" id="price-r" min="800000" max="4000000" step="1000"></div>
+              <div class="chips" id="city-chips" role="group" aria-label="מחיר ממוצע לפי עיר">
+                <span class="chips-l">מחיר ממוצע לדירת 2.5 עד 3 חדרים:</span>
+                <button type="button" data-p="831000">באר שבע</button><button type="button" data-p="1310000">חיפה</button><button type="button" data-p="1950000">פתח תקווה</button><button type="button" data-p="3910000">תל אביב</button>
+              </div>
+              <div class="tp-seg" id="kind" role="group" aria-label="סוג הרכישה">
+                <button type="button" data-v="0" aria-pressed="true">יד שנייה</button>
+                <button type="button" data-v="1" aria-pressed="false">מקבלן</button>
+              </div>
+              <div class="tp-seg" id="broker" role="group" aria-label="מתווך">
+                <button type="button" data-v="1" aria-pressed="true">עם מתווך</button>
+                <button type="button" data-v="0" aria-pressed="false">בלי מתווך</button>
+              </div>
+              <div class="tp-seg" id="years" role="group" aria-label="תקופת המשכנתא בשנים">
+                <button type="button" data-v="20" aria-pressed="false">20 שנה</button>
+                <button type="button" data-v="25" aria-pressed="false">25 שנה</button>
+                <button type="button" data-v="30" aria-pressed="true">30 שנה</button>
+              </div>
+          </div>
+          <div class="dp-col">
+    <h3><span class="stp">2</span> החיסכון שלכם</h3>
+            <div class="ctl i"><div class="ctl-top"><label for="have-r">כמה כבר יש</label><span class="ctl-val" id="have-v"></span></div>
+              <input type="range" id="have-r" min="0" max="1000000" step="10000"></div>
+            <div class="ctl m"><div class="ctl-top"><label for="mon-r">כמה חוסכים בחודש</label><span class="ctl-val" id="mon-v"></span></div>
+              <input type="range" id="mon-r" min="500" max="15000" step="250"></div>
+            <div class="chips" id="mon-chips" role="group" aria-label="סכום חיסכון חודשי לדוגמה">
+              <span class="chips-l">לדוגמה:</span>
+              <button type="button" data-m="2000">2,000</button><button type="button" data-m="3500">3,500</button><button type="button" data-m="5000">5,000</button><button type="button" data-m="8000">8,000</button>
+            </div>
+            <p class="disc">שיפוץ וריהוט אינם חלק מההון העצמי שהבנק דורש, אבל כדאי לתכנן אותם מראש ולהוסיף אותם לסכום.</p>
+            <a class="btn btn-primary btn-block" id="save" href="../app/#signup" data-signup="calculator">ליצור מטרה לדירה</a>
+          </div>
+        </div>
+      </form>
+
+      <div class="gd-out dp-card dp-results" aria-live="polite">
+        <div class="dp-two">
+          <div class="dp-col">
+    <h3><span class="stp">3</span> כמה צריך</h3>
+            <div class="gd-total"><span>צריך לצבור</span><b class="num" id="o-total">0 ₪</b></div>
+            <div class="split gd-split" aria-hidden="true"><i class="c-eq" id="b-eq"></i><i class="c-cl" id="b-cl"></i></div>
+            <dl class="cost gd-rows">
+              <div><dt class="c-eq">הון עצמי (25%)</dt><dd class="num" id="o-eq"></dd></div>
+              <div class="sub"><dt>הבנק ממן עד 75% בדירה יחידה</dt></div>
+              <div><dt class="c-cl">הוצאות נלוות</dt><dd class="num" id="o-cl"></dd></div>
+              <div class="sub"><dt id="o-cl-sub"></dt></div>
+              <div class="r-mort"><dt>משכנתא שתצטרכו</dt><dd class="num" id="o-mort"></dd></div>
+              <div class="r-pay"><dt>החזר חודשי משוער</dt><dd class="num" id="o-pay"></dd></div>
+              <div class="sub"><dt id="o-pay-sub"></dt></div>
+            </dl>
+          </div>
+          <div class="dp-col dp-way-card">
+    <h3><span class="stp">4</span> מתי מגיעים לדירה</h3>
+            <div class="way-top">
+              <div class="ring-box"><svg class="big-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="17"/><circle class="arc s-i" id="arc-i" cx="100" cy="100" r="84" fill="none" stroke-width="17" stroke-linecap="butt" transform="rotate(-90 100 100)"/><circle class="arc s-d" id="arc-d" cx="100" cy="100" r="84" fill="none" stroke-width="17" stroke-linecap="butt" transform="rotate(-90 100 100)"/></svg>
+                <div class="ring-mid"><span>כבר יש</span><b class="num" id="pct">0%</b><span>מהסכום</span></div></div>
+              <div class="cal">
+                <div class="r-days"><span>עוד</span><b class="num" id="o-days">0</b><span>ימים</span></div>
+                <div class="cal-date"><small>תאריך יעד</small><b id="o-date">—</b></div>
+              </div>
+            </div>
+            <ul class="legend"><li class="k-i"><i></i>כבר יש <b id="lg-i"></b></li><li class="k-d"><i></i>בשנה הקרובה <b id="lg-d"></b></li><li class="k-r"><i></i>נשאר <b id="lg-r"></b></li></ul>
+            <p class="when-line" id="o-when"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="disc dp-disc">הערכה. מס הרכישה לפי מדרגות 2026 לדירה יחידה, עורך דין 0.75% ועוד מע"מ, מתווך 1.5% ועוד מע"מ, יועץ משכנתאות 7,500 ₪, שמאי ובדק בית 4,500 ₪. ההחזר מחושב בריבית ממוצעת של 4.9% קבועה ולא צמודה, כפי שמופיע בפרסומי 2026, והריבית בפועל תלויה בבנק ובמסלול. ברכישה מקבלן מחושבים 6,000 ₪ לעורך דין ובלי מתווך. המחירים הממוצעים לדירת 2.5 עד 3 חדרים לפי הלמ"ס, אפריל עד יוני 2026. המחיר בפועל משתנה לפי המקרה, והבנק קובע את המימון.</p>
+  </section>
+
+  <section class="band eq" aria-labelledby="eq-h">
+    <h2 id="eq-h">כמה הון עצמי צריך לדירה ראשונה, לפי מחיר</h2>
+    <p class="lead">בנק ישראל מתיר מימון של עד 75% בדירה יחידה, כך שההון העצמי המינימלי הוא 25%. ההחזר החודשי מוגבל ל-50% מההכנסה. בפועל צריך עוד כסף לעלויות הנלוות, ולכן מדברים על 30% עד 35%.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">מחיר הדירה (₪)</th><th scope="col">הון עצמי 25%</th><th scope="col">מס רכישה</th><th scope="col">נלוות אחרות*</th><th scope="col">סך הכול</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1,000,000</th><td class="num">250,000</td><td class="num">0</td><td class="num">38,550</td><td class="num tot"><b>288,550</b></td></tr>
+        <tr><th scope="row">1,500,000</th><td class="num">375,000</td><td class="num">0</td><td class="num">51,825</td><td class="num tot"><b>426,825</b></td></tr>
+        <tr><th scope="row">2,000,000</th><td class="num">500,000</td><td class="num">744</td><td class="num">65,100</td><td class="num tot"><b>565,844</b></td></tr>
+        <tr><th scope="row">2,500,000</th><td class="num">625,000</td><td class="num">20,538</td><td class="num">78,375</td><td class="num tot"><b>723,913</b></td></tr>
+        <tr><th scope="row">3,000,000</th><td class="num">750,000</td><td class="num">45,538</td><td class="num">91,650</td><td class="num tot"><b>887,188</b></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">*עורך דין 0.75% ועוד מע"מ, מתווך 1.5% ועוד מע"מ, יועץ משכנתאות 7,500 ₪, שמאי ובדק בית 4,500 ₪. בלי שיפוץ, ריהוט והובלה. מקורות: <a href="https://www.bizportal.co.il/guides/news/article/20041248" target="_blank" rel="noopener">בקצרה: כמה הון עצמי צריך ב-2026 (ביזפורטל)</a> ו<a href="https://www.mizrahi-tefahot.co.il/mortgages/takemortgagelib/own-equity/" target="_blank" rel="noopener">מזרחי טפחות, הון עצמי</a>.</p>
+    <p class="next">רוצים לדעת כמה לחסוך בחודש? <a href="#calculator" data-go="calculator">למחשבון</a></p>
+  </section>
+
+  <section class="band mort" aria-labelledby="mort-h">
+    <h2 id="mort-h">כמה תשלמו בחודש על המשכנתא?</h2>
+    <p class="lead">בריבית ממוצעת של 4.9% במסלול קבוע לא צמוד, כל מיליון שקל עולה כ-<b>5,307 ₪</b> בחודש ל-30 שנה. בריבית של 5.5% זה כ-<b>5,678 ₪</b>. כך זה נראה לפי מחיר הדירה, כשמממנים 75%:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">מחיר הדירה (₪)</th><th scope="col">משכנתא 75%</th><th scope="col">החזר ל-30 שנה</th><th scope="col">החזר ל-25 שנה</th><th scope="col">הכנסה נדרשת**</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1,000,000</th><td class="num">750,000</td><td class="num">3,980</td><td class="num">4,341</td><td class="num tot"><b>7,960</b></td></tr>
+        <tr><th scope="row">1,500,000</th><td class="num">1,125,000</td><td class="num">5,971</td><td class="num">6,511</td><td class="num tot"><b>11,942</b></td></tr>
+        <tr><th scope="row">2,000,000</th><td class="num">1,500,000</td><td class="num">7,961</td><td class="num">8,682</td><td class="num tot"><b>15,922</b></td></tr>
+        <tr><th scope="row">2,500,000</th><td class="num">1,875,000</td><td class="num">9,951</td><td class="num">10,852</td><td class="num tot"><b>19,902</b></td></tr>
+        <tr><th scope="row">3,000,000</th><td class="num">2,250,000</td><td class="num">11,941</td><td class="num">13,023</td><td class="num tot"><b>23,882</b></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">*החזר חודשי בריבית 4.9% קבועה ולא צמודה, לפי נתוני <a href="https://www.bizportal.co.il/realestates/news/article/20040091" target="_blank" rel="noopener">ביזפורטל</a>. **הכנסה נטו משותפת שבה ההחזר הוא 50% ממנה, המקסימום לפי הוראת בנק ישראל. בפועל הבנק בוחן גם התחייבויות אחרות, כמו רכב והלוואות, ולכן ההכנסה הנדרשת עלולה להיות גבוהה יותר. ריבית בנק ישראל עומדת על 3.25% מספטמבר 2026, והפריים סביב 4.75%.</p>
+    <p class="next">רוצים לבדוק לפי המחיר שלכם? <a href="#calculator" data-go="calculator">למחשבון</a></p>
+  </section>
+
+  <section class="band tax" aria-labelledby="tax-h">
+    <h2 id="tax-h">מס רכישה לדירה יחידה ב-2026</h2>
+    <p class="lead">המס מחושב במדרגות, כך שמשלמים כל שיעור רק על החלק שבתוך המדרגה. המדרגות מוקפאות <b>עד ינואר 2028</b>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">החלק מהמחיר</th><th scope="col">שיעור המס</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">עד 1,978,745 ₪</th><td class="num"><b>פטור</b></td></tr>
+        <tr><th scope="row">עד 2,347,040 ₪</th><td class="num">3.5%</td></tr>
+        <tr><th scope="row">עד 6,055,070 ₪</th><td class="num">5%</td></tr>
+        <tr><th scope="row">עד 20,183,565 ₪</th><td class="num">8%</td></tr>
+        <tr><th scope="row">מעל 20,183,565 ₪</th><td class="num">10%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">המדרגות הן לדירה יחידה. לדירה נוספת השיעורים גבוהים בהרבה, ומי שמחליף דירה יכול להיחשב כבעל דירה יחידה אם ימכור את הישנה בתוך 24 חודשים. מדווחים לרשות המסים תוך 30 יום, וכדאי לאמת את הסכום מול עורך הדין ואתר רשות המסים.</p>
+  </section>
+
+  <section class="band costs" aria-labelledby="costs-h">
+    <div class="head-pair">
+      <div class="hp-text">
+          <h2 id="costs-h">הוצאות נלוות: על מה משלמים, ובכמה</h2>
+          <p class="lead">לפי הפרסומים של 2026, ההוצאות הנלוות מגיעות בדרך כלל ל-<b>4% עד 9%</b> ממחיר הדירה, ואם מוסיפים שיפוץ וריהוט אפילו ל-<b>10%</b>.</p>
+        <a class="btn btn-primary hp-cta" href="../app/#signup" data-signup="costs">ליצור מטרה לדירה</a>
+      </div>
+      <figure class="dp-img" style="--pos:50% 38%"><img src="pics/dp-contract.webp" alt="זוג חותם על חוזה רכישת דירה במשרד עורכת דין" width="1200" height="900" loading="lazy"></figure>
+    </div>
+    <div class="table-wrap"><table class="cmp cmp-costs">
+      <thead><tr><th scope="col">הוצאה</th><th scope="col">בכמה</th><th scope="col">שימו לב</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">מס רכישה</th><td data-l="בכמה">לפי המדרגות למעלה</td><td data-l="שימו לב">בדירה יחידה עד כ-1.98 מיליון ₪ פטור</td></tr>
+        <tr><th scope="row">עורך דין</th><td data-l="בכמה">0.5% עד 1% ועוד מע"מ</td><td data-l="שימו לב">יש מינימום של כמה אלפי ₪. ברכישה מקבלן הקבלן משתתף בשכר הטרחה עד תקרה</td></tr>
+        <tr><th scope="row">מתווך</th><td data-l="בכמה">1% עד 2% ועוד מע"מ</td><td data-l="שימו לב">נקבע במשא ומתן, ובדירה מקבלן לרוב אין</td></tr>
+        <tr><th scope="row">יועץ משכנתאות</th><td data-l="בכמה">כ-6,000 עד 8,000 ₪</td><td data-l="שימו לב">לא חובה, אבל יכול לחסוך אלפי שקלים בריבית</td></tr>
+        <tr><th scope="row">שמאי ובדק בית</th><td data-l="בכמה">כ-600 עד 700 ₪ לשמאי, כ-4,500 ₪ יחד</td><td data-l="שימו לב">שמאי נדרש לבנק, ובדק בית מומלץ בדירה יד שנייה</td></tr>
+        <tr><th scope="row">עמלות ואגרות</th><td data-l="בכמה">מאות עד אלפי ₪</td><td data-l="שימו לב">רישום משכון, נוטריון, ביטוח חיים וביטוח נכס. את עמלת פתיחת התיק אפשר לעיתים להוריד</td></tr>
+        <tr><th scope="row">שיפוץ, ריהוט והובלה</th><td data-l="בכמה">תלוי בכם</td><td data-l="שימו לב">לא נכנס להון העצמי, אבל צריך לתכנן אותו מראש</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">מקורות: <a href="https://www.bizportal.co.il/guides/news/article/20041248" target="_blank" rel="noopener">ביזפורטל</a>, <a href="https://www.bizportal.co.il/realestates/news/article/20038026" target="_blank" rel="noopener">ביזפורטל, שינויים במשכנתאות מיולי 2026</a>. הסכומים משתנים לפי הנכס והמוכר, ולכן אלה טווחי הערכה בלבד.</p>
+  </section>
+
+  <section class="band ways" aria-labelledby="ways-h">
+    <div class="head-pair flip">
+      <div class="hp-text">
+          <h2 id="ways-h">אפשרויות לרכישה, ומה כל אחת משנה</h2>
+          <p class="lead">לא כל רכישה נראית אותו דבר. הנה המסלולים הנפוצים ומה חשוב לדעת על כל אחד.</p>
+        <a class="btn btn-primary hp-cta" href="../app/#signup" data-signup="ways">להתחיל לחסוך לדירה</a>
+      </div>
+      <figure class="dp-img" style="--pos:50% 35%"><img src="pics/dp-pointing.webp" alt="זוג מסתכל על שכונה חדשה בבנייה ומצביע על בניין" width="1200" height="900" loading="lazy"></figure>
+    </div>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th scope="col">מסלול</th><th scope="col">איך משלמים</th><th scope="col">שימו לב</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">דירה יד שנייה</th><td data-l="איך משלמים">הכסף מועבר ביום החתימה והדירה מוכנה</td><td data-l="שימו לב">מתווך ועורך דין, ושיפוץ אחרי המפתח</td></tr>
+        <tr><th scope="row">דירה מקבלן</th><td data-l="איך משלמים">תשלומים לאורך הבנייה</td><td data-l="שימו לב">היתרה צמודה למדד תשומות הבנייה, שעלה ב-3.7% ב-12 החודשים עד יוני 2026. כדאי להחזיק כרית</td></tr>
+        <tr><th scope="row">דירה בהנחה (הגרלה)</th><td data-l="איך משלמים">מחיר מופחת בפרויקט שנבנה</td><td data-l="שימו לב">הנחה של 20% עד 30% לפי פרסומים. אסור למכור 5 שנים מטופס 4 או 7 שנים מההגרלה. זכייה אינה דירה מוכנה</td></tr>
+        <tr><th scope="row">החלפת דירה</th><td data-l="איך משלמים">הון עצמי מהדירה הישנה</td><td data-l="שימו לב">מימון עד 70%, ומס רכישה כמו דירה יחידה אם מוכרים תוך 24 חודשים</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">מקורות: <a href="https://www.kolzchut.org.il/he/דירה_בהנחה_(מחיר_למשתכן)" target="_blank" rel="noopener">כל זכות, דירה בהנחה</a> ו<a href="https://klikatnadlan.co.il/diradiscountkcenter/" target="_blank" rel="noopener">קליקת נדל"ן, דירה בהנחה 2026</a>. תנאי ההגרלות משתנים, ויש לבדוק מול משרד הבינוי והשיכון.</p>
+  </section>
+
+  <section class="band ideas" aria-labelledby="ideas-h">
+    <div class="head-pair">
+      <div class="hp-text">
+          <h2 id="ideas-h">איך מגיעים להון עצמי?</h2>
+          <p class="lead">רוב הזוגות משלבים כמה מקורות. הנה שש דרכים נפוצות.</p>
+        <a class="btn btn-primary hp-cta" href="../app/#signup" data-signup="ideas">לבנות תוכנית חיסכון</a>
+      </div>
+      <figure class="dp-img" style="--pos:50% 38%"><img src="pics/dp-budget.webp" alt="משפחה צעירה מתכננת תקציב סביב שולחן המטבח" width="1200" height="900" loading="lazy"></figure>
+    </div>
+    <ul class="six">
+      <li style="--k:#5ccfe6"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><b>חיסכון חודשי</b><span class="ds">הדרך הקבועה. קובעים סכום ותאריך ורואים כמה לשים בצד בכל חודש.</span></li>
+      <li style="--k:#7be0c0"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span><b>מענק שחרור ופיקדון אישי</b><span class="ds">הפיקדון מיועד גם לרכישת דירה, בית או קרקע בישראל, והמענק פתוח לכל שימוש.</span></li>
+      <li style="--k:#5fb0ff"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><b>עזרה מההורים</b><span class="ds">מתנה שנרשמת במכתב מתנה חתום, שבו כתוב שאינה הלוואה. הלוואה מקטינה את המשכנתא.</span></li>
+      <li style="--k:#b79cff"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg></span><b>הלוואת זכאות</b><span class="ds">הלוואה מסובסדת של משרד השיכון, בריבית נמוכה מהשוק, לזכאים שאין להם דירה. מגישים דרך הבנק.</span></li>
+      <li style="--k:#f5c26b"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1"/></svg></span><b>דירה בהנחה</b><span class="ds">הגרלה של משרד הבינוי והשיכון לדירות במחיר מופחת, למי שמחזיק באישור זכאות.</span></li>
+      <li style="--k:#ff9ec7"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>אזור או דירה אחרים</b><span class="ds">המחיר משתנה מאוד בין ערים, ולכן גם ההון העצמי. 25% מדירה בבאר שבע הוא כחמישית מההון הנדרש בתל אביב.</span></li>
+    </ul>
+    <p class="next">רוצים לראות מתי הסכום שלכם מגיע ליעד? <a href="../app/#signup" data-signup="ideas">ליצור מטרה</a></p>
+    <p class="next">חייל משוחרר? <a href="../grant-and-deposit/">כמה מענק ופיקדון מגיעים לכם</a></p>
+  </section>
+
+  <section class="band when" aria-labelledby="when-h">
+    <h2 id="when-h">הלוואת זכאות ועזרה מההורים: מה חשוב לדעת</h2>
+    <ol class="steps">
+      <li><b>הלוואת זכאות</b><span>הלוואה מסובסדת של משרד הבינוי והשיכון לדירה ראשונה, בריבית קבועה צמודה למדד שנמוכה מהשוק. היא ניתנת דרך בנק, והסכום תלוי בניקוד הזכאות ובמיקום. הנתונים ב<a href="https://klikatnadlan.co.il/zakautmashkanta/" target="_blank" rel="noopener">קליקת נדל"ן</a> ו<a href="https://www.bizportal.co.il/career/news/article/20036061" target="_blank" rel="noopener">ביזפורטל</a>.</span></li>
+      <li><b>מתנה מההורים</b><span>כסף שהורים נותנים נרשם כמתנה במכתב חתום, שבו כתוב שאינו הלוואה. מתנה מגדילה את ההון העצמי ומאפשרת משכנתא גדולה יותר, <a href="https://www.mizrahi-tefahot.co.il/mortgages/magazine/parents/" target="_blank" rel="noopener">כפי שמסביר מזרחי טפחות</a>.</span></li>
+      <li><b>הלוואה כדי להשלים הון עצמי</b><span>כל הלוואה כזו נכנסת לחישוב ההחזרים. מיולי 2026 הבנקים בוחנים את כלל ההתחייבויות יחד, כולל רכב וליסינג, ולכן הלוואות קטנות מקטינות את המשכנתא שתאושר.</span></li>
+      <li><b>מענק ופיקדון אחרי השירות</b><span>הפיקדון האישי מיועד גם לרכישת דירה, בית או קרקע בישראל, והמענק פתוח לכל שימוש.</span></li>
+    </ol>
+    <p class="next">אפשר לקבוע מראש את סכום ההון העצמי והתאריך. <a href="../app/#signup" data-signup="when">ליצור מטרה</a></p>
+  </section>
+
+  <section class="band together" aria-labelledby="tg-title">
+    <div class="pair">
+      <figure class="shot"><img src="../landing/pics/people/done.webp" alt="חברים חוגגים יחד אחרי שהגיעו למטרה" width="1200" height="900" loading="lazy"></figure>
+      <div class="pair-text">
+        <h2 id="tg-title">הון עצמי נבנה בצעדים קטנים</h2>
+        <p>בקיפי קובעים מטרה, סכום והפקדה חודשית, ורואים מתי מגיעים לכל שלב. אפשר להתחיל מהכסף שכבר יש, לפתוח כמה מטרות במקביל, ולחסוך עם בן או בת זוג.</p>
+        <p class="ask">מה הדירה שאתם חולמים עליה?</p>
+        <a class="btn btn-primary btn-block" href="../app/#signup" data-signup="shared">ליצור מטרה בחינם</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">שאלות נפוצות על הון עצמי והוצאות נלוות</h2>
+    <details><summary>כמה הון עצמי צריך לדירה ראשונה?</summary><p>בדירה יחידה בנק ישראל מתיר מימון של עד 75% ממחיר הדירה, ולכן צריך לפחות 25% הון עצמי. לדירה של 2,000,000 ₪ זה 500,000 ₪. מעבר לכך צריך כסף לעלויות הנלוות, ראו למטה.</p></details>
+    <details><summary>מה ההוצאות הנלוות ברכישת דירה?</summary><p>מס רכישה, שכר טרחת עורך דין, דמי תיווך אם יש מתווך, יועץ משכנתאות, שמאי ובדק בית, אגרות ועמלות, ואחרי המפתח גם שיפוץ, ריהוט והובלה. בהערכה, העלויות הנלוות מוסיפות כמה אחוזים בודדים עד כ-10% ממחיר הדירה, לפי המקורות שמובאים בדף.</p></details>
+    <details><summary>כמה מס רכישה משלמים על דירה ראשונה?</summary><p>בדירה יחידה ב-2026 פטור ממס רכישה על החלק עד 1,978,745 ₪, 3.5% על החלק עד 2,347,040 ₪, 5% עד 6,055,070 ₪ ו-8% עד 20,183,565 ₪. למשל, על דירה של 2,000,000 ₪ משלמים 744 ₪. המדרגות מוקפאות ולא עודכנו ב-2026.</p></details>
+    <details><summary>כמה עולה עורך דין לרכישת דירה?</summary><p>אין תעריף קבוע בחוק. השיעור המקובל הוא בין 0.5% ל-1% ממחיר הדירה, בתוספת מע"מ, ולרוב עם סכום מינימום. במחשבון אנחנו מחשבים 0.75% ועוד מע"מ. ברכישה מקבלן קיימת גם השתתפות מוגבלת של הקבלן בשכר הטרחה.</p></details>
+    <details><summary>כמה עולה מתווך?</summary><p>דמי תיווך נקבעים במשא ומתן, ובדרך כלל נעים בין 1% ל-2% ממחיר הדירה בתוספת מע"מ. במחשבון אנחנו מחשבים 1.5% ועוד מע"מ, ואפשר לכבות את השורה אם אין מתווך.</p></details>
+    <details><summary>האם אפשר לקבל כסף מההורים להון העצמי?</summary><p>כן. כסף מההורים מתקבל כמתנה, עם מכתב מתנה חתום שבו כתוב שהכסף אינו הלוואה. הלוואה שנלקחת כדי להשלים הון עצמי נכנסת ליחס ההחזר ומקטינה את המשכנתא. מומלץ להתייעץ עם עורך דין או יועץ משכנתאות.</p></details>
+    <details><summary>אפשר להשתמש בפיקדון האישי של חייל משוחרר לדירה?</summary><p>כן. רכישת דירה, בית או קרקע בישראל היא אחת משש המטרות שהפיקדון האישי מיועד להן, והוא ניתן למימוש מהיום ה-14 אחרי השחרור. מענק השחרור פתוח לכל שימוש. את הסכומים לפי סוג שירות אפשר לחשב בדף <a href="../grant-and-deposit/">מענק שחרור ופיקדון אישי</a>.</p></details>
+    <details><summary>מה עדיף לחייל משוחרר: דירה או טיול?</summary><p>אין תשובה אחת. מענק השחרור פתוח לכל שימוש, והפיקדון האישי מיועד למטרות שקבע החוק, ובהן דירה אך לא טיול בחמש השנים הראשונות. אפשר לבדוק כמה עולה טיול בדף <a href="../post-army-trip/">טיול אחרי צבא</a>, כמה כסף מגיע לכם בדף <a href="../grant-and-deposit/">מענק שחרור ופיקדון אישי</a>, ולפתוח ב-Keepi כמה מטרות במקביל.</p></details>
+    <details><summary>מה זה הלוואת זכאות ומי מקבל אותה?</summary><p>הלוואת זכאות היא הלוואה מסובסדת של משרד הבינוי והשיכון, בריבית נמוכה מריבית השוק, לזכאים שרוכשים דירה ראשונה, למשל זוגות צעירים וחיילים משוחררים. היא ניתנת דרך בנק למשכנתאות, והסכום תלוי בנקודות הזכאות. הזכאות והסכום נבדקים מול משרד השיכון והבנק.</p></details>
+    <details><summary>האם כדאי להירשם להגרלת דירה בהנחה?</summary><p>ההרשמה חינמית למי שמחזיק באישור זכאות, ואין לה מחיר מעבר לזמן. זכייה אינה דירה מוכנה: היא זכות להתקדם לרכישה בפרויקט, והמסירה לוקחת זמן. בתוכנית יש גם הגבלות מכירה. כדאי להמשיך לחסוך במקביל, כי ההון העצמי נדרש גם בזכייה.</p></details>
+    <details><summary>מה ההבדל בין דירה יד שנייה לדירה מקבלן?</summary><p>ביד שנייה מקבלים דירה מוכנה ונפרדים ממחיר קבוע ביום החתימה. ברכישה מקבלן התשלומים נפרסים לאורך הבנייה וצמודים למדד תשומות הבנייה, שמייקר את היתרה, והבנק אינו מממן את תוספת ההצמדה. לכן כדאי לשמור כרית כספית גם מעבר להון העצמי.</p></details>
+    <details><summary>כמה זמן ייקח לחסוך הון עצמי?</summary><p>זה תלוי במחיר ובסכום החודשי. למשל, כדי להגיע ל-565,844 ₪ (הון עצמי ועלויות נלוות לדירה של 2,000,000 ₪), מי שחוסך 3,000 ₪ בחודש בלי ריבית מגיע אחרי כ-189 חודשים. המחשבון מחשב את זה לפי המספרים שלכם.</p></details>
+    <details><summary>כמה עולה משכנתא בחודש?</summary><p>בריבית ממוצעת של 4.9% קבועה ולא צמודה ל-30 שנה, כל מיליון שקל עולה כ-5,307 ₪ בחודש, ובריבית של 5.5% כ-5,678 ₪. לדירה של 2,000,000 ₪ עם משכנתא של 75% ההחזר הוא כ-7,961 ₪ בחודש. ההחזר בפועל תלוי בבנק, במסלול ובתקופה, וההחזר המותר מוגבל ל-50% מההכנסה.</p></details>
+    <details><summary>איך חוסכים את הסכום ב-Keepi?</summary><p>פותחים מטרה בשם הדירה, מזינים סכום, מה שכבר יש והפקדה חודשית, ורואים את התאריך. אפשר להתחיל מהמענק והפיקדון, ולפתוח עוד מטרות במקביל. האפליקציה חינמית, עובדת בדפדפן ואינה מתחברת לחשבון הבנק.</p></details>
+  </section>
+
+  <section class="band closing last" aria-labelledby="end-title">
+    <h2 id="end-title">לדירה הראשונה מגיעה תוכנית.</h2>
+    <p class="lead">קובעים סכום, רואים כמה לשים בצד בכל חודש ועוקבים אחרי הדרך.</p>
+    <a class="btn btn-primary" href="../app/#signup" data-signup="closing">הרשמה בחינם</a>
+    <p class="trust">בלי חיבור לבנק · אין באפליקציה כסף אמיתי</p>
+  </section>
+</main>
+
+<footer class="end">
+  <nav aria-label="קישורים">
+    <a href="../?home">Keepi: לדף הראשי</a>
+    <a href="../grant-and-deposit/">מענק שחרור ופיקדון אישי</a>
+    <a href="../post-army-trip/">טיול אחרי צבא: כמה עולה</a>
+    <a href="../terms.html">תקנון ותנאי שימוש</a>
+    <a href="../privacy.html">מדיניות פרטיות</a>
+    <button type="button" class="foot-cookie" data-cookie-settings>הגדרות עוגיות</button>
+  </nav>
+  <p>© <span id="year"></span> Keepi. כל הזכויות שמורות.</p>
+</footer>
+
+<div class="sticky" id="sticky"><div class="st-in"><span class="st-when"><small>צריך לצבור</small><b id="st-total"></b></span><a class="btn btn-primary" href="../app/#signup" data-signup="sticky">ליצור מטרה לדירה</a></div></div>
+
+<script type="module" src="page.js?v=20261212a"></script>
+</body>
+</html>
