@@ -161,3 +161,8 @@
 .next { margin: 18px 0 0; font-size: 15px; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; justify-content: center; text-align: center; }
 .next a { color: var(--money-dep, #7be0c0); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; white-space: nowrap; }
 .next a::after { content: " \2190"; }
+.steps li, .steps li:last-child { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; padding: 14px; }
+.steps li::before { position: static; inset: auto; width: 28px; height: 28px; }
+.steps b { margin: 0; color: #ecc97e; font-size: 16px; }
+.steps span { grid-column: 1 / -1; }
+@media (min-width: 900px) { .steps li { padding: 14px; align-content: start; } .steps li::before { position: static; } }
