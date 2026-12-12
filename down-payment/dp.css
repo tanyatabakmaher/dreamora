@@ -131,3 +131,23 @@
 .legend i { width: 10px; height: 10px; }
 .legend li { position: relative; padding-top: 0; }
 @media (min-width: 900px) { .dp-grid .dp-in { justify-content: flex-start; gap: 4px; } .dp-grid .dp-in .disc { margin-top: auto; } }
+
+/* one wide inputs card and one wide results card, each split into two halves */
+.gd-grid.dp-grid { display: flex; flex-direction: column; gap: 14px; }
+.dp-card { padding: 16px 16px 14px; }
+.dp-two { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.dp-col { min-width: 0; display: block; }
+.dp-col + .dp-col { padding-top: 16px; border-top: 1px solid var(--border); }
+.dp-card > .disc { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--border); }
+@media (min-width: 900px) {
+  .dp-card { padding: 22px 26px 20px; }
+  .dp-two { grid-template-columns: 1fr 1fr; gap: 0; }
+  .dp-col { padding-inline: 0; } 
+  .dp-col:first-child { padding-inline-end: 28px; }
+  .dp-col + .dp-col { padding-top: 0; border-top: 0; padding-inline-start: 28px; border-inline-start: 1px solid var(--border); }
+  .dp-grid > * { display: block; }
+  .dp-grid .dp-in { justify-content: initial; }
+}
+
+.dp-col .disc { margin: 12px 0 0; padding: 0; border: 0; background: none; box-shadow: none; font-size: 13px; color: var(--text-muted); }
+@media (min-width: 900px) { .dp-inputs .dp-col:nth-child(2) { display: flex; flex-direction: column; } .dp-inputs .dp-col:nth-child(2) .disc { margin-top: auto; padding-top: 14px; } }

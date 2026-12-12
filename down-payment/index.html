@@ -97,70 +97,76 @@
     <p class="lead">בוחרים מחיר דירה ורואים כמה כסף צריך, ומתי תגיעו אליו.</p>
 
     <div class="gd-grid dp-grid" id="calc-card">
-      <form class="controls dp-in" id="calc-form" novalidate onsubmit="return false">
-        <h3><span class="stp">1</span> הדירה והמשכנתא</h3>
-        <div class="ctl p"><div class="ctl-top"><label for="price-r">מחיר הדירה</label><span class="ctl-val" id="price-v"></span></div>
-          <input type="range" id="price-r" min="800000" max="4000000" step="1000"></div>
-        <div class="chips" id="city-chips" role="group" aria-label="מחיר ממוצע לפי עיר">
-          <span class="chips-l">מחיר ממוצע לדירת 2.5 עד 3 חדרים:</span>
-          <button type="button" data-p="831000">באר שבע</button><button type="button" data-p="1310000">חיפה</button><button type="button" data-p="1950000">פתח תקווה</button><button type="button" data-p="3910000">תל אביב</button>
-        </div>
-        <div class="tp-seg" id="kind" role="group" aria-label="סוג הרכישה">
-          <button type="button" data-v="0" aria-pressed="true">יד שנייה</button>
-          <button type="button" data-v="1" aria-pressed="false">מקבלן</button>
-        </div>
-        <div class="tp-seg" id="broker" role="group" aria-label="מתווך">
-          <button type="button" data-v="1" aria-pressed="true">עם מתווך</button>
-          <button type="button" data-v="0" aria-pressed="false">בלי מתווך</button>
-        </div>
-        <div class="tp-seg" id="years" role="group" aria-label="תקופת המשכנתא בשנים">
-          <button type="button" data-v="20" aria-pressed="false">20 שנה</button>
-          <button type="button" data-v="25" aria-pressed="false">25 שנה</button>
-          <button type="button" data-v="30" aria-pressed="true">30 שנה</button>
+      <form class="controls dp-card dp-inputs" id="calc-form" novalidate onsubmit="return false">
+        <div class="dp-two">
+          <div class="dp-col">
+      <h3><span class="stp">1</span> הדירה והמשכנתא</h3>
+              <div class="ctl p"><div class="ctl-top"><label for="price-r">מחיר הדירה</label><span class="ctl-val" id="price-v"></span></div>
+                <input type="range" id="price-r" min="800000" max="4000000" step="1000"></div>
+              <div class="chips" id="city-chips" role="group" aria-label="מחיר ממוצע לפי עיר">
+                <span class="chips-l">מחיר ממוצע לדירת 2.5 עד 3 חדרים:</span>
+                <button type="button" data-p="831000">באר שבע</button><button type="button" data-p="1310000">חיפה</button><button type="button" data-p="1950000">פתח תקווה</button><button type="button" data-p="3910000">תל אביב</button>
+              </div>
+              <div class="tp-seg" id="kind" role="group" aria-label="סוג הרכישה">
+                <button type="button" data-v="0" aria-pressed="true">יד שנייה</button>
+                <button type="button" data-v="1" aria-pressed="false">מקבלן</button>
+              </div>
+              <div class="tp-seg" id="broker" role="group" aria-label="מתווך">
+                <button type="button" data-v="1" aria-pressed="true">עם מתווך</button>
+                <button type="button" data-v="0" aria-pressed="false">בלי מתווך</button>
+              </div>
+              <div class="tp-seg" id="years" role="group" aria-label="תקופת המשכנתא בשנים">
+                <button type="button" data-v="20" aria-pressed="false">20 שנה</button>
+                <button type="button" data-v="25" aria-pressed="false">25 שנה</button>
+                <button type="button" data-v="30" aria-pressed="true">30 שנה</button>
+              </div>
+          </div>
+          <div class="dp-col">
+    <h3><span class="stp">2</span> החיסכון שלכם</h3>
+            <div class="ctl i"><div class="ctl-top"><label for="have-r">כמה כבר יש</label><span class="ctl-val" id="have-v"></span></div>
+              <input type="range" id="have-r" min="0" max="1000000" step="10000"></div>
+            <div class="ctl m"><div class="ctl-top"><label for="mon-r">כמה חוסכים בחודש</label><span class="ctl-val" id="mon-v"></span></div>
+              <input type="range" id="mon-r" min="500" max="15000" step="250"></div>
+            <div class="chips" id="mon-chips" role="group" aria-label="סכום חיסכון חודשי לדוגמה">
+              <span class="chips-l">לדוגמה:</span>
+              <button type="button" data-m="2000">2,000</button><button type="button" data-m="3500">3,500</button><button type="button" data-m="5000">5,000</button><button type="button" data-m="8000">8,000</button>
+            </div>
+            <p class="disc">שיפוץ וריהוט אינם חלק מההון העצמי שהבנק דורש, אבל כדאי לתכנן אותם מראש ולהוסיף אותם לסכום.</p>
+          </div>
         </div>
       </form>
 
-      <div class="gd-out dp-out" aria-live="polite">
-        <h3><span class="stp">2</span> כמה צריך</h3>
-        <div class="gd-total"><span>צריך לצבור</span><b class="num" id="o-total">0 ₪</b></div>
-        <div class="split gd-split" aria-hidden="true"><i class="c-eq" id="b-eq"></i><i class="c-cl" id="b-cl"></i></div>
-        <dl class="cost gd-rows">
-          <div><dt class="c-eq">הון עצמי (25%)</dt><dd class="num" id="o-eq"></dd></div>
-          <div class="sub"><dt>הבנק ממן עד 75% בדירה יחידה</dt></div>
-          <div><dt class="c-cl">הוצאות נלוות</dt><dd class="num" id="o-cl"></dd></div>
-          <div class="sub"><dt id="o-cl-sub"></dt></div>
-          <div class="r-mort"><dt>משכנתא שתצטרכו</dt><dd class="num" id="o-mort"></dd></div>
-          <div class="r-pay"><dt>החזר חודשי משוער</dt><dd class="num" id="o-pay"></dd></div>
-          <div class="sub"><dt id="o-pay-sub"></dt></div>
-        </dl>
-      </div>
-
-      <div class="controls dp-in dp-in2">
-        <h3><span class="stp">3</span> החיסכון שלכם</h3>
-        <div class="ctl i"><div class="ctl-top"><label for="have-r">כמה כבר יש</label><span class="ctl-val" id="have-v"></span></div>
-          <input type="range" id="have-r" min="0" max="1000000" step="10000"></div>
-        <div class="ctl m"><div class="ctl-top"><label for="mon-r">כמה חוסכים בחודש</label><span class="ctl-val" id="mon-v"></span></div>
-          <input type="range" id="mon-r" min="500" max="15000" step="250"></div>
-        <div class="chips" id="mon-chips" role="group" aria-label="סכום חיסכון חודשי לדוגמה">
-          <span class="chips-l">לדוגמה:</span>
-          <button type="button" data-m="2000">2,000</button><button type="button" data-m="3500">3,500</button><button type="button" data-m="5000">5,000</button><button type="button" data-m="8000">8,000</button>
-        </div>
-        <p class="disc">שיפוץ וריהוט אינם חלק מההון העצמי שהבנק דורש, אבל כדאי לתכנן אותם מראש ולהוסיף אותם לסכום.</p>
-      </div>
-
-      <div class="gd-out dp-out dp-way-card">
-        <h3><span class="stp">4</span> מתי מגיעים לדירה</h3>
-        <div class="way-top">
-          <div class="ring-box"><svg class="big-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="17"/><circle class="arc s-i" id="arc-i" cx="100" cy="100" r="84" fill="none" stroke-width="17" stroke-linecap="butt" transform="rotate(-90 100 100)"/><circle class="arc s-d" id="arc-d" cx="100" cy="100" r="84" fill="none" stroke-width="17" stroke-linecap="butt" transform="rotate(-90 100 100)"/></svg>
-            <div class="ring-mid"><span>כבר יש</span><b class="num" id="pct">0%</b><span>מהסכום</span></div></div>
-          <div class="cal">
-            <div class="r-days"><span>עוד</span><b class="num" id="o-days">0</b><span>ימים</span></div>
-            <div class="cal-date"><small>תאריך יעד</small><b id="o-date">—</b></div>
+      <div class="gd-out dp-card dp-results" aria-live="polite">
+        <div class="dp-two">
+          <div class="dp-col">
+    <h3><span class="stp">3</span> כמה צריך</h3>
+            <div class="gd-total"><span>צריך לצבור</span><b class="num" id="o-total">0 ₪</b></div>
+            <div class="split gd-split" aria-hidden="true"><i class="c-eq" id="b-eq"></i><i class="c-cl" id="b-cl"></i></div>
+            <dl class="cost gd-rows">
+              <div><dt class="c-eq">הון עצמי (25%)</dt><dd class="num" id="o-eq"></dd></div>
+              <div class="sub"><dt>הבנק ממן עד 75% בדירה יחידה</dt></div>
+              <div><dt class="c-cl">הוצאות נלוות</dt><dd class="num" id="o-cl"></dd></div>
+              <div class="sub"><dt id="o-cl-sub"></dt></div>
+              <div class="r-mort"><dt>משכנתא שתצטרכו</dt><dd class="num" id="o-mort"></dd></div>
+              <div class="r-pay"><dt>החזר חודשי משוער</dt><dd class="num" id="o-pay"></dd></div>
+              <div class="sub"><dt id="o-pay-sub"></dt></div>
+            </dl>
+          </div>
+          <div class="dp-col dp-way-card">
+    <h3><span class="stp">4</span> מתי מגיעים לדירה</h3>
+            <div class="way-top">
+              <div class="ring-box"><svg class="big-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="17"/><circle class="arc s-i" id="arc-i" cx="100" cy="100" r="84" fill="none" stroke-width="17" stroke-linecap="butt" transform="rotate(-90 100 100)"/><circle class="arc s-d" id="arc-d" cx="100" cy="100" r="84" fill="none" stroke-width="17" stroke-linecap="butt" transform="rotate(-90 100 100)"/></svg>
+                <div class="ring-mid"><span>כבר יש</span><b class="num" id="pct">0%</b><span>מהסכום</span></div></div>
+              <div class="cal">
+                <div class="r-days"><span>עוד</span><b class="num" id="o-days">0</b><span>ימים</span></div>
+                <div class="cal-date"><small>תאריך יעד</small><b id="o-date">—</b></div>
+              </div>
+            </div>
+            <ul class="legend"><li class="k-i"><i></i>כבר יש <b id="lg-i"></b></li><li class="k-d"><i></i>בשנה הקרובה <b id="lg-d"></b></li><li class="k-r"><i></i>נשאר <b id="lg-r"></b></li></ul>
+            <p class="when-line" id="o-when"></p>
+            <a class="btn btn-primary btn-block" id="save" href="../app/#signup" data-signup="calculator">ליצור מטרה לדירה</a>
           </div>
         </div>
-        <ul class="legend"><li class="k-i"><i></i>כבר יש <b id="lg-i"></b></li><li class="k-d"><i></i>בשנה הקרובה <b id="lg-d"></b></li><li class="k-r"><i></i>נשאר <b id="lg-r"></b></li></ul>
-        <p class="when-line" id="o-when"></p>
-        <a class="btn btn-primary btn-block" id="save" href="../app/#signup" data-signup="calculator">ליצור מטרה לדירה</a>
       </div>
     </div>
     <p class="disc dp-disc">הערכה. מס הרכישה לפי מדרגות 2026 לדירה יחידה, עורך דין 0.75% ועוד מע"מ, מתווך 1.5% ועוד מע"מ, יועץ משכנתאות 7,500 ₪, שמאי ובדק בית 4,500 ₪. ההחזר מחושב בריבית ממוצעת של 4.9% קבועה ולא צמודה, כפי שמופיע בפרסומי 2026, והריבית בפועל תלויה בבנק ובמסלול. ברכישה מקבלן מחושבים 6,000 ₪ לעורך דין ובלי מתווך. המחירים הממוצעים לדירת 2.5 עד 3 חדרים לפי הלמ"ס, אפריל עד יוני 2026. המחיר בפועל משתנה לפי המקרה, והבנק קובע את המימון.</p>
