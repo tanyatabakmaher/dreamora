@@ -196,3 +196,4 @@ td { white-space: nowrap; }
   .faq h2 { margin-bottom: 12px; }
 }
 .faq a { color: var(--accent-mint-strong); text-decoration: underline; }
+.money .lead a { color: var(--accent-mint-strong); text-decoration: underline; }
