@@ -142,3 +142,9 @@
 .goal-pic img { display: block; width: 100%; height: 240px; object-fit: cover; }
 #cover-cta { margin-top: 16px; }
 @media (max-width: 600px) { .goal-pic img { height: 170px; } }
+
+.pick { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; }
+.pick:focus-visible { outline: 2px solid var(--money-dep-on-cream, #17222e); outline-offset: 4px; }
+.cards li[data-g] { transition: transform .2s, box-shadow .2s; }
+.cards li[data-g].on { transform: rotate(0) translateY(-3px); box-shadow: 0 0 0 3px #b79cff, 0 10px 20px rgba(0,0,0,.45); }
+.band.ideas .cover { margin-top: 22px; }

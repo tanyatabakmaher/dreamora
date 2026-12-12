@@ -178,19 +178,14 @@
 
   <section class="band ideas" aria-labelledby="ideas-h">
     <h2 id="ideas-h">מה עושים עם מענק השחרור?</h2>
-    <p class="lead">המענק פתוח לכל שימוש. כמה יעדים שאפשר לתת לו, ולמה כדאי לקבוע מראש לאן הוא הולך.</p>
+    <p class="lead">המענק פתוח לכל שימוש. כמה יעדים שאפשר לתת לו, ולמה כדאי לקבוע מראש לאן הוא הולך. לחצו על יעד כדי לראות כמה מהמחיר המענק מכסה.</p>
     <ul class="cards">
-      <li><figure><img src="../landing/pics/people/travel.webp" alt="חברים נהנים בחוף" width="640" height="480" loading="lazy"></figure><h3>הטיול הגדול</h3><p>טיול של 4 חודשים עולה בהערכה שלנו בין כ-22,000 ₪ לכ-45,700 ₪. <a href="../post-army-trip/">כמה עולה טיול אחרי צבא, לפי יעד</a></p></li>
-      <li><figure><img src="../landing/pics/people/car.webp" alt="חברים ליד מכונית אדומה" width="640" height="480" loading="lazy"></figure><h3>רכב ראשון</h3><p>רישיון אפשר לממן מהפיקדון, והרכב עצמו מהמענק או מחיסכון. כדאי לחשב מתי הסכום מצטבר.</p></li>
-      <li><figure><img src="../landing/pics/people/home.webp" alt="משפחה בחצר הבית" width="640" height="480" loading="lazy"></figure><h3>הון עצמי לדירה</h3><p>מטרה ארוכה. אפשר להתחיל מהמענק כסכום פתיחה, ולהוסיף את הפיקדון כשמגיע הזמן לרכישה.</p></li>
-      <li><figure><img src="../landing/pics/people/studies.webp" alt="בוגרים זורקים כובעי סיום" width="640" height="480" loading="lazy"></figure><h3>לימודים</h3><p>שכר לימוד אפשר לשלם מהפיקדון. את המענק אפשר לשמור למחיה בזמן הלימודים.</p></li>
+      <li data-g="0"><button type="button" class="pick" aria-pressed="true"><figure><img src="../landing/pics/people/travel.webp" alt="חברים נהנים בחוף" width="640" height="480" loading="lazy"></figure><h3>הטיול הגדול</h3></button><p>טיול של 4 חודשים עולה בהערכה שלנו בין כ-22,000 ₪ לכ-45,700 ₪. <a href="../post-army-trip/">כמה עולה טיול אחרי צבא, לפי יעד</a></p></li>
+      <li data-g="1"><button type="button" class="pick" aria-pressed="false"><figure><img src="../landing/pics/people/car.webp" alt="חברים ליד מכונית אדומה" width="640" height="480" loading="lazy"></figure><h3>רכב ראשון</h3></button><p>רישיון אפשר לממן מהפיקדון, והרכב עצמו מהמענק או מחיסכון. כדאי לחשב מתי הסכום מצטבר.</p></li>
+      <li data-g="2"><button type="button" class="pick" aria-pressed="false"><figure><img src="../landing/pics/people/home.webp" alt="משפחה בחצר הבית" width="640" height="480" loading="lazy"></figure><h3>הון עצמי לדירה</h3></button><p>מטרה ארוכה. אפשר להתחיל מהמענק כסכום פתיחה, ולהוסיף את הפיקדון כשמגיע הזמן לרכישה.</p></li>
+      <li data-g="3"><button type="button" class="pick" aria-pressed="false"><figure><img src="../landing/pics/people/studies.webp" alt="בוגרים זורקים כובעי סיום" width="640" height="480" loading="lazy"></figure><h3>לימודים</h3></button><p>שכר לימוד אפשר לשלם מהפיקדון. את המענק אפשר לשמור למחיה בזמן הלימודים.</p></li>
     </ul>
-  </section>
-
-  <section class="band cover" aria-labelledby="cover-h">
-    <h2 id="cover-h">כמה מהטיול, מהרכב, מהדירה או מהלימודים מכסה מענק השחרור?</h2>
-    <div class="tp-seg goals" id="goals" role="group" aria-label="בחרו מטרה"></div>
-    <figure class="goal-pic"><img id="goal-img" src="../post-army-trip/pics/india.webp" alt="הודו ונפאל" width="640" height="420" loading="lazy"></figure>
+    <div class="cover" aria-live="polite">
     <p class="lead" id="cover-lead">המענק של לוחם אחרי 32 חודשים (כ-22,004 ₪) מול טיול של 4 חודשים בסגנון ממוצע, כולל טיסות.</p>
     <ul class="bars" id="cover">
       <li class="d-india"><span class="nm">הודו ונפאל</span><span class="bar"><i style="width:100%"></i></span><b class="num">22,000 ₪ · 100%</b></li>
@@ -200,6 +195,7 @@
     </ul>
     <p class="note" id="cover-note">עלות הטיול היא הערכה שלנו, ראו את <a href="../post-army-trip/">מחשבון הטיול אחרי צבא</a> שבו אפשר לשנות יעד, סגנון ומשך.</p>
     <a class="btn btn-primary btn-block" id="cover-cta" href="../app/#signup" data-signup="cover">לתכנן את הטיול</a>
+    </div>
   </section>
 
   <section class="band money" aria-labelledby="work-h">
