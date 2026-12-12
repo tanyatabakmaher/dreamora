@@ -183,3 +183,17 @@
   .cal .r-days { min-width: 72px; padding: 0 6px 3px; } .cal .r-days span:first-child { margin: 0 -6px; font-size: 11px; } .cal .r-days b { font-size: 22px; } .cal .r-days span:last-child { font-size: 11px; }
   .cal-date small { font-size: 11px; } .cal-date b { font-size: 14px; }
 }
+
+/* compact filters: two toggles side by side, shorter buttons */
+.seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.seg-row .tp-seg { margin: 0 !important; padding: 3px; }
+.dp-grid .tp-seg button { min-height: 36px; font-size: 13.5px; }
+.dp-grid #years { margin-bottom: 0; }
+.stp::before { content: attr(data-d); }
+/* phone: the "when do we get there" result comes before the cost breakdown, so it is step 3 and the costs are step 4 */
+@media (max-width: 899px) {
+  .stp::before { content: attr(data-m); }
+  .dp-results .dp-two { display: flex; flex-direction: column; }
+  .dp-results .dp-way-card { order: 1; border-top: 0; padding-top: 0; }
+  .dp-results .dp-col:first-child { order: 2; padding-top: 16px; border-top: 1px solid var(--border); }
+}
