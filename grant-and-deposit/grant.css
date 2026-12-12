@@ -129,3 +129,6 @@
 @media (min-width: 900px) { .cards { grid-template-columns: repeat(4, 1fr); gap: 16px; } .cards h3 { font-size: 18px; } .cards p { font-size: 14.5px; } }
 
 .intro h1 { text-wrap: balance; }
+
+.hero-sub { margin: 10px 0 0; text-align: center; font-size: 15px; }
+.hero-sub a { color: var(--accent-mint-strong); text-decoration: underline; }
