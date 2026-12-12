@@ -151,3 +151,6 @@
 
 .dp-col .disc { margin: 12px 0 0; padding: 0; border: 0; background: none; box-shadow: none; font-size: 13px; color: var(--text-muted); }
 @media (min-width: 900px) { .dp-inputs .dp-col:nth-child(2) { display: flex; flex-direction: column; } .dp-inputs .dp-col:nth-child(2) .disc { margin-top: auto; padding-top: 14px; } }
+
+.dp-inputs .btn#save { margin-top: 14px; }
+@media (min-width: 900px) { .dp-inputs .dp-col:nth-child(2) .btn#save { margin-top: 12px; } .dp-results .dp-col { display: flex; flex-direction: column; } .dp-results .dp-col .when-line { margin-bottom: 0; } .dp-results .dp-col:first-child dl { margin-bottom: 0; } }
