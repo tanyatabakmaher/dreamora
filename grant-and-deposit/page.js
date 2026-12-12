@@ -56,7 +56,7 @@ function paintGoal(grant, dep) {
     const need = g.equity ? Math.round(o.price * g.equity) : o.price, pct = pctOf(have, need);
     return '<li class="' + COLORS[i % 4] + (i === picked ? " on" : "") + '"><button type="button" data-i="' + i + '" aria-pressed="' + (i === picked) + '"><span class="nm">' + o.name + '<small>' + o.sub + (g.equity ? " " + money(o.price) : "") + '</small></span><span class="bar"><i style="width:' + pct + '%"></i></span><b class="num">' + money(need) + " · " + pct + "%</b></button></li>";
   }).join("");
-  $("cover-note").innerHTML = g.note; $("cover-cta").textContent = g.cta;
+  $("cover-note").innerHTML = g.note; $("cover-cta").textContent = g.cta + " \u2190";
 }
 function buildGoals() {
   document.querySelectorAll(".cards li[data-g]").forEach((li) => { const on = +li.dataset.g === G; li.classList.toggle("on", on); li.querySelector(".pick").setAttribute("aria-pressed", on); });
