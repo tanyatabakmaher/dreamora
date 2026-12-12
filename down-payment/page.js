@@ -54,6 +54,13 @@ function render() {
   $("o-cl-sub").textContent = "מס רכישה " + money(c.tax) + ", עורך דין " + money(c.law) + (c.broker ? ", מתווך " + money(c.broker) : "") + ", ועוד " + money(c.cons + c.appr) + " יועץ ושמאי";
   $("b-eq").style.width = eq / total * 100 + "%"; $("b-cl").style.width = c.sum / total * 100 + "%";
   $("o-when").textContent = whenText(total);
+  /* the ring: what is in hand (blue), what a year of saving adds (mint), the rest is the track */
+  const C = 2 * Math.PI * 84, haveShare = Math.min(1, S.have / total), yearShare = Math.min(1 - haveShare, S.mon * 12 / total);
+  const arc = (id, from, share) => { const e = $(id); e.setAttribute("stroke-dasharray", share * C + " " + C); e.setAttribute("stroke-dashoffset", String(-from * C)); e.style.opacity = share > 0 ? 1 : 0; };
+  arc("arc-i", 0, haveShare); arc("arc-d", haveShare, yearShare);
+  $("pct").textContent = Math.round(haveShare * 100) + "%";
+  $("lg-i").textContent = money(Math.min(S.have, total)); $("lg-d").textContent = money(Math.round(yearShare * total));
+  $("lg-r").textContent = money(Math.max(0, Math.round((1 - haveShare - yearShare) * total)));
 }
 render();
 

@@ -1,8 +1,8 @@
 /* the down-payment page: only what the grant page styles do not already cover */
-.gd-split .c-eq, i.c-eq { background: var(--money-start, #5fb0ff); }
-.gd-split .c-cl, i.c-cl { background: var(--money-dep, #7be0c0); }
-.gd-rows dt.c-eq { color: var(--money-start, #5fb0ff); } .gd-rows dt.c-cl { color: var(--money-dep, #7be0c0); }
-.gd-rows div:has(.c-eq) dd { --c: var(--money-start); } .gd-rows div:has(.c-cl) dd { --c: var(--money-dep); }
+.gd-split .c-eq, i.c-eq { background: #f5c26b; }
+.gd-split .c-cl, i.c-cl { background: #b79cff; }
+.gd-rows dt.c-eq { color: #f5c26b; } .gd-rows dt.c-cl { color: #b79cff; }
+.gd-rows div:has(.c-eq) dd { --c: #f5c26b; } .gd-rows div:has(.c-cl) dd { --c: #b79cff; }
 .gd-grid .tp-seg[id] { margin-bottom: 10px; }
 .gd-grid .tp-seg button:disabled { opacity: .45; cursor: default; }
 .gd-grid h3 + .ctl { margin-top: 2px; }
@@ -30,3 +30,15 @@
 .mort thead th { font-size: 11.5px; line-height: 1.25; }
 @media (min-width: 600px) { .mort table { font-size: 15px; } .ph { aspect-ratio: 21 / 8; } }
 #years button { font-size: 13px; }
+
+.gd-grid .ctl.p { --k: #f5c26b; } .gd-grid .ctl.i { --k: var(--money-start); } .gd-grid .ctl.m { --k: var(--money-dep); }
+.dp-way { margin: 14px 0 6px; padding-top: 14px; border-top: 1px solid var(--border); text-align: center; }
+.dp-way .ring-box { width: 190px; height: 190px; }
+.dp-way .ring-mid { inset: 30px; } .dp-way .ring-mid b { font-size: 36px; }
+.dp-way .arc { transition: stroke-dasharray .6s cubic-bezier(.2,.8,.2,1), stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+.legend { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; text-align: start; }
+.legend li { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-secondary); }
+.legend li b { margin-inline-start: auto; color: var(--text-primary, #fff); }
+.legend i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.k-i i { background: var(--money-start); } .k-d i { background: var(--money-dep); } .k-r i { background: rgba(51, 75, 99, .85); }
+@media (prefers-reduced-motion: reduce) { .dp-way .arc { transition: none; } }

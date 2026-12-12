@@ -100,7 +100,7 @@
     <div class="gd-grid" id="calc-card">
       <form class="controls" id="calc-form" novalidate onsubmit="return false">
         <h3>הדירה</h3>
-        <div class="ctl t"><div class="ctl-top"><label for="price-r">מחיר הדירה</label><span class="ctl-val" id="price-v"></span></div>
+        <div class="ctl p"><div class="ctl-top"><label for="price-r">מחיר הדירה</label><span class="ctl-val" id="price-v"></span></div>
           <input type="range" id="price-r" min="800000" max="4000000" step="50000"></div>
         <div class="tp-seg" id="kind" role="group" aria-label="סוג הרכישה">
           <button type="button" data-v="0" aria-pressed="true">יד שנייה</button>
@@ -116,9 +116,9 @@
           <button type="button" data-v="30" aria-pressed="true">30 שנה</button>
         </div>
         <h3>החיסכון</h3>
-        <div class="ctl t"><div class="ctl-top"><label for="have-r">כמה כבר יש</label><span class="ctl-val" id="have-v"></span></div>
+        <div class="ctl i"><div class="ctl-top"><label for="have-r">כמה כבר יש</label><span class="ctl-val" id="have-v"></span></div>
           <input type="range" id="have-r" min="0" max="1000000" step="10000"></div>
-        <div class="ctl t"><div class="ctl-top"><label for="mon-r">כמה חוסכים בחודש</label><span class="ctl-val" id="mon-v"></span></div>
+        <div class="ctl m"><div class="ctl-top"><label for="mon-r">כמה חוסכים בחודש</label><span class="ctl-val" id="mon-v"></span></div>
           <input type="range" id="mon-r" min="500" max="15000" step="250"></div>
         <p class="disc">כשמחשבים גם שיפוץ וריהוט, הסכום גדל. אפשר להוסיף אותו בהמשך, כי הוא באחריותכם ואינו חלק מהון העצמי שהבנק דורש.</p>
       </form>
@@ -135,6 +135,11 @@
           <div><dt>החזר חודשי משוער</dt><dd class="num" id="o-pay"></dd></div>
           <div class="sub"><dt id="o-pay-sub"></dt></div>
         </dl>
+        <div class="dp-way">
+          <div class="ring-box"><svg class="big-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="17"/><circle class="arc s-i" id="arc-i" cx="100" cy="100" r="84" fill="none" stroke-width="17" stroke-linecap="butt" transform="rotate(-90 100 100)"/><circle class="arc s-d" id="arc-d" cx="100" cy="100" r="84" fill="none" stroke-width="17" stroke-linecap="butt" transform="rotate(-90 100 100)"/></svg>
+            <div class="ring-mid"><span>כבר יש</span><b class="num" id="pct">0%</b><span>מהסכום</span></div></div>
+          <ul class="legend"><li class="k-i"><i></i>כבר יש <b id="lg-i"></b></li><li class="k-d"><i></i>חיסכון בשנה הקרובה <b id="lg-d"></b></li><li class="k-r"><i></i>נשאר לצבור <b id="lg-r"></b></li></ul>
+        </div>
         <p class="when-line" id="o-when"></p>
         <p class="disc">הערכה. מס הרכישה לפי מדרגות 2026 לדירה יחידה, עורך דין 0.75% ועוד מע"מ, מתווך 1.5% ועוד מע"מ, יועץ משכנתאות 7,500 ₪, שמאי ובדק בית 4,500 ₪. ההחזר מחושב בריבית ממוצעת של 4.9% קבועה ולא צמודה, כפי שמופיע בפרסומי 2026, והריבית בפועל תלויה בבנק ובמסלול. ברכישה מקבלן מחושבים 6,000 ₪ לעורך דין ובלי מתווך. המחיר בפועל משתנה לפי המקרה, והבנק קובע את המימון.</p>
         <a class="btn btn-primary btn-block" id="save" href="../app/#signup" data-signup="calculator">ליצור מטרה לדירה</a>
