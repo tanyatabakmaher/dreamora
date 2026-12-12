@@ -21,13 +21,15 @@ export function closing(price, contractor, broker) {
   return { tax, law, broker: br, cons, appr, sum: tax + law + br + cons + appr };
 }
 
-const S = { price: 2000000, have: 0, mon: 3000, contractor: 0, broker: 1 };
+export const RATE = 0.049; /* an average fixed, non-indexed rate quoted in 2026 */
+export function monthly(amount, years, rate = RATE) { const i = rate / 12, n = years * 12; return Math.round(amount * i / (1 - Math.pow(1 + i, -n))); }
+const S = { price: 2000000, have: 0, mon: 3000, contractor: 0, broker: 1, years: 30 };
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 const range = (id, key) => $(id).addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); });
 range("price-r", "price"); range("have-r", "have"); range("mon-r", "mon");
 const seg = (id, key) => $(id).addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S[key] = Number(b.dataset.v); started(); track(key + "_pick", { v: S[key] }); render(); });
-seg("kind", "contractor"); seg("broker", "broker");
+seg("kind", "contractor"); seg("broker", "broker"); seg("years", "years");
 
 const fill = (r, v) => { r.value = v; r.style.setProperty("--p", (v - r.min) / (r.max - r.min) * 100 + "%"); };
 function whenText(need) {
@@ -42,10 +44,13 @@ function render() {
   $("price-v").textContent = money(S.price); $("have-v").textContent = money(S.have); $("mon-v").textContent = money(S.mon);
   document.querySelectorAll("#kind button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === S.contractor)));
   document.querySelectorAll("#broker button").forEach((b) => { b.setAttribute("aria-pressed", String(Number(b.dataset.v) === S.broker && !S.contractor)); b.disabled = !!S.contractor; });
+  document.querySelectorAll("#years button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === S.years)));
   const eq = Math.round(S.price * EQUITY), c = closing(S.price, S.contractor, S.broker), total = eq + c.sum;
   $("o-total").textContent = money(total); $("st-total").textContent = money(total);
   $("o-eq").textContent = money(eq); $("o-cl").textContent = money(c.sum);
-  $("o-mort").textContent = money(S.price - eq);
+  const mort = S.price - eq, pay = monthly(mort, S.years);
+  $("o-mort").textContent = money(mort); $("o-pay").textContent = money(pay);
+  $("o-pay-sub").textContent = "ריבית 4.9% קבועה ל-" + S.years + " שנה. הכנסה נטו משותפת של כ-" + money(pay * 2) + " ומעלה";
   $("o-cl-sub").textContent = "מס רכישה " + money(c.tax) + ", עורך דין " + money(c.law) + (c.broker ? ", מתווך " + money(c.broker) : "") + ", ועוד " + money(c.cons + c.appr) + " יועץ ושמאי";
   $("b-eq").style.width = eq / total * 100 + "%"; $("b-cl").style.width = c.sum / total * 100 + "%";
   $("o-when").textContent = whenText(total);
