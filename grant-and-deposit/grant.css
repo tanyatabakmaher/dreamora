@@ -166,3 +166,10 @@
 .steps b { margin: 0; color: #ecc97e; font-size: 16px; }
 .steps span { grid-column: 1 / -1; }
 @media (min-width: 900px) { .steps li { padding: 14px; align-content: start; } .steps li::before { position: static; } }
+.steps li:nth-child(1) { --k: #5ccfe6; }
+.steps li:nth-child(2) { --k: #7be0c0; }
+.steps li:nth-child(3) { --k: #5fb0ff; }
+.steps li:nth-child(4) { --k: #b79cff; }
+.steps li::before { background: var(--k); color: #10202f; }
+.steps b { color: var(--k); }
+.next a { color: #ecc97e; }
