@@ -97,3 +97,37 @@
 .faq summary { color: var(--text-primary, #fff); }
 .faq details[open] summary { color: var(--hl-y); }
 .note a, .lead a { color: var(--hl-m); }
+
+/* the calculator: two rows of an input card next to its result card, so each pair is about the same height */
+.dp-grid { display: flex; flex-direction: column; gap: 12px; }
+.dp-grid h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.stp { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--hl-y); color: #10202f; font-size: 14px; font-weight: 700; flex: none; }
+.dp-grid h3:not(:first-child) { margin-top: 0; }
+.dp-grid .dp-in2 .disc { margin: 10px 0 0; }
+.way-top { display: flex; align-items: center; justify-content: space-around; gap: 12px; }
+.way-top .ring-box { width: 160px; height: 160px; margin: 0; flex: none; }
+.way-top .ring-mid { inset: 26px; } .way-top .ring-mid b { font-size: 30px; } .way-top .ring-mid span { font-size: 11px; }
+.cal { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.cal .r-days { position: static; min-width: 92px; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+.cal .r-days b { font-size: 30px; }
+.cal-date { text-align: center; line-height: 1.3; } .cal-date small { display: block; font-size: 12px; color: var(--text-secondary); } .cal-date b { font-size: 17px; color: var(--hl-y); }
+.dp-way-card .legend { margin-top: 14px; } .dp-way-card .when-line { margin: 12px 0; }
+.dp-disc { margin: 10px 0 0; font-size: 12.5px; color: var(--text-muted); }
+@media (min-width: 900px) {
+  .dp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+  .dp-grid > * { display: flex; flex-direction: column; }
+  .dp-grid .dp-in { justify-content: space-between; }
+  .dp-grid .tp-seg { margin-bottom: 0; }
+  .way-top .ring-box { width: 180px; height: 180px; }
+}
+
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 12px; }
+.chips-l { flex: 1 0 100%; font-size: 12.5px; color: var(--text-muted); }
+.chips button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-bar); color: var(--text-secondary); font: inherit; font-size: 13.5px; cursor: pointer; }
+.chips button[aria-pressed="true"] { background: var(--sel-bg); border-color: var(--sel-bg); color: #fff; font-weight: 700; }
+.legend { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.legend li { flex-direction: column; align-items: center; gap: 2px; font-size: 12.5px; text-align: center; }
+.legend li b { margin: 0; font-size: 15px; }
+.legend i { width: 10px; height: 10px; }
+.legend li { position: relative; padding-top: 0; }
+@media (min-width: 900px) { .dp-grid .dp-in { justify-content: flex-start; gap: 4px; } .dp-grid .dp-in .disc { margin-top: auto; } }

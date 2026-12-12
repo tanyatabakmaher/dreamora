@@ -29,6 +29,8 @@ const started = () => { if (!didStart) { didStart = true; track("calc_start"); }
 const range = (id, key) => $(id).addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); });
 range("price-r", "price"); range("have-r", "have"); range("mon-r", "mon");
 const seg = (id, key) => $(id).addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S[key] = Number(b.dataset.v); started(); track(key + "_pick", { v: S[key] }); render(); });
+const chips = (id, attr, key) => $(id).addEventListener("click", (e) => { const c = e.target.closest("button"); if (!c) return; S[key] = Number(c.dataset[attr]); started(); track(key + "_chip", { v: S[key] }); render(); });
+chips("city-chips", "p", "price"); chips("mon-chips", "m", "mon");
 seg("kind", "contractor"); seg("broker", "broker"); seg("years", "years");
 
 const fill = (r, v) => { r.value = v; r.style.setProperty("--p", (v - r.min) / (r.max - r.min) * 100 + "%"); };
@@ -45,6 +47,8 @@ function render() {
   document.querySelectorAll("#kind button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === S.contractor)));
   document.querySelectorAll("#broker button").forEach((b) => { b.setAttribute("aria-pressed", String(Number(b.dataset.v) === S.broker && !S.contractor)); b.disabled = !!S.contractor; });
   document.querySelectorAll("#years button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === S.years)));
+  document.querySelectorAll("#city-chips button").forEach((c) => c.setAttribute("aria-pressed", String(Number(c.dataset.p) === S.price)));
+  document.querySelectorAll("#mon-chips button").forEach((c) => c.setAttribute("aria-pressed", String(Number(c.dataset.m) === S.mon)));
   const eq = Math.round(S.price * EQUITY), c = closing(S.price, S.contractor, S.broker), total = eq + c.sum;
   $("o-total").textContent = money(total); $("st-total").textContent = money(total);
   $("o-eq").textContent = money(eq); $("o-cl").textContent = money(c.sum);
@@ -54,6 +58,9 @@ function render() {
   $("o-cl-sub").textContent = "מס רכישה " + money(c.tax) + ", עורך דין " + money(c.law) + (c.broker ? ", מתווך " + money(c.broker) : "") + ", ועוד " + money(c.cons + c.appr) + " יועץ ושמאי";
   $("b-eq").style.width = eq / total * 100 + "%"; $("b-cl").style.width = c.sum / total * 100 + "%";
   $("o-when").innerHTML = whenText(total);
+  const left = total - S.have, months = left <= 0 ? 0 : Math.ceil(left / S.mon), now = new Date(), end = new Date(now.getFullYear(), now.getMonth() + months, now.getDate());
+  $("o-days").textContent = Math.round((end - now) / 864e5).toLocaleString("en-US");
+  $("o-date").textContent = months === 0 ? "היום" : end.toLocaleDateString("he-IL", { month: "long", year: "numeric" });
   /* the ring: what is in hand (blue), what a year of saving adds (mint), the rest is the track */
   const C = 2 * Math.PI * 84, haveShare = Math.min(1, S.have / total), yearShare = Math.min(1 - haveShare, S.mon * 12 / total);
   const arc = (id, from, share) => { const e = $(id); e.setAttribute("stroke-dasharray", share * C + " " + C); e.setAttribute("stroke-dashoffset", String(-from * C)); e.style.opacity = share > 0 ? 1 : 0; };
