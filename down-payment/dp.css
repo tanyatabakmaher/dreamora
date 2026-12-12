@@ -80,7 +80,7 @@
 /* a short accent bar under every section title, one colour per section */
 .calc { --h: var(--hl-a); } .eq { --h: var(--hl-b); } .mort { --h: var(--hl-c); } .tax { --h: var(--hl-v); } .costs { --h: var(--hl-p); } .ways { --h: var(--hl-m); } .ideas { --h: var(--hl-a); } .when { --h: var(--hl-b); } .faq { --h: var(--hl-v); }
 .band[class*=" "]:not(.intro):not(.closing):not(.together) h2::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; margin: 9px auto 0; background: var(--h, var(--hl-y)); }
-@media (min-width: 900px) { .head-pair .hp-text h2::after { margin-inline: 0; } }
+@media (min-width: 900px) { .head-pair .hp-text h2::after { margin-inline: 0 !important; } }
 /* tables */
 .eq thead th:nth-child(2), .eq td:nth-child(2) { color: var(--hl-a); } .eq thead th:nth-child(3), .eq td:nth-child(3), .eq thead th:nth-child(4), .eq td:nth-child(4) { color: var(--hl-v); }
 .eq td.tot b, .mort td.tot b { color: var(--hl-m); } .eq tbody th, .mort tbody th { color: var(--hl-y); font-weight: 700; }
@@ -154,3 +154,22 @@
 
 .dp-inputs .btn#save { margin-top: 14px; }
 @media (min-width: 900px) { .dp-inputs .dp-col:nth-child(2) .btn#save { margin-top: 12px; } .dp-results .dp-col { display: flex; flex-direction: column; } .dp-results .dp-col .when-line { margin-bottom: 0; } .dp-results .dp-col:first-child dl { margin-bottom: 0; } }
+
+/* photo + text sections: the text block fills the height of the photo, with larger type and its own button */
+.hp-cta { width: 100%; margin-top: 4px; }
+.head-pair .hp-text .lead { font-size: 17px; line-height: 1.55; }
+@media (max-width: 899px) {
+  .head-pair { display: flex; flex-direction: column; }
+  .head-pair .hp-text { display: contents; }
+  .head-pair h2 { order: 1; } .head-pair .lead { order: 2; margin-bottom: 0; }
+  .head-pair .dp-img { order: 3; } .head-pair .hp-cta { order: 4; }
+}
+@media (min-width: 900px) {
+  .head-pair { align-items: stretch; gap: 44px; }
+  .head-pair .dp-img { width: 440px; }
+  .head-pair .hp-text { display: flex; flex-direction: column; justify-content: center; }
+  .head-pair .hp-text h2 { font-size: 34px; line-height: 1.2; margin-bottom: 12px; }
+  .head-pair .hp-text .lead { font-size: 19px; margin-bottom: 18px; }
+  .head-pair .hp-cta { width: auto; align-self: flex-start; min-width: 240px; margin-top: 0; }
+  .head-pair .dp-img img { height: 100%; aspect-ratio: 4 / 3; }
+}
