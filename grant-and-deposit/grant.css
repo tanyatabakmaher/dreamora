@@ -78,12 +78,16 @@
 
 /* how much of a trip the grant pays for */
 .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.bars li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; padding: 10px 12px; background: color-mix(in srgb, var(--c) 9%, var(--surface-1)); border: 1px solid var(--border); border-inline-start: 4px solid var(--c); border-radius: var(--radius-card); }
+.bars li { padding: 0; background: color-mix(in srgb, var(--c) 9%, var(--surface-1)); border: 1px solid var(--border); border-inline-start: 4px solid var(--c); border-radius: var(--radius-card); }
+.bars button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; padding: 10px 12px; border-radius: var(--radius-card); }
+.bars button:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.bars li.on { box-shadow: 0 0 0 2px var(--c); }
+.bars .nm small { display: block; font-weight: 400; font-size: 13px; color: var(--text-secondary); }
 .bars .nm { font-weight: 700; color: var(--c); }
 .bars b { font-size: 14px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
 .bars .bar { grid-column: 1 / -1; height: 10px; border-radius: 6px; background: var(--bg-bar); overflow: hidden; }
 .bars .bar i { display: block; height: 100%; background: var(--c); border-radius: 6px; transition: width .45s cubic-bezier(.2,.8,.2,1); }
-@media (min-width: 900px) { .bars li { grid-template-columns: 170px 1fr 170px; } .bars .bar { grid-column: auto; } .bars b { text-align: end; } }
+@media (min-width: 900px) { .bars button { grid-template-columns: 170px 1fr 170px; } .bars .bar { grid-column: auto; } .bars b { text-align: end; } }
 @media (prefers-reduced-motion: reduce) { .gd-split i, .bars .bar i { transition: none; } }
 
 /* same spacing rhythm as the trip page */
@@ -132,3 +136,9 @@
 
 .hero-alt { margin: 10px 0 0; text-align: center; font-size: 15px; }
 .hero-alt a { color: var(--accent-mint-strong); text-decoration: underline; }
+
+.goals { margin-bottom: 14px; flex-wrap: wrap; }
+.goal-pic { margin: 0 0 12px; border-radius: var(--radius-card); overflow: hidden; max-height: 240px; }
+.goal-pic img { display: block; width: 100%; height: 240px; object-fit: cover; }
+#cover-cta { margin-top: 16px; }
+@media (max-width: 600px) { .goal-pic img { height: 170px; } }

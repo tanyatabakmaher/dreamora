@@ -1,7 +1,7 @@
 /* The grant-and-deposit page: how much the release grant and the personal deposit are, and what they can be used for. */
 import { money } from "../app/src/lib/format.js";
 import { mountCookieBar } from "../app/src/components/CookieBar.js";
-import { DESTS, tripCost, gearFor } from "../post-army-trip/data.js";
+import { GOALS } from "./goals.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "grant_deposit" }, params)); };
@@ -26,7 +26,7 @@ $("gender").addEventListener("click", (e) => { const b = e.target.closest("butto
 $("months-r").addEventListener("input", (e) => { S.months = Number(e.target.value); started(); render(); });
 
 const monthsText = (n) => n + " חודשים";
-const tripTotal = (d) => tripCost(d.rate[1], 4, d.flights, gearFor(4)).total; /* 4 months, average style: the same estimate as the trip page */
+let G = 0, picked = 0; /* chosen goal tab and the option whose picture shows */
 
 function render() {
   const cap = CAP[S.female], r = $("months-r");
@@ -42,13 +42,34 @@ function render() {
   $("st-total").textContent = money(total);
   $("b-grant").style.width = (grant / total * 100) + "%"; $("b-dep").style.width = (dep / total * 100) + "%";
 
-  /* how much of a four-month trip the grant alone pays for */
-  $("cover-lead").textContent = "המענק של " + t.name + " אחרי " + S.months + " חודשים (כ-" + money(grant) + ") מול טיול של 4 חודשים בסגנון ממוצע, כולל טיסות.";
-  $("cover").innerHTML = DESTS.map((d, i) => {
-    const cost = tripTotal(d), pct = Math.round(grant / cost * 100);
-    return '<li class="' + ["d-india", "d-seasia", "d-southam", "d-centam"][i] + '"><span class="nm">' + d.name + '</span><span class="bar"><i style="width:' + Math.min(100, pct) + '%"></i></span><b class="num">' + money(cost) + " · " + Math.min(100, pct) + "%</b></li>";
-  }).join("");
+  paintGoal(grant, dep);
 }
+
+/* ---------- what the money covers: one tab per goal ---------- */
+const pctOf = (have, need) => Math.min(100, Math.round(have / need * 100));
+function paintGoal(grant, dep) {
+  const g = GOALS[G], t = TRACKS[S.track], have = g.dep ? grant + dep : grant;
+  const what = g.dep ? "המענק והפיקדון יחד של " : "המענק של ";
+  $("cover-lead").textContent = what + t.name + " אחרי " + S.months + " חודשים (כ-" + money(have) + ") " + g.lead.replace(/^מענק ופיקדון יחד |^מענק השחרור /, "");
+  $("cover").innerHTML = g.options.map((o, i) => {
+    const need = g.equity ? Math.round(o.price * g.equity) : o.price, pct = pctOf(have, need);
+    return '<li class="' + (o.cls || g.cls) + (i === picked ? " on" : "") + '"><button type="button" data-i="' + i + '" aria-pressed="' + (i === picked) + '"><span class="nm">' + o.name + '<small>' + o.sub + (g.equity ? " " + money(o.price) : "") + '</small></span><span class="bar"><i style="width:' + pct + '%"></i></span><b class="num">' + money(need) + " · " + pct + "%</b></button></li>";
+  }).join("");
+  const o = g.options[picked]; $("goal-img").src = o.img; $("goal-img").alt = o.alt;
+  $("cover-note").innerHTML = g.note; $("cover-cta").textContent = g.cta;
+}
+function buildGoals() {
+  $("goals").innerHTML = GOALS.map((g, i) => '<button type="button" data-g="' + i + '" aria-pressed="' + (i === G) + '">' + g.tab + "</button>").join("");
+}
+$("goals").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-g]"); if (!b) return;
+  G = +b.dataset.g; picked = 0; track("goal_pick", { goal: GOALS[G].id }); buildGoals(); render();
+});
+$("cover").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  picked = +b.dataset.i; render();
+});
+buildGoals();
 render();
 
 /* ---------- buttons, sticky bar, layout ---------- */
