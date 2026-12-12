@@ -173,3 +173,6 @@
 .steps li::before { background: var(--k); color: #10202f; }
 .steps b { color: var(--k); }
 .next a { color: #ecc97e; }
+.rates table th:nth-child(2), .rates table td:nth-child(2) { color: var(--money-dep); background: color-mix(in srgb, var(--money-dep) 8%, transparent); }
+.rates table th:nth-child(3), .rates table td:nth-child(3) { color: var(--money-start); background: color-mix(in srgb, var(--money-start) 8%, transparent); }
+.rates table thead th:nth-child(2)::before, .rates table thead th:nth-child(3)::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-inline-end: 6px; }
