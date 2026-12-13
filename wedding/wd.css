@@ -88,3 +88,8 @@
 .hint a { color: var(--hl-m); }
 .pr-box input { -moz-appearance: textfield; appearance: textfield; }
 .pr-box input::-webkit-outer-spin-button, .pr-box input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* the key numbers in the opening keep their colours (the older .answer b rule made them all white) */
+.intro .answer b.hl-a { color: var(--hl-a); } .intro .answer b.hl-v { color: var(--hl-v); } .intro .answer b.hl-c { color: var(--hl-c); } .intro .answer b.hl-m { color: var(--hl-m); }
+.intro .answer span { display: block; }
+.intro .answer span + span { margin-top: 10px; }
