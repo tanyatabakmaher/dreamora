@@ -13,8 +13,10 @@ export function createCalcEmbed(o) {
   frame.className = "cx-frame";
   frame.title = o.title || "";
   frame.setAttribute("scrolling", "no");
+// bump when a calculator page changes, so browsers do not keep an old copy of it
+const CALC_VERSION = "20261213a";
   frame.style.visibility = "hidden";
-  frame.src = "calculators/" + CALC_PAGES[o.id] + "/index.html";
+  frame.src = "calculators/" + CALC_PAGES[o.id] + "/index.html?v=" + CALC_VERSION;
   var ro = null, timer = 0;
   function fit() {
     try { var d = frame.contentDocument; frame.style.height = Math.ceil(Math.max(d.documentElement.scrollHeight, d.body.scrollHeight)) + "px"; } catch (e) {}
