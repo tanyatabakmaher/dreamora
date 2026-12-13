@@ -1,20 +1,22 @@
 /* The wedding page: what a wedding costs by portions, type, region, season and weekday, and when saving reaches it. */
 import { money } from "../app/src/lib/format.js";
 import { mountCookieBar } from "../app/src/components/CookieBar.js";
-import { cost, saving, TYPE, offerTotal } from "./model.js";
+import { cost, saving, TYPE, offerTotal, portionPrice, hasOwn } from "./model.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "wedding" }, params)); };
 
-const S = { type: "hall", region: "c", season: "p", day: "thu", level: 1, guests: 250, have: 0, mon: 5000 };
+const S = { type: "hall", region: "c", season: "p", day: "thu", level: 1, guests: 250, price: 0, have: 0, mon: 5000 };
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 const range = (id, key) => $(id).addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); });
+let ownUsed = false;
+$("pr-in").addEventListener("input", (e) => { S.price = Number(e.target.value) || 0; started(); if (hasOwn(S) && !ownUsed) { ownUsed = true; track("own_price"); } render(); });
 range("g-r", "guests"); range("have-r", "have"); range("mon-r", "mon");
 const seg = (id, key, num) => $(id).addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.disabled) return;
   S[key] = num ? Number(b.dataset.v) : b.dataset.v;
-  if (key === "type") S.guests = TYPE[S.type].guests;
+  if (key === "type") { S.guests = TYPE[S.type].guests; S.price = 0; $("pr-in").value = ""; }
   started(); track(key + "_pick", { v: S[key] }); render();
 });
 seg("type", "type"); seg("region", "region"); seg("level", "level", true); seg("season", "season"); seg("day", "day");
@@ -33,17 +35,23 @@ function render() {
   fill($("g-r"), S.guests); fill($("have-r"), S.have); fill($("mon-r"), S.mon);
   $("g-v").textContent = S.guests.toLocaleString("en-US"); $("have-v").textContent = money(S.have); $("mon-v").textContent = money(S.mon);
   ["type", "region", "level", "season", "day"].forEach((k) => pressed(k, k));
-  ["region", "season", "day"].forEach((id) => document.querySelectorAll("#" + id + " button").forEach((b) => { b.disabled = dest; }));
+  const own = hasOwn(S), est = portionPrice(Object.assign({}, S, { price: 0 }));
+  ["region", "season", "day"].forEach((id) => document.querySelectorAll("#" + id + " button").forEach((b) => { b.disabled = dest || own; }));
+  $("pr-l").textContent = dest ? "מחיר לאורח" : "מחיר מנה באולם";
+  $("pr-in").placeholder = String(est); $("pr-u").textContent = dest ? "₪ לאורח" : "₪ למנה";
+  $("pr-h").innerHTML = own
+    ? "משתמשים במחיר שהזנתם. הוא כבר כולל אזור, עונה ויום, ולכן הם לא משפיעים. יש כמה הצעות? <a href=\"#compare\">להשוואה ביניהן</a>"
+    : "יש הצעת מחיר מהאולם? הזינו אותה. ריק? משתמשים בהערכה שלנו, " + money(est) + (dest ? " לאורח" : " למנה") + ", לפי הבחירות.";
   const c = cost(S), total = c.total;
   $("o-total").textContent = money(total); $("st-total").textContent = money(total);
   $("o-venue").textContent = money(c.venue); $("o-prod").textContent = money(c.prod); $("o-per").textContent = money(c.per);
-  $("o-venue-sub").textContent = S.guests.toLocaleString("en-US") + (dest ? " אורחים × " : " מנות × ") + money(c.port);
+  $("o-venue-sub").textContent = S.guests.toLocaleString("en-US") + (dest ? " אורחים × " : " מנות × ") + money(c.port) + (own ? ", המחיר שלכם" : "");
   $("b-v").style.width = c.venue / total * 100 + "%"; $("b-p").style.width = c.prod / total * 100 + "%"; $("b-r").style.width = c.per / total * 100 + "%";
   $("o-pp").textContent = money(c.perPortion);
   $("o-pp-sub").textContent = "כך כל מנה צריכה להביא בממוצע כדי שהמתנות יכסו הכול. בפועל מתנות של חברים הן 300 עד 600 ₪ לאדם.";
   const sv = saving(S);
-  $("o-save").textContent = dest ? "—" : money(sv);
-  $("o-save-sub").textContent = dest ? "בחתונת יעד המחיר לאורח קבוע." : sv > 0 ? "אותה חתונה בחורף, בימים ראשון עד רביעי." : "כבר בתאריך הזול ביותר.";
+  $("o-save").textContent = dest || own ? "—" : money(sv);
+  $("o-save-sub").textContent = own ? "המחיר שהזנתם כבר קובע את התאריך. נקו אותו כדי להשוות תאריכים." : dest ? "בחתונת יעד המחיר לאורח קבוע." : sv > 0 ? "אותה חתונה בחורף, בימים ראשון עד רביעי." : "כבר בתאריך הזול ביותר.";
   $("o-when").innerHTML = whenText(total);
   const left = total - S.have, months = left <= 0 ? 0 : Math.ceil(left / S.mon), now = new Date(), end = new Date(now.getFullYear(), now.getMonth() + months, now.getDate());
   const done = left <= 0, today = new Date(now.getFullYear(), now.getMonth(), now.getDate());

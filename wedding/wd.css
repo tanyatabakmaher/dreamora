@@ -77,3 +77,14 @@
 .r-days.done > :not(.rd-ok) { display: none; }
 .r-days.done svg.rd-ok { display: block; width: 24px; height: 24px; margin: 7px 0 3px; color: #17604b; }
 .r-days.done span.rd-ok { display: block; align-self: center; background: none; color: #17604b; font-size: 12px; font-weight: 600; padding: 0 8px 5px; white-space: nowrap; }
+
+/* the price the couple got from a hall, optional: empty means our estimate */
+.own { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--border); }
+.pr-box { display: flex; align-items: center; gap: 10px; }
+.pr-box input { width: 120px; min-width: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-bar); color: var(--text-primary, #fff); font: inherit; font-size: 17px; font-weight: 700; text-align: center; }
+.pr-box input::placeholder { color: var(--text-muted); font-weight: 400; opacity: .8; }
+.pr-box input:focus-visible { outline: 2px solid var(--hl-a); outline-offset: 1px; }
+.pr-u { font-size: 14px; color: var(--text-secondary); }
+.hint a { color: var(--hl-m); }
+.pr-box input { -moz-appearance: textfield; appearance: textfield; }
+.pr-box input::-webkit-outer-spin-button, .pr-box input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
