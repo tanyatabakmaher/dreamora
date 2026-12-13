@@ -70,3 +70,10 @@
 .r-days b { white-space: nowrap; }
 
 .sub-s { margin: -6px 0 6px; font-size: 14px; color: var(--text-muted); }
+
+/* the goal is reached: the same stamp as on the goal cards in the app (mint band, check, "reached") */
+.r-days .rd-ok { display: none; }
+.r-days.done { border-top: 14px solid #9AD8BD; padding-top: 0; }
+.r-days.done > :not(.rd-ok) { display: none; }
+.r-days.done svg.rd-ok { display: block; width: 24px; height: 24px; margin: 7px 0 3px; color: #17604b; }
+.r-days.done span.rd-ok { display: block; align-self: center; background: none; color: #17604b; font-size: 12px; font-weight: 600; padding: 0 8px 5px; white-space: nowrap; }
