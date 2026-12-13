@@ -1,16 +1,11 @@
-/* The public calculator pages (/down-payment/, /wedding/, ...) shown inside the app, as they are, in an iframe of the same origin.
-   Only the page's own marketing frame is taken off: its header, footer, cookie bar, sticky bar, sign-up and "create a goal" buttons, and the links to the other pages.
-   The pages themselves are not changed, so they stay as they are for search. The hero button scrolls down to the calculator. */
+/* The calculator pages that live inside the app (app/calculators/<name>/): each is its own copy, independent of the public pages, and is shown in an iframe of the same origin.
+   Here: only what a frame needs. The frame is as tall as the page, and a link to a place on the page scrolls the app's own page to it. */
 export var CALC_PAGES = {
   home: "down-payment",
   wedding: "wedding",
   trip: "post-army-trip",
   grant: "grant-and-deposit"
 };
-var HIDE = [".skip", "header.top", "footer.end", ".sticky", "section.together", "section.closing", ".cookie-bar", ".hero-alt", "p.next", ".cta-center",
-  "a[data-signup]:not(.hero-cta)", "#save", "[data-cookie-settings]"].join(",");
-var CSS = HIDE + "{display:none!important}html,body{overflow-y:hidden!important}body{padding-bottom:0!important}main>section:last-of-type{padding-bottom:var(--space-16,16px)}";
-var OTHER_PAGES = /(^|\/)(down-payment|wedding|post-army-trip|grant-and-deposit)\/?(#.*)?$|\/\?home|terms\.html|privacy\.html/;
 
 /* o.id: a key of CALC_PAGES. Returns { el, destroy }. */
 export function createCalcEmbed(o) {
@@ -19,7 +14,7 @@ export function createCalcEmbed(o) {
   frame.title = o.title || "";
   frame.setAttribute("scrolling", "no");
   frame.style.visibility = "hidden";
-  frame.src = "../" + CALC_PAGES[o.id] + "/?inapp=1";
+  frame.src = "calculators/" + CALC_PAGES[o.id] + "/index.html";
   var ro = null, timer = 0;
   function fit() {
     try { var d = frame.contentDocument; frame.style.height = Math.ceil(Math.max(d.documentElement.scrollHeight, d.body.scrollHeight)) + "px"; } catch (e) {}
@@ -32,15 +27,7 @@ export function createCalcEmbed(o) {
   frame.addEventListener("load", function () {
     var d;
     try { d = frame.contentDocument; if (!d || !d.body) return; } catch (e) { frame.style.visibility = "visible"; return; }
-    var st = d.createElement("style"); st.textContent = CSS; d.head.appendChild(st);
-    var hero = d.querySelector(".hero-cta");
-    if (hero) { hero.setAttribute("href", "#calculator"); hero.removeAttribute("data-signup"); }
-    /* a link to another public page becomes plain text */
-    Array.prototype.forEach.call(d.querySelectorAll("a[href]"), function (a) {
-      if (!OTHER_PAGES.test(a.getAttribute("href"))) return;
-      if (a.classList.contains("hero-cta")) return;
-      a.replaceWith.apply(a, Array.prototype.slice.call(a.childNodes));
-    });
+    var st = d.createElement("style"); st.textContent = "html,body{overflow-y:hidden!important}"; d.head.appendChild(st);
     d.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
       if (!a) return;
