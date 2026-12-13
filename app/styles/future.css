@@ -207,3 +207,16 @@
 .fu-val { cursor: text; border-radius: 6px; padding: 0 4px; transition: background 0.15s; }
 .fu-val:hover, .fu-val:focus-visible { background: rgba(147, 166, 184, 0.14); }
 .fu-val-in { width: 7ch; min-width: 0; font: inherit; color: inherit; text-align: center; background: transparent; border: 0; border-bottom: 2px dashed currentColor; outline: none; padding: 0; }
+
+/* no goals: the faded what-if card with the invitation over it */
+.fu-ghost { position: relative; margin-top: var(--space-12); }
+.fu-ghost .fu-card { grid-column: auto; margin: 0; opacity: 0.35; pointer-events: none; }
+.fu-ghost-ov { margin-top: var(--space-16); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-12); text-align: center; }
+.fu-ghost-ov p { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-primary); }
+.fu-ghost-ov .btn { width: auto; padding-inline: 24px; }
+@media (min-width: 1000px) { .fu-ghost { grid-column: 2; margin-top: 0; } .fu-ghost-ov p { font-size: 19px; } }
+@media (min-width: 1000px) {
+  .fu-none .fu-hero { grid-column: 1 / -1; min-height: 120px; padding: 22px 28px; }
+  .fu-none .fu-ghost { grid-column: 1 / -1; margin-top: var(--space-16); }
+  .fu-none .fu-total b { font-size: 40px; }
+}

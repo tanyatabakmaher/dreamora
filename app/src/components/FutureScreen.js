@@ -159,9 +159,10 @@ export function createFutureScreen(o) {
     q("#fu-total").innerHTML = "<span>" + esc(S["fu.total"]) + "<small>" + esc(fill(S["fu.count"], { n: own().length })) + '</small></span><b class="num">' + money(total) + "</b>";
     var old_ = q(".fu-lock"); if (old_) old_.remove(); /* the budget card is the first thing under the title, above the total */
     if (locked) q(".fu-hero").insertAdjacentHTML("beforebegin", lockHtml());
+    el.classList.toggle("fu-none", !list.length);
     if (!list.length) {
       q("#fu-top-act").innerHTML = ""; q(".dirty-note").hidden = true;
-      q("#fu-body").innerHTML = '<p class="fu-empty">' + esc(S["fu.empty"]) + "</p>" + Button({ id: "fu-back", label: S["fu.toGoals"], block: true });
+      q("#fu-body").innerHTML = ghostHtml();
       q("#fu-back").addEventListener("click", function () { o.onBack(); });
       return;
     }
@@ -190,6 +191,13 @@ export function createFutureScreen(o) {
     paint();
     if (locked) Array.prototype.forEach.call(el.querySelectorAll("#fu-body > .fu-card, #fu-body > h2, #fu-body > .fu-scroll, #fu-body > .fu-note"), function (x) { x.setAttribute("inert", ""); });
     q("#fu-scroll").scrollTop = at;
+  }
+  /* No goals yet: the real what-if card, faded and untouchable, with an invitation to make the first goal on top of it. */
+  function ghostHtml() {
+    return '<div class="fu-ghost"><div class="fu-card" inert aria-hidden="true"><div class="fu-bar"><div class="fu-seg">' + TYPES.map(function (t) {
+      return '<button type="button" tabindex="-1" aria-pressed="' + (t.id === "extra") + '">' + esc(S["fu." + t.id]) + "</button>";
+    }).join("") + '</div></div><div class="fu-box"><div class="fu-amount"><b class="num fu-val">+ ' + money(600) + '</b> <span>' + esc(S["fu.perMonth"] || "בחודש") + '</span></div><input type="range" dir="ltr" min="0" max="100" value="35" tabindex="-1"></div></div>' +
+      '<div class="fu-ghost-ov"><p>' + esc(S["fu.ghost.title"]) + "</p>" + Button({ id: "fu-back", label: S["fu.ghost.cta"] }) + "</div></div>";
   }
   function lockHtml() {
     return '<div class="fu-lock"><div class="fu-lockcard"><img src="pics/budget-bg.jpg" alt=""><p><b>' + esc(S["fu.lock.title"]) + "</b>" + esc(S["fu.lock.sub"]) + "</p></div>" +
