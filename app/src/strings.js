@@ -207,6 +207,7 @@ export const S = {
   "calcs.trip.sub": "כמה עולה, וכמה לחסוך בחודש",
   "calcs.grant.title": "מענק שחרור ופיקדון",
   "calcs.grant.sub": "כמה מקבלים ומה עושים איתו",
+  "calcs.back": "חזרה לכמה זה עולה?",
   "calcs.soon.title": "עוד מחשבונים בדרך",
   "calcs.soon.sub": "ריבית דריבית, לימודים, רכב ועוד",
   "fu.title": "מה אם?",

@@ -42,7 +42,9 @@ function setAddress(hash, replace) {
 }
 /* the page the address asks for; anything else is the goals */
 function route() {
-  var page = { "#/budget": showBudget, "#/what-if": showFuture, "#/savings": showSavings, "#/calculators": showCalcs }[window.location.hash];
+  var hash = window.location.hash, calc = hash.indexOf("#/calculators/") === 0 ? hash.slice(14) : "";
+  if (calc) { showCalcs(calc); return; }
+  var page = { "#/budget": showBudget, "#/what-if": showFuture, "#/savings": showSavings, "#/calculators": showCalcs }[hash];
   (page || showApp)();
 }
 window.addEventListener("popstate", function () { if (signedIn) route(); });
@@ -134,10 +136,12 @@ function showSavings() {
   mount(createSavingsScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onFuture: showFuture, onCalcs: showCalcs }));
 }
 
-function showCalcs() {
-  setAddress("#/calculators");
-  trackScreen("calculators");
-  mount(createCalcsScreen({ auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onFuture: showFuture, onSavingsPage: showSavings }));
+var CALC_IDS = ["home", "wedding", "trip", "grant"];
+function showCalcs(id) {
+  var calc = typeof id === "string" && CALC_IDS.indexOf(id) >= 0 ? id : "";
+  setAddress(calc ? "#/calculators/" + calc : "#/calculators");
+  trackScreen(calc ? "calculators/" + calc : "calculators");
+  mount(createCalcsScreen({ calc: calc, onOpen: showCalcs, onCalcs: showCalcs, auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onFuture: showFuture, onSavingsPage: showSavings }));
 }
 
 /* An email link that was already used or has expired comes back with an error in the address. */
