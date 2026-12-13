@@ -1,5 +1,5 @@
 /* The wedding page: what a wedding costs by portions, type, region, season and weekday, and when saving reaches it. */
-import { money } from "../../src/lib/format.js";
+import { money } from "../shared/lib/format.js";
 import { cost, saving, TYPE, offerTotal } from "./model.js";
 
 const $ = (id) => document.getElementById(id);

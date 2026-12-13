@@ -1,6 +1,6 @@
 /* The post-army-trip page: what the trip costs, and how long it takes to save for it. */
-import { addMonths, monthsToGoal, milestoneMonth, requiredDeposit } from "../../src/lib/calc.js";
-import { fmtAmountInput, parseAmount, money, todayDate, durText } from "../../src/lib/format.js";
+import { addMonths, monthsToGoal, milestoneMonth, requiredDeposit } from "../shared/lib/calc.js";
+import { fmtAmountInput, parseAmount, money, todayDate, durText } from "../shared/lib/format.js";
 import { DESTS, STYLES, gearFor, tripCost } from "./data.js";
 
 const $ = (id) => document.getElementById(id);

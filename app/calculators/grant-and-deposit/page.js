@@ -1,5 +1,5 @@
 /* The grant-and-deposit page: how much the release grant and the personal deposit are, and what they can be used for. */
-import { money } from "../../src/lib/format.js";
+import { money } from "../shared/lib/format.js";
 import { GOALS } from "./goals.js";
 
 const $ = (id) => document.getElementById(id);

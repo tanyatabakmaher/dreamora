@@ -1,5 +1,5 @@
 /* The down-payment page: how much equity a first apartment needs, what the closing costs are, and when saving reaches it. */
-import { money } from "../../src/lib/format.js";
+import { money } from "../shared/lib/format.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "down_payment" }, params)); };
