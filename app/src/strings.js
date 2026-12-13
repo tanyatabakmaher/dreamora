@@ -42,7 +42,7 @@ export const S = {
   "home.empty.title": "עדיין אין מטרות",
   "home.empty.subtitle": "בואו נתחיל במטרה הראשונה שלכם",
   "home.empty.cta": "יצירת מטרה ראשונה",
-  "home.inspire.title": "מטרות שאחרים חוסכים להן",
+  "home.inspire.title": "רעיונות למטרה הראשונה שלי",
   "home.inspire.more": "גלו עוד מטרות",
   "home.hero.title": "עדיין אין לכם מטרות",
   "home.hero.subtitle": "הגדירו תקציב, בחרו חלום והתחילו לחסוך. אחרים כבר עושים את זה.",
