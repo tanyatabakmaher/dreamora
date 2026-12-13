@@ -116,6 +116,7 @@ export function createBudgetScreen(o) {
     current: "budget",
     onGoals: function () { o.onBack(); },
     onFuture: function () { if (o.onFuture) o.onFuture(); },
+    onCalcs: function () { if (o.onCalcs) o.onCalcs(); },
     onNotifications: function (opener) {
       if (notifScreen.isOpen()) { notifScreen.close(); return; }
       notifScreen.open(notifications, todayDate(), opener, Math.max(0, Math.round(header.el.getBoundingClientRect().bottom)));

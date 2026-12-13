@@ -51,6 +51,7 @@ export function createSavingsScreen(o) {
     onGoals: function () { o.onBack(); },
     onBudget: function () { o.onBudget(); },
     onFuture: function () { o.onFuture(); },
+    onCalcs: function () { if (o.onCalcs) o.onCalcs(); },
     onNotifications: function (opener) {
       if (notifScreen.isOpen()) { notifScreen.close(); return; }
       notifScreen.open(notifications, todayDate(), opener, Math.max(0, Math.round(header.el.getBoundingClientRect().bottom)));

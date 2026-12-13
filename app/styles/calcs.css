@@ -1,0 +1,30 @@
+/* "כמה זה עולה?" (CalcsScreen): a banner over the vision-board photo and a list of the calculators. */
+.cx-page { display: flex; flex-direction: column; min-height: 100vh; }
+.cx-page .foot { position: static; margin-top: auto; }
+.cx-page .titlebar h1:focus { outline: none; }
+.cx-wrap { width: 100%; box-sizing: border-box; padding-bottom: var(--space-16); }
+@media (min-width: 1024px) { .cx-wrap { max-width: var(--page-max); } }
+.cx-hero { position: relative; margin-top: var(--space-12); border-radius: 20px; overflow: hidden; background: var(--bg-app) url("../pics/budget-bg.jpg") center 25% / cover no-repeat; }
+.cx-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17, 28, 40, 0.35), rgba(17, 28, 40, 0.92)); }
+.cx-hero-in { position: relative; padding: 20px 18px; }
+.cx-hero-in p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-secondary); }
+.cx-list { list-style: none; margin: var(--space-16) 0 0; padding: 0; display: grid; gap: 12px; }
+.cx-row, .cx-soon { display: flex; align-items: center; gap: 14px; box-sizing: border-box; min-height: 80px; padding: 12px; border-radius: 18px; }
+.cx-row { background: var(--surface-1); border: 1px solid var(--border); }
+.cx-soon { border: 1.5px dashed var(--border); color: var(--text-muted); }
+.cx-pic { flex: none; width: 72px; height: 72px; border-radius: 12px; object-fit: cover; }
+.cx-plus { flex: none; width: 44px; height: 44px; margin-inline: 14px 0; border-radius: 12px; background: var(--surface-1); color: var(--accent-mint-strong); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.cx-txt { flex: 1; min-width: 0; }
+.cx-txt h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-primary); }
+.cx-txt p { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
+.cx-soon .cx-txt p { color: var(--text-muted); }
+@media (min-width: 1024px) {
+  .cx-hero-in { padding: 30px 36px; }
+  .cx-hero-in p { font-size: 18px; }
+  .cx-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .cx-soon { grid-column: 1 / -1; min-height: 72px; }
+  .cx-row { min-height: 112px; padding: 14px; gap: 16px; }
+  .cx-pic { width: 88px; height: 88px; }
+  .cx-txt h2 { font-size: 20px; }
+  .cx-txt p { font-size: 15px; }
+}

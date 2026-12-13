@@ -2,7 +2,7 @@ import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { Avatar } from "./ui/Avatar.js";
 import { HeaderLogo } from "./ui/Logo.js";
-import { MenuIcon, LogoutIcon, BellIcon, WalletIcon, FlagIcon, SavingsIcon, HourglassIcon, GearIcon } from "./ui/Icons.js";
+import { MenuIcon, LogoutIcon, BellIcon, WalletIcon, FlagIcon, SavingsIcon, HourglassIcon, GearIcon, CalcIcon } from "./ui/Icons.js";
 import { badgeText } from "../lib/notifications.js";
 import { createMenu } from "./ui/Menu.js";
 
@@ -23,6 +23,7 @@ export function createAppHeader(o) {
       { id: "budget", label: S["menu.budget"], icon: WalletIcon(), current: o.current === "budget", onSelect: function () { if (o.current !== "budget" && o.onBudget) o.onBudget(); } },
       { id: "savings", label: S["menu.savings"], icon: SavingsIcon(), current: o.current === "savings", onSelect: function () { if (o.onSavings) o.onSavings(el.querySelector("#ah-settings")); } },
       { id: "future", label: S["menu.future"], icon: HourglassIcon(), current: o.current === "future", onSelect: function () { if (o.current !== "future" && o.onFuture) o.onFuture(); } },
+      { id: "calcs", label: S["menu.calcs"], icon: CalcIcon(), current: o.current === "calcs", onSelect: function () { if (o.current !== "calcs" && o.onCalcs) o.onCalcs(); } },
       { id: "logout", label: S["menu.logout"], icon: LogoutIcon(), danger: true, onSelect: function () { o.onLogout(); } }];
   var menu = createMenu({ button: el.querySelector("#ah-settings"), items: items });
   el.querySelector(".menu-wrap").appendChild(menu.el);

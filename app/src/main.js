@@ -13,6 +13,7 @@ import { createGoalsScreen } from "./components/GoalsScreen.js";
 import { createBudgetScreen } from "./components/BudgetScreen.js";
 import { createBudgetDialog } from "./components/BudgetDialog.js";
 import { createFutureScreen } from "./components/FutureScreen.js";
+import { createCalcsScreen } from "./components/CalcsScreen.js";
 import { createSavingsScreen } from "./components/SavingsScreen.js";
 import { createBudgetRepo } from "./services/budgetRepo.js";
 import { createTrackRatesRepo } from "./services/trackRatesRepo.js";
@@ -41,7 +42,7 @@ function setAddress(hash, replace) {
 }
 /* the page the address asks for; anything else is the goals */
 function route() {
-  var page = { "#/budget": showBudget, "#/what-if": showFuture, "#/savings": showSavings }[window.location.hash];
+  var page = { "#/budget": showBudget, "#/what-if": showFuture, "#/savings": showSavings, "#/calculators": showCalcs }[window.location.hash];
   (page || showApp)();
 }
 window.addEventListener("popstate", function () { if (signedIn) route(); });
@@ -82,6 +83,7 @@ function showApp() {
     budgetRepo: budgetRepo(),
     onBudget: showBudget,
     onFuture: showFuture,
+    onCalcs: showCalcs,
     onSavingsPage: showSavings,
     onLogout: logout, onDeleted: accountDeleted
   }));
@@ -117,19 +119,25 @@ function start() {
 function showBudget() {
   setAddress("#/budget");
   trackScreen("budget");
-  mount(createBudgetScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onFuture: showFuture, onSavingsPage: showSavings }));
+  mount(createBudgetScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onFuture: showFuture, onCalcs: showCalcs, onSavingsPage: showSavings }));
 }
 
 function showFuture() {
   setAddress("#/what-if");
   trackScreen("what_if");
-  mount(createFutureScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onSavingsPage: showSavings }));
+  mount(createFutureScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onCalcs: showCalcs, onSavingsPage: showSavings }));
 }
 
 function showSavings() {
   setAddress("#/savings");
   trackScreen("savings");
-  mount(createSavingsScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onFuture: showFuture }));
+  mount(createSavingsScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onFuture: showFuture, onCalcs: showCalcs }));
+}
+
+function showCalcs() {
+  setAddress("#/calculators");
+  trackScreen("calculators");
+  mount(createCalcsScreen({ auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onFuture: showFuture, onSavingsPage: showSavings }));
 }
 
 /* An email link that was already used or has expired comes back with an error in the address. */

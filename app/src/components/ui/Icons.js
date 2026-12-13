@@ -18,6 +18,7 @@ export function UserPlusIcon() { return svg('<path d="M16 21v-2a4 4 0 0 0-4-4H5a
 export function CoinsIcon() { return svg('<circle cx="9" cy="9" r="6"/><path d="M15.5 7.2A6 6 0 1 1 7.2 15.5M7 9h4M9 7v4"/>'); }
 export function CalendarIcon() { return svg('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'); }
 export function HourglassIcon() { return svg('<path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/>'); }
+export function CalcIcon() { return svg('<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/>'); }
 export function ShieldIcon() { return svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'); }
 export function FlagIcon() { return svg('<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>'); }
 export function CheckCircleIcon() { return svg('<circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/>'); }

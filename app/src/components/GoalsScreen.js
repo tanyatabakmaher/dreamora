@@ -79,6 +79,7 @@ export function createGoalsScreen(o) {
     onProfile: function (opener) { profileDialog.open(profile, opener); },
     onBudget: function () { if (o.onBudget) o.onBudget(); },
     onFuture: function () { if (o.onFuture) o.onFuture(); },
+    onCalcs: function () { if (o.onCalcs) o.onCalcs(); },
     onSavings: function (opener) { if (invest) invest.open(opener); },
     onLogout: function () { o.onLogout(); }
   });
