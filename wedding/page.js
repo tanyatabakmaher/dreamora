@@ -46,8 +46,10 @@ function render() {
   $("o-save-sub").textContent = dest ? "בחתונת יעד המחיר לאורח קבוע." : sv > 0 ? "אותה חתונה בחורף, בימים ראשון עד רביעי." : "כבר בתאריך הזול ביותר.";
   $("o-when").innerHTML = whenText(total);
   const left = total - S.have, months = left <= 0 ? 0 : Math.ceil(left / S.mon), now = new Date(), end = new Date(now.getFullYear(), now.getMonth() + months, now.getDate());
-  $("o-days").textContent = Math.round((end - now) / 864e5).toLocaleString("en-US");
-  $("o-date").textContent = months === 0 ? "היום" : end.toLocaleDateString("he-IL", { month: "long", year: "numeric" });
+  const done = left <= 0, today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  $("o-days").textContent = done ? "הושג!" : Math.max(1, Math.round((end - today) / 864e5)).toLocaleString("en-US");
+  document.querySelectorAll(".r-days > span").forEach((x) => { x.hidden = done; });
+  $("o-date").textContent = done ? "יש לכם את כל הסכום" : end.toLocaleDateString("he-IL", { month: "long", year: "numeric" });
   const C = 2 * Math.PI * 84, haveShare = Math.min(1, S.have / total), yearShare = Math.min(1 - haveShare, S.mon * 12 / total);
   const arc = (id, from, share) => { const e = $(id); e.setAttribute("stroke-dasharray", share * C + " " + C); e.setAttribute("stroke-dashoffset", String(-from * C)); e.style.opacity = share > 0 ? 1 : 0; };
   arc("arc-i", 0, haveShare); arc("arc-d", haveShare, yearShare);
