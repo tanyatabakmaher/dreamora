@@ -1,0 +1,10 @@
+/* The calculators' pill toggles look and move like the budget page's "חיסכון חודשי / הכנסות והוצאות" toggle (.bd-seg):
+   a dark pill track, and one sliding selection pill (the <i> that lib/seg.js adds) instead of a fill that changes per button. */
+.tp-seg { position: relative !important; gap: 0 !important; padding: 4px !important; background: rgba(10, 20, 31, 0.7) !important; border: 0 !important; border-radius: 999px !important; }
+.tp-seg.seg4 { border-radius: 999px !important; }
+.tp-seg .seg-ind { position: absolute; top: 0; left: 0; z-index: 0; border-radius: 999px; background: var(--sel-bg); pointer-events: none; transition: transform .25s ease; }
+.tp-seg .seg-ind.still { transition: none; }
+.tp-seg button { position: relative; z-index: 1; min-height: 40px !important; padding: 6px !important; border: 0 !important; border-radius: 999px !important; background: none !important; font-size: 13px !important; font-weight: 600 !important; color: var(--color-text-secondary, var(--text-secondary)) !important; box-shadow: none !important; transition: color .2s; }
+.tp-seg button[aria-pressed="true"] { background: none !important; color: #fff !important; font-weight: 600 !important; }
+.tp-seg button:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+@media (max-width: 899px) { .tp-seg.seg4 { border-radius: 24px !important; } .tp-seg.seg4 button { border-radius: 20px !important; } .tp-seg.seg4 .seg-ind { border-radius: 20px; } }
