@@ -1,0 +1,32 @@
+/* the new-baby page: only what the trip, grant and down-payment styles do not already cover */
+.gd-split .c-per, i.c-per { background: var(--hl-b); }
+.gd-rows dt.c-per { color: var(--hl-b); font-weight: 600; } .gd-rows div:has(.c-per) dd { --c: var(--hl-b); }
+.gd-grid .ctl.c { --k: var(--hl-v); } .gd-grid .ctl.b { --k: var(--hl-p); } .gd-grid .ctl.t { --k: var(--hl-c); } .gd-grid .ctl.s { --k: var(--hl-c); } .gd-grid .ctl.u { --k: var(--hl-a); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* small labels and hints inside the inputs card */
+.fl { margin: 10px 0 6px; font-size: 13.5px; font-weight: 600; color: var(--text-secondary); }
+.hint { margin: 2px 0 6px; font-size: 12.5px; line-height: 1.4; color: var(--text-muted); }
+.hint-s { margin: -4px 0 10px; }
+.dp-grid .tp-seg button { padding-inline: 3px; line-height: 1.2; white-space: normal; }
+.dp-grid .tp-seg[id] { margin-bottom: 8px; }
+.tp-seg.seg4 { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+@media (min-width: 900px) { .tp-seg.seg4 { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 1fr; } }
+.dp-grid .tp-seg button:disabled { opacity: .4; }
+
+/* section accents */
+.needs { --h: var(--hl-a); } .year1 { --h: var(--hl-m); } .income { --h: var(--hl-b); } .rights { --h: var(--hl-c); } .car { --h: var(--hl-v); }
+.needs thead th:nth-child(3), .needs td:nth-child(3) { color: var(--hl-y); }
+.needs td:last-child, .needs thead th:last-child { text-align: start; white-space: normal; }
+.needs td:last-child { min-width: 180px; font-size: 13px; }
+
+.sub-h { margin: 22px 0 10px; font-size: 18px; color: var(--hl-y); }
+.sub-s { margin: -6px 0 6px; font-size: 14px; color: var(--text-muted); }
+.need-line { margin: 0 0 6px; font-size: 14px; line-height: 1.45; color: var(--text-secondary); }
+.need-line b { color: var(--hl-y); }
+
+/* tiles with longer text: one column on a phone */
+@media (max-width: 599px) { .six { grid-template-columns: 1fr; } }
+
+.intro .answer b { white-space: nowrap; }
+.r-days b { white-space: nowrap; }

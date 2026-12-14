@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>
+  /* Google Analytics, on the live site only (not locally and not in /preview/), and only after the visitor accepted the cookie bar (src/lib/consent.js keeps the choice in "keepi_cookies").
+     Nothing is loaded before that. The address is sent without what follows "#": sign-in links carry keys there. */
+  if (/^(www\.)?keepi\.co\.il$|^tanyatabakmaher\.github\.io$/.test(location.hostname) && location.pathname.indexOf("/preview") === -1) {
+    (function () {
+      var ID = "G-7LYZM1DFNJ", real = null;
+      /* campaign tags only, so a visit from an ad or a shared link keeps its source */
+      var q = location.search.slice(1).split("&").filter(function (p) { return /^utm_[a-z]+=/.test(p); }).join("&");
+      var utm = q ? "?" + q : "";
+      window.keepiGA = {
+        enable: function () {
+          window["ga-disable-" + ID] = false;
+          if (real) { window.gtag = real; return; }
+          var ga = document.createElement("script"); ga.async = true; ga.src = "https://www.googletagmanager.com/gtag/js?id=" + ID; document.head.appendChild(ga);
+          window.dataLayer = window.dataLayer || [];
+          real = function () { window.dataLayer.push(arguments); };
+          window.gtag = real;
+          real("js", new Date());
+          real("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+          real("config", ID, { send_page_view: false, page_location: location.origin + location.pathname + utm });
+        },
+        disable: function () {
+          window["ga-disable-" + ID] = true; window.gtag = null;
+          var host = location.hostname.replace(/^www\./, "");
+          ["_ga", "_ga_" + ID.slice(2)].forEach(function (n) {
+            [location.hostname, host, "." + host].forEach(function (d) { document.cookie = n + "=; Max-Age=0; path=/; domain=" + d; });
+            document.cookie = n + "=; Max-Age=0; path=/";
+          });
+        }
+      };
+      try { var c = JSON.parse(localStorage.getItem("keepi_cookies") || "null"); if (c && c.v === 1 && c.analytics) window.keepiGA.enable(); } catch (e) {}
+    })();
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כמה עולה תינוק חדש ב-2026? מחשבון לידה: ציוד, עגלה, רכב והשנה הראשונה | Keepi</title>
+<meta name="description" content="כמה עולה תינוק בשנה הראשונה, כמה עולה ציוד לפני הלידה, עגלה וכיסא בטיחות, ומה מקבלים מהביטוח הלאומי. מחשבון חינמי לפי מחירי 2026, כולל הכנסה שנפגעת ומעון.">
+<meta name="theme-color" content="#111C28">
+<link rel="canonical" href="https://keepi.co.il/new-baby/">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app/styles/tokens.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/base.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/button.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/field.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/brand.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/modal.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/goals.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/planflow.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/budget.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/palette.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/cookies.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/header.css?v=20261210a">
+<link rel="stylesheet" href="../landing/landing.css?v=20261211j">
+<link rel="stylesheet" href="../post-army-trip/trip.css?v=20261212a">
+<link rel="stylesheet" href="../grant-and-deposit/grant.css?v=20261212b">
+<link rel="stylesheet" href="../down-payment/dp.css?v=20261212a">
+<link rel="stylesheet" href="baby.css?v=20261214a">
+<link rel="stylesheet" href="../landing/sitenav.css?v=20261214f">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="Keepi">
+<meta property="og:url" content="https://keepi.co.il/new-baby/">
+<meta property="og:title" content="כמה עולה תינוק חדש ב-2026? מחשבון לידה: ציוד, עגלה, רכב והשנה הראשונה | Keepi">
+<meta property="og:description" content="כמה עולה תינוק בשנה הראשונה, כמה עולה ציוד לפני הלידה, עגלה וכיסא בטיחות, ומה מקבלים מהביטוח הלאומי. מחשבון חינמי לפי מחירי 2026, כולל הכנסה שנפגעת ומעון.">
+<meta property="og:image" content="https://keepi.co.il/keepi-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "מחשבון עלויות תינוק חדש | Keepi", "url": "https://keepi.co.il/new-baby/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "he-IL", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}}, {"@type": "Article", "headline": "כמה עולה תינוק חדש ב-2026: ציוד לפני הלידה, עגלה, רכב והשנה הראשונה", "inLanguage": "he-IL", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "Keepi"}, "publisher": {"@type": "Organization", "name": "Keepi"}, "mainEntityOfPage": "https://keepi.co.il/new-baby/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "כמה עולה תינוק בשנה הראשונה?", "acceptedAnswer": {"@type": "Answer", "text": "אין סכום אחד. לפי ביזפורטל (ספטמבר 2026), משפחה שנעזרת בסבים ובציוד משומש יכולה להוציא 15,000 עד 25,000 ₪ בשנה הראשונה, ציוד חדש וחצי שנה במעון מגיעים ל-40,000 עד 70,000 ₪, ועם מטפלת פרטית הסכום עובר 100,000 ₪. בהגדרות ברירת המחדל של המחשבון (ציוד ברמה מקובלת, האכלה משולבת ומעון פרטי מגיל חצי שנה) ההערכה היא כ-52,000 ₪ לפני קצבאות."}}, {"@type": "Question", "name": "כמה עולה ציוד לתינוק לפני הלידה?", "acceptedAnswer": {"@type": "Answer", "text": "לפי ביזפורטל, קניות ראשונות ברמת ביניים מגיעות ל-7,000 עד 10,000 ₪: עגלה 2,000 עד 4,000 ₪, מיטה ומזרן 1,000 עד 2,000 ₪, כיסא בטיחות 1,000 עד 1,500 ₪, ועוד 2,000 עד 3,000 ₪ לשידה, אמבטיה, בקבוקים, מצעים ומוניטור. ציוד יוקרתי מגיע ל-15,000 עד 20,000 ₪ ויותר. בהערכה בדף, ציוד ברמה מקובלת עולה כ-9,150 ₪."}}, {"@type": "Question", "name": "מה באמת צריך לקנות לפני הלידה?", "acceptedAnswer": {"@type": "Answer", "text": "הכרחי לפני היציאה מבית החולים: כיסא בטיחות לרכב, חליפת בגדים וכובע, ובמשך החודש הראשון גם חיתולים, מגבונים ומדחום. לפי מכבי, אפשר לשכור עריסה לשבועות הראשונים, ומיטה עם תו תקן ישראלי נדרשת בהמשך. לפי מאקו, לא חייבים להכין הכול לפני הלידה, ואפשר לבחור קודם את הציוד הגדול (עגלה, שידה ומיטה) כדי לדעת כמה נשאר לשאר."}}, {"@type": "Question", "name": "כמה עולה עגלת תינוק?", "acceptedAnswer": {"@type": "Answer", "text": "לפי ביזפורטל (ספטמבר 2026), עגלה ברמת ביניים עולה 2,000 עד 4,000 ₪, ועגלה יוקרתית כ-6,000 ₪. לפי יועצת כלכלית שצוטטה בישראל היום, אם משקיעים בפריט חדש ואיכותי אחד, עגלה היא בחירה הגיונית, במיוחד בילד ראשון, כי היא תשמש גם את הילדים הבאים."}}, {"@type": "Question", "name": "כמה עולה כיסא בטיחות או סלקל?", "acceptedAnswer": {"@type": "Answer", "text": "לפי ביזפורטל, מושב בטיחות ברמת ביניים עולה 1,000 עד 1,500 ₪. מחירון דפי זהב מציג סלקל מ-150 ₪ ועד 1,500 ₪ ביוקרתיים, ובסיס לסלקל 300 עד 700 ₪. לפי מאקו, לסלקלים יש אורך חיים קצר ולא כדאי להשתמש בסלקל שיוצר לפני יותר משש שנים. לכן בודקים תאריך ייצור לפני שמשאילים."}}, {"@type": "Question", "name": "האם חייבים חבילת לידה?", "acceptedAnswer": {"@type": "Answer", "text": "לא. לפי מאקו, ממש לא חייבים, ויש חבילות שדוחפות מוצרים מיותרים על חשבון דברים שצריך לקנות בנפרד. לפני שסוגרים חבילה משווים אותה לרשימה של מה שבאמת צריך, ובודקים כל פריט במחיר בנפרד."}}, {"@type": "Question", "name": "כמה מקבלים מענק לידה ב-2026?", "acceptedAnswer": {"@type": "Answer", "text": "לפי הביטוח הלאומי, מענק הלידה מ-1 בינואר 2026 הוא 2,103 ₪ לילד ראשון, 946 ₪ לילד שני ו-631 ₪ לילד שלישי ואילך. בלידת תאומים המענק 10,514 ₪, ובלידת שלישייה 15,771 ₪. המענק נועד לכסות הוצאות ראשוניות, והוא קטן מהעלות של ציוד ברמה מקובלת."}}, {"@type": "Question", "name": "כמה דמי לידה מקבלים ועד מתי?", "acceptedAnswer": {"@type": "Answer", "text": "דמי הלידה משלמים 15 שבועות למי ששילמה דמי ביטוח לאומי ל-10 חודשים מתוך 14 החודשים שלפני הפסקת העבודה (או 15 מתוך 22), ו-8 שבועות למי ששילמה ל-6 חודשים מתוך 14. הסכום הוא השכר היומי הממוצע, עד תקרה של 1,752.33 ₪ ליום מ-1 בינואר 2026. מי שעבדה 12 חודשים לפחות אצל אותו מעסיק זכאית לחופשה של 26 שבועות, 15 מהם בתשלום."}}, {"@type": "Question", "name": "כמה קצבת ילדים מקבלים ב-2026?", "acceptedAnswer": {"@type": "Answer", "text": "לפי עדכון הביטוח הלאומי מינואר 2026, 173 ₪ בחודש לילד הראשון ו-219 ₪ לכל אחד מהילדים השני עד הרביעי. משפחה עם שני ילדים מקבלת 392 ₪ בחודש. בנוסף מפקיד הביטוח הלאומי 58 ₪ בחודש בחיסכון לכל ילד, וההורים יכולים להוסיף עוד 58 ₪ מהקצבה."}}, {"@type": "Question", "name": "כמה עולה מעון או מטפלת לתינוק?", "acceptedAnswer": {"@type": "Answer", "text": "לפי ביזפורטל, גן או מעון פרטי עולים 4,500 עד 6,500 ₪ בחודש, ומטפלת פרטית במשרה מלאה כ-7,900 עד 11,900 ₪ בחודש. במעון מוכר ומפוקח, ההורים העובדים זכאים לסבסוד של כ-400 עד 2,500 ₪ בחודש לפי דרגה בין 3 ל-15, והוא תלוי בהכנסה לנפש ובמבחן תעסוקה. המסגרת היא ההוצאה שמשנה הכי הרבה בשנה הראשונה."}}, {"@type": "Question", "name": "כמה כסף צריך לחסוך לפני לידה?", "acceptedAnswer": {"@type": "Answer", "text": "הסכום תלוי בציוד שבוחרים ובכמה מהסעיפים מקבלים או מושאלים. בהערכה בדף, ציוד ברמה מקובלת הוא כ-9,150 ₪, וחיסכון של 1,525 ₪ בחודש במשך 6 חודשים מכסה אותו. מוסיפים תקציב לשדרוג רכב אם צריך, ולהוצאות לידה פרטיות אם יש. המחשבון מחשב כמה לשים בצד בכל חודש לפי המספרים שלכם."}}, {"@type": "Question", "name": "מה עלות גידול ילד עד גיל 18 בישראל?", "acceptedAnswer": {"@type": "Answer", "text": "לפי פניקס (נובמבר 2025), העלות הממוצעת של גידול ילד עד גיל 18 עוברת את מיליון ה-₪ למשפחה ממוצעת מהמעמד הבינוני, כ-1.1 מיליון ₪ או כ-5,000 ₪ בחודש. אלה הערכות כלליות מאוד, והשנה הראשונה והשלוש הראשונות יקרות במיוחד בגלל ציוד ומסגרת."}}, {"@type": "Question", "name": "איך חוסכים לתינוק ב-Keepi?", "acceptedAnswer": {"@type": "Answer", "text": "פותחים מטרה בשם הלידה או התינוק, מזינים סכום, מה שכבר יש והפקדה חודשית, ורואים אם מגיעים לסכום לפני התאריך. אפשר לפתוח מטרות נוספות במקביל, למשל רכב, ולחסוך עם בן או בת זוג. האפליקציה חינמית, עובדת בדפדפן ואינה מתחברת לחשבון הבנק."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#calculator">דילוג למחשבון</a>
+
+<header class="appbar sitebar">
+  <div class="appbar-in">
+    <div class="appbar-start">
+      <div class="menu-wrap">
+        <button type="button" class="gear-btn" id="sb-menu" aria-label="תפריט"><svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="menu" role="menu" hidden><a class="menu-item" role="menuitem" href="../post-army-trip/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span>טיול אחרי צבא</span></a><a class="menu-item" role="menuitem" href="../grant-and-deposit/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg><span>מענק ופיקדון</span></a><a class="menu-item" role="menuitem" href="../down-payment/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg><span>הון עצמי לדירה</span></a><a class="menu-item" role="menuitem" href="../wedding/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span>חתונה</span></a><a class="menu-item current" role="menuitem" href="../new-baby/" aria-current="page"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg><span>תינוק חדש</span></a><div class="menu-sep menu-sm" role="separator"></div><a class="menu-item menu-login" role="menuitem" href="../app/#login">התחברות</a></div>
+      </div>
+      <a class="appbar-brand" href="../?home"><img class="appbar-logo" src="../app/pics/keepi-logo-header.png" alt="Keepi, לדף הראשי" height="40"></a>
+      <nav class="hnav" aria-label="מחשבונים" data-current="new-baby"><i class="hn-ghost" aria-hidden="true"></i><i class="hn-line" aria-hidden="true"></i><a class="hn-tab" data-id="post-army-trip" href="../post-army-trip/">טיול אחרי צבא</a><a class="hn-tab" data-id="grant-and-deposit" href="../grant-and-deposit/">מענק שחרור ופיקדון אישי</a><a class="hn-tab" data-id="down-payment" href="../down-payment/">הון עצמי לדירה</a><a class="hn-tab" data-id="wedding" href="../wedding/">חתונה</a><a class="hn-tab on" data-id="new-baby" href="../new-baby/" aria-current="page">תינוק חדש</a></nav>
+    </div>
+    <div class="appbar-end">
+      <a class="top-login btn btn-ghost" href="../app/#login">התחברות</a>
+      <a class="btn btn-primary" href="../app/#signup" data-signup="header">הרשמה בחינם</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band intro intro-split">
+    <div class="intro-text">
+    <h1>כמה עולה תינוק חדש? מחשבון לידה: ציוד, עגלה, רכב והשנה הראשונה</h1>
+      <p class="answer">ציוד לתינוק ברמה מקובלת עולה בהערכה כ-<b class="hl-a" id="a-before">9,150 ₪</b> לפני הלידה, והשנה הראשונה כולה כ-<b class="hl-v" id="a-year">52,000 ₪</b> עם מעון פרטי מגיל חצי שנה. הסעיף הגדול הוא לא העגלה אלא <b class="hl-m">המסגרת וההכנסה שנפגעת</b>, והמדינה מחזירה רק כ-<b class="hl-c" id="a-off">4,200 ₪</b> בשנה הראשונה.</p>
+      <a class="btn btn-primary hero-cta" href="../app/#signup" data-signup="hero">לתכנן את החיסכון ללידה</a>
+      <p class="hero-alt"><a href="#calculator" data-go="calculator">או קודם לחשב כמה יעלה התינוק שלי</a></p>
+      <p class="stamp">לפי מחירים שפורסמו ב-2026 וסכומי הביטוח הלאומי מינואר 2026. עודכן ב-14.12.2026. הערכה בלבד, לא הצעת מחיר.</p>
+    </div>
+    <figure class="dp-img" style="--pos:50% 40%"><img src="pics/baby-hero.webp" alt="דובי גדול ושמיכה סרוגה ליד מיטת תינוק בחדר שטוף שמש" width="1200" height="900"></figure>
+  </section>
+
+  <section class="band calc" id="calculator" aria-labelledby="calc-h">
+    <h2 id="calc-h">מחשבון לתינוק חדש: כמה לשים בצד לפני הלידה, ומה מחכה בשנה הראשונה</h2>
+    <p class="lead">בוחרים ציוד, רכב, האכלה, מסגרת והכנסה, ורואים את העלות לפני הלידה, את השנה הראשונה, כמה מחזירה המדינה, וכמה לחסוך בחודש.</p>
+
+    <div class="gd-grid dp-grid" id="calc-card">
+      <form class="controls dp-card dp-inputs" id="calc-form" novalidate onsubmit="return false">
+        <div class="dp-two">
+          <div class="dp-col">
+            <h3><span class="stp" data-d="1" data-m="1"></span> לפני הלידה</h3>
+            <p class="fl" id="fl-order">הילד הזה הוא</p>
+            <div class="tp-seg" id="order" role="group" aria-labelledby="fl-order">
+              <button type="button" data-v="1" aria-pressed="true">ראשון</button>
+              <button type="button" data-v="2" aria-pressed="false">שני</button>
+              <button type="button" data-v="3" aria-pressed="false">שלישי ומעלה</button>
+            </div>
+            <p class="hint hint-s">כשיש כבר ילד בבית, חלק מהציוד כבר קיים. מענק הלידה והקצבה משתנים לפי מספר הילד.</p>
+            <p class="fl" id="fl-level">רמת הציוד</p>
+            <div class="tp-seg" id="level" role="group" aria-labelledby="fl-level">
+              <button type="button" data-v="0" aria-pressed="false">חסכונית: משומש וירושות</button>
+              <button type="button" data-v="1" aria-pressed="true">מקובלת</button>
+              <button type="button" data-v="2" aria-pressed="false">מושקעת</button>
+            </div>
+            <div class="ctl c"><div class="ctl-top"><label for="car-r">שדרוג או החלפת רכב, אם צריך</label><span class="ctl-val" id="car-v"></span></div>
+              <input type="range" id="car-r" min="0" max="120000" step="5000"></div>
+            <p class="hint">כיסא בטיחות כלול בציוד. כאן מזינים רק תוספת אם צריך רכב גדול יותר.</p>
+            <div class="ctl b"><div class="ctl-top"><label for="birth-r">הוצאות לידה פרטיות: דולה, חדר, שירותים</label><span class="ctl-val" id="birth-v"></span></div>
+              <input type="range" id="birth-r" min="0" max="30000" step="1000"></div>
+            <p class="hint">אשפוז הלידה עצמו מכוסה בגמלת הביטוח הלאומי לבית החולים.</p>
+            <div class="ctl t"><div class="ctl-top"><label for="mb-r">כמה חודשים עד הלידה</label><span class="ctl-val" id="mb-v"></span></div>
+              <input type="range" id="mb-r" min="1" max="9" step="1"></div>
+            <div class="ctl i"><div class="ctl-top"><label for="have-r">כמה כבר יש</label><span class="ctl-val" id="have-v"></span></div>
+              <input type="range" id="have-r" min="0" max="100000" step="1000"></div>
+            <div class="ctl m"><div class="ctl-top"><label for="mon-r">כמה חוסכים בחודש</label><span class="ctl-val" id="mon-v"></span></div>
+              <input type="range" id="mon-r" min="250" max="10000" step="250"></div>
+          </div>
+          <div class="dp-col">
+            <h3><span class="stp" data-d="2" data-m="2"></span> אחרי הלידה</h3>
+            <p class="fl" id="fl-feed">האכלה</p>
+            <div class="tp-seg" id="feed" role="group" aria-labelledby="fl-feed">
+              <button type="button" data-v="0" aria-pressed="false">הנקה</button>
+              <button type="button" data-v="1" aria-pressed="true">משולבת</button>
+              <button type="button" data-v="2" aria-pressed="false">תמ&quot;ל</button>
+            </div>
+            <p class="fl" id="fl-care">מסגרת</p>
+            <div class="tp-seg seg4" id="care" role="group" aria-labelledby="fl-care">
+              <button type="button" data-v="0" aria-pressed="false">בבית או עם סבים</button>
+              <button type="button" data-v="1" aria-pressed="false">מעון מסובסד</button>
+              <button type="button" data-v="2" aria-pressed="true">מעון או גן פרטי</button>
+              <button type="button" data-v="3" aria-pressed="false">מטפלת פרטית</button>
+            </div>
+            <div class="ctl s"><div class="ctl-top"><label for="start-r">גיל התינוק בכניסה למסגרת</label><span class="ctl-val" id="start-v"></span></div>
+              <input type="range" id="start-r" min="3" max="12" step="1"></div>
+            <div class="ctl i"><div class="ctl-top"><label for="sal-r">שכר חודשי ברוטו של מי שיוצאת לחופשה</label><span class="ctl-val" id="sal-v"></span></div>
+              <input type="range" id="sal-r" min="6000" max="40000" step="500"></div>
+            <p class="fl" id="fl-paid">דמי לידה</p>
+            <div class="tp-seg" id="paid" role="group" aria-labelledby="fl-paid">
+              <button type="button" data-v="15" aria-pressed="true">15 שבועות</button>
+              <button type="button" data-v="8" aria-pressed="false">8 שבועות</button>
+            </div>
+            <div class="ctl u"><div class="ctl-top"><label for="unp-r">שבועות חופשה ללא תשלום</label><span class="ctl-val" id="unp-v"></span></div>
+              <input type="range" id="unp-r" min="0" max="11" step="1"></div>
+            <div class="ctl c"><div class="ctl-top"><label for="cut-r">צמצום משרה אחרי החזרה</label><span class="ctl-val" id="cut-v"></span></div>
+              <input type="range" id="cut-r" min="0" max="40" step="5"></div>
+            <a class="btn btn-primary btn-block" id="save" href="../app/#signup" data-signup="calculator">ליצור מטרה ללידה</a>
+          </div>
+        </div>
+      </form>
+
+      <div class="gd-out dp-card dp-results" aria-live="polite">
+        <div class="dp-two">
+          <div class="dp-col">
+            <h3><span class="stp" data-d="3" data-m="3"></span> כמה זה עולה</h3>
+            <div class="gd-total"><span>עלות השנה הראשונה, לפני קצבאות</span><b class="num" id="o-total">0 ₪</b></div>
+            <div class="split gd-split" aria-hidden="true"><i class="c-eq" id="b-b"></i><i class="c-cl" id="b-r"></i><i class="c-per" id="b-l"></i></div>
+            <dl class="cost gd-rows">
+              <div><dt class="c-eq">לפני הלידה</dt><dd class="num" id="o-before"></dd></div>
+              <div class="sub"><dt id="o-before-sub"></dt></div>
+              <div><dt class="c-cl">הוצאות שוטפות ומסגרת</dt><dd class="num" id="o-run"></dd></div>
+              <div class="sub"><dt id="o-run-sub"></dt></div>
+              <div><dt class="c-per">הכנסה שנפגעת</dt><dd class="num" id="o-lost"></dd></div>
+              <div class="sub"><dt id="o-lost-sub"></dt></div>
+              <div class="r-mort"><dt>המדינה מחזירה בשנה הראשונה</dt><dd class="num" id="o-off"></dd></div>
+              <div class="sub"><dt id="o-off-sub"></dt></div>
+              <div class="r-pay"><dt>נטו אחרי מענק וקצבה</dt><dd class="num" id="o-net"></dd></div>
+              <div class="sub"><dt id="o-net-sub"></dt></div>
+            </dl>
+          </div>
+          <div class="dp-col dp-way-card">
+            <h3><span class="stp" data-d="4" data-m="4"></span> האם מספיקים עד הלידה</h3>
+            <div class="way-top">
+              <div class="ring-box"><svg class="big-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="17"/><circle class="arc s-i" id="arc-i" cx="100" cy="100" r="84" fill="none" stroke-width="17" stroke-linecap="butt" transform="rotate(-90 100 100)"/><circle class="arc s-d" id="arc-d" cx="100" cy="100" r="84" fill="none" stroke-width="17" stroke-linecap="butt" transform="rotate(-90 100 100)"/></svg>
+                <div class="ring-mid"><span>מכוסה</span><b class="num" id="pct">0%</b><span>עד הלידה</span></div></div>
+              <div class="cal">
+                <div class="r-days"><span>עוד</span><b class="num" id="o-days">0</b><span>ימים</span></div>
+                <div class="cal-date"><small>תאריך לידה משוער</small><b id="o-date">—</b></div>
+              </div>
+            </div>
+            <ul class="legend"><li class="k-i"><i></i>כבר יש <b id="lg-i"></b></li><li class="k-d"><i></i>חיסכון עד הלידה <b id="lg-d"></b></li><li class="k-r"><i></i>נשאר <b id="lg-r"></b></li></ul>
+            <p class="when-line" id="o-when"></p>
+            <p class="need-line" id="o-need"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="disc dp-disc">הערכה. ציוד לפני הלידה: ביזפורטל (ספטמבר 2026) מציג עגלה 2,000 עד 4,000 ₪, מיטה ומזרן 1,000 עד 2,000 ₪, מושב בטיחות 1,000 עד 1,500 ₪ וסעיפים נוספים 2,000 עד 3,000 ₪. את הרמה החסכונית והמושקעת, את החלוקה לסעיפים ואת חלק הציוד שנשאר כשיש כבר ילד הערכנו בעצמנו. חיתולים 300 עד 450 ₪ בחודש לפי ביזפורטל, וחודש תמ&quot;ל מלא חישבנו ב-400 ₪. מעון פרטי 5,500 ₪ ומטפלת 9,900 ₪ בחודש הם אמצע הטווחים שפורסמו, ומעון מסובסד 1,800 ₪ הוא הערכה שלנו לפי סבסוד של 400 עד 2,500 ₪ לפי דרגה. בדמי לידה חישבנו שהשכר מתחלף במלואו עד התקרה, ולכן רק שבועות ללא תשלום וצמצום משרה מוסיפים הפסד. הפסדי זכויות כמו הבראה והפרשות לפנסיה לא חושבו. המחיר בפועל משתנה בין חנויות ומשפחות.</p>
+  </section>
+
+  <section class="band eq needs" aria-labelledby="nd-h">
+    <h2 id="nd-h">רשימת קניות לתינוק: מה חובה, מה רצוי ומה אפשר להשאיל</h2>
+    <p class="lead">לפי מכבי, כדי לשחרר את התינוק הביתה צריך חליפת בגדים, כובע וכיסא בטיחות לרכב. כל השאר יכול לחכות, ולא כל פריט חייבים לקנות חדש.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">פריט</th><th scope="col">חסכונית</th><th scope="col">מקובלת</th><th scope="col">מושקעת</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">עגלה</th><td class="num">1,200</td><td class="num">3,000</td><td class="num">6,000</td></tr>
+        <tr><th scope="row">סלקל וכיסא בטיחות</th><td class="num">500</td><td class="num">1,250</td><td class="num">2,500</td></tr>
+        <tr><th scope="row">מיטה ומזרן</th><td class="num">600</td><td class="num">1,500</td><td class="num">3,000</td></tr>
+        <tr><th scope="row">שידה והחתלה</th><td class="num">400</td><td class="num">900</td><td class="num">2,000</td></tr>
+        <tr><th scope="row">אמבטיה, בקבוקים, מצעים, מוניטור</th><td class="num">800</td><td class="num">1,500</td><td class="num">2,500</td></tr>
+        <tr><th scope="row">בגדים ותיק לידה</th><td class="num">500</td><td class="num">1,000</td><td class="num">2,000</td></tr>
+        <tr><th scope="row">סך הכול, ילד ראשון</th><td class="num tot"><b>4,000</b></td><td class="num tot"><b>9,150</b></td><td class="num tot"><b>18,000</b></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">סכומים בשקלים. הרמה המקובלת מבוססת על <a href="https://www.bizportal.co.il/financialconsumerism/news/article/20040953" target="_blank" rel="noopener">ביזפורטל (ספטמבר 2026)</a>, שם קניות ראשונות ברמת ביניים מגיעות ל-7,000 עד 10,000 ₪ וציוד יוקרתי ל-15,000 עד 20,000 ₪ ויותר. החלוקה לפריטים והרמה החסכונית הן הערכה שלנו. ראו גם רשימות ציוד של <a href="https://www.maccabi4u.co.il/maccabi_circles/children/infants/essentials/" target="_blank" rel="noopener">מכבי</a>, <a href="https://www.mako.co.il/special-im-dad/articles/Article-49461f392875e21006.htm" target="_blank" rel="noopener">מאקו</a> ו<a href="https://www.kipa.co.il/הריון-ולידה/%d7%a8%d7%a9%d7%99%d7%9e%d7%aa-%d7%a6%d7%99%d7%95%d7%93-%d7%9c%d7%aa%d7%99%d7%a0%d7%95%d7%a7-%d7%9e%d7%9c%d7%99%d7%93%d7%94-%d7%95%d7%a2%d7%93-%d7%92%d7%99%d7%9c-%d7%a9%d7%a0%d7%94/" target="_blank" rel="noopener">קיפה</a>.</p>
+    <h3 class="sub-h">מתי ואיך לקנות כל פריט</h3>
+    <ul class="six">
+      <li style="--k:#5ccfe6"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.7L20 8H6"/></svg></span><b>עגלה</b><span class="ds">קונים לפני הלידה. אם משקיעים בפריט חדש אחד, עגלה היא בחירה הגיונית, כי היא משמשת גם ילדים הבאים. בודקים שהיא נכנסת לרכב מקופלת.</span></li>
+      <li style="--k:#7be0c0"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/></svg></span><b>סלקל וכיסא בטיחות</b><span class="ds">חובה לפני השחרור. בודקים תאריך ייצור, עד שש שנים, ולא קונים יד שנייה.</span></li>
+      <li style="--k:#5fb0ff"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>מיטה ומזרן</b><span class="ds">אפשר לדחות. בשבועות הראשונים נוחה עריסה, שאפשר לשכור. למיטה דורשים תו תקן ישראלי.</span></li>
+      <li style="--k:#b79cff"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg></span><b>שידה והחתלה</b><span class="ds">רצוי, ומתאים ליד שנייה או לירושה. משטח החתלה ופח לחיתולים הם הפריטים הקטנים.</span></li>
+      <li style="--k:#f5c26b"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1"/></svg></span><b>אמבטיה, בקבוקים ומוניטור</b><span class="ds">קונים מעט, ומשלימים אחרי שרואים מה צריך. תרופות לא קונים מראש, כי התוקף עלול לפוג.</span></li>
+      <li style="--k:#ff9ec7"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.4 3.4 0 0 1 0 6.6M18 14.8c2 .6 3.2 2.4 3.5 5.2"/></svg></span><b>בגדים ותיק לידה</b><span class="ds">כמה חליפות בסיסיות לפני בגד מהודר ליציאה מבית החולים. בגדים מוסרים ומשאילים בקלות.</span></li>
+    </ul>
+    <p class="next">רוצים לבדוק לפי המספרים שלכם? <a href="#calculator" data-go="calculator">למחשבון</a></p>
+  </section>
+
+  <section class="band cheap year1" aria-labelledby="y1-h">
+    <h2 id="y1-h">כמה עולה תינוק בשנה הראשונה? שלושה תרחישים</h2>
+    <p class="lead">מדריכים רבים מפרטים רק רשימת ציוד. אבל לפי ביזפורטל, דווקא הציוד הוא לא הסעיף הגדול של השנה הראשונה. ההוצאה שמשנה את התמונה היא המסגרת, מי נמצא עם התינוק כשחוזרים לעבוד.</p>
+    <div class="table-wrap"><table class="cmp">
+      <thead><tr><th scope="col">תרחיש</th><th scope="col">בכמה</th><th scope="col">מה בפנים</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">חסכוני</th><td data-l="בכמה">15,000 עד 25,000 ₪</td><td data-l="מה בפנים">עזרה מסבים, דחיית הכניסה למסגרת, ציוד משומש או מירושה והנקה</td></tr>
+        <tr><th scope="row">רגיל</th><td data-l="בכמה">40,000 עד 70,000 ₪</td><td data-l="מה בפנים">ציוד חדש וחצי שנה בגן פרטי</td></tr>
+        <tr><th scope="row">עם מטפלת פרטית</th><td data-l="בכמה">מעל 100,000 ₪</td><td data-l="מה בפנים">מטפלת במשרה מלאה, ציוד ברמה גבוהה והוצאות נוספות</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">לפי <a href="https://www.bizportal.co.il/financialconsumerism/news/article/20040953" target="_blank" rel="noopener">ביזפורטל (ספטמבר 2026)</a>. אלה טווחים להמחשה, והמחשבון למעלה מחשב לפי הבחירות שלכם.</p>
+    <h3 class="sub-h">הוצאות שוטפות בחודש</h3>
+    <div class="table-wrap"><table class="cmp cmp-costs">
+      <thead><tr><th scope="col">סעיף</th><th scope="col">בכמה</th><th scope="col">שימו לב</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">חיתולים והיגיינה</th><td data-l="בכמה">300 עד 450 ₪ בחודש</td><td data-l="שימו לב">לפי ביזפורטל. מגבונים וקרמים בפנים</td></tr>
+        <tr><th scope="row">תמ"ל</th><td data-l="בכמה">320 עד 480 ₪ בחודש</td><td data-l="שימו לב">כ-80 ₪ לקופסה, ארבע עד שש קופסאות בחודש. הנקה חוסכת חלק גדול מהסכום</td></tr>
+        <tr><th scope="row">גן או מעון פרטי</th><td data-l="בכמה">4,500 עד 6,500 ₪ בחודש</td><td data-l="שימו לב">חצי שנה בכ-5,500 ₪ בחודש עולה כ-33,000 ₪</td></tr>
+        <tr><th scope="row">מטפלת פרטית</th><td data-l="בכמה">כ-7,900 עד 11,900 ₪ בחודש</td><td data-l="שימו לב">40 עד 60 ₪ לשעה במשרה מלאה</td></tr>
+        <tr><th scope="row">מעון מוכר ומסובסד</th><td data-l="בכמה">סבסוד של כ-400 עד 2,500 ₪ בחודש</td><td data-l="שימו לב">תלוי בדרגה בין 3 ל-15, בהכנסה לנפש ובמבחן תעסוקה</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">לפי <a href="https://www.bizportal.co.il/financialconsumerism/news/article/20040953" target="_blank" rel="noopener">ביזפורטל</a> ו<a href="https://www.bizportal.co.il/general/news/article/20036345" target="_blank" rel="noopener">ביזפורטל, סבסוד מעונות יום 2026</a>. מעונות של משרד העבודה דורשים הגשת בקשה לדרגה כבר בהרשמה, גם למי שלא מצפה לסבסוד.</p>
+  </section>
+
+  <section class="band halls income" aria-labelledby="in-h">
+    <div class="head-pair flip">
+      <div class="hp-text">
+          <h2 id="in-h">הסעיף שלא מופיע בקבלות: ההכנסה שנפגעת אחרי הלידה</h2>
+          <p class="lead">לפי ביזפורטל, העלות הגדולה של ילד ראשון היא לרוב הכנסה שממשיכה להיות נמוכה גם אחרי החזרה לעבודה. הדוגמה שם: ויתור על 20% מהמשרה בשכר של 14,000 ₪ ברוטו הוא כ-2,800 ₪ פחות בחודש, כ-33,000 ₪ בשנה.</p>
+        <a class="btn btn-primary hp-cta" href="../app/#signup" data-signup="income">לבנות כרית ביטחון</a>
+      </div>
+      <figure class="dp-img" style="--pos:50% 50%"><img src="../landing/pics/people/home.webp" alt="משפחה צעירה עם ילדים וכלב רצים בחצר הבית" width="1200" height="900" loading="lazy"></figure>
+    </div>
+    <div class="table-wrap"><table class="cmp cmp-costs">
+      <thead><tr><th scope="col">נושא</th><th scope="col">מה קובע הביטוח הלאומי</th><th scope="col">שימו לב</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">15 שבועות בתשלום</th><td data-l="מה קובע">שילמתם דמי ביטוח ל-10 חודשים מתוך 14 שלפני הפסקת העבודה, או ל-15 מתוך 22</td><td data-l="שימו לב">הזכאות בודקת חודשי עבודה ותשלום, לא רק ותק אצל המעסיק</td></tr>
+        <tr><th scope="row">8 שבועות בתשלום</th><td data-l="מה קובע">שילמתם ל-6 חודשים מתוך 14 שלפני הפסקת העבודה</td><td data-l="שימו לב">חופשה של 15 שבועות, 7 מהם בלי תשלום</td></tr>
+        <tr><th scope="row">סכום דמי הלידה</th><td data-l="מה קובע">השכר היומי הממוצע, עד 1,752.33 ₪ ליום מ-1 בינואר 2026</td><td data-l="שימו לב">עד כ-52,570 ₪ בחודש, ולכן ברוב המשפחות השכר מוחלף במלואו</td></tr>
+        <tr><th scope="row">חופשה של 26 שבועות</th><td data-l="מה קובע">מי שעבדה לפחות 12 חודשים אצל אותו מעסיק זכאית ל-26 שבועות, 15 מהם בתשלום</td><td data-l="שימו לב">11 השבועות הנוספים בלי תשלום, והם ההפסד שהמחשבון מחשב</td></tr>
+        <tr><th scope="row">תאומים</th><td data-l="מה קובע">שבועיים נוספים בתשלום לכל ילד נוסף</td><td data-l="שימו לב">המענק גם הוא גבוה יותר, ראו בהמשך</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">לפי <a href="https://www.btl.gov.il/benefits/maternity/Childbirth_Allowance/Pages/%d7%aa%d7%a7%d7%95%d7%a4%d7%aa%20%d7%94%d7%96%d7%9b%d7%90%d7%95%d7%aa%20%d7%94%d7%9e%d7%a8%d7%91%d7%99%d7%aa.aspx" target="_blank" rel="noopener">תקופת הזכאות לדמי לידה, ביטוח לאומי</a>, <a href="https://www.btl.gov.il/BENEFITS/MATERNITY/CHILDBIRTH_ALLOWANCE/Pages/ShiureyLeda.aspx" target="_blank" rel="noopener">סכום דמי הלידה, ביטוח לאומי</a> ו<a href="https://www.maccabi4u.co.il/new/maccabi_circles/pregnancy-and-birth/after-birth/birth_rights/" target="_blank" rel="noopener">מכבי, חופשת לידה</a>. כל מקרה לגופו. לבדיקה מדויקת משתמשים במחשבון דמי הלידה של הביטוח הלאומי.</p>
+  </section>
+
+  <section class="band rights" aria-labelledby="rt-h">
+    <h2 id="rt-h">מה מקבלים מהמדינה ב-2026: מענק, קצבה וחיסכון לכל ילד</h2>
+    <p class="lead">הסכומים קטנים ביחס לעלות, אבל הם בטוחים ואוטומטיים, וכדאי לחשב אותם לפני שמתכננים.</p>
+    <div class="table-wrap"><table class="cmp cmp-costs">
+      <thead><tr><th scope="col">מה</th><th scope="col">כמה</th><th scope="col">שימו לב</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">מענק לידה</th><td data-l="כמה">2,103 ₪ לילד ראשון, 946 ₪ לשני, 631 ₪ לשלישי ואילך</td><td data-l="שימו לב">תשלום חד פעמי. תאומים 10,514 ₪ ושלישייה 15,771 ₪</td></tr>
+        <tr><th scope="row">קצבת ילדים</th><td data-l="כמה">173 ₪ בחודש לילד ראשון, 219 ₪ לכל אחד מהשני עד הרביעי</td><td data-l="שימו לב">משפחה עם שני ילדים: 392 ₪ בחודש, ועם שלושה: 611 ₪</td></tr>
+        <tr><th scope="row">חיסכון לכל ילד</th><td data-l="כמה">58 ₪ בחודש מהביטוח הלאומי</td><td data-l="שימו לב">אפשר להוסיף עוד 58 ₪ מהקצבה, ואז 116 ₪ בחודש. הכסף נשאר לילד, ולכן הוא לא מקטין את ההוצאה</td></tr>
+        <tr><th scope="row">אשפוז הלידה</th><td data-l="כמה">מענק אשפוז שמשלם הביטוח הלאומי לבית החולים</td><td data-l="שימו לב">נועד לממן את הוצאות הלידה והאשפוז. שירותים פרטיים משלמים בנפרד</td></tr>
+        <tr><th scope="row">סבסוד מעון</th><td data-l="כמה">כ-400 עד 2,500 ₪ בחודש</td><td data-l="שימו לב">להורים עובדים, לפי דרגה והכנסה לנפש. הכסף מקטין את שכר הלימוד</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">מקורות: <a href="https://www.btl.gov.il/benefits/maternity/maanakleda/Pages/ShiurMaanakLeda.aspx" target="_blank" rel="noopener">מענק לידה, ביטוח לאומי</a>, <a href="https://www.bizportal.co.il/career/news/article/20035054" target="_blank" rel="noopener">קצבת ילדים 2026, ביזפורטל</a>, <a href="https://www.btl.gov.il/benefits/children/HisahoLayeled/Pages/default.aspx" target="_blank" rel="noopener">חיסכון לכל ילד, ביטוח לאומי</a> ו<a href="https://www.btl.gov.il/Publications/Skira_shnatit/2025/Documents/chap-3-06-imahut.pdf" target="_blank" rel="noopener">סקירה שנתית, ביטוח אמהות</a>. ביחד, בילד ראשון, מענק וקצבה מחזירים בשנה הראשונה כ-4,200 ₪ בלבד, ולכן הם לא מחליפים חיסכון.</p>
+  </section>
+
+  <section class="band compare car" aria-labelledby="cr-h">
+    <div class="head-pair">
+      <div class="hp-text">
+          <h2 id="cr-h">רכב ותינוק: כיסא בטיחות, סלקל, והאם צריך להחליף רכב</h2>
+          <p class="lead">התינוק הראשון יוצא מבית החולים בכיסא בטיחות, ולכן זה הפריט היחיד שאי אפשר לדחות. בשאלה אם צריך רכב גדול יותר אין תשובה אחת, אלא מדידה: מה נכנס בתא המטען ובמושב האחורי.</p>
+        <a class="btn btn-primary hp-cta" href="../app/#signup" data-signup="car">לחסוך גם לרכב</a>
+      </div>
+      <figure class="dp-img" style="--pos:50% 60%"><img src="../landing/pics/people/car.webp" alt="צעירים ליד רכב קטן אדום בטיילת שטופת שמש" width="1200" height="900" loading="lazy"></figure>
+    </div>
+    <ul class="six">
+      <li style="--k:#5ccfe6"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/></svg></span><b>כיסא בטיחות לפני השחרור</b><span class="ds">לפי מכבי, צריך להביא לבית החולים כיסא בטיחות לרכב. אין להניח אותו במושב ליד הנהג כשמותקנת מולו כרית אוויר פעילה.</span></li>
+      <li style="--k:#7be0c0"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>תאריך ייצור</b><span class="ds">לפי מאקו, לסלקלים אורך חיים קצר ולא כדאי להשתמש בסלקל שיוצר לפני יותר משש שנים. בבדיקת השאלה מבקשים תאריך.</span></li>
+      <li style="--k:#5fb0ff"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1"/></svg></span><b>יד שנייה</b><span class="ds">בקיפה ממליצים לא לקנות כיסא בטיחות יד שנייה. במקום זה אפשר לחסוך בעגלה או בשידה.</span></li>
+      <li style="--k:#b79cff"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M3 13l2-6h14l2 6v5H3z"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/></svg></span><b>בדיקת הרכב</b><span class="ds">מניחים את הסלקל והעגלה המקופלת ברכב לפני הקנייה, כדי לבדוק שהם נכנסים. התוספת לרכב גדול יותר היא הסעיף שמשנה את החיסכון.</span></li>
+      <li style="--k:#f5c26b"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.7 2.5 1.7c0 2.3-5 1.3-5 3.8 0 1 1 1.7 2.5 1.7s2.5-.6 2.5-1.5"/></svg></span><b>תוספת במחשבון</b><span class="ds">אם מחליפים רכב, מזינים כאן רק את הפער בתקציב, אחרי מכירת הרכב הישן. אפשר לפתוח מטרה נפרדת לרכב.</span></li>
+      <li style="--k:#ff9ec7"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><b>בסיס לסלקל</b><span class="ds">בסיס קבוע ברכב עולה לפי דפי זהב 300 עד 700 ₪, וסלקל 150 עד 1,500 ₪ לפי הרמה. ההתקנה צריכה להיות תקינה.</span></li>
+    </ul>
+    <p class="note">לפי <a href="https://www.maccabi4u.co.il/maccabi_circles/children/infants/essentials/" target="_blank" rel="noopener">מכבי, ציוד חיוני לתינוק</a>, <a href="https://www.mako.co.il/special-im-dad/articles/Article-49461f392875e21006.htm" target="_blank" rel="noopener">מאקו, ציוד לתינוק החדש</a>, <a href="https://www.kipa.co.il/הריון-ולידה/%d7%a8%d7%a9%d7%99%d7%9e%d7%aa-%d7%a6%d7%99%d7%95%d7%93-%d7%9c%d7%aa%d7%99%d7%a0%d7%95%d7%a7-%d7%9e%d7%9c%d7%99%d7%93%d7%94-%d7%95%d7%a2%d7%93-%d7%92%d7%99%d7%9c-%d7%a9%d7%a0%d7%94/" target="_blank" rel="noopener">קיפה, רשימת ציוד</a> ו<a href="https://www.d.co.il/priceList-14170/" target="_blank" rel="noopener">מחירון מוצרי תינוקות, דפי זהב</a> (ללא תאריך עדכון). אין כאן המלצה על דגם, והמחיר בפועל משתנה.</p>
+    <p class="next">חוסכים גם לדירה? <a href="../down-payment/">כמה הון עצמי צריך והוצאות נלוות</a></p>
+  </section>
+
+  <section class="band ideas" aria-labelledby="id-h">
+    <div class="head-pair flip">
+      <div class="hp-text">
+          <h2 id="id-h">איך חוסכים לתינוק בלי לוותר על מה שחשוב?</h2>
+          <p class="lead">רוב ההורים משלבים כמה דרכים. הנה שש נפוצות, ורובן לא דורשות לוותר על בטיחות.</p>
+        <a class="btn btn-primary hp-cta" href="../app/#signup" data-signup="ideas">לבנות תוכנית חיסכון</a>
+      </div>
+      <figure class="dp-img" style="--pos:50% 40%"><img src="pics/baby-hero.webp" alt="דובי ושמיכה ליד מיטת תינוק" width="1200" height="900" loading="lazy"></figure>
+    </div>
+    <ul class="six">
+      <li style="--k:#5ccfe6"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></span><b>קונים קודם את הציוד הגדול</b><span class="ds">לפי מאקו, בוחרים קודם עגלה, שידה ומיטה, כדי לדעת כמה נשאר לשאר המוצרים הקטנים.</span></li>
+      <li style="--k:#7be0c0"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.7 2.5 1.7c0 2.3-5 1.3-5 3.8 0 1 1 1.7 2.5 1.7s2.5-.6 2.5-1.5"/></svg></span><b>מפרישים בכל חודש</b><span class="ds">סכום קטן שמפרישים כל חודש מצטבר עד סוף ההיריון, ואפשר לשלם בלי להיחנק כלכלית. זה הרעיון שהמחשבון מחשב.</span></li>
+      <li style="--k:#5fb0ff"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.4 3.4 0 0 1 0 6.6M18 14.8c2 .6 3.2 2.4 3.5 5.2"/></svg></span><b>שואלים ומשאילים</b><span class="ds">ברוב הפריטים הקטנים והזמניים אין סיבה שלא להסתפק במשומש במצב טוב. אפשר גם לבקש כמה פריטים כמתנה.</span></li>
+      <li style="--k:#b79cff"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>שוכרים עריסה</b><span class="ds">לפי מכבי, אפשר לשכור עריסה לשבועות הראשונים ולדחות את קניית המיטה.</span></li>
+      <li style="--k:#f5c26b"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1"/></svg></span><b>לא קונים הכול לפני הלידה</b><span class="ds">לפי מאקו, לא חייבים להכין הכול מראש, וכדאי לעשות סיבוב בכמה חנויות בלי לקנות. מחירי חבילת לידה שונים בין חנויות.</span></li>
+      <li style="--k:#ff9ec7"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/></svg></span><b>חושבים על המסגרת מוקדם</b><span class="ds">המסגרת היא ההוצאה הגדולה. בודקים סבסוד מעון, ומגישים בקשה לדרגה כבר בהרשמה.</span></li>
+    </ul>
+    <p class="next">שימו לב: דמי הלידה מחליפים את השכר, אבל המסגרת מתחילה לעלות בדיוק כשהחופשה נגמרת. לכן החיסכון צריך להתחיל לפני הלידה.</p>
+    <p class="next">חייל משוחרר? <a href="../grant-and-deposit/">כמה מענק ופיקדון מגיעים לכם</a></p>
+    <p class="next">מתכננים חתונה? <a href="../wedding/">כמה עולה חתונה ב-2026</a></p>
+  </section>
+
+  <section class="band together" aria-labelledby="tg-title">
+    <div class="pair">
+      <figure class="shot"><img src="../landing/pics/people/other.webp" alt="חברים מסביב לשולחן במרפסת פותחים מתנה" width="1200" height="900" loading="lazy"></figure>
+      <div class="pair-text">
+        <h2 id="tg-title">חוסכים ללידה ביחד</h2>
+        <p>בקיפי קובעים מטרה, סכום והפקדה חודשית, ורואים מתי מגיעים לכל שלב. אפשר להתחיל מהכסף שכבר יש, לפתוח כמה מטרות במקביל, למשל ציוד, רכב וכרית ביטחון למסגרת, ולחסוך עם בן או בת זוג.</p>
+        <p class="ask">מתי התאריך המשוער?</p>
+        <a class="btn btn-primary btn-block" href="../app/#signup" data-signup="shared">ליצור מטרה בחינם</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">שאלות נפוצות על עלות תינוק חדש</h2>
+    <details><summary>כמה עולה תינוק בשנה הראשונה?</summary><p>אין סכום אחד. לפי ביזפורטל (ספטמבר 2026), משפחה שנעזרת בסבים ובציוד משומש יכולה להוציא 15,000 עד 25,000 ₪ בשנה הראשונה, ציוד חדש וחצי שנה במעון מגיעים ל-40,000 עד 70,000 ₪, ועם מטפלת פרטית הסכום עובר 100,000 ₪. בהגדרות ברירת המחדל של המחשבון (ציוד ברמה מקובלת, האכלה משולבת ומעון פרטי מגיל חצי שנה) ההערכה היא כ-52,000 ₪ לפני קצבאות.</p></details>
+    <details><summary>כמה עולה ציוד לתינוק לפני הלידה?</summary><p>לפי ביזפורטל, קניות ראשונות ברמת ביניים מגיעות ל-7,000 עד 10,000 ₪: עגלה 2,000 עד 4,000 ₪, מיטה ומזרן 1,000 עד 2,000 ₪, כיסא בטיחות 1,000 עד 1,500 ₪, ועוד 2,000 עד 3,000 ₪ לשידה, אמבטיה, בקבוקים, מצעים ומוניטור. ציוד יוקרתי מגיע ל-15,000 עד 20,000 ₪ ויותר. בהערכה בדף, ציוד ברמה מקובלת עולה כ-9,150 ₪.</p></details>
+    <details><summary>מה באמת צריך לקנות לפני הלידה?</summary><p>הכרחי לפני היציאה מבית החולים: כיסא בטיחות לרכב, חליפת בגדים וכובע, ובמשך החודש הראשון גם חיתולים, מגבונים ומדחום. לפי מכבי, אפשר לשכור עריסה לשבועות הראשונים, ומיטה עם תו תקן ישראלי נדרשת בהמשך. לפי מאקו, לא חייבים להכין הכול לפני הלידה, ואפשר לבחור קודם את הציוד הגדול (עגלה, שידה ומיטה) כדי לדעת כמה נשאר לשאר.</p></details>
+    <details><summary>כמה עולה עגלת תינוק?</summary><p>לפי ביזפורטל (ספטמבר 2026), עגלה ברמת ביניים עולה 2,000 עד 4,000 ₪, ועגלה יוקרתית כ-6,000 ₪. לפי יועצת כלכלית שצוטטה בישראל היום, אם משקיעים בפריט חדש ואיכותי אחד, עגלה היא בחירה הגיונית, במיוחד בילד ראשון, כי היא תשמש גם את הילדים הבאים.</p></details>
+    <details><summary>כמה עולה כיסא בטיחות או סלקל?</summary><p>לפי ביזפורטל, מושב בטיחות ברמת ביניים עולה 1,000 עד 1,500 ₪. מחירון דפי זהב מציג סלקל מ-150 ₪ ועד 1,500 ₪ ביוקרתיים, ובסיס לסלקל 300 עד 700 ₪. לפי מאקו, לסלקלים יש אורך חיים קצר ולא כדאי להשתמש בסלקל שיוצר לפני יותר משש שנים. לכן בודקים תאריך ייצור לפני שמשאילים.</p></details>
+    <details><summary>האם חייבים חבילת לידה?</summary><p>לא. לפי מאקו, ממש לא חייבים, ויש חבילות שדוחפות מוצרים מיותרים על חשבון דברים שצריך לקנות בנפרד. לפני שסוגרים חבילה משווים אותה לרשימה של מה שבאמת צריך, ובודקים כל פריט במחיר בנפרד.</p></details>
+    <details><summary>כמה מקבלים מענק לידה ב-2026?</summary><p>לפי הביטוח הלאומי, מענק הלידה מ-1 בינואר 2026 הוא 2,103 ₪ לילד ראשון, 946 ₪ לילד שני ו-631 ₪ לילד שלישי ואילך. בלידת תאומים המענק 10,514 ₪, ובלידת שלישייה 15,771 ₪. המענק נועד לכסות הוצאות ראשוניות, והוא קטן מהעלות של ציוד ברמה מקובלת.</p></details>
+    <details><summary>כמה דמי לידה מקבלים ועד מתי?</summary><p>דמי הלידה משלמים 15 שבועות למי ששילמה דמי ביטוח לאומי ל-10 חודשים מתוך 14 החודשים שלפני הפסקת העבודה (או 15 מתוך 22), ו-8 שבועות למי ששילמה ל-6 חודשים מתוך 14. הסכום הוא השכר היומי הממוצע, עד תקרה של 1,752.33 ₪ ליום מ-1 בינואר 2026. מי שעבדה 12 חודשים לפחות אצל אותו מעסיק זכאית לחופשה של 26 שבועות, 15 מהם בתשלום.</p></details>
+    <details><summary>כמה קצבת ילדים מקבלים ב-2026?</summary><p>לפי עדכון הביטוח הלאומי מינואר 2026, 173 ₪ בחודש לילד הראשון ו-219 ₪ לכל אחד מהילדים השני עד הרביעי. משפחה עם שני ילדים מקבלת 392 ₪ בחודש. בנוסף מפקיד הביטוח הלאומי 58 ₪ בחודש בחיסכון לכל ילד, וההורים יכולים להוסיף עוד 58 ₪ מהקצבה.</p></details>
+    <details><summary>כמה עולה מעון או מטפלת לתינוק?</summary><p>לפי ביזפורטל, גן או מעון פרטי עולים 4,500 עד 6,500 ₪ בחודש, ומטפלת פרטית במשרה מלאה כ-7,900 עד 11,900 ₪ בחודש. במעון מוכר ומפוקח, ההורים העובדים זכאים לסבסוד של כ-400 עד 2,500 ₪ בחודש לפי דרגה בין 3 ל-15, והוא תלוי בהכנסה לנפש ובמבחן תעסוקה. המסגרת היא ההוצאה שמשנה הכי הרבה בשנה הראשונה.</p></details>
+    <details><summary>כמה כסף צריך לחסוך לפני לידה?</summary><p>הסכום תלוי בציוד שבוחרים ובכמה מהסעיפים מקבלים או מושאלים. בהערכה בדף, ציוד ברמה מקובלת הוא כ-9,150 ₪, וחיסכון של 1,525 ₪ בחודש במשך 6 חודשים מכסה אותו. מוסיפים תקציב לשדרוג רכב אם צריך, ולהוצאות לידה פרטיות אם יש. המחשבון מחשב כמה לשים בצד בכל חודש לפי המספרים שלכם.</p></details>
+    <details><summary>מה עלות גידול ילד עד גיל 18 בישראל?</summary><p>לפי פניקס (נובמבר 2025), העלות הממוצעת של גידול ילד עד גיל 18 עוברת את מיליון ה-₪ למשפחה ממוצעת מהמעמד הבינוני, כ-1.1 מיליון ₪ או כ-5,000 ₪ בחודש. אלה הערכות כלליות מאוד, והשנה הראשונה והשלוש הראשונות יקרות במיוחד בגלל ציוד ומסגרת.</p></details>
+    <details><summary>איך חוסכים לתינוק ב-Keepi?</summary><p>פותחים מטרה בשם הלידה או התינוק, מזינים סכום, מה שכבר יש והפקדה חודשית, ורואים אם מגיעים לסכום לפני התאריך. אפשר לפתוח מטרות נוספות במקביל, למשל רכב, ולחסוך עם בן או בת זוג. האפליקציה חינמית, עובדת בדפדפן ואינה מתחברת לחשבון הבנק.</p></details>
+  </section>
+
+  <section class="band closing last" aria-labelledby="end-title">
+    <h2 id="end-title">לתינוק מגיעה תוכנית.</h2>
+    <p class="lead">קובעים סכום ותאריך, רואים כמה לשים בצד בכל חודש ועוקבים אחרי הדרך.</p>
+    <a class="btn btn-primary" href="../app/#signup" data-signup="closing">הרשמה בחינם</a>
+    <p class="trust">בלי חיבור לבנק · אין באפליקציה כסף אמיתי</p>
+  </section>
+</main>
+
+<footer class="end">
+  <nav aria-label="קישורים">
+    <a href="../?home">Keepi: לדף הראשי</a>
+    <a href="../wedding/">כמה עולה חתונה</a>
+    <a href="../down-payment/">הון עצמי לדירה ראשונה</a>
+    <a href="../grant-and-deposit/">מענק שחרור ופיקדון אישי</a>
+    <a href="../post-army-trip/">טיול אחרי צבא: כמה עולה</a>
+    <a href="../terms.html">תקנון ותנאי שימוש</a>
+    <a href="../privacy.html">מדיניות פרטיות</a>
+    <button type="button" class="foot-cookie" data-cookie-settings>הגדרות עוגיות</button>
+  </nav>
+  <p>© <span id="year"></span> Keepi. כל הזכויות שמורות.</p>
+</footer>
+
+<div class="sticky" id="sticky"><div class="st-in"><span class="st-when"><small>עלות לפני הלידה</small><b id="st-total"></b></span><a class="btn btn-primary" href="../app/#signup" data-signup="sticky">ליצור מטרה ללידה</a></div></div>
+
+<script src="../landing/sitenav.js?v=20261214e" defer></script>
+<script type="module" src="page.js?v=20261214a"></script>
+</body>
+</html>
