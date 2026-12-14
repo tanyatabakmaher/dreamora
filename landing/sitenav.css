@@ -1,0 +1,35 @@
+/* Site top bar and the "pick your dream" cards. The bar is the app's own bar (app/styles/header.css): same colors, same sliding underline on wide screens, same menu on phones. */
+html { scroll-padding-top: 76px; }
+.sitebar .appbar-start { gap: 12px; }
+.sitebar .appbar-brand { text-decoration: none; }
+.sitebar .appbar-logo { height: 40px; width: auto; }
+.sitebar a.hn-tab { display: inline-flex; align-items: center; text-decoration: none; }
+.sitebar a.menu-item { color: inherit; text-decoration: none; }
+.sitebar .menu { animation: menu-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.sitebar .appbar-end .top-login.btn { min-height: 40px; padding: 0 14px; font-size: 15px; display: none; }
+.sitebar .appbar-end .btn { min-height: 40px; padding: 0 16px; font-size: 15px; width: auto; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+.sitebar .menu-sep { height: 1px; margin: 6px 4px; background: var(--color-border); }
+.sitebar .menu-wrap .menu { min-width: 230px; }
+@media (min-width: 1024px) {
+  .sitebar .appbar-end .top-login.btn { display: inline-flex; }
+  .sitebar .menu-login, .sitebar .menu-sm { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sitebar .menu { animation: none; } }
+
+.dream-links { max-width: 1040px; margin: 0 auto; padding: 8px 20px 0; text-align: center; }
+.dream-links h2 { margin: 0 0 6px; }
+.dream-links .lead { margin: 0 0 18px; }
+.dl-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: start; }
+@media (min-width: 900px) { .dl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+.dl-card { --c: var(--accent-mint-strong); display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 18px; background: var(--surface-1); border: 1px solid var(--border); border-bottom: 3px solid var(--c); color: var(--text-primary); text-decoration: none; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s, border-color 0.25s; }
+.dl-card:hover, .dl-card:focus-visible { transform: translateY(-5px); border-color: var(--c); box-shadow: 0 14px 30px -10px color-mix(in srgb, var(--c) 55%, transparent); }
+.dl-card:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+.dl-pic { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); }
+.dl-pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.dl-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--c) 38%, transparent), transparent 55%); pointer-events: none; }
+.dl-card:hover .dl-pic img, .dl-card:focus-visible .dl-pic img { transform: scale(1.07); }
+.dl-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; flex: 1; }
+.dl-body b { font-size: 18px; font-weight: 600; line-height: 1.25; }
+.dl-body span { color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
+.dl-body em { margin-top: auto; padding-top: 6px; font-style: normal; font-size: 15px; font-weight: 500; color: var(--c); }
+@media (prefers-reduced-motion: reduce) { .dl-card, .dl-pic img { transition: none; } .dl-card:hover, .dl-card:focus-visible { transform: none; } .dl-card:hover .dl-pic img { transform: none; } }
