@@ -19,7 +19,7 @@ html { scroll-padding-top: 76px; }
 .dream-links { max-width: 1040px; margin: 0 auto; padding: 8px 20px 0; text-align: center; }
 .dream-links h2 { margin: 0 0 6px; }
 .dream-links .lead { margin: 0 0 18px; }
-/* Phones: one swipeable strip of small photo cards (the next card peeks in to show it moves), the title sits on the photo. From 900px: three cards in a row and two wider below with the description. */
+/* Phones: one swipeable strip of small photo cards (the next card peeks in to show it moves), the title sits on the photo. From 900px: four cards in a row with the description. */
 .dream-links .lead { font-size: 14px; margin: 0 0 10px; }
 .dream-links h2 { font-size: 22px; }
 :root { --dl-gap: 32px; }
@@ -40,12 +40,10 @@ html { scroll-padding-top: 76px; }
 @media (min-width: 900px) {
   .dream-links .lead { font-size: inherit; margin: 0 0 18px; }
   .dream-links + .band.together { padding-top: var(--dl-gap); }
-  .dl-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; overflow: visible; }
-  .dl-grid > li { flex: none; grid-column: span 2; }
-  .dl-grid > li:nth-child(n+4) { grid-column: span 3; }
+  .dl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; overflow: visible; }
+  .dl-grid > li { flex: none; }
   .dl-card { display: flex; flex-direction: column; }
   .dl-pic { aspect-ratio: 4 / 3; }
-  .dl-grid > li:nth-child(n+4) .dl-pic { aspect-ratio: 16 / 7; }
   .dl-pic::after { background: linear-gradient(to top, color-mix(in srgb, var(--c) 38%, transparent), transparent 55%); }
   .dl-body { position: static; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; flex: 1; }
   .dl-body b { color: var(--text-primary); font-size: 18px; padding-inline-end: 0; }
