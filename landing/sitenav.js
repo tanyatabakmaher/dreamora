@@ -30,7 +30,8 @@
   hnav.addEventListener("mouseleave", rest);
   hnav.addEventListener("focusout", function (ev) { if (!hnav.contains(ev.relatedTarget)) rest(); });
   var prev = ""; try { prev = sessionStorage.getItem("keepi_nav") || ""; sessionStorage.setItem("keepi_nav", cur); } catch (e) {}
-  var placed = false;
+  var placed = false, shown = "";
+  function key(a) { var r = a.getBoundingClientRect(), n = hnav.getBoundingClientRect(); return Math.round(n.right - r.right) + ":" + Math.round(r.width); }
   function layout() {
     if (!desk.matches) return;
     var a = tabOf(cur); if (!a) { line.style.display = "none"; return; }
@@ -39,9 +40,10 @@
     var from = !placed && prev && prev !== cur ? tabOf(prev) : null;
     if (from && !still) { jump(line, from); requestAnimationFrame(function () { requestAnimationFrame(function () { put(line, a); }); }); }
     else jump(line, a);
-    placed = true;
+    placed = true; shown = key(a);
   }
-  function relayout() { placed = true; var a = tabOf(cur); if (a && desk.matches) jump(line, a); }
+  /* After the fonts load or the window resizes: move the line only if the tab itself moved or changed size, so the slide that is under way is not cut short. */
+  function relayout() { var a = tabOf(cur); if (!a || !desk.matches || !a.offsetWidth) return; var k = key(a); if (!placed) { layout(); return; } if (k !== shown) { jump(line, a); shown = k; } }
   requestAnimationFrame(layout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(relayout); });
   window.addEventListener("resize", relayout);
