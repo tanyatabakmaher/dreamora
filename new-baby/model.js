@@ -1,4 +1,5 @@
-/* The new-baby cost model. Ranges come from 2026 publications (see the sources on the page); the levels and the reuse shares are our own simplification of them. */
+/* The new-baby cost model, in two parts: prep() is everything paid once until the baby is home (pregnancy, preparing for the birth, the birth, equipment and a first celebration), cost() is the first year at home (running costs and income).
+   Ranges come from published prices (see the sources on the page); the levels and the reuse shares are our own simplification of them. */
 
 /* one-time purchases before the birth: [frugal or second hand, usual, premium], in shekels. "reuse" is the share still needed when there is already a child at home */
 export const ITEMS = [
@@ -9,6 +10,16 @@ export const ITEMS = [
   { id: "small", v: [800, 1500, 2500], reuse: 0.6, n: "אמבטיה, בקבוקים, מצעים ומוניטור" },
   { id: "clothes", v: [500, 1000, 2000], reuse: 0.6, n: "בגדים ותיק לידה" }
 ];
+
+/* part 1, by station. Each list is [none or the state basket, then the paid options], in shekels */
+export const TESTS = [0, 1500, 4800]; /* only the basket / early scan and nuchal translucency / plus a NIPT blood test (about 3,250 in the 2021 price list we found) */
+export const MAT = [400, 1200, 3000]; /* maternity clothes, vitamins and pillows: basic, usual, invested (our estimate) */
+export const COURSE = [0, 300, 1500]; /* none / hospital or health-fund course (200 to 400) / private course (1,000 to 2,000) */
+export const DOULA = [0, 4000]; /* none / a doula for pregnancy and birth (3,500 to 4,600) */
+export const LACT = [0, 200, 650]; /* none / a phone consultation (about 200) / a home visit (450 to 850) */
+export const HOTEL = [0, 1900, 7000]; /* none / two nights at a maternity hotel from 950 a night / two nights at a boutique one (6,600 to 7,500) */
+export const EVENT = [0, 6000, 12000, 20000]; /* none / modest / usual / large: a brit or another celebration */
+export const HOSPITAL = 18350; /* what Bituach Leumi pays the hospital for the birth itself, from April 2026: not our cost */
 
 /* monthly running costs by level */
 export const DIAPERS = [300, 375, 450];
@@ -30,8 +41,20 @@ export function purchases(S) {
   return sum;
 }
 
+/* part 1: the one-time costs until the baby is home. st = the four stations, in order */
+export function prep(S) {
+  const items = purchases(S);
+  const st = [
+    TESTS[S.tests] + MAT[S.mat],
+    COURSE[S.course] + DOULA[S.doula] + LACT[S.lact],
+    HOTEL[S.hotel] + S.birth,
+    items + S.car + EVENT[S.event]
+  ];
+  return { st, items, total: st.reduce((a, b) => a + b, 0), grant: GRANT[S.order] };
+}
+
+/* part 2: the first year at home */
 export function cost(S) {
-  const items = purchases(S), before = items + S.car + S.birth;
   const diapers = DIAPERS[S.level] * 12, extras = EXTRAS[S.level] * 12, formula = Math.round(FORMULA * FEED[S.feed]) * 12;
   const careMonths = Math.max(0, 12 - S.start), care = CARE[S.care] * careMonths;
   const running = diapers + extras + formula + care;
@@ -40,7 +63,7 @@ export function cost(S) {
   const back = (S.paid + S.unpaid) / WEEK, after = Math.max(0, 12 - back);
   const hours = Math.round(S.salary * S.cut / 100 * after / 100) * 100;
   const lost = unpaid + hours;
-  const grant = GRANT[S.order], allowance = ALLOWANCE[S.order] * 12, offsets = grant + allowance;
-  const gross = before + running + lost;
-  return { items, before, diapers, extras, formula, care, careMonths, running, unpaid, hours, lost, grant, allowance, offsets, gross, net: gross - offsets };
+  const allowance = ALLOWANCE[S.order] * 12;
+  const gross = running + lost;
+  return { diapers, extras, formula, care, careMonths, running, unpaid, hours, lost, allowance, gross, net: gross - allowance };
 }

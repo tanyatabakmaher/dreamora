@@ -1,56 +1,59 @@
-/* The new-baby page: what a baby costs before the birth and in the first year, what the state returns, and how much to save a month. */
+/* The new-baby page, in two parts: what a baby costs until it is home (pregnancy, the birth, equipment) and the first year at home (running costs and income). */
 import { money } from "../app/src/lib/format.js";
 import { mountCookieBar } from "../app/src/components/CookieBar.js";
-import { cost } from "./model.js";
+import { cost, prep, purchases } from "./model.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "new_baby" }, params)); };
 
-const S = { order: 1, level: 1, car: 0, birth: 0, mb: 6, have: 0, mon: 1500, feed: 1, care: 2, start: 6, salary: 12000, paid: 15, unpaid: 0, cut: 0 };
+const S = { order: 1, level: 1, car: 0, birth: 0, mb: 6, have: 0, mon: 2000, tests: 1, mat: 1, course: 1, doula: 0, lact: 1, hotel: 0, event: 0, feed: 1, care: 2, start: 6, salary: 12000, paid: 15, unpaid: 0, cut: 0 };
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 const range = (id, key) => $(id).addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); });
-range("car-r", "car"); range("birth-r", "birth"); range("mb-r", "mb"); range("have-r", "have"); range("mon-r", "mon");
-range("start-r", "start"); range("sal-r", "salary"); range("unp-r", "unpaid"); range("cut-r", "cut");
-const seg = (id, key) => $(id).addEventListener("click", (e) => {
+["car-r:car", "birth-r:birth", "mb-r:mb", "have-r:have", "mon-r:mon", "start-r:start", "sal-r:salary", "unp-r:unpaid", "cut-r:cut"].forEach((p) => { const [id, key] = p.split(":"); range(id, key); });
+const SEGS = ["order", "level", "tests", "mat", "course", "doula", "lact", "hotel", "event", "feed", "care", "paid"];
+SEGS.forEach((k) => $(k).addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.disabled) return;
-  S[key] = Number(b.dataset.v);
+  S[k] = Number(b.dataset.v);
   /* a partial entitlement means 7 of the 15 weeks of leave are unpaid; the full one has none by default */
-  if (key === "paid") S.unpaid = S.paid === 8 ? 7 : 0;
-  started(); track(key + "_pick", { v: S[key] }); render();
-});
-seg("order", "order"); seg("level", "level"); seg("feed", "feed"); seg("care", "care"); seg("paid", "paid");
+  if (k === "paid") S.unpaid = S.paid === 8 ? 7 : 0;
+  started(); track(k + "_pick", { v: S[k] }); render();
+}));
+
+/* the four stations of part 1: one panel at a time, with the subtotal on each tab */
+function openStation(i, user) {
+  document.querySelectorAll(".stn").forEach((t) => t.setAttribute("aria-selected", String(Number(t.dataset.st) === i)));
+  document.querySelectorAll(".st-panel").forEach((p, n) => { p.hidden = n !== i; });
+  if (user) { started(); track("station_open", { v: i }); }
+}
+document.querySelectorAll(".stn").forEach((t) => t.addEventListener("click", () => openStation(Number(t.dataset.st), true)));
+document.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => openStation(Number(b.dataset.next), true)));
 
 const fill = (r, v) => { r.value = v; r.style.setProperty("--p", (v - r.min) / (r.max - r.min) * 100 + "%"); };
-const pressed = (id, key) => document.querySelectorAll("#" + id + " button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === S[key])));
+const pressed = (id) => { const sel = document.querySelectorAll("#" + id + " button"); let h = ""; sel.forEach((b) => { const on = Number(b.dataset.v) === S[id]; b.setAttribute("aria-pressed", String(on)); if (on && b.dataset.h) h = b.dataset.h; }); const el = document.querySelector('[data-for="' + id + '"]'); if (el) el.textContent = h; };
 const num = (n) => Math.round(n).toLocaleString("en-US");
 const monthsWord = (m) => (m === 1 ? "חודש" : m === 2 ? "חודשיים" : m + " חודשים");
+const pct = (v, t) => (t ? v / t * 100 + "%" : "0");
 
 function render() {
-  fill($("car-r"), S.car); fill($("birth-r"), S.birth); fill($("mb-r"), S.mb); fill($("have-r"), S.have); fill($("mon-r"), S.mon);
-  fill($("start-r"), S.start); fill($("sal-r"), S.salary); fill($("unp-r"), S.unpaid); fill($("cut-r"), S.cut);
+  [["car-r", "car"], ["birth-r", "birth"], ["mb-r", "mb"], ["have-r", "have"], ["mon-r", "mon"], ["start-r", "start"], ["sal-r", "salary"], ["unp-r", "unpaid"], ["cut-r", "cut"]].forEach(([id, k]) => fill($(id), S[k]));
   $("car-v").textContent = money(S.car); $("birth-v").textContent = money(S.birth); $("mb-v").textContent = monthsWord(S.mb);
   $("have-v").textContent = money(S.have); $("mon-v").textContent = money(S.mon);
   $("start-v").textContent = "בן " + monthsWord(S.start); $("sal-v").textContent = money(S.salary);
   $("unp-v").textContent = S.unpaid + " שבועות"; $("cut-v").textContent = S.cut + "%";
-  ["order", "level", "feed", "care", "paid"].forEach((k) => pressed(k, k));
+  SEGS.forEach(pressed);
   /* no childcare when the baby stays at home */
   $("start-r").disabled = S.care === 0;
+  $("h-level").textContent = "ציוד ברמה הזאת: " + money(purchases(S)) + " (הרשימה המפורטת למטה בדף).";
 
-  const c = cost(S), total = c.gross;
-  $("o-total").textContent = money(total); $("st-total").textContent = money(c.before);
-  $("o-before").textContent = money(c.before); $("o-run").textContent = money(c.running); $("o-lost").textContent = money(c.lost);
-  $("b-b").style.width = total ? c.before / total * 100 + "%" : "0"; $("b-r").style.width = total ? c.running / total * 100 + "%" : "0"; $("b-l").style.width = total ? c.lost / total * 100 + "%" : "0";
-  $("o-before-sub").textContent = "ציוד " + money(c.items) + (c.before > c.items ? ", רכב והוצאות לידה " + money(c.before - c.items) : "");
-  $("o-run-sub").textContent = "חיתולים, האכלה ושונות " + money(c.diapers + c.extras + c.formula) + (c.care ? ", מסגרת " + money(c.care) + " ל-" + monthsWord(c.careMonths) : ", בלי מסגרת בשנה הראשונה");
-  $("o-lost-sub").textContent = c.lost ? "שבועות ללא תשלום " + money(c.unpaid) + (c.hours ? ", צמצום משרה " + money(c.hours) : "") : "דמי הלידה מחליפים את השכר בשבועות המשולמים";
-  $("o-off").textContent = money(c.offsets);
-  $("o-off-sub").textContent = "מענק לידה " + money(c.grant) + " וקצבת ילדים " + money(c.allowance) + " ב-12 חודשים";
-  $("o-net").textContent = money(c.net);
-  $("o-net-sub").textContent = "בממוצע " + money(Math.round(c.net / 12)) + " בחודש בשנה הראשונה, כולל מה שצריך לפני הלידה.";
+  /* part 1 */
+  const p = prep(S), need = p.total;
+  p.st.forEach((v, i) => { $("sv-" + i).textContent = money(v); $("a-r" + i).textContent = money(v); $("a-b" + i).style.width = pct(v, need); });
+  $("a-total").textContent = money(need); $("st-total").textContent = money(need); $("br-sum").textContent = money(need);
+  $("a-grant").textContent = money(p.grant); $("p-grant").textContent = money(p.grant);
 
-  /* saving up to the birth */
-  const need = c.before, saved = S.mon * S.mb, haveShare = need ? Math.min(1, S.have / need) : 1, saveShare = need ? Math.min(1 - haveShare, saved / need) : 0;
+  const c = cost(S);
+  const saved = S.mon * S.mb, haveShare = need ? Math.min(1, S.have / need) : 1, saveShare = need ? Math.min(1 - haveShare, saved / need) : 0;
   const covered = Math.min(1, haveShare + saveShare), short = Math.max(0, need - S.have - saved);
   const C = 2 * Math.PI * 84;
   const arc = (id, from, share) => { const e = $(id); e.setAttribute("stroke-dasharray", share * C + " " + C); e.setAttribute("stroke-dashoffset", String(-from * C)); e.style.opacity = share > 0 ? 1 : 0; };
@@ -65,10 +68,22 @@ function render() {
     ? "בחיסכון של <b class=\"hl-m\">" + money(S.mon) + "</b> בחודש תגיעו לסכום <b class=\"hl-y\">לפני הלידה</b>."
     : "בחיסכון של <b class=\"hl-m\">" + money(S.mon) + "</b> בחודש יחסרו לכם <b class=\"hl-y\">" + money(Math.round(short)) + "</b> עד הלידה.";
   const perMonth = Math.max(0, Math.ceil((need - S.have) / S.mb / 50) * 50);
-  const yearly = Math.max(0, Math.ceil((c.running + c.lost - c.offsets) / 12 / 50) * 50);
-  $("o-need").innerHTML = perMonth > 0 ? "כדי לכסות את הכול עד הלידה צריך לשים בצד <b>" + money(perMonth) + "</b> בחודש. אחרי הלידה, השנה הראשונה מוסיפה בממוצע <b>" + money(yearly) + "</b> בחודש." : "הציוד מכוסה. אחרי הלידה, השנה הראשונה מוסיפה בממוצע <b>" + money(yearly) + "</b> בחודש.";
-  const a = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+  const yearly = Math.max(0, Math.ceil(c.net / 12 / 50) * 50);
+  $("o-need").innerHTML = perMonth > 0 ? "כדי לכסות הכול עד שהתינוק בבית צריך לשים בצד <b>" + money(perMonth) + "</b> בחודש." : "החלק הראשון מכוסה.";
+
+  /* part 2 */
+  $("o-total").textContent = money(c.gross);
+  $("b-r").style.width = pct(c.running, c.gross); $("b-l").style.width = pct(c.lost, c.gross);
+  $("o-run").textContent = money(c.running); $("o-lost").textContent = money(c.lost);
+  $("o-run-sub").textContent = "חיתולים, האכלה ושונות " + money(c.diapers + c.extras + c.formula) + (c.care ? ", מסגרת " + money(c.care) + " ל-" + monthsWord(c.careMonths) : ", בלי מסגרת בשנה הראשונה");
+  $("o-lost-sub").textContent = c.lost ? "שבועות ללא תשלום " + money(c.unpaid) + (c.hours ? ", צמצום משרה " + money(c.hours) : "") : "דמי הלידה מחליפים את השכר בשבועות המשולמים";
+  $("o-off").textContent = money(c.allowance); $("o-net").textContent = money(c.net);
+  $("o-net-sub").textContent = "בממוצע " + money(Math.round(c.net / 12)) + " בחודש.";
+  $("t-a").textContent = money(need); $("t-b").textContent = money(c.net); $("t-all").textContent = money(need + c.net);
+  $("t-line").innerHTML = "בשנה הראשונה בבית: <b class=\"hl-m\">" + money(Math.round(c.net / 12)) + "</b> בחודש בממוצע.";
+  $("t-note").textContent = yearly > 0 ? "ועוד " + money(perMonth) + " בחודש עד הלידה, כדי להגיע אליה מוכנים." : "";
 }
+openStation(0, false);
 render();
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
