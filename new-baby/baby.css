@@ -402,3 +402,13 @@ html body .cmp tbody b.amt, html body .cmp tbody b.pct, html body .cmp tbody b.a
 .tb-lbls .l1 b { color: #ff9ec7; } .tb-lbls .l2 b { color: #c9b3ff; }
 @media (min-width: 900px) { .tb-top b { font-size: 52px; } }
 .tot-card .when-line b { color: #c9b3ff; }
+
+/* summary card uses the full content width; on desktop the monthly line and the button share one row */
+.tot-card { max-width: none; }
+.tot-foot-t .when-line { margin: 0 0 8px; } .tot-foot-t .need-line { margin: 0; }
+@media (min-width: 900px) {
+  .tot-foot { display: flex; align-items: center; gap: 24px; margin-top: 6px; }
+  .tot-foot-t { flex: 1; min-width: 0; }
+  .tot-foot-t .when-line { margin: 0 0 6px; }
+  .tot-foot .btn.btn-block { width: auto; flex: none; margin: 0; padding-inline: 34px; }
+}
