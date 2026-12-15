@@ -97,11 +97,14 @@ function render() {
   $("o-need").innerHTML = perMonth > 0 ? "כדי לכסות הכול עד שהתינוק בבית צריך לשים בצד <b>" + money(perMonth) + "</b> בחודש." : "החלק הראשון מכוסה.";
 
   /* part 2 */
-  $("o-total").textContent = money(c.gross);
-  ringSet("b-g", [c.running, c.lost]);
+  const food = c.diapers + c.extras + c.formula, sal12 = S.salary * 12, mat = Math.min(sal12, Math.round(sal12 * S.paid / 52)), work = Math.max(0, sal12 - mat - c.lost);
+  const careName = (document.querySelector("#care [aria-pressed=true]") || {}).textContent || "מסגרת";
+  ringSet("b-g", [food, c.care]); ringSet("i-g", [work, mat, c.lost]);
+  $("o-total").textContent = money(c.running); $("e-food").textContent = money(food);
+  $("e-care-n").textContent = c.care ? careName + ", " + monthsWord(c.careMonths) : "בלי מסגרת בשנה הראשונה"; $("e-care").textContent = money(c.care);
+  $("i-mid").textContent = money(c.lost); $("i-work").textContent = money(work); $("i-mat").textContent = money(mat); $("i-lostv").textContent = money(c.lost);
   $("o-run").textContent = money(c.running); $("o-lost").textContent = money(c.lost);
-  $("o-run-sub").innerHTML = rich("חיתולים, האכלה ושונות " + money(c.diapers + c.extras + c.formula) + (c.care ? ", מסגרת " + money(c.care) + " ל-" + monthsWord(c.careMonths) : ", בלי מסגרת בשנה הראשונה"));
-  $("o-lost-sub").innerHTML = rich(c.lost ? "שבועות ללא תשלום " + money(c.unpaid) + (c.hours ? ", צמצום משרה " + money(c.hours) : "") : "דמי הלידה מחליפים את השכר בשבועות המשולמים");
+  $("o-lost-sub").innerHTML = rich(c.lost ? "שבועות ללא תשלום " + money(c.unpaid) + (c.hours ? ", צמצום משרה " + money(c.hours) : "") : "דמי הלידה מחליפים את השכר בשבועות המשולמים, אז לא נפגע שכר.");
   $("o-off").textContent = money(c.allowance); $("o-net").textContent = money(c.net);
   $("o-net-sub").innerHTML = rich("בממוצע " + money(Math.round(c.net / 12)) + " בחודש.");
   $("t-a").textContent = money(need); $("t-b").textContent = money(c.net); $("t-all").textContent = money(need + c.net);

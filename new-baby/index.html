@@ -63,7 +63,7 @@
 <link rel="stylesheet" href="../post-army-trip/trip.css?v=20261212a">
 <link rel="stylesheet" href="../grant-and-deposit/grant.css?v=20261212b">
 <link rel="stylesheet" href="../down-payment/dp.css?v=20261212a">
-<link rel="stylesheet" href="baby.css?v=20261215y">
+<link rel="stylesheet" href="baby.css?v=20261215z">
 <link rel="stylesheet" href="../landing/sitenav.css?v=20261214e">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="he_IL">
@@ -296,9 +296,10 @@
     <h2 id="calcb-h">מחשבון השנה הראשונה: כמה עולים מסגרת, חיתולים והכנסה שנפגעת</h2>
     <p class="lead">בוחרים האכלה ומסגרת, מזינים את השכר והחופשה, ורואים כמה עולה השנה, כמה מחזירה הקצבה, ומה העלות של שני החישובים ביחד.</p>
     <div class="gd-grid dp-grid cx cx-b" id="calc-b">
-      <form class="controls dp-card dp-inputs cx-main" id="calc-form-b" novalidate onsubmit="return false">
+      <form class="pairs" id="calc-form-b" novalidate onsubmit="return false">
+        <section class="controls dp-card dp-inputs cx-pair pr-exp" aria-label="הוצאות השנה הראשונה">
         <div class="cx-sec">
-          <h4 class="col-h">מה עולה לגדל אותו</h4>
+<h4 class="col-h">מה עולה לגדל אותו</h4>
             <p class="fl" id="fl-feed">האכלה</p>
             <div class="tp-seg" id="feed" role="group" aria-labelledby="fl-feed">
               <button type="button" data-v="0" aria-pressed="false">הנקה</button>
@@ -316,8 +317,18 @@
               <input type="range" id="start-r" min="3" max="12" step="1"></div>
             <p class="hint">רמת החיתולים והשונות נקבעת לפי רמת הציוד בחישוב הראשון.</p>
         </div>
+        <div class="cx-sec cx-res" aria-live="polite">
+          <p class="r-h">מה יוצא מהכיס</p><p class="r-s">הוצאות השנה על התינוק</p>
+          <div class="rg"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="17"/><circle class="sg sb0" id="b-g0" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)"/><circle class="sg sb1" id="b-g1" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)"/></svg><div class="mid"><span>סך הכול</span><b class="num" id="o-total">0 ₪</b></div></div>
+          <ul class="lgd">
+            <li><i class="d d-b0"></i><span class="ln">חיתולים, האכלה ושונות</span><b class="num" id="e-food"></b></li>
+            <li><i class="d d-b1"></i><span class="ln" id="e-care-n">מסגרת</span><b class="num" id="e-care"></b></li>
+          </ul>
+        </div>
+        </section>
+        <section class="controls dp-card dp-inputs cx-pair pr-inc" aria-label="הכנסה בשנה הראשונה">
         <div class="cx-sec">
-          <h4 class="col-h">מה קורה להכנסה</h4>
+<h4 class="col-h">מה קורה להכנסה</h4>
             <div class="ctl i"><div class="ctl-top"><label for="sal-r">שכר חודשי ברוטו של מי שיוצאת לחופשה</label><span class="ctl-val" id="sal-v"></span></div>
               <input type="range" id="sal-r" min="6000" max="40000" step="500"></div>
             <p class="fl" id="fl-paid">דמי לידה</p>
@@ -330,22 +341,27 @@
             <div class="ctl c"><div class="ctl-top"><label for="cut-r">צמצום משרה אחרי החזרה</label><span class="ctl-val" id="cut-v"></span></div>
               <input type="range" id="cut-r" min="0" max="40" step="5"></div>
         </div>
+        <div class="cx-sec cx-res" aria-live="polite">
+          <p class="r-h">מה קורה להכנסה שלך</p><p class="r-s">שכר שנתי של מי שיוצאת לחופשה</p>
+          <div class="rg"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="17"/><circle class="sg si0" id="i-g0" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)"/><circle class="sg si1" id="i-g1" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)"/><circle class="sg si2" id="i-g2" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)"/></svg><div class="mid"><span>שכר שנפגע</span><b class="num" id="i-mid">0 ₪</b></div></div>
+          <ul class="lgd">
+            <li><i class="d d-i0"></i><span class="ln">שכר מעבודה</span><b class="num" id="i-work"></b></li>
+            <li><i class="d d-i1"></i><span class="ln">דמי לידה, מכסים את השכר</span><b class="num" id="i-mat"></b></li>
+            <li><i class="d d-i2"></i><span class="ln">שכר שנפגע</span><b class="num" id="i-lostv"></b></li>
+          </ul>
+          <p class="r-note" id="o-lost-sub"></p>
+        </div>
+        </section>
       </form>
 
-      <div class="gd-out dp-card cx-sum res-b" aria-live="polite">
-        <div class="cx-sec">
-          <h4 class="col-h">כמה זה עולה בשנה</h4>
-            <div class="rg"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="17"/><circle class="sg sb0" id="b-g0" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)"/><circle class="sg sb1" id="b-g1" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)"/></svg><div class="mid"><span>עלות השנה</span><b class="num" id="o-total">0 ₪</b></div></div>
-            <dl class="cost gd-rows">
-              <div><dt class="c-cl">הוצאות שוטפות ומסגרת</dt><dd class="num" id="o-run"></dd></div>
-              <div class="sub"><dt id="o-run-sub"></dt></div>
-              <div><dt class="c-per">הכנסה שנפגעת</dt><dd class="num" id="o-lost"></dd></div>
-              <div class="sub"><dt id="o-lost-sub"></dt></div>
-              <div class="r-mort"><dt>קצבת ילדים ב-12 חודשים</dt><dd class="num" id="o-off"></dd></div>
-              <div class="r-pay"><dt>השנה הראשונה, נטו אחרי קצבה</dt><dd class="num" id="o-net"></dd></div>
-              <div class="sub"><dt id="o-net-sub"></dt></div>
-            </dl>
+      <div class="gd-out dp-card cx-eq" aria-live="polite">
+        <div class="eqn">
+          <div class="e e1"><span class="el">הוצאות</span><b class="num" id="o-run"></b></div>
+          <div class="e e2"><span class="el">הכנסה שנפגעת</span><b class="num" id="o-lost"></b></div>
+          <div class="e e3"><span class="el">קצבת ילדים</span><b class="num" id="o-off"></b></div>
+          <div class="e e4"><span class="el">השנה הראשונה, נטו</span><b class="num" id="o-net"></b></div>
         </div>
+        <p class="eq-sub" id="o-net-sub"></p>
       </div>
     </div>
     <p class="disc dp-disc">הערכה. חיתולים 300 עד 450 ₪ בחודש לפי ביזפורטל, וחודש תמ&quot;ל מלא חישבנו ב-400 ₪. מעון פרטי 5,500 ₪ ומטפלת 9,900 ₪ בחודש הם אמצע הטווחים שפורסמו, ומעון מסובסד 1,800 ₪ הוא הערכה שלנו לפי סבסוד של 400 עד 2,500 ₪ לפי דרגה. בדמי לידה חישבנו שהשכר מתחלף במלואו עד התקרה, ולכן רק שבועות ללא תשלום וצמצום משרה מוסיפים הפסד. הפסדי זכויות כמו הבראה והפרשות לפנסיה לא חושבו. מענק הלידה נספר בחישוב הראשון ולא בשני. המחיר בפועל משתנה בין חנויות ומשפחות.</p>
@@ -580,6 +596,6 @@
 <div class="sticky" id="sticky"><div class="st-in"><span class="st-when"><small>עד שהתינוק בבית</small><b id="st-total"></b></span><a class="btn btn-primary" href="../app/#signup" data-signup="sticky">ליצור מטרה ללידה</a></div></div>
 
 <script src="../landing/sitenav.js?v=20261214e" defer></script>
-<script type="module" src="page.js?v=20261215y"></script>
+<script type="module" src="page.js?v=20261215z"></script>
 </body>
 </html>
