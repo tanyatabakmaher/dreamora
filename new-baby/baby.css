@@ -110,7 +110,6 @@
   .gd-grid.dp-grid.cx-a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "basics basics" "main sum" "cover cover"; gap: 18px; align-items: start; }
   .cx-a .cx-basics { grid-area: basics; } .cx-a .cx-main { grid-area: main; } .cx-a .cx-sum { grid-area: sum; } .cx-a .cx-cover { grid-area: cover; order: 0; } .cx-a .cx-sum { order: 0; }
   .gd-grid.dp-grid.cx-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-  .cx > .cx-sum { position: sticky; top: 80px; }
   .cx-row { grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
   .mini-cov { display: block; }
 }
@@ -125,3 +124,7 @@
   .cx-b .gd-rows > div { padding-block: 4px; }
   .cx-b .gd-total b { font-size: 34px; }
 }
+
+/* the result stays in view while scrolling only when the whole card fits the window; otherwise it scrolls with the page so its bottom can be reached */
+@media (min-width: 900px) and (min-height: 600px) { .cx-a > .cx-sum { position: sticky; top: 80px; } }
+@media (min-width: 900px) and (min-height: 840px) { .cx-b > .cx-sum { position: sticky; top: 76px; } }
