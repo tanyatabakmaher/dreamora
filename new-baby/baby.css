@@ -61,7 +61,7 @@
 .bridge-text h2 { margin: 0 0 8px; text-align: start; font-size: 25px; line-height: 1.25; }
 .bridge .bridge-text h2::after { display: none !important; }
 .bridge-text p { margin: 0 0 14px; font-size: 16px; line-height: 1.55; color: var(--text-secondary); }
-.bridge-text p.bridge-text b { color: var(--hl-a); white-space: nowrap; }
+.bridge-text p b { color: var(--hl-a); white-space: nowrap; }
 .bridge-text .btn { width: 100%; }
 @media (min-width: 900px) {
   .bridge-card { flex-direction: row; align-items: stretch; }
@@ -381,3 +381,6 @@ html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .six .ds b.amt, .six .ds b.pct { display: inline; align-self: auto; }
 html body b.amt { color: #f5c26b; } html body b.amt.get { color: #7be0c0; } html body b.pct { color: #c9b3ff; }
 @media (max-width: 899px) { .needs-banner .bridge-img img { object-position: 50% 12%; } }
+
+/* in comparison tables a number takes the colour of its row, so colour always names the item */
+html body .cmp tbody b.amt, html body .cmp tbody b.pct, html body .cmp tbody b.amt.get { color: var(--k); }
