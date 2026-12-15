@@ -129,6 +129,41 @@ if ("IntersectionObserver" in window) {
   new IntersectionObserver((es) => { topSeen = es[0].isIntersecting; paintSticky(); }).observe(document.querySelector(".intro .hero-cta"));
 }
 $("year").textContent = new Date().getFullYear();
+/* personal equipment basket: tick items, press a price to pick its level */
+(() => {
+  const rows = [...document.querySelectorAll(".needs tr[data-row]")];
+  if (!rows.length) return;
+  const MUST = [1, 5];
+  const NAMES = ["עגלה", "סלקל", "מיטה", "שידה", "אמבטיה", "בגדים"];
+  const price = rows.map((r) => [...r.querySelectorAll(".pc")].map((b) => Number(b.textContent.replace(/,/g, ""))));
+  const E = rows.map(() => ({ on: true, lv: 1 }));
+  const bar = $("nb-bar");
+  function paint() {
+    let total = 0, n = 0;
+    bar.innerHTML = "";
+    rows.forEach((r, i) => {
+      const e = E[i];
+      r.classList.toggle("off", !e.on);
+      r.querySelector(".ck-in").checked = e.on;
+      r.querySelectorAll(".pc").forEach((b) => b.setAttribute("aria-pressed", String(e.on && Number(b.dataset.l) === e.lv)));
+      if (!e.on) return;
+      const v = price[i][e.lv]; total += v; n++;
+      const s = document.createElement("span"); s.style.flex = String(v); s.style.background = r.dataset.k; bar.appendChild(s);
+    });
+    $("nb-total").textContent = money(total);
+    $("nb-n").textContent = n === rows.length ? "הסל שלך, כל " + n + " הפריטים" : "הסל שלך, " + n + " מתוך " + rows.length + " פריטים";
+    const miss = MUST.filter((i) => !E[i].on).map((i) => NAMES[i]);
+    const m = $("nb-must");
+    m.className = "nb-must " + (miss.length ? "warn" : "ok");
+    m.textContent = miss.length ? "חסר בסל: " + miss.join(", ") : "החובה מכוסה";
+  }
+  rows.forEach((r, i) => {
+    r.querySelector(".ck-in").addEventListener("change", (ev) => { E[i].on = ev.target.checked; paint(); track("needs_basket", { item: i, on: E[i].on }); });
+    r.querySelectorAll(".pc").forEach((b) => b.addEventListener("click", () => { E[i].on = true; E[i].lv = Number(b.dataset.l); paint(); track("needs_basket", { item: i, level: E[i].lv }); }));
+  });
+  paint();
+})();
+
 mountCookieBar();
 let viewSent = false;
 const pageView = () => { if (!viewSent && window.gtag) { viewSent = true; track("page_view"); } };
