@@ -459,3 +459,7 @@ html body .cmp tbody b.amt, html body .cmp tbody b.pct, html body .cmp tbody b.a
 .ctl-top > .ctl-val { flex: none; }
 @media (max-width: 380px) { .ctl-top { flex-wrap: nowrap; } .ctl-top > label { flex: 1 1 0; } }
 .ctl-top > label { text-wrap: balance; }
+
+/* price-level legend inside the basket card, under the bar */
+.nb-sum .chp-lg { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--border); gap: 6px 18px; font-size: 13px; }
+.nb-sum .chp-lg .chp { width: 18px; height: 18px; }
