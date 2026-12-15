@@ -6,11 +6,13 @@ import { cost, prep, purchases } from "./model.js";
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "new_baby" }, params)); };
 
-const S = { order: 1, level: 1, car: 0, birth: 0, mb: 6, have: 0, mon: 2000, tests: 1, mat: 1, course: 1, doula: 0, lact: 1, hotel: 0, event: 0, feed: 1, care: 2, start: 6, salary: 12000, paid: 15, unpaid: 0, cut: 0 };
+const S = { order: 1, level: 1, car: 0, birth: 0, wk: 14, mb: 6, have: 0, mon: 2000, tests: 1, mat: 1, course: 1, doula: 0, lact: 1, hotel: 0, event: 0, feed: 1, care: 2, start: 6, salary: 12000, paid: 15, unpaid: 0, cut: 0 };
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 const range = (id, key) => $(id).addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); });
-["car-r:car", "birth-r:birth", "mb-r:mb", "have-r:have", "mon-r:mon", "start-r:start", "sal-r:salary", "unp-r:unpaid", "cut-r:cut"].forEach((p) => { const [id, key] = p.split(":"); range(id, key); });
+["car-r:car", "birth-r:birth", "have-r:have", "mon-r:mon", "start-r:start", "sal-r:salary", "unp-r:unpaid", "cut-r:cut"].forEach((p) => { const [id, key] = p.split(":"); range(id, key); });
+const mbOf = (wk) => Math.max(1, Math.ceil((40 - wk) * 7 / 30.44));
+$("wk-r").addEventListener("input", (e) => { S.wk = Number(e.target.value); S.mb = mbOf(S.wk); started(); render(); });
 const SEGS = ["order", "level", "tests", "mat", "course", "doula", "lact", "hotel", "event", "feed", "care", "paid"];
 SEGS.forEach((k) => $(k).addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.disabled) return;
@@ -45,8 +47,8 @@ function ringSet(prefix, vals) {
 const pct = (v, t) => (t ? v / t * 100 + "%" : "0");
 
 function render() {
-  [["car-r", "car"], ["birth-r", "birth"], ["mb-r", "mb"], ["have-r", "have"], ["mon-r", "mon"], ["start-r", "start"], ["sal-r", "salary"], ["unp-r", "unpaid"], ["cut-r", "cut"]].forEach(([id, k]) => fill($(id), S[k]));
-  $("car-v").textContent = money(S.car); $("birth-v").textContent = money(S.birth); $("mb-v").textContent = monthsWord(S.mb);
+  [["car-r", "car"], ["birth-r", "birth"], ["wk-r", "wk"], ["have-r", "have"], ["mon-r", "mon"], ["start-r", "start"], ["sal-r", "salary"], ["unp-r", "unpaid"], ["cut-r", "cut"]].forEach(([id, k]) => fill($(id), S[k]));
+  $("car-v").textContent = money(S.car); $("birth-v").textContent = money(S.birth); $("wk-v").textContent = S.wk;
   $("have-v").textContent = money(S.have); $("mon-v").textContent = money(S.mon);
   $("start-v").textContent = "בן " + monthsWord(S.start); $("sal-v").textContent = money(S.salary);
   $("unp-v").textContent = S.unpaid + " שבועות"; $("cut-v").textContent = S.cut + "%";
@@ -72,7 +74,7 @@ function render() {
   $("mc-pct").textContent = Math.round(covered * 100) + "%"; $("mc-fill").style.width = Math.round(covered * 100) + "%";
   $("lg-i").textContent = money(Math.min(S.have, need)); $("lg-d").textContent = money(Math.round(saveShare * need));
   $("lg-r").textContent = money(Math.round(short));
-  const now = new Date(), due = new Date(now.getFullYear(), now.getMonth() + S.mb, now.getDate()), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), wkLeft = 40 - S.wk, due = new Date(today.getTime() + wkLeft * 7 * 86400000);
   const mY = (d) => d.toLocaleDateString("he-IL", { month: "long", year: "numeric" });
   const left = Math.max(0, need - S.have), mths = left <= 0 ? 0 : Math.ceil(left / S.mon);
   const reach = new Date(now.getFullYear(), now.getMonth() + mths, now.getDate());
@@ -82,6 +84,7 @@ function render() {
   $("o-unit").textContent = mths === 0 ? "יש הכול" : mths > 120 ? "שנים" : mths === 1 ? "חודש" : "חודשים";
   $("o-date").textContent = mths === 0 ? "היום" : mths > 120 ? "—" : mY(reach);
   $("o-due").textContent = mY(due);
+  $("wk-res").innerHTML = "עוד <b>" + (wkLeft === 1 ? "שבוע" : wkLeft + " שבועות") + "</b> עד הלידה, כ-" + monthsWord(S.mb) + ". לידה משוערת: <b>" + due.toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" }) + "</b>";
   const gap = Math.abs(mths - S.mb);
   $("o-when").innerHTML = mths === 0
     ? "יש כבר בצד את כל הסכום, <b class=\"hl-y\">" + word(S.mb) + " לפני הלידה</b>."

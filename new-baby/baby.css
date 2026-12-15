@@ -205,3 +205,31 @@
 .hint b, .gd-rows .sub b, .need-line b { color: var(--text-primary, #F6F2E9); font-weight: 700; white-space: nowrap; }
 .hint b.est { color: var(--k, var(--hl-a)); }
 .cmp td[data-l="בכמה"], .tbl td[data-l="בכמה"] { color: var(--text-primary, #F6F2E9); font-weight: 600; }
+
+/* the top strip: two rows in one card. Which child, and which week; the result line says how long is left and gives the due date */
+.cx-basics { padding-block: 16px 14px; }
+.cx-basics .bs-row { display: grid; gap: 6px; padding: 12px 0; border-top: 1px solid var(--border); }
+.cx-basics .bs-row .fl { margin: 0; font-size: 15px; color: #fff; }
+.cx-basics .bs-ctl .tp-seg[id] { margin-bottom: 6px; }
+.cx-basics .bs-ctl .hint-s { margin: 0; font-size: 12.5px; }
+.cx-basics .ctl.w { --k: #5ccfe6; margin: 0; }
+.cx-basics .ctl.w .ctl-top { justify-content: flex-start; flex-direction: row-reverse; gap: 8px; }
+.cx-basics .wk-sub { font-size: 14px; color: var(--text-secondary); }
+.cx-basics .ctl.w .ctl-val { font-size: 22px; color: #5ccfe6; }
+.wk-res { margin: 0; padding: 10px 14px; border: 1px solid rgba(92, 207, 230, .34); border-radius: 12px; background: rgba(92, 207, 230, .09); font-size: 15px; line-height: 1.45; color: var(--text-secondary); }
+.wk-res b { color: #5ccfe6; font-weight: 700; }
+@media (min-width: 900px) {
+  .cx-basics .bs-row { grid-template-columns: 230px minmax(0, 1fr); align-items: center; gap: 24px; }
+  .cx-basics .bs-ctl { max-width: 560px; }
+}
+
+.cx > .cx-basics { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-card); }
+.cx-basics { padding: 14px 18px 16px; }
+.cx-basics .col-h { margin-bottom: 4px; }
+.cx-basics .bs-row { padding: 10px 0; }
+.cx-basics .ctl.w { display: flex; align-items: center; gap: 14px; }
+.cx-basics .ctl.w input[type="range"] { flex: 1; min-width: 0; margin: 0; }
+.cx-basics .wk-val { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.cx-basics .wk-val .ctl-val { display: inline; font-size: 22px; color: #5ccfe6; }
+.wk-res b { unicode-bidi: isolate; white-space: nowrap; }
+.wk-res { margin-top: 2px; }

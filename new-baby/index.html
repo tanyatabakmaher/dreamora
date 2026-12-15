@@ -63,7 +63,7 @@
 <link rel="stylesheet" href="../post-army-trip/trip.css?v=20261212a">
 <link rel="stylesheet" href="../grant-and-deposit/grant.css?v=20261212b">
 <link rel="stylesheet" href="../down-payment/dp.css?v=20261212a">
-<link rel="stylesheet" href="baby.css?v=20261215r">
+<link rel="stylesheet" href="baby.css?v=20261215u">
 <link rel="stylesheet" href="../landing/sitenav.css?v=20261214e">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="he_IL">
@@ -114,21 +114,24 @@
     <div class="gd-grid dp-grid cx cx-a" id="calc-card">
       <div class="dp-card cx-basics">
         <h4 class="col-h">על הלידה הזאת</h4>
-        <div class="cx-row">
-          <div>
-            <p class="fl" id="fl-order">הילד הזה הוא</p>
+        <div class="bs-row">
+          <p class="fl" id="fl-order">איזה ילד זה?</p>
+          <div class="bs-ctl">
             <div class="tp-seg" id="order" role="group" aria-labelledby="fl-order">
               <button type="button" data-v="1" aria-pressed="true">ראשון</button>
               <button type="button" data-v="2" aria-pressed="false">שני</button>
               <button type="button" data-v="3" aria-pressed="false">שלישי ומעלה</button>
             </div>
-            <p class="hint hint-s">כשיש כבר ילד בבית, חלק מהציוד כבר קיים. מענק הלידה והקצבה משתנים לפי מספר הילד.</p>
-          </div>
-          <div>
-            <div class="ctl t"><div class="ctl-top"><label for="mb-r">כמה חודשים עד הלידה</label><span class="ctl-val" id="mb-v"></span></div>
-              <input type="range" id="mb-r" min="1" max="9" step="1"></div>
+            <p class="hint hint-s">בילד שני ומעלה חלק מהציוד כבר קיים, והמענק והקצבה משתנים.</p>
           </div>
         </div>
+        <div class="bs-row">
+          <label class="fl" for="wk-r">באיזה שבוע בהריון את?</label>
+          <div class="bs-ctl">
+            <div class="ctl w"><input type="range" id="wk-r" min="4" max="39" step="1" aria-label="שבוע הריון"><span class="wk-val"><span class="wk-sub">שבוע</span> <b class="ctl-val" id="wk-v"></b></span></div>
+          </div>
+        </div>
+        <p class="wk-res" id="wk-res" aria-live="polite"></p>
       </div>
 
       <div class="cx-zone">
@@ -565,6 +568,6 @@
 <div class="sticky" id="sticky"><div class="st-in"><span class="st-when"><small>עד שהתינוק בבית</small><b id="st-total"></b></span><a class="btn btn-primary" href="../app/#signup" data-signup="sticky">ליצור מטרה ללידה</a></div></div>
 
 <script src="../landing/sitenav.js?v=20261214e" defer></script>
-<script type="module" src="page.js?v=20261215r"></script>
+<script type="module" src="page.js?v=20261215u"></script>
 </body>
 </html>
