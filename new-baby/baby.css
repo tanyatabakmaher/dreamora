@@ -293,7 +293,6 @@
 .needs table.lvl th[scope="row"] { font-weight: 600; color: var(--text-secondary); width: 34%; }
 .needs table.lvl .l0 { --cc: var(--c0); } .needs table.lvl .l1 { --cc: var(--c1); } .needs table.lvl .l2 { --cc: var(--c2); }
 .needs table.lvl td b { display: block; font-size: 17px; color: var(--cc); line-height: 1.2; font-variant-numeric: tabular-nums; }
-.needs table.lvl td i { display: block; height: 6px; margin-top: 8px; border-radius: 3px; width: var(--w); background: var(--cc); opacity: .85; }
 .needs table.lvl tr.sum th, .needs table.lvl tr.sum td { border-bottom: 0; padding-top: 16px; background: var(--surface-1); }
 .needs table.lvl tr.sum th { color: #fff; font-weight: 700; border-start-start-radius: 12px; border-end-start-radius: 12px; }
 .needs table.lvl tr.sum td:last-child { border-start-end-radius: 12px; border-end-end-radius: 12px; }
@@ -309,3 +308,17 @@ html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 /* amounts and emphasised words in Heebo: Fredoka's heavy digits and shekel sign blur together on a dark background */
 .num, b, strong, .bs-v, .wk-pill, .rg .mid b, .tot-main b { font-family: "Heebo", "Noto Sans Hebrew", Arial, sans-serif; letter-spacing: 0; }
 .num, b, strong { font-weight: 700; }
+
+/* item chips: colour = which item, fill style = how important (filled must, outline recommended, dashed can wait) */
+.needs table.lvl .nm { display: flex; align-items: center; gap: 10px; }
+.chp { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box; color: var(--k); border: 1.5px solid var(--k); background: color-mix(in srgb, var(--k) 14%, transparent); }
+.chp.t0 { background: var(--k); color: #0C1722; }
+.chp.t2 { background: none; border-style: dashed; }
+.needs table.lvl td b { font-size: 18px; }
+.needs table.lvl td { vertical-align: middle; }
+.chp-lg { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--text-secondary); }
+.chp-lg li { display: flex; align-items: center; gap: 8px; }
+.chp-lg .chp { width: 20px; height: 20px; }
+@media (max-width: 520px) { .needs table.lvl .nm { gap: 7px; } .chp { width: 26px; height: 26px; } .chp svg { width: 14px; height: 14px; } .needs table.lvl td b { font-size: 16px; } }
+
+@media (max-width: 520px) { .needs table.lvl th[scope="col"]:first-child, .needs table.lvl th[scope="row"] { width: 44%; } .needs table.lvl .nm > span:last-child { font-size: 12.5px; line-height: 1.3; } }
