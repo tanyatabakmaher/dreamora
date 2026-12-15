@@ -201,7 +201,7 @@
 
 /* emphasis: labels take the colour of their station; the prices that matter are bold, the page's own estimate takes the station colour */
 .st-panel .fl { color: var(--k); font-weight: 600; }
-.hint b, .gd-rows .sub b, .need-line b { color: var(--text-primary, #F6F2E9); font-weight: 600; white-space: nowrap; }
+.hint b, .gd-rows .sub b, .need-line b { color: var(--hl-a); font-weight: 600; white-space: nowrap; }
 .hint b.est { color: var(--k, var(--hl-a)); }
 .cmp td[data-l="בכמה"], .tbl td[data-l="בכמה"] { color: var(--text-primary, #F6F2E9); font-weight: 600; }
 
@@ -369,3 +369,14 @@ html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .needs-banner figcaption { display: flex; align-items: center; gap: 8px; padding: 9px 14px; font-size: 13px; line-height: 1.4; color: var(--text-secondary); background: rgba(12,23,34,.55); border-top: 1px solid var(--border); }
 .needs-banner figcaption svg { flex: none; color: #f5c26b; }
 .needs-banner figcaption svg { transform: rotate(180deg); }
+
+/* numbers with meaning: gold = what it costs, mint = what you receive, lilac = percentages and weeks */
+.amt, .pct { font-family: "Heebo", "Noto Sans Hebrew", Arial, sans-serif; font-weight: 700; white-space: nowrap; }
+.amt { color: #f5c26b; } .amt.get { color: #7be0c0; } .pct { color: #c9b3ff; }
+.intro .answer b.hl-a, .intro .answer b.hl-v { color: #f5c26b; }
+.intro .answer b.hl-c { color: #7be0c0; }
+.intro .answer b.hl-m { color: #F6F2E9; }
+.callout b#p-grant { color: #7be0c0; }
+
+.six .ds b.amt, .six .ds b.pct { display: inline; align-self: auto; }
+html body b.amt { color: #f5c26b; } html body b.amt.get { color: #7be0c0; } html body b.pct { color: #c9b3ff; }
