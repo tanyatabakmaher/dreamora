@@ -187,3 +187,15 @@
 .stn[aria-selected="true"] .ic { background: var(--k); color: #10202f; box-shadow: 0 0 0 5px color-mix(in srgb, var(--k) 24%, transparent); }
 .stn[aria-selected="true"] .sn { color: #fff; font-weight: 700; }
 @media (min-width: 600px) { .stn .sn { font-size: 14px; } .stn b { font-size: 16px; } }
+
+/* spacing inside the station panels: one rhythm. 20px between groups, 8px from a label to its control, the hint sits right under the control, the next button is anchored to the bottom */
+.st-panel .fl { margin: 20px 0 8px; } .st-panel .fl:first-child { margin-top: 0; }
+.st-panel .callout { margin: 0 0 4px; }
+.st-panel .tp-seg[id] { margin-bottom: 8px; }
+.st-panel .hint, .hint[data-for] { min-height: 0; margin: 0; }
+.st-panel .ctl { margin: 20px 0 0; }
+.st-panel .ctl + .hint { margin-top: 6px; }
+.cx-a .cx-main { display: flex; flex-direction: column; }
+.cx-a .st-panel:not([hidden]) { flex: 1; display: flex; flex-direction: column; }
+.st-panel .st-next { margin-top: auto; }
+.st-panel > :nth-last-child(2) { margin-bottom: 20px; }
