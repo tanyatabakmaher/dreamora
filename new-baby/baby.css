@@ -329,3 +329,9 @@ html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .needs-banner .bridge-text h3::after { display: none !important; }
 .needs-banner .bridge-img img { object-position: 50% 50%; }
 @media (min-width: 760px) { .needs-banner .bridge-text h3 { font-size: 30px; line-height: 1.2; margin-bottom: 12px; } }
+
+/* banner and table read as one card instead of two stacked blocks */
+.needs-combo { margin: 20px 0 0; border: 1px solid var(--border); border-radius: var(--radius-card, 18px); overflow: hidden; background: var(--surface-1); }
+.needs .needs-combo .needs-banner { margin: 0; border: 0; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--border); }
+.needs .needs-combo .table-wrap { margin: 0; border: 0; border-radius: 0; padding: 14px 10px 8px; }
+@media (min-width: 760px) { .needs .needs-combo .table-wrap { padding: 16px 18px 10px; } }
