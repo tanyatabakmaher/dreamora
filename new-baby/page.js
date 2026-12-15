@@ -30,7 +30,9 @@ document.querySelectorAll(".stn").forEach((t) => t.addEventListener("click", () 
 document.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => openStation(Number(b.dataset.next), true)));
 
 const fill = (r, v) => { r.value = v; r.style.setProperty("--p", (v - r.min) / (r.max - r.min) * 100 + "%"); };
-const pressed = (id) => { const sel = document.querySelectorAll("#" + id + " button"); let h = ""; sel.forEach((b) => { const on = Number(b.dataset.v) === S[id]; b.setAttribute("aria-pressed", String(on)); if (on && b.dataset.h) h = b.dataset.h; }); const el = document.querySelector('[data-for="' + id + '"]'); if (el) el.textContent = h; };
+const PRICE = /(ההערכה כאן\s+)?((?:כ-)?\d[\d,]*(?: עד \d[\d,]*)?[\s\u00a0\u200f]*₪)/g;
+const rich = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(PRICE, (m, est, pr) => est ? est + '<b class="est">' + pr + "</b>" : "<b>" + pr + "</b>");
+const pressed = (id) => { const sel = document.querySelectorAll("#" + id + " button"); let h = ""; sel.forEach((b) => { const on = Number(b.dataset.v) === S[id]; b.setAttribute("aria-pressed", String(on)); if (on && b.dataset.h) h = b.dataset.h; }); const el = document.querySelector('[data-for="' + id + '"]'); if (el) el.innerHTML = rich(h); };
 const num = (n) => Math.round(n).toLocaleString("en-US");
 const monthsWord = (m) => (m === 1 ? "חודש" : m === 2 ? "חודשיים" : m + " חודשים");
 const RC = 2 * Math.PI * 84;
@@ -95,14 +97,14 @@ function render() {
   $("o-total").textContent = money(c.gross);
   ringSet("b-g", [c.running, c.lost]);
   $("o-run").textContent = money(c.running); $("o-lost").textContent = money(c.lost);
-  $("o-run-sub").textContent = "חיתולים, האכלה ושונות " + money(c.diapers + c.extras + c.formula) + (c.care ? ", מסגרת " + money(c.care) + " ל-" + monthsWord(c.careMonths) : ", בלי מסגרת בשנה הראשונה");
-  $("o-lost-sub").textContent = c.lost ? "שבועות ללא תשלום " + money(c.unpaid) + (c.hours ? ", צמצום משרה " + money(c.hours) : "") : "דמי הלידה מחליפים את השכר בשבועות המשולמים";
+  $("o-run-sub").innerHTML = rich("חיתולים, האכלה ושונות " + money(c.diapers + c.extras + c.formula) + (c.care ? ", מסגרת " + money(c.care) + " ל-" + monthsWord(c.careMonths) : ", בלי מסגרת בשנה הראשונה"));
+  $("o-lost-sub").innerHTML = rich(c.lost ? "שבועות ללא תשלום " + money(c.unpaid) + (c.hours ? ", צמצום משרה " + money(c.hours) : "") : "דמי הלידה מחליפים את השכר בשבועות המשולמים");
   $("o-off").textContent = money(c.allowance); $("o-net").textContent = money(c.net);
-  $("o-net-sub").textContent = "בממוצע " + money(Math.round(c.net / 12)) + " בחודש.";
+  $("o-net-sub").innerHTML = rich("בממוצע " + money(Math.round(c.net / 12)) + " בחודש.");
   $("t-a").textContent = money(need); $("t-b").textContent = money(c.net); $("t-all").textContent = money(need + c.net);
   ringSet("t-g", [need, Math.max(0, c.net)]);
   $("t-line").innerHTML = "בשנה הראשונה בבית: <b class=\"hl-m\">" + money(Math.round(c.net / 12)) + "</b> בחודש בממוצע.";
-  $("t-note").textContent = yearly > 0 ? "ועוד " + money(perMonth) + " בחודש עד הלידה, כדי להגיע אליה מוכנים." : "";
+  $("t-note").innerHTML = rich(yearly > 0 ? "ועוד " + money(perMonth) + " בחודש עד הלידה, כדי להגיע אליה מוכנים." : "");
 }
 openStation(0, false);
 render();

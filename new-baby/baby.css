@@ -199,3 +199,9 @@
 .cx-a .st-panel:not([hidden]) { flex: 1; display: flex; flex-direction: column; }
 .st-panel .st-next { margin-top: auto; }
 .st-panel > :nth-last-child(2) { margin-bottom: 20px; }
+
+/* emphasis: labels take the colour of their station; the prices that matter are bold, the page's own estimate takes the station colour */
+.st-panel .fl { color: var(--k); font-weight: 700; }
+.hint b, .gd-rows .sub b, .need-line b { color: var(--text-primary, #F6F2E9); font-weight: 700; white-space: nowrap; }
+.hint b.est { color: var(--k, var(--hl-a)); }
+.cmp td[data-l="בכמה"], .tbl td[data-l="בכמה"] { color: var(--text-primary, #F6F2E9); font-weight: 600; }
