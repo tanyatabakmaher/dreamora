@@ -87,12 +87,41 @@
 .both-row.sum { align-items: center; border-bottom: 0; color: #fff; font-weight: 700; }
 .both-row.sum b { font-size: 30px; color: var(--hl-y); }
 .res-b .dp-way-card .btn { margin-top: 6px; }
-@media (max-width: 899px) {
-  .res-b .dp-two { display: flex; flex-direction: column; }
-  .res-b .dp-col:first-child { order: 1; padding-top: 0; border-top: 0; }
-  .res-b .dp-way-card { order: 2; padding-top: 16px; border-top: 1px solid var(--border); }
-}
 
 /* small label above each calculator heading: "first of two" / "second of two" */
 .eyebrow { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--h, var(--hl-y)); }
 .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+/* layout of both calculators: the inputs and the live result sit side by side on a wide screen */
+.gd-grid.dp-grid.cx { display: flex; flex-direction: column; gap: 14px; }
+.cx > * { display: block; }
+.cx-row { display: grid; gap: 4px; }
+.cx-basics .fl:first-child { margin-top: 0; }
+.cx-basics .tp-seg[id] { margin-bottom: 6px; }
+.cx-basics .hint-s { margin-bottom: 8px; }
+.cx-a .cx-cover { order: 3; } .cx-a .cx-sum { order: 4; }
+.cx-sec + .cx-sec { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.mini-cov { display: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.mc-top { display: flex; align-items: baseline; justify-content: space-between; font-size: 14px; color: var(--text-secondary); }
+.mc-top b { font-size: 20px; color: var(--hl-m); }
+.mc-bar { height: 8px; margin-top: 6px; border-radius: 6px; background: var(--bg-bar); overflow: hidden; }
+.mc-bar i { display: block; width: 0; height: 100%; border-radius: 6px; background: var(--hl-m); transition: width .25s; }
+@media (min-width: 900px) {
+  .gd-grid.dp-grid.cx-a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "basics basics" "main sum" "cover cover"; gap: 18px; align-items: start; }
+  .cx-a .cx-basics { grid-area: basics; } .cx-a .cx-main { grid-area: main; } .cx-a .cx-sum { grid-area: sum; } .cx-a .cx-cover { grid-area: cover; order: 0; } .cx-a .cx-sum { order: 0; }
+  .gd-grid.dp-grid.cx-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .cx > .cx-sum { position: sticky; top: 80px; }
+  .cx-row { grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  .mini-cov { display: block; }
+}
+.cx > .cx-basics, .cx > .cx-cover { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-card); }
+@media (min-width: 900px) {
+  .cx-b .cx-sum .col-h { margin-bottom: 6px; }
+  .cx-b .both { margin-bottom: 6px; }
+  .cx-b .both-row { padding: 6px 0; font-size: 14.5px; } .cx-b .both-row b { font-size: 18px; } .cx-b .both-row.sum b { font-size: 26px; }
+  .cx-b .cx-sec + .cx-sec { margin-top: 10px; padding-top: 12px; }
+  .cx-b .dp-way-card .when-line { margin: 6px 0; padding: 8px 12px; font-size: 15px; }
+  .cx-b .need-line { margin: 0 0 8px; }
+  .cx-b .gd-rows > div { padding-block: 4px; }
+  .cx-b .gd-total b { font-size: 34px; }
+}

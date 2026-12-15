@@ -63,7 +63,7 @@
 <link rel="stylesheet" href="../post-army-trip/trip.css?v=20261212a">
 <link rel="stylesheet" href="../grant-and-deposit/grant.css?v=20261212b">
 <link rel="stylesheet" href="../down-payment/dp.css?v=20261212a">
-<link rel="stylesheet" href="baby.css?v=20261215a">
+<link rel="stylesheet" href="baby.css?v=20261215b">
 <link rel="stylesheet" href="../landing/sitenav.css?v=20261214e">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="he_IL">
@@ -111,11 +111,11 @@
     <p class="eyebrow">חישוב ראשון מתוך שניים</p>
     <h2 id="calc-h">מחשבון לתינוק חדש: כמה עולים ההריון, הלידה והציוד</h2>
     <p class="lead">בוחרים מה כלול בכל תחנה ורואים כמה זה עולה ומתי מספיק לחסוך. אחריו בא חישוב השנה הראשונה, ובסוף רואים את שניהם ביחד.</p>
-    <div class="gd-grid dp-grid" id="calc-card">
-      <form class="controls dp-card dp-inputs" id="calc-form" novalidate onsubmit="return false">
-        <div class="dp-two">
-          <div class="dp-col">
-            <h4 class="col-h"><span class="stp" data-d="1" data-m="1"></span> על הלידה הזאת</h4>
+    <div class="gd-grid dp-grid cx cx-a" id="calc-card">
+      <div class="dp-card cx-basics">
+        <h4 class="col-h"><span class="stp" data-d="1" data-m="1"></span> על הלידה הזאת</h4>
+        <div class="cx-row">
+          <div>
             <p class="fl" id="fl-order">הילד הזה הוא</p>
             <div class="tp-seg" id="order" role="group" aria-labelledby="fl-order">
               <button type="button" data-v="1" aria-pressed="true">ראשון</button>
@@ -123,11 +123,16 @@
               <button type="button" data-v="3" aria-pressed="false">שלישי ומעלה</button>
             </div>
             <p class="hint hint-s">כשיש כבר ילד בבית, חלק מהציוד כבר קיים. מענק הלידה והקצבה משתנים לפי מספר הילד.</p>
+          </div>
+          <div>
             <div class="ctl t"><div class="ctl-top"><label for="mb-r">כמה חודשים עד הלידה</label><span class="ctl-val" id="mb-v"></span></div>
               <input type="range" id="mb-r" min="1" max="9" step="1"></div>
           </div>
-          <div class="dp-col">
-            <h4 class="col-h"><span class="stp" data-d="2" data-m="2"></span> מה כלול בה: ארבע תחנות</h4>
+        </div>
+      </div>
+
+      <form class="controls dp-card dp-inputs cx-main" id="calc-form" novalidate onsubmit="return false">
+        <h4 class="col-h"><span class="stp" data-d="2" data-m="2"></span> מה כלול בה: ארבע תחנות</h4>
             <div class="stations" role="tablist" aria-label="תחנות">
               <button type="button" role="tab" class="stn" id="tab-0" data-st="0" aria-selected="true" aria-controls="pn-0" style="--k:var(--hl-c)"><span class="sn">הריון</span><b class="num" id="sv-0"></b></button>
               <button type="button" role="tab" class="stn" id="tab-1" data-st="1" aria-selected="false" aria-controls="pn-1" style="--k:var(--hl-m)"><span class="sn">הכנה ללידה</span><b class="num" id="sv-1"></b></button>
@@ -213,14 +218,10 @@
               <p class="hint hint-s" data-for="event"></p>
               <button type="button" class="btn btn-ghost btn-block st-next go" data-go="a-res">לראות כמה זה עולה</button>
             </div>
-          </div>
-        </div>
       </form>
 
-      <div class="gd-out dp-card dp-results" id="a-res" aria-live="polite">
-        <div class="dp-two">
-          <div class="dp-col">
-            <h4 class="col-h"><span class="stp" data-d="3" data-m="4"></span> כמה זה עולה</h4>
+      <div class="gd-out dp-card cx-sum" id="a-res" aria-live="polite">
+        <h4 class="col-h"><span class="stp" data-d="3" data-m="4"></span> כמה זה עולה</h4>
             <div class="gd-total"><span>עד שהתינוק בבית</span><b class="num" id="a-total">0 ₪</b></div>
             <div class="split four" aria-hidden="true"><i class="s0" id="a-b0"></i><i class="s1" id="a-b1"></i><i class="s2" id="a-b2"></i><i class="s3" id="a-b3"></i></div>
             <dl class="cost gd-rows st-rows">
@@ -230,13 +231,22 @@
               <div><dt>ציוד ושמחה</dt><dd class="num" id="a-r3"></dd></div>
               <div class="r-mort"><dt>מענק לידה, אחרי הלידה</dt><dd class="num" id="a-grant"></dd></div>
             </dl>
-          </div>
-          <div class="dp-col dp-way-card">
+        <div class="mini-cov" aria-hidden="true"><div class="mc-top"><span>מכוסה עד הלידה</span><b class="num" id="mc-pct">0%</b></div><div class="mc-bar"><i id="mc-fill"></i></div></div>
+      </div>
+
+      <div class="dp-card cx-cover">
+        <div class="dp-two">
+          <div class="dp-col">
             <h4 class="col-h"><span class="stp" data-d="4" data-m="3"></span> האם מספיקים עד הלידה</h4>
             <div class="ctl i"><div class="ctl-top"><label for="have-r">כמה כבר יש בצד</label><span class="ctl-val" id="have-v"></span></div>
               <input type="range" id="have-r" min="0" max="100000" step="1000"></div>
             <div class="ctl m"><div class="ctl-top"><label for="mon-r">כמה חוסכים בחודש</label><span class="ctl-val" id="mon-v"></span></div>
               <input type="range" id="mon-r" min="250" max="10000" step="250"></div>
+            <p class="when-line" id="o-when"></p>
+            <p class="need-line" id="o-need"></p>
+            <a class="btn btn-primary btn-block" id="save" href="../app/#signup" data-signup="calculator">ליצור מטרה ללידה</a>
+          </div>
+          <div class="dp-col">
             <div class="way-top">
               <div class="ring-box"><svg class="big-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="17"/><circle class="arc s-i" id="arc-i" cx="100" cy="100" r="84" fill="none" stroke-width="17" stroke-linecap="butt" transform="rotate(-90 100 100)"/><circle class="arc s-d" id="arc-d" cx="100" cy="100" r="84" fill="none" stroke-width="17" stroke-linecap="butt" transform="rotate(-90 100 100)"/></svg>
                 <div class="ring-mid"><span>מכוסה</span><b class="num" id="pct">0%</b><span>עד הלידה</span></div></div>
@@ -246,9 +256,6 @@
               </div>
             </div>
             <ul class="legend"><li class="k-i"><i></i>כבר יש <b id="lg-i"></b></li><li class="k-d"><i></i>חיסכון עד הלידה <b id="lg-d"></b></li><li class="k-r"><i></i>נשאר <b id="lg-r"></b></li></ul>
-            <p class="when-line" id="o-when"></p>
-            <p class="need-line" id="o-need"></p>
-            <a class="btn btn-primary btn-block" id="save" href="../app/#signup" data-signup="calculator">ליצור מטרה ללידה</a>
           </div>
         </div>
       </div>
@@ -271,11 +278,10 @@
     <p class="eyebrow">חישוב שני מתוך שניים</p>
     <h2 id="calcb-h">מחשבון השנה הראשונה: כמה עולים מסגרת, חיתולים והכנסה שנפגעת</h2>
     <p class="lead">בוחרים האכלה ומסגרת, מזינים את השכר והחופשה, ורואים כמה עולה השנה, כמה מחזירה הקצבה, ומה העלות של שני החישובים ביחד.</p>
-    <div class="gd-grid dp-grid" id="calc-b">
-      <form class="controls dp-card dp-inputs" id="calc-form-b" novalidate onsubmit="return false">
-        <div class="dp-two">
-          <div class="dp-col">
-            <h4 class="col-h"><span class="stp" data-d="1" data-m="1"></span> מה עולה לגדל אותו</h4>
+    <div class="gd-grid dp-grid cx cx-b" id="calc-b">
+      <form class="controls dp-card dp-inputs cx-main" id="calc-form-b" novalidate onsubmit="return false">
+        <div class="cx-sec">
+          <h4 class="col-h"><span class="stp" data-d="1" data-m="1"></span> מה עולה לגדל אותו</h4>
             <p class="fl" id="fl-feed">האכלה</p>
             <div class="tp-seg" id="feed" role="group" aria-labelledby="fl-feed">
               <button type="button" data-v="0" aria-pressed="false">הנקה</button>
@@ -292,9 +298,9 @@
             <div class="ctl s"><div class="ctl-top"><label for="start-r">גיל התינוק בכניסה למסגרת</label><span class="ctl-val" id="start-v"></span></div>
               <input type="range" id="start-r" min="3" max="12" step="1"></div>
             <p class="hint">רמת החיתולים והשונות נקבעת לפי רמת הציוד בחישוב הראשון.</p>
-          </div>
-          <div class="dp-col">
-            <h4 class="col-h"><span class="stp" data-d="2" data-m="2"></span> מה קורה להכנסה</h4>
+        </div>
+        <div class="cx-sec">
+          <h4 class="col-h"><span class="stp" data-d="2" data-m="2"></span> מה קורה להכנסה</h4>
             <div class="ctl i"><div class="ctl-top"><label for="sal-r">שכר חודשי ברוטו של מי שיוצאת לחופשה</label><span class="ctl-val" id="sal-v"></span></div>
               <input type="range" id="sal-r" min="6000" max="40000" step="500"></div>
             <p class="fl" id="fl-paid">דמי לידה</p>
@@ -306,14 +312,12 @@
               <input type="range" id="unp-r" min="0" max="11" step="1"></div>
             <div class="ctl c"><div class="ctl-top"><label for="cut-r">צמצום משרה אחרי החזרה</label><span class="ctl-val" id="cut-v"></span></div>
               <input type="range" id="cut-r" min="0" max="40" step="5"></div>
-          </div>
         </div>
       </form>
 
-      <div class="gd-out dp-card dp-results res-b" aria-live="polite">
-        <div class="dp-two">
-          <div class="dp-col">
-            <h4 class="col-h"><span class="stp" data-d="3" data-m="3"></span> כמה זה עולה בשנה</h4>
+      <div class="gd-out dp-card cx-sum res-b" aria-live="polite">
+        <div class="cx-sec">
+          <h4 class="col-h"><span class="stp" data-d="3" data-m="3"></span> כמה זה עולה בשנה</h4>
             <div class="gd-total"><span>עלות השנה הראשונה, לפני קצבה</span><b class="num" id="o-total">0 ₪</b></div>
             <div class="split gd-split" aria-hidden="true"><i class="c-cl" id="b-r"></i><i class="c-per" id="b-l"></i></div>
             <dl class="cost gd-rows">
@@ -325,9 +329,9 @@
               <div class="r-pay"><dt>השנה הראשונה, נטו אחרי קצבה</dt><dd class="num" id="o-net"></dd></div>
               <div class="sub"><dt id="o-net-sub"></dt></div>
             </dl>
-          </div>
-          <div class="dp-col dp-way-card">
-            <h4 class="col-h"><span class="stp" data-d="4" data-m="4"></span> שני החישובים ביחד</h4>
+        </div>
+        <div class="cx-sec dp-way-card">
+          <h4 class="col-h"><span class="stp" data-d="4" data-m="4"></span> שני החישובים ביחד</h4>
             <div class="both">
               <div class="both-row k1"><span>עד שהתינוק בבית</span><b class="num" id="t-a"></b></div>
               <div class="both-row k2"><span>השנה הראשונה, נטו</span><b class="num" id="t-b"></b></div>
@@ -336,7 +340,6 @@
             <p class="when-line" id="t-line"></p>
             <p class="need-line" id="t-note"></p>
             <a class="btn btn-primary btn-block" id="save-b" href="../app/#signup" data-signup="calculator_b">ליצור מטרה בקיפי</a>
-          </div>
         </div>
       </div>
     </div>
@@ -556,6 +559,6 @@
 <div class="sticky" id="sticky"><div class="st-in"><span class="st-when"><small>עד שהתינוק בבית</small><b id="st-total"></b></span><a class="btn btn-primary" href="../app/#signup" data-signup="sticky">ליצור מטרה ללידה</a></div></div>
 
 <script src="../landing/sitenav.js?v=20261214e" defer></script>
-<script type="module" src="page.js?v=20261215a"></script>
+<script type="module" src="page.js?v=20261215b"></script>
 </body>
 </html>

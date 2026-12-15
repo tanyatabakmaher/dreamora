@@ -59,6 +59,7 @@ function render() {
   const arc = (id, from, share) => { const e = $(id); e.setAttribute("stroke-dasharray", share * C + " " + C); e.setAttribute("stroke-dashoffset", String(-from * C)); e.style.opacity = share > 0 ? 1 : 0; };
   arc("arc-i", 0, haveShare); arc("arc-d", haveShare, saveShare);
   $("pct").textContent = Math.round(covered * 100) + "%";
+  $("mc-pct").textContent = Math.round(covered * 100) + "%"; $("mc-fill").style.width = Math.round(covered * 100) + "%";
   $("lg-i").textContent = money(Math.min(S.have, need)); $("lg-d").textContent = money(Math.round(saveShare * need));
   $("lg-r").textContent = money(Math.round(short));
   const now = new Date(), due = new Date(now.getFullYear(), now.getMonth() + S.mb, now.getDate()), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
