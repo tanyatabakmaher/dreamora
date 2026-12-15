@@ -136,7 +136,8 @@ $("year").textContent = new Date().getFullYear();
   const MUST = [1, 5];
   const NAMES = ["עגלה", "סלקל", "מיטה", "שידה", "אמבטיה", "בגדים"];
   const price = rows.map((r) => [...r.querySelectorAll(".pc")].map((b) => Number(b.textContent.replace(/,/g, ""))));
-  const E = rows.map(() => ({ on: true, lv: 1 }));
+  const START = [1, 2, 1, 0, 0, 1];
+  const E = rows.map((_, i) => ({ on: true, lv: START[i] }));
   const bar = $("nb-bar");
   function paint() {
     let total = 0, n = 0;
