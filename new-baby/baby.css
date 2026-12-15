@@ -368,3 +368,4 @@ html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .needs-banner .bridge-img img { flex: 1; min-height: 0; }
 .needs-banner figcaption { display: flex; align-items: center; gap: 8px; padding: 9px 14px; font-size: 13px; line-height: 1.4; color: var(--text-secondary); background: rgba(12,23,34,.55); border-top: 1px solid var(--border); }
 .needs-banner figcaption svg { flex: none; color: #f5c26b; }
+.needs-banner figcaption svg { transform: rotate(180deg); }
