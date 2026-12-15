@@ -206,30 +206,30 @@
 .hint b.est { color: var(--k, var(--hl-a)); }
 .cmp td[data-l="בכמה"], .tbl td[data-l="בכמה"] { color: var(--text-primary, #F6F2E9); font-weight: 600; }
 
-/* the top strip: two rows in one card. Which child, and which week; the result line says how long is left and gives the due date */
-.cx-basics { padding-block: 16px 14px; }
-.cx-basics .bs-row { display: grid; gap: 6px; padding: 12px 0; border-top: 1px solid var(--border); }
-.cx-basics .bs-row .fl { margin: 0; font-size: 15px; color: #fff; }
-.cx-basics .bs-ctl .tp-seg[id] { margin-bottom: 6px; }
-.cx-basics .bs-ctl .hint-s { margin: 0; font-size: 12.5px; }
-.cx-basics .ctl.w { --k: #5ccfe6; margin: 0; }
-.cx-basics .ctl.w .ctl-top { justify-content: flex-start; flex-direction: row-reverse; gap: 8px; }
-.cx-basics .wk-sub { font-size: 14px; color: var(--text-secondary); }
-.cx-basics .ctl.w .ctl-val { font-size: 22px; color: #5ccfe6; }
-.wk-res { margin: 0; padding: 10px 14px; border: 1px solid rgba(92, 207, 230, .34); border-radius: 12px; background: rgba(92, 207, 230, .09); font-size: 15px; line-height: 1.45; color: var(--text-secondary); }
-.wk-res b { color: #5ccfe6; font-weight: 700; }
-@media (min-width: 900px) {
-  .cx-basics .bs-row { grid-template-columns: 230px minmax(0, 1fr); align-items: center; gap: 24px; }
-  .cx-basics .bs-ctl { max-width: 560px; }
-}
-
-.cx > .cx-basics { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-card); }
-.cx-basics { padding: 14px 18px 16px; }
-.cx-basics .col-h { margin-bottom: 4px; }
-.cx-basics .bs-row { padding: 10px 0; }
-.cx-basics .ctl.w { display: flex; align-items: center; gap: 14px; }
-.cx-basics .ctl.w input[type="range"] { flex: 1; min-width: 0; margin: 0; }
-.cx-basics .wk-val { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
-.cx-basics .wk-val .ctl-val { display: inline; font-size: 22px; color: #5ccfe6; }
-.wk-res b { unicode-bidi: isolate; white-space: nowrap; }
-.wk-res { margin-top: 2px; }
+/* the birth basics: child, pregnancy week on a track of three trimesters, and what is left. Warm coral and peach, just for this card */
+.cx > .cx-basics { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 16px 18px 18px; --w: #ff9a85; --wt: #ffd9c2; }
+.cx-basics .bs-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; }
+.cx-basics .bs-t { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; color: var(--text-secondary); }
+.cx-basics .bs-t2 { margin-top: 18px; }
+.cx-basics .bs-ic, .cx-basics .wk-ic { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 154, 133, .16); color: var(--w); }
+.cx-basics .bs-ic svg { width: 17px; height: 17px; } .cx-basics .wk-ic svg { width: 20px; height: 20px; }
+.cx-basics .tp-seg[id] { margin: 0; width: auto; max-width: 100%; }
+.cx-basics .tp-seg button[aria-pressed="true"] { background: var(--w); color: #3a1a12; font-weight: 700; }
+.wk-track { --p: 35%; position: relative; height: 12px; margin: 38px 0 0; }
+.wk-track .wk-base, .wk-track .wk-fill { position: absolute; inset: 0; display: flex; gap: 3px; }
+.wk-track i { display: block; height: 12px; background: #2a4052; } .wk-track .wk-fill i { background: var(--w); }
+.wk-track .s1 { flex: 13; border-radius: 0 6px 6px 0; } .wk-track .s2 { flex: 14; } .wk-track .s3 { flex: 13; border-radius: 6px 0 0 6px; }
+.wk-track .wk-fill { clip-path: inset(0 0 0 calc(100% - var(--p))); }
+.wk-thumb { position: absolute; top: -4px; inset-inline-start: calc(var(--p) - 10px); width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--surface-1); background: var(--wt); box-sizing: border-box; pointer-events: none; transition: box-shadow .15s; }
+.wk-bubble { position: absolute; top: -32px; inset-inline-start: calc(var(--p) - 32px); width: 64px; padding: 2px 0; border-radius: 8px; background: var(--wt); color: #3a1a12; font-size: 13px; font-weight: 700; text-align: center; pointer-events: none; }
+.wk-track input[type="range"] { position: absolute; top: -12px; height: 36px; inset-inline-start: 10%; width: 87.5%; margin: 0; opacity: 0; cursor: pointer; direction: rtl; }
+.wk-track:focus-within .wk-thumb { box-shadow: 0 0 0 4px rgba(255, 154, 133, .4); }
+.wk-lab { display: flex; margin-top: 7px; font-size: 11.5px; color: var(--text-muted); }
+.wk-lab span:nth-child(1) { flex: 13; } .wk-lab span:nth-child(2) { flex: 14; } .wk-lab span:nth-child(3) { flex: 13; }
+.wk-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.wk-tiles > div { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; background: var(--bg-bar); }
+.wk-tiles .wk-ic { width: 38px; height: 38px; }
+.wk-tiles small { display: block; font-size: 12px; color: var(--text-muted); }
+.wk-tiles b { display: block; font-size: 19px; line-height: 1.25; color: #fff; unicode-bidi: isolate; }
+.wk-tiles > div:first-child b { color: var(--w, #ff9a85); }
+@media (max-width: 480px) { .wk-tiles { grid-template-columns: 1fr; } }

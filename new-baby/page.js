@@ -48,7 +48,7 @@ const pct = (v, t) => (t ? v / t * 100 + "%" : "0");
 
 function render() {
   [["car-r", "car"], ["birth-r", "birth"], ["wk-r", "wk"], ["have-r", "have"], ["mon-r", "mon"], ["start-r", "start"], ["sal-r", "salary"], ["unp-r", "unpaid"], ["cut-r", "cut"]].forEach(([id, k]) => fill($(id), S[k]));
-  $("car-v").textContent = money(S.car); $("birth-v").textContent = money(S.birth); $("wk-v").textContent = S.wk;
+  $("car-v").textContent = money(S.car); $("birth-v").textContent = money(S.birth); $("wk-track").style.setProperty("--p", S.wk / 40 * 100 + "%"); $("wk-b").textContent = "שבוע " + S.wk; $("wk-r").setAttribute("aria-valuetext", "שבוע " + S.wk);
   $("have-v").textContent = money(S.have); $("mon-v").textContent = money(S.mon);
   $("start-v").textContent = "בן " + monthsWord(S.start); $("sal-v").textContent = money(S.salary);
   $("unp-v").textContent = S.unpaid + " שבועות"; $("cut-v").textContent = S.cut + "%";
@@ -84,7 +84,7 @@ function render() {
   $("o-unit").textContent = mths === 0 ? "יש הכול" : mths > 120 ? "שנים" : mths === 1 ? "חודש" : "חודשים";
   $("o-date").textContent = mths === 0 ? "היום" : mths > 120 ? "—" : mY(reach);
   $("o-due").textContent = mY(due);
-  $("wk-res").innerHTML = "עוד <b>" + (wkLeft === 1 ? "שבוע" : wkLeft + " שבועות") + "</b> עד הלידה, " + (S.mb === 1 ? "בערך חודש" : S.mb === 2 ? "בערך חודשיים" : "כ-" + S.mb + " חודשים") + ". לידה משוערת: <b>" + due.toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" }) + "</b>";
+  $("wk-left").textContent = wkLeft === 1 ? "שבוע אחד" : wkLeft + " שבועות"; $("wk-due").textContent = due.toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" });
   const gap = Math.abs(mths - S.mb);
   $("o-when").innerHTML = mths === 0
     ? "יש כבר בצד את כל הסכום, <b class=\"hl-y\">" + word(S.mb) + " לפני הלידה</b>."
