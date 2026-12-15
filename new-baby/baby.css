@@ -61,7 +61,7 @@
 .bridge-text h2 { margin: 0 0 8px; text-align: start; font-size: 25px; line-height: 1.25; }
 .bridge .bridge-text h2::after { display: none !important; }
 .bridge-text p { margin: 0 0 14px; font-size: 16px; line-height: 1.55; color: var(--text-secondary); }
-.bridge-text p.bridge-text b { color: var(--hl-a); white-space: nowrap; }
+.bridge-text p b { color: var(--hl-a); white-space: nowrap; }
 .bridge-text .btn { width: 100%; }
 @media (min-width: 900px) {
   .bridge-card { flex-direction: row; align-items: stretch; }
@@ -381,3 +381,81 @@ html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .six .ds b.amt, .six .ds b.pct { display: inline; align-self: auto; }
 html body b.amt { color: #f5c26b; } html body b.amt.get { color: #7be0c0; } html body b.pct { color: #c9b3ff; }
 @media (max-width: 899px) { .needs-banner .bridge-img img { object-position: 50% 12%; } }
+
+/* in comparison tables a number takes the colour of its row, so colour always names the item */
+html body .cmp tbody b.amt, html body .cmp tbody b.pct, html body .cmp tbody b.amt.get { color: var(--k); }
+
+/* summary: one time bar cut at the birth day (pink = until birth, lilac = first year) */
+.tb { margin: 0 0 14px; }
+.tb-top { display: flex; align-items: baseline; gap: 12px; margin-bottom: 38px; color: #BBC9D1; font-size: 16px; }
+.tb-top b { font-size: 40px; line-height: 1.1; color: #F6F2E9; }
+.tb-wrap { position: relative; }
+.tb-tick { position: absolute; right: var(--p, 23%); top: -14px; width: 2px; height: 14px; margin-right: -1px; background: #BBC9D1; }
+.tb-pill { position: absolute; right: max(var(--p, 23%), 52px); top: -36px; transform: translateX(50%); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 13px; color: #BBC9D1; }
+.tb-bar { display: flex; gap: 3px; height: 16px; }
+.tb-bar i { display: block; height: 100%; }
+.tb-bar .s1 { width: var(--p, 23%); background: #ff9ec7; border-radius: 0 8px 8px 0; }
+.tb-bar .s2 { flex: 1; background: #c9b3ff; border-radius: 8px 0 0 8px; }
+.tb-lbls { display: flex; gap: 18px; margin-top: 12px; }
+.tb-lbls div { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #BBC9D1; }
+.tb-lbls b { font-size: 24px; line-height: 1.2; white-space: nowrap; }
+.tb-lbls .l1 b { color: #ff9ec7; } .tb-lbls .l2 b { color: #c9b3ff; }
+@media (min-width: 900px) { .tb-top b { font-size: 52px; } }
+.tot-card .when-line b { color: #c9b3ff; }
+
+/* summary card uses the full content width; on desktop the monthly line and the button share one row */
+.tot-card { max-width: none; }
+.tot-foot-t .when-line { margin: 0 0 8px; } .tot-foot-t .need-line { margin: 0; }
+@media (min-width: 900px) {
+  .tot-foot { display: flex; align-items: center; gap: 24px; margin-top: 6px; }
+  .tot-foot-t { flex: 1; min-width: 0; }
+  .tot-foot-t .when-line { margin: 0 0 6px; }
+  .tot-foot .btn.btn-block { width: auto; flex: none; margin: 0; padding-inline: 34px; }
+}
+
+/* phone accordions (only when page.js marks the page) */
+.rw-ic, .rw-ch, .rw-pill, .note-tg { display: none; }
+@media (max-width: 599px) {
+  html.js-acc .needs .needs-combo .table-wrap, html.js-acc .table-wrap:has(.cmp) { border: 0; background: none; border-radius: 0; overflow: visible; }
+  html.js-acc .cmp tbody tr, html.js-acc .six li { display: grid; grid-template-columns: 40px minmax(0, 1fr) 28px; column-gap: 12px; align-items: center; margin: 0 0 8px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-1); cursor: pointer; }
+  html.js-acc .cmp tbody tr:last-child, html.js-acc .six li:last-child { margin-bottom: 0; border-bottom: 1px solid var(--border); }
+  html.js-acc .cmp tbody th { display: contents; }
+  html.js-acc .rw-ic { display: flex; grid-column: 1; grid-row: 1 / span 2; width: 40px; height: 40px; border-radius: 50%; align-items: center; justify-content: center; background: var(--k); color: #0C1722; }
+  html.js-acc .acc-0 .rw-ic, html.js-acc .six .ic { grid-row: 1; }
+  html.js-acc .rw-nm { grid-column: 2; grid-row: 1; font-size: 15px; font-weight: 500; line-height: 1.3; color: #F6F2E9; white-space: normal; }
+  html.js-acc .rw-pill, html.js-acc .acc-p tbody td:first-of-type { display: inline-block; grid-column: 2; grid-row: 2; justify-self: start; margin-top: 5px; padding: 2px 10px; border: 1px solid var(--k) !important; border-radius: 999px; font-size: 12.5px; font-weight: 500; line-height: 1.5; color: var(--k); }
+  html.js-acc .acc-p tbody td:first-of-type b, html.js-acc .acc-p tbody td:first-of-type { color: var(--k); font-weight: 500; }
+  html.js-acc .acc-p tbody td:first-of-type::before { content: none; }
+  html.js-acc .rw-ch, html.js-acc .six .rw-ch { display: flex; grid-column: 3; grid-row: 1 / span 2; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: #BBC9D1; cursor: pointer; }
+  html.js-acc .acc-0 .rw-ch, html.js-acc .six .rw-ch { grid-row: 1; }
+  html.js-acc .rw-ch svg { transition: transform .2s; }
+  html.js-acc tr.open .rw-ch svg, html.js-acc .six li.open .rw-ch svg { transform: rotate(180deg); }
+  html.js-acc .cmp tbody td { display: none; grid-column: 1 / -1; margin-top: 10px; padding: 10px 0 0 !important; border: 0; border-top: 1px solid var(--border) !important; font-size: 14px; line-height: 1.55; color: #BBC9D1; font-weight: 400; }
+  html.js-acc .acc-p tbody td:first-of-type { margin-top: 5px; padding: 2px 10px !important; border-top: 1px solid var(--k) !important; }
+  html.js-acc .cmp tbody tr.open td:not(:first-of-type), html.js-acc .acc-n tbody tr.open td, html.js-acc .acc-0 tbody tr.open td { display: block; }
+  html.js-acc .acc-n tbody td:first-of-type, html.js-acc .acc-0 tbody td:first-of-type { margin-top: 10px; }
+  html.js-acc .cmp tbody td + td { margin-top: 0; padding-top: 6px !important; border-top: 0 !important; }
+  html.js-acc .cmp tbody tr.open td:nth-of-type(2) { border-top: 0; }
+  html.js-acc .six li { align-content: center; gap: 0 12px; }
+  html.js-acc .six .ic { width: 40px; height: 40px; }
+  html.js-acc .six b { grid-column: 2; grid-row: 1; font-size: 15px; font-weight: 500; color: #F6F2E9; }
+  html.js-acc .six .ds { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13.5px; line-height: 1.55; }
+  html.js-acc .six li.open .ds { display: block; }
+  html.js-acc .acc-note:not(.open) { display: none; }
+  html.js-acc .note-tg { display: flex; align-items: center; gap: 6px; margin: 10px 0 4px; padding: 6px 0; border: 0; background: none; color: #BBC9D1; font: inherit; font-size: 13.5px; cursor: pointer; }
+  html.js-acc .note-tg svg { transition: transform .2s; }
+  html.js-acc .note-tg[aria-expanded="true"] svg { transform: rotate(180deg); }
+}
+.cmp tbody tr:nth-child(8) { --k: var(--hl-c); }
+@media (max-width: 599px) {
+  html.js-acc .acc-p tbody tr.open td:nth-of-type(2) { margin-top: 10px; padding-top: 10px !important; border-top: 1px solid var(--border) !important; }
+}
+@media (max-width: 380px) { .ctl-top { flex-wrap: wrap; row-gap: 6px; } .ctl-top > label { flex: 1 1 100%; } .ctl-val { margin-inline-start: auto; } }
+/* slider values: same number face as the rest of the page, with a clear gap before the shekel sign */
+.ctl-val, .ctl-val input { font-family: "Heebo", "Noto Sans Hebrew", Arial, sans-serif; font-weight: 600; letter-spacing: 0; word-spacing: .12em; }
+.ctl-val { direction: rtl; }
+/* slider label may wrap, and the value never leaves the card */
+.ctl-top > label { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.35; }
+.ctl-top > .ctl-val { flex: none; }
+@media (max-width: 380px) { .ctl-top { flex-wrap: nowrap; } .ctl-top > label { flex: 1 1 0; } }
+.ctl-top > label { text-wrap: balance; }

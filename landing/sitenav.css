@@ -40,7 +40,7 @@ html { scroll-padding-top: 76px; }
 @media (min-width: 900px) {
   .dream-links .lead { font-size: inherit; margin: 0 0 18px; }
   .dream-links + .band.together { padding-top: var(--dl-gap); }
-  .dl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; overflow: visible; }
+  .dl-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; overflow: visible; }
   .dl-grid > li { flex: none; }
   .dl-card { display: flex; flex-direction: column; }
   .dl-pic { aspect-ratio: 4 / 3; }
