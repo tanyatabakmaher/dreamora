@@ -161,3 +161,21 @@
 .tot-card .when-line { margin: 0 0 10px; }
 .tot-card .btn { margin-top: 6px; }
 @media (min-width: 900px) { .tot-card { padding: 28px 32px; } .tot-main b { font-size: 52px; } }
+
+/* donut charts, same look as the coverage ring */
+.rg { position: relative; width: 190px; height: 190px; margin: 6px auto 16px; }
+.rg svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.rg .track { stroke: rgba(51, 75, 99, .85); }
+.rg .sg { transition: stroke-dasharray .6s cubic-bezier(.2,.8,.2,1), stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+.rg .sg0 { stroke: var(--hl-c); } .rg .sg1 { stroke: var(--hl-m); } .rg .sg2 { stroke: var(--hl-b); } .rg .sg3 { stroke: var(--hl-a); }
+.rg .sb0 { stroke: var(--hl-m); } .rg .sb1 { stroke: var(--hl-b); }
+.rg .st0 { stroke: var(--hl-a); } .rg .st1 { stroke: var(--hl-m); }
+.rg .mid { position: absolute; inset: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 50%; background: radial-gradient(circle, rgba(7,17,29,.78), rgba(12,23,34,.92)); line-height: 1.25; padding: 0 6px; }
+.rg .mid span { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+.rg .mid b { font-size: 27px; color: #fff; direction: ltr; white-space: nowrap; }
+.rg-l { width: 230px; height: 230px; margin-bottom: 18px; } .rg-l .mid { inset: 34px; } .rg-l .mid span { font-size: 15px; } .rg-l .mid b { font-size: 36px; }
+@media (prefers-reduced-motion: reduce) { .rg .sg { transition: none; } }
+@media (min-width: 900px) {
+  .cx-b .res-b .cx-sec { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .cx-b .rg { width: 230px; height: 230px; margin-top: 10px; } .cx-b .rg .mid { inset: 34px; } .cx-b .rg .mid span { font-size: 14px; } .cx-b .rg .mid b { font-size: 33px; }
+}

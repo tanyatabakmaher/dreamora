@@ -33,6 +33,13 @@ const fill = (r, v) => { r.value = v; r.style.setProperty("--p", (v - r.min) / (
 const pressed = (id) => { const sel = document.querySelectorAll("#" + id + " button"); let h = ""; sel.forEach((b) => { const on = Number(b.dataset.v) === S[id]; b.setAttribute("aria-pressed", String(on)); if (on && b.dataset.h) h = b.dataset.h; }); const el = document.querySelector('[data-for="' + id + '"]'); if (el) el.textContent = h; };
 const num = (n) => Math.round(n).toLocaleString("en-US");
 const monthsWord = (m) => (m === 1 ? "חודש" : m === 2 ? "חודשיים" : m + " חודשים");
+const RC = 2 * Math.PI * 84;
+function ringSet(prefix, vals) {
+  const tot = vals.reduce((a, b) => a + Math.max(0, b), 0) || 1, nz = vals.filter((v) => v > 0).length, gap = nz > 1 ? 3 : 0;
+  let from = 0;
+  vals.forEach((v, i) => { const e = $(prefix + i), share = Math.max(0, v) / tot, len = Math.max(0, share * RC - gap);
+    e.setAttribute("stroke-dasharray", len + " " + RC); e.setAttribute("stroke-dashoffset", String(-(from * RC + gap / 2))); e.style.opacity = share > 0 ? 1 : 0; from += share; });
+}
 const pct = (v, t) => (t ? v / t * 100 + "%" : "0");
 
 function render() {
@@ -48,7 +55,8 @@ function render() {
 
   /* part 1 */
   const p = prep(S), need = p.total;
-  p.st.forEach((v, i) => { $("sv-" + i).textContent = money(v); $("a-r" + i).textContent = money(v); $("a-b" + i).style.width = pct(v, need); });
+  p.st.forEach((v, i) => { $("sv-" + i).textContent = money(v); $("a-r" + i).textContent = money(v); });
+  ringSet("a-g", p.st);
   $("a-total").textContent = money(need); $("st-total").textContent = money(need); $("br-sum").textContent = money(need);
   $("p-grant").textContent = money(p.grant);
 
@@ -85,14 +93,14 @@ function render() {
 
   /* part 2 */
   $("o-total").textContent = money(c.gross);
-  $("b-r").style.width = pct(c.running, c.gross); $("b-l").style.width = pct(c.lost, c.gross);
+  ringSet("b-g", [c.running, c.lost]);
   $("o-run").textContent = money(c.running); $("o-lost").textContent = money(c.lost);
   $("o-run-sub").textContent = "חיתולים, האכלה ושונות " + money(c.diapers + c.extras + c.formula) + (c.care ? ", מסגרת " + money(c.care) + " ל-" + monthsWord(c.careMonths) : ", בלי מסגרת בשנה הראשונה");
   $("o-lost-sub").textContent = c.lost ? "שבועות ללא תשלום " + money(c.unpaid) + (c.hours ? ", צמצום משרה " + money(c.hours) : "") : "דמי הלידה מחליפים את השכר בשבועות המשולמים";
   $("o-off").textContent = money(c.allowance); $("o-net").textContent = money(c.net);
   $("o-net-sub").textContent = "בממוצע " + money(Math.round(c.net / 12)) + " בחודש.";
   $("t-a").textContent = money(need); $("t-b").textContent = money(c.net); $("t-all").textContent = money(need + c.net);
-  { const tt = Math.max(1, need + c.net); $("t-s1").style.width = pct(need, tt); $("t-s2").style.width = pct(Math.max(0, c.net), tt); }
+  ringSet("t-g", [need, Math.max(0, c.net)]);
   $("t-line").innerHTML = "בשנה הראשונה בבית: <b class=\"hl-m\">" + money(Math.round(c.net / 12)) + "</b> בחודש בממוצע.";
   $("t-note").textContent = yearly > 0 ? "ועוד " + money(perMonth) + " בחודש עד הלידה, כדי להגיע אליה מוכנים." : "";
 }
