@@ -63,7 +63,7 @@
 <link rel="stylesheet" href="../post-army-trip/trip.css?v=20261212a">
 <link rel="stylesheet" href="../grant-and-deposit/grant.css?v=20261212b">
 <link rel="stylesheet" href="../down-payment/dp.css?v=20261212a">
-<link rel="stylesheet" href="baby.css?v=20261217a">
+<link rel="stylesheet" href="baby.css?v=20261217b">
 <link rel="stylesheet" href="../landing/sitenav.css?v=20261214e">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="he_IL">
@@ -385,10 +385,17 @@
     <h2 id="tot-h">שני החישובים ביחד: כמה צריך מההריון ועד סוף השנה הראשונה</h2>
     <p class="lead">הסכום שהתינוק עולה לכם מהיום הראשון ועד יום ההולדת הראשון שלו, אחרי הקצבה.</p>
     <div class="tot-card" aria-live="polite">
-      <div class="rg rg-l"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="17"/><circle class="sg st0" id="t-g0" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)"/><circle class="sg st1" id="t-g1" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)"/></svg><div class="mid"><span>ביחד</span><b class="num" id="t-all">0 ₪</b></div></div>
-      <div class="both">
-        <div class="both-row k1"><span>עד שהתינוק בבית</span><b class="num" id="t-a"></b></div>
-        <div class="both-row k2"><span>השנה הראשונה, נטו אחרי קצבה</span><b class="num" id="t-b"></b></div>
+      <div class="tb" id="t-bar" role="img" aria-label="">
+        <div class="tb-top"><span>ביחד</span><b class="num" id="t-all">0 ₪</b></div>
+        <div class="tb-wrap">
+          <span class="tb-tick"></span>
+          <span class="tb-pill"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="17" cy="19" r="2"/><path d="M3 5h2l2 10h10"/><path d="M6 8h14l-1.5 7H7.2"/></svg>יום הלידה</span>
+          <div class="tb-bar"><i class="s1" id="t-s1"></i><i class="s2"></i></div>
+          <div class="tb-lbls">
+            <div class="l1"><b class="num" id="t-a"></b><span>עד הלידה</span></div>
+            <div class="l2"><b class="num" id="t-b"></b><span>השנה הראשונה, נטו אחרי קצבה</span></div>
+          </div>
+        </div>
       </div>
       <p class="when-line" id="t-line"></p>
       <p class="need-line" id="t-note"></p>
@@ -643,6 +650,6 @@
 <div class="sticky" id="sticky"><div class="st-in"><span class="st-when"><small>עד שהתינוק בבית</small><b id="st-total"></b></span><a class="btn btn-primary" href="../app/#signup" data-signup="sticky">ליצור מטרה ללידה</a></div></div>
 
 <script src="../landing/sitenav.js?v=20261214e" defer></script>
-<script type="module" src="page.js?v=20261217a"></script>
+<script type="module" src="page.js?v=20261217b"></script>
 </body>
 </html>

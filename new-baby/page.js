@@ -110,7 +110,9 @@ function render() {
   $("o-off").textContent = money(c.allowance); $("o-net").textContent = money(c.net);
   $("o-net-sub").innerHTML = rich("בממוצע " + money(Math.round(c.net / 12)) + " בחודש.");
   $("t-a").textContent = money(need); $("t-b").textContent = money(c.net); $("t-all").textContent = money(need + c.net);
-  ringSet("t-g", [need, Math.max(0, c.net)]);
+  { const net = Math.max(0, c.net), sh = need / ((need + net) || 1) * 100;
+    $("t-bar").style.setProperty("--p", sh + "%"); $("t-s1").hidden = !(need > 0);
+    $("t-bar").setAttribute("aria-label", "עד הלידה " + money(need) + ", השנה הראשונה " + money(c.net) + ", ביחד " + money(need + c.net)); }
   $("t-line").innerHTML = "בשנה הראשונה בבית: <b class=\"hl-m\">" + money(Math.round(c.net / 12)) + "</b> בחודש בממוצע.";
   $("t-note").innerHTML = rich(yearly > 0 ? "ועוד " + money(perMonth) + " בחודש עד הלידה, כדי להגיע אליה מוכנים." : "");
 }

@@ -384,3 +384,21 @@ html body b.amt { color: #f5c26b; } html body b.amt.get { color: #7be0c0; } html
 
 /* in comparison tables a number takes the colour of its row, so colour always names the item */
 html body .cmp tbody b.amt, html body .cmp tbody b.pct, html body .cmp tbody b.amt.get { color: var(--k); }
+
+/* summary: one time bar cut at the birth day (pink = until birth, lilac = first year) */
+.tb { margin: 0 0 14px; }
+.tb-top { display: flex; align-items: baseline; gap: 12px; margin-bottom: 38px; color: #BBC9D1; font-size: 16px; }
+.tb-top b { font-size: 40px; line-height: 1.1; color: #F6F2E9; }
+.tb-wrap { position: relative; }
+.tb-tick { position: absolute; right: var(--p, 23%); top: -14px; width: 2px; height: 14px; margin-right: -1px; background: #BBC9D1; }
+.tb-pill { position: absolute; right: max(var(--p, 23%), 52px); top: -36px; transform: translateX(50%); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 13px; color: #BBC9D1; }
+.tb-bar { display: flex; gap: 3px; height: 16px; }
+.tb-bar i { display: block; height: 100%; }
+.tb-bar .s1 { width: var(--p, 23%); background: #ff9ec7; border-radius: 0 8px 8px 0; }
+.tb-bar .s2 { flex: 1; background: #c9b3ff; border-radius: 8px 0 0 8px; }
+.tb-lbls { display: flex; gap: 18px; margin-top: 12px; }
+.tb-lbls div { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #BBC9D1; }
+.tb-lbls b { font-size: 24px; line-height: 1.2; white-space: nowrap; }
+.tb-lbls .l1 b { color: #ff9ec7; } .tb-lbls .l2 b { color: #c9b3ff; }
+@media (min-width: 900px) { .tb-top b { font-size: 52px; } }
+.tot-card .when-line b { color: #c9b3ff; }
