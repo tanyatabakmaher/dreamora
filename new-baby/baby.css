@@ -136,7 +136,6 @@
   .cx-a .st-rows { flex: 1; display: flex; flex-direction: column; margin-bottom: 0; }
   .cx-a .st-rows > div { flex: 1; align-items: center; }
   .cx-a .mini-cov { margin-top: 14px; }
-  .cx-b .cx-sec:last-child { margin-top: auto; }
 }
 .cal-due { display: block; margin-top: 6px; font-size: 12.5px; color: var(--text-muted); } .cal-due span { color: var(--text-secondary); font-weight: 600; }
 
@@ -149,3 +148,16 @@
 .band.calc .mc-bar i { background: var(--hl-c); } .band.calc .mc-top b { color: var(--hl-c); }
 .band.calc .s-r { filter: none; }
 .split i + i { margin-inline-start: 2px; }
+
+/* the summary is its own section: one centred card */
+.band.total { padding-top: 34px; }
+.tot-card { max-width: 720px; margin: 0 auto; padding: 22px 20px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface-1); }
+.tot-main { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: var(--text-secondary); font-size: 16px; }
+.tot-main b { font-size: 40px; line-height: 1.1; color: #fff; }
+.tot-card .split { margin-bottom: 8px; }
+.tot-card .split i.c-t1 { background: var(--hl-a); } .tot-card .split i.c-t2 { background: var(--hl-m); }
+.tot-card .both { margin: 0 0 12px; }
+.tot-card .both-row { font-size: 16px; } .tot-card .both-row b { font-size: 22px; }
+.tot-card .when-line { margin: 0 0 10px; }
+.tot-card .btn { margin-top: 6px; }
+@media (min-width: 900px) { .tot-card { padding: 28px 32px; } .tot-main b { font-size: 52px; } }

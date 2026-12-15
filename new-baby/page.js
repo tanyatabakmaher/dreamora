@@ -92,6 +92,7 @@ function render() {
   $("o-off").textContent = money(c.allowance); $("o-net").textContent = money(c.net);
   $("o-net-sub").textContent = "בממוצע " + money(Math.round(c.net / 12)) + " בחודש.";
   $("t-a").textContent = money(need); $("t-b").textContent = money(c.net); $("t-all").textContent = money(need + c.net);
+  { const tt = Math.max(1, need + c.net); $("t-s1").style.width = pct(need, tt); $("t-s2").style.width = pct(Math.max(0, c.net), tt); }
   $("t-line").innerHTML = "בשנה הראשונה בבית: <b class=\"hl-m\">" + money(Math.round(c.net / 12)) + "</b> בחודש בממוצע.";
   $("t-note").textContent = yearly > 0 ? "ועוד " + money(perMonth) + " בחודש עד הלידה, כדי להגיע אליה מוכנים." : "";
 }
