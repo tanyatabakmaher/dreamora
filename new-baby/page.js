@@ -50,7 +50,7 @@ function render() {
   const p = prep(S), need = p.total;
   p.st.forEach((v, i) => { $("sv-" + i).textContent = money(v); $("a-r" + i).textContent = money(v); $("a-b" + i).style.width = pct(v, need); });
   $("a-total").textContent = money(need); $("st-total").textContent = money(need); $("br-sum").textContent = money(need);
-  $("a-grant").textContent = money(p.grant); $("p-grant").textContent = money(p.grant);
+  $("p-grant").textContent = money(p.grant);
 
   const c = cost(S);
   const saved = S.mon * S.mb, haveShare = need ? Math.min(1, S.have / need) : 1, saveShare = need ? Math.min(1 - haveShare, saved / need) : 0;

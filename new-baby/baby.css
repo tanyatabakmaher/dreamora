@@ -110,8 +110,8 @@
 @media (min-width: 900px) {
   .gd-grid.dp-grid.cx-a { gap: 18px; }
   .cx-a .cx-cover, .cx-a .cx-sum { order: 0; }
-  .cx-zone { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-  .gd-grid.dp-grid.cx-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .cx-zone { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+  .gd-grid.dp-grid.cx-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
   .cx-row { grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
   .mini-cov { display: block; }
 }
@@ -129,5 +129,12 @@
 }
 
 /* the result stays in view while scrolling only when the whole card fits the window; otherwise it scrolls with the page so its bottom can be reached */
-@media (min-width: 900px) and (min-height: 600px) { .cx-zone > .cx-sum { position: sticky; top: 80px; } }
-@media (min-width: 900px) and (min-height: 840px) { .cx-b > .cx-sum { position: sticky; top: 76px; } }
+
+/* the inputs and the result are always the same height, so nothing slides while scrolling */
+@media (min-width: 900px) {
+  .cx-sum { display: flex; flex-direction: column; }
+  .cx-a .st-rows { flex: 1; display: flex; flex-direction: column; margin-bottom: 0; }
+  .cx-a .st-rows > div { flex: 1; align-items: center; }
+  .cx-a .mini-cov { margin-top: 14px; }
+  .cx-b .cx-sec:last-child { margin-top: auto; }
+}
