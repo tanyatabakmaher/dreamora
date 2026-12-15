@@ -142,8 +142,8 @@
 
 /* colours of this page: pink, violet, lilac and the site's gold. The four stations always keep their order: pink, violet, lilac, gold */
 .band.calc, .band.bridge { --hl-c: #ff9ec7; --hl-m: #a58cff; --hl-b: #e0d2ff; --hl-p: #f5c26b; --money-start: #a58cff; --money-dep: #ff9ec7; --money-int: #e0d2ff; }
-.band.calc { --h: var(--hl-c); } .band.calc.calc-b { --h: var(--hl-m); }
-.cx .col-h { color: var(--hl-c); } .cx .stp { background: var(--hl-c); }
+.band.calc, .band.calc.calc-b { --h: var(--hl-a); }
+.cx .col-h { color: var(--hl-a); } .cx .stp { background: var(--hl-c); }
 .band.calc .gd-split .c-cl, .band.calc i.c-cl { background: var(--hl-m); } .band.calc .gd-rows dt.c-cl { color: var(--hl-m); } .band.calc .gd-rows div:has(.c-cl) dd { --c: var(--hl-m); }
 .band.calc .when-line { background: rgba(165, 140, 255, .1); border-color: rgba(165, 140, 255, .34); }
 .band.calc .mc-bar i { background: var(--hl-c); } .band.calc .mc-top b { color: var(--hl-c); }
