@@ -460,15 +460,6 @@ html body .cmp tbody b.amt, html body .cmp tbody b.pct, html body .cmp tbody b.a
 @media (max-width: 380px) { .ctl-top { flex-wrap: nowrap; } .ctl-top > label { flex: 1 1 0; } }
 .ctl-top > label { text-wrap: balance; }
 
-/* legend lives in the caption under the photo */
-.needs-banner figcaption { align-items: flex-start; }
-.needs-banner figcaption svg { margin-top: 2px; }
-.needs-banner .cap-t { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.needs-banner figcaption .chp-lg { margin: 0; gap: 6px 16px; font-size: 12.5px; }
-.needs-banner figcaption .chp-lg .chp { width: 16px; height: 16px; }
-@media (min-width: 900px) { .needs-banner figcaption .chp-lg { align-self: flex-end; } }
-@media (min-width: 900px) {
-  .needs-banner .cap-t { flex-direction: row; align-items: flex-start; gap: 20px; }
-  .needs-banner .cap-t > span { flex: 1; min-width: 0; }
-  .needs-banner figcaption .chp-lg { flex-direction: column; flex-wrap: nowrap; align-self: flex-start; gap: 6px; flex: none; }
-}
+/* price-level legend inside the basket card, under the bar */
+.nb-sum .chp-lg { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--border); gap: 6px 18px; font-size: 13px; }
+.nb-sum .chp-lg .chp { width: 18px; height: 18px; }
