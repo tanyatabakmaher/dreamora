@@ -63,11 +63,22 @@ function render() {
   $("lg-i").textContent = money(Math.min(S.have, need)); $("lg-d").textContent = money(Math.round(saveShare * need));
   $("lg-r").textContent = money(Math.round(short));
   const now = new Date(), due = new Date(now.getFullYear(), now.getMonth() + S.mb, now.getDate()), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  $("o-days").textContent = num(Math.max(1, Math.round((due - today) / 864e5)));
-  $("o-date").textContent = due.toLocaleDateString("he-IL", { month: "long", year: "numeric" });
-  $("o-when").innerHTML = short <= 0
-    ? "בחיסכון של <b class=\"hl-m\">" + money(S.mon) + "</b> בחודש תגיעו לסכום <b class=\"hl-y\">לפני הלידה</b>."
-    : "בחיסכון של <b class=\"hl-m\">" + money(S.mon) + "</b> בחודש יחסרו לכם <b class=\"hl-y\">" + money(Math.round(short)) + "</b> עד הלידה.";
+  const mY = (d) => d.toLocaleDateString("he-IL", { month: "long", year: "numeric" });
+  const left = Math.max(0, need - S.have), mths = left <= 0 ? 0 : Math.ceil(left / S.mon);
+  const reach = new Date(now.getFullYear(), now.getMonth() + mths, now.getDate());
+  const word = (n) => n === 1 ? "חודש" : n === 2 ? "חודשיים" : n + " חודשים";
+  $("o-pre").textContent = mths === 0 ? "כבר" : "עוד";
+  $("o-days").textContent = mths === 0 ? "✓" : mths > 120 ? "10+" : num(mths);
+  $("o-unit").textContent = mths === 0 ? "יש הכול" : mths > 120 ? "שנים" : mths === 1 ? "חודש" : "חודשים";
+  $("o-date").textContent = mths === 0 ? "היום" : mths > 120 ? "—" : mY(reach);
+  $("o-due").textContent = mY(due);
+  const gap = Math.abs(mths - S.mb);
+  $("o-when").innerHTML = mths === 0
+    ? "יש כבר בצד את כל הסכום, <b class=\"hl-y\">" + word(S.mb) + " לפני הלידה</b>."
+    : mths > 120 ? "בחיסכון של <b class=\"hl-m\">" + money(S.mon) + "</b> בחודש ייקח יותר מ-10 שנים להגיע לסכום."
+    : mths <= S.mb
+      ? "בחיסכון של <b class=\"hl-m\">" + money(S.mon) + "</b> בחודש הסכום המלא יהיה בצד ב<b class=\"hl-y\">" + mY(reach) + "</b>" + (gap ? ", " + word(gap) + " לפני הלידה." : ", ממש לפני הלידה.")
+      : "בחיסכון של <b class=\"hl-m\">" + money(S.mon) + "</b> בחודש הסכום המלא יהיה בצד רק ב<b class=\"hl-y\">" + mY(reach) + "</b>, " + word(gap) + " אחרי הלידה. עד הלידה יחסרו <b class=\"hl-y\">" + money(Math.round(short)) + "</b>.";
   const perMonth = Math.max(0, Math.ceil((need - S.have) / S.mb / 50) * 50);
   const yearly = Math.max(0, Math.ceil(c.net / 12 / 50) * 50);
   $("o-need").innerHTML = perMonth > 0 ? "כדי לכסות הכול עד שהתינוק בבית צריך לשים בצד <b>" + money(perMonth) + "</b> בחודש." : "החלק הראשון מכוסה.";
