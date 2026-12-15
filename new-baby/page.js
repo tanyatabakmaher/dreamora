@@ -167,6 +167,35 @@ $("year").textContent = new Date().getFullYear();
   paint();
 })();
 
+/* phone accordions: table rows, the three card lists and long notes. They apply only on phones and only when this script runs, so the content stays plain without it */
+(function () {
+  const mq = matchMedia("(max-width: 599px)");
+  document.documentElement.classList.add("js-acc");
+  const CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg>';
+  const flip = (el, btn) => { const on = !el.classList.contains("open"); el.classList.toggle("open", on); if (btn) btn.setAttribute("aria-expanded", String(on)); };
+  document.querySelectorAll(".cmp").forEach((t) => t.querySelectorAll("tbody tr").forEach((tr, i) => {
+    const btn = tr.querySelector(".rw-ch");
+    if (i === 0) { tr.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
+    tr.addEventListener("click", (e) => {
+      if (!mq.matches) return;
+      const td = e.target.closest("td");
+      if (td && !(t.classList.contains("acc-p") && td === tr.querySelector("td"))) return;
+      flip(tr, btn);
+    });
+  }));
+  document.querySelectorAll(".six").forEach((ul) => ul.querySelectorAll("li").forEach((li, i) => {
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "rw-ch"; btn.setAttribute("aria-label", "הצגת הפרטים"); btn.setAttribute("aria-expanded", i === 0 ? "true" : "false"); btn.innerHTML = CHEV;
+    li.appendChild(btn); if (i === 0) li.classList.add("open");
+    li.addEventListener("click", (e) => { if (!mq.matches || e.target.closest(".ds")) return; flip(li, btn); });
+  }));
+  document.querySelectorAll(".note, .disc").forEach((p) => {
+    if (p.textContent.length < 120) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "note-tg"; b.setAttribute("aria-expanded", "false");
+    b.innerHTML = "<span>" + (p.classList.contains("disc") ? "איך חישבנו והסתייגויות" : "מקורות והסתייגויות") + "</span>" + CHEV;
+    p.classList.add("acc-note"); p.before(b);
+    b.addEventListener("click", () => flip(p, b));
+  });
+})();
 mountCookieBar();
 let viewSent = false;
 const pageView = () => { if (!viewSent && window.gtag) { viewSent = true; track("page_view"); } };

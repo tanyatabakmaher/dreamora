@@ -412,3 +412,42 @@ html body .cmp tbody b.amt, html body .cmp tbody b.pct, html body .cmp tbody b.a
   .tot-foot-t .when-line { margin: 0 0 6px; }
   .tot-foot .btn.btn-block { width: auto; flex: none; margin: 0; padding-inline: 34px; }
 }
+
+/* phone accordions (only when page.js marks the page) */
+.rw-ic, .rw-ch, .rw-pill, .note-tg { display: none; }
+@media (max-width: 599px) {
+  html.js-acc .needs .needs-combo .table-wrap, html.js-acc .table-wrap:has(.cmp) { border: 0; background: none; border-radius: 0; overflow: visible; }
+  html.js-acc .cmp tbody tr, html.js-acc .six li { display: grid; grid-template-columns: 40px minmax(0, 1fr) 28px; column-gap: 12px; align-items: center; margin: 0 0 8px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-1); cursor: pointer; }
+  html.js-acc .cmp tbody tr:last-child, html.js-acc .six li:last-child { margin-bottom: 0; border-bottom: 1px solid var(--border); }
+  html.js-acc .cmp tbody th { display: contents; }
+  html.js-acc .rw-ic { display: flex; grid-column: 1; grid-row: 1 / span 2; width: 40px; height: 40px; border-radius: 50%; align-items: center; justify-content: center; background: var(--k); color: #0C1722; }
+  html.js-acc .acc-0 .rw-ic, html.js-acc .six .ic { grid-row: 1; }
+  html.js-acc .rw-nm { grid-column: 2; grid-row: 1; font-size: 15px; font-weight: 500; line-height: 1.3; color: #F6F2E9; white-space: normal; }
+  html.js-acc .rw-pill, html.js-acc .acc-p tbody td:first-of-type { display: inline-block; grid-column: 2; grid-row: 2; justify-self: start; margin-top: 5px; padding: 2px 10px; border: 1px solid var(--k) !important; border-radius: 999px; font-size: 12.5px; font-weight: 500; line-height: 1.5; color: var(--k); }
+  html.js-acc .acc-p tbody td:first-of-type b, html.js-acc .acc-p tbody td:first-of-type { color: var(--k); font-weight: 500; }
+  html.js-acc .acc-p tbody td:first-of-type::before { content: none; }
+  html.js-acc .rw-ch, html.js-acc .six .rw-ch { display: flex; grid-column: 3; grid-row: 1 / span 2; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: #BBC9D1; cursor: pointer; }
+  html.js-acc .acc-0 .rw-ch, html.js-acc .six .rw-ch { grid-row: 1; }
+  html.js-acc .rw-ch svg { transition: transform .2s; }
+  html.js-acc tr.open .rw-ch svg, html.js-acc .six li.open .rw-ch svg { transform: rotate(180deg); }
+  html.js-acc .cmp tbody td { display: none; grid-column: 1 / -1; margin-top: 10px; padding: 10px 0 0 !important; border: 0; border-top: 1px solid var(--border) !important; font-size: 14px; line-height: 1.55; color: #BBC9D1; font-weight: 400; }
+  html.js-acc .acc-p tbody td:first-of-type { margin-top: 5px; padding: 2px 10px !important; border-top: 1px solid var(--k) !important; }
+  html.js-acc .cmp tbody tr.open td:not(:first-of-type), html.js-acc .acc-n tbody tr.open td, html.js-acc .acc-0 tbody tr.open td { display: block; }
+  html.js-acc .acc-n tbody td:first-of-type, html.js-acc .acc-0 tbody td:first-of-type { margin-top: 10px; }
+  html.js-acc .cmp tbody td + td { margin-top: 0; padding-top: 6px !important; border-top: 0 !important; }
+  html.js-acc .cmp tbody tr.open td:nth-of-type(2) { border-top: 0; }
+  html.js-acc .six li { align-content: center; gap: 0 12px; }
+  html.js-acc .six .ic { width: 40px; height: 40px; }
+  html.js-acc .six b { grid-column: 2; grid-row: 1; font-size: 15px; font-weight: 500; color: #F6F2E9; }
+  html.js-acc .six .ds { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13.5px; line-height: 1.55; }
+  html.js-acc .six li.open .ds { display: block; }
+  html.js-acc .acc-note:not(.open) { display: none; }
+  html.js-acc .note-tg { display: flex; align-items: center; gap: 6px; margin: 10px 0 4px; padding: 6px 0; border: 0; background: none; color: #BBC9D1; font: inherit; font-size: 13.5px; cursor: pointer; }
+  html.js-acc .note-tg svg { transition: transform .2s; }
+  html.js-acc .note-tg[aria-expanded="true"] svg { transform: rotate(180deg); }
+}
+.cmp tbody tr:nth-child(8) { --k: var(--hl-c); }
+@media (max-width: 599px) {
+  html.js-acc .acc-p tbody tr.open td:nth-of-type(2) { margin-top: 10px; padding-top: 10px !important; border-top: 1px solid var(--border) !important; }
+}
+@media (max-width: 380px) { .ctl-top { flex-wrap: wrap; row-gap: 6px; } .ctl-top > label { flex: 1 1 100%; } .ctl-val { margin-inline-start: auto; } }
