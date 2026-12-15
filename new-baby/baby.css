@@ -451,3 +451,11 @@ html body .cmp tbody b.amt, html body .cmp tbody b.pct, html body .cmp tbody b.a
   html.js-acc .acc-p tbody tr.open td:nth-of-type(2) { margin-top: 10px; padding-top: 10px !important; border-top: 1px solid var(--border) !important; }
 }
 @media (max-width: 380px) { .ctl-top { flex-wrap: wrap; row-gap: 6px; } .ctl-top > label { flex: 1 1 100%; } .ctl-val { margin-inline-start: auto; } }
+/* slider values: same number face as the rest of the page, with a clear gap before the shekel sign */
+.ctl-val, .ctl-val input { font-family: "Heebo", "Noto Sans Hebrew", Arial, sans-serif; font-weight: 600; letter-spacing: 0; word-spacing: .12em; }
+.ctl-val { direction: rtl; }
+/* slider label may wrap, and the value never leaves the card */
+.ctl-top > label { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.35; }
+.ctl-top > .ctl-val { flex: none; }
+@media (max-width: 380px) { .ctl-top { flex-wrap: nowrap; } .ctl-top > label { flex: 1 1 0; } }
+.ctl-top > label { text-wrap: balance; }
