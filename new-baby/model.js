@@ -15,7 +15,7 @@ export const ITEMS = [
 export const TESTS = [0, 1500, 4800]; /* only the basket / early scan and nuchal translucency / plus a NIPT blood test (about 3,250 in the 2021 price list we found) */
 export const MAT = [400, 1200, 3000]; /* maternity clothes, vitamins and pillows: basic, usual, invested (our estimate) */
 export const COURSE = [0, 300, 1500]; /* none / hospital or health-fund course (200 to 400) / private course (1,000 to 2,000) */
-export const DOULA = [0, 4000]; /* none / a doula for pregnancy and birth (3,500 to 4,600) */
+export const DOULA = [0, 4000, 4750]; /* none / a doula for pregnancy and birth (3,500 to 4,600) / the same plus one meeting after the birth (500 to 1,000) */
 export const LACT = [0, 200, 650]; /* none / a phone consultation (about 200) / a home visit (450 to 850) */
 export const HOTEL = [0, 1900, 7000]; /* none / two nights at a maternity hotel from 950 a night / two nights at a boutique one (6,600 to 7,500) */
 export const EVENT = [0, 6000, 12000, 20000]; /* none / modest / usual / large: a brit or another celebration */
@@ -46,8 +46,8 @@ export function prep(S) {
   const items = purchases(S);
   const st = [
     TESTS[S.tests] + MAT[S.mat],
-    COURSE[S.course] + DOULA[S.doula] + LACT[S.lact],
-    HOTEL[S.hotel] + S.birth,
+    COURSE[S.course] + LACT[S.lact],
+    DOULA[S.doula] + HOTEL[S.hotel] + S.birth,
     items + S.car + EVENT[S.event]
   ];
   return { st, items, total: st.reduce((a, b) => a + b, 0), grant: GRANT[S.order] };
