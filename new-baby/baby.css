@@ -466,3 +466,4 @@ html body .cmp tbody b.amt, html body .cmp tbody b.pct, html body .cmp tbody b.a
 .needs-banner .cap-t { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .needs-banner figcaption .chp-lg { margin: 0; gap: 6px 16px; font-size: 12.5px; }
 .needs-banner figcaption .chp-lg .chp { width: 16px; height: 16px; }
+@media (min-width: 900px) { .needs-banner figcaption .chp-lg { align-self: flex-end; } }
