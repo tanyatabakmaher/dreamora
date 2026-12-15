@@ -22,7 +22,7 @@ export const EVENT = [0, 6000, 12000, 20000]; /* none / modest / usual / large: 
 export const HOSPITAL = 18350; /* what Bituach Leumi pays the hospital for the birth itself, from April 2026: not our cost */
 
 /* monthly running costs by level */
-export const DIAPERS = [300, 375, 450];
+export const DIAPERS = [250, 375, 500]; /* diapers, wipes and changing pads a month: reusable cloth (our estimate: a starter set spread over the year, washing, wipes) / usual, the middle of the 300 to 450 range in the Bizportal article / brands (our estimate) */
 export const EXTRAS = [100, 250, 450];
 export const FORMULA = 400; /* a month of formula for a baby fed only on it; the share is chosen: 0, a half, all */
 export const FEED = [0, 0.5, 1];
@@ -55,7 +55,7 @@ export function prep(S) {
 
 /* part 2: the first year at home */
 export function cost(S) {
-  const diapers = DIAPERS[S.level] * 12, extras = EXTRAS[S.level] * 12, formula = Math.round(FORMULA * FEED[S.feed]) * 12;
+  const diapers = DIAPERS[S.dia] * 12, extras = EXTRAS[S.level] * 12, formula = Math.round(FORMULA * FEED[S.feed]) * 12;
   const careMonths = Math.max(0, 12 - S.start), care = CARE[S.care] * careMonths;
   const running = diapers + extras + formula + care;
   /* income: the allowance covers the paid weeks in full, so only unpaid weeks and fewer hours cost money */

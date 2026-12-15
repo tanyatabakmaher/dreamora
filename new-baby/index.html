@@ -63,7 +63,7 @@
 <link rel="stylesheet" href="../post-army-trip/trip.css?v=20261212a">
 <link rel="stylesheet" href="../grant-and-deposit/grant.css?v=20261212b">
 <link rel="stylesheet" href="../down-payment/dp.css?v=20261212a">
-<link rel="stylesheet" href="baby.css?v=20261215z">
+<link rel="stylesheet" href="baby.css?v=20261216c">
 <link rel="stylesheet" href="../landing/sitenav.css?v=20261214e">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="he_IL">
@@ -302,26 +302,36 @@
 <h4 class="col-h">מה עולה לגדל אותו</h4>
             <p class="fl" id="fl-feed">האכלה</p>
             <div class="tp-seg" id="feed" role="group" aria-labelledby="fl-feed">
-              <button type="button" data-v="0" aria-pressed="false">הנקה</button>
-              <button type="button" data-v="1" aria-pressed="true">משולבת</button>
-              <button type="button" data-v="2" aria-pressed="false">תמ&quot;ל</button>
+              <button type="button" data-v="0" aria-pressed="false" data-h="הנקה בלבד, בלי הוצאה על תמ&quot;ל. 0 ₪ בחודש.">הנקה</button>
+              <button type="button" data-v="1" aria-pressed="true" data-h="חצי מהאכלות בתמ&quot;ל, כ-200 ₪ בחודש (הערכה שלנו).">משולבת</button>
+              <button type="button" data-v="2" aria-pressed="false" data-h="תמ&quot;ל מלא, כ-400 ₪ בחודש (הערכה שלנו).">תמ&quot;ל</button>
             </div>
+            <p class="hint hint-s" data-for="feed"></p>
+            <p class="fl" id="fl-dia">חיתולים, מגבונים ומשטחי החתלה</p>
+            <div class="tp-seg" id="dia" role="group" aria-labelledby="fl-dia">
+              <button type="button" data-v="0" aria-pressed="false" data-h="חיתולי בד, כ-250 ₪ בחודש (הערכה שלנו): ערכת התחלה מחולקת על השנה, כביסה ומגבונים רחיצים.">רב-פעמי</button>
+              <button type="button" data-v="1" aria-pressed="true" data-h="חיתולים חד-פעמיים, מגבונים ומשטחי החתלה, כ-375 ₪ בחודש. אמצע הטווח של 300 עד 450 ₪ לפי ביזפורטל.">רגיל</button>
+              <button type="button" data-v="2" aria-pressed="false" data-h="חיתולים ומגבונים ממותגים ומשטחי החתלה, כ-500 ₪ בחודש (הערכה שלנו).">מותגים</button>
+            </div>
+            <p class="hint hint-s" data-for="dia"></p>
             <p class="fl" id="fl-care">מסגרת</p>
             <div class="tp-seg seg4" id="care" role="group" aria-labelledby="fl-care">
-              <button type="button" data-v="0" aria-pressed="false">בבית או עם סבים</button>
-              <button type="button" data-v="1" aria-pressed="false">מעון מסובסד</button>
-              <button type="button" data-v="2" aria-pressed="true">מעון או גן פרטי</button>
-              <button type="button" data-v="3" aria-pressed="false">מטפלת פרטית</button>
+              <button type="button" data-v="0" aria-pressed="false" data-h="בבית או עם הסבים, 0 ₪ בחודש.">בבית או עם סבים</button>
+              <button type="button" data-v="1" aria-pressed="false" data-h="מעון מסובסד, כ-1,800 ₪ בחודש (הערכה שלנו לפי סבסוד של 400 עד 2,500 ₪ לפי דרגה).">מעון מסובסד</button>
+              <button type="button" data-v="2" aria-pressed="true" data-h="מעון או גן פרטי, כ-5,500 ₪ בחודש. אמצע הטווח של 4,500 עד 6,500 ₪ לפי ביזפורטל.">מעון או גן פרטי</button>
+              <button type="button" data-v="3" aria-pressed="false" data-h="מטפלת פרטית, כ-9,900 ₪ בחודש. אמצע הטווח של 7,900 עד 11,900 ₪ לפי ביזפורטל.">מטפלת פרטית</button>
             </div>
+            <p class="hint hint-s" data-for="care"></p>
             <div class="ctl s"><div class="ctl-top"><label for="start-r">גיל התינוק בכניסה למסגרת</label><span class="ctl-val" id="start-v"></span></div>
               <input type="range" id="start-r" min="3" max="12" step="1"></div>
-            <p class="hint">רמת החיתולים והשונות נקבעת לפי רמת הציוד בחישוב הראשון.</p>
+            <p class="hint">ההוצאות השונות נקבעות לפי רמת הציוד בחישוב הראשון.</p>
         </div>
         <div class="cx-sec cx-res" aria-live="polite">
           <p class="r-h">מה יוצא מהכיס</p><p class="r-s">הוצאות השנה על התינוק</p>
-          <div class="rg"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="17"/><circle class="sg sb0" id="b-g0" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)"/><circle class="sg sb1" id="b-g1" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)"/></svg><div class="mid"><span>סך הכול</span><b class="num" id="o-total">0 ₪</b></div></div>
+          <div class="rg"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="17"/><circle class="sg sb0" id="b-g0" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)"/><circle class="sg sb1" id="b-g1" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)"/><circle class="sg sb2" id="b-g2" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)"/></svg><div class="mid"><span>סך הכול</span><b class="num" id="o-total">0 ₪</b></div></div>
           <ul class="lgd">
-            <li><i class="d d-b0"></i><span class="ln">חיתולים, האכלה ושונות</span><b class="num" id="e-food"></b></li>
+            <li><i class="d d-b0"></i><span class="ln">חיתולים, מגבונים והחתלה</span><b class="num" id="e-dia"></b></li>
+            <li><i class="d d-bf"></i><span class="ln">האכלה והוצאות שונות</span><b class="num" id="e-food"></b></li>
             <li><i class="d d-b1"></i><span class="ln" id="e-care-n">מסגרת</span><b class="num" id="e-care"></b></li>
           </ul>
         </div>
@@ -333,13 +343,16 @@
               <input type="range" id="sal-r" min="6000" max="40000" step="500"></div>
             <p class="fl" id="fl-paid">דמי לידה</p>
             <div class="tp-seg" id="paid" role="group" aria-labelledby="fl-paid">
-              <button type="button" data-v="15" aria-pressed="true">15 שבועות</button>
-              <button type="button" data-v="8" aria-pressed="false">8 שבועות</button>
+              <button type="button" data-v="15" aria-pressed="true" data-h="15 שבועות בתשלום. השכר מתחלף במלואו עד תקרה של כ-52,570 ₪ בחודש.">15 שבועות</button>
+              <button type="button" data-v="8" aria-pressed="false" data-h="זכאות חלקית: 8 שבועות בתשלום, ואחריהם 7 שבועות שמחושבים כחופשה ללא תשלום.">8 שבועות</button>
             </div>
+            <p class="hint hint-s" data-for="paid"></p>
             <div class="ctl u"><div class="ctl-top"><label for="unp-r">שבועות חופשה ללא תשלום</label><span class="ctl-val" id="unp-v"></span></div>
               <input type="range" id="unp-r" min="0" max="11" step="1"></div>
+            <p class="hint hint-s" id="unp-h"></p>
             <div class="ctl c"><div class="ctl-top"><label for="cut-r">צמצום משרה אחרי החזרה</label><span class="ctl-val" id="cut-v"></span></div>
               <input type="range" id="cut-r" min="0" max="40" step="5"></div>
+            <p class="hint hint-s" id="cut-h"></p>
         </div>
         <div class="cx-sec cx-res" aria-live="polite">
           <p class="r-h">מה קורה להכנסה שלך</p><p class="r-s">שכר שנתי של מי שיוצאת לחופשה</p>
@@ -364,7 +377,7 @@
         <p class="eq-sub" id="o-net-sub"></p>
       </div>
     </div>
-    <p class="disc dp-disc">הערכה. חיתולים 300 עד 450 ₪ בחודש לפי ביזפורטל, וחודש תמ&quot;ל מלא חישבנו ב-400 ₪. מעון פרטי 5,500 ₪ ומטפלת 9,900 ₪ בחודש הם אמצע הטווחים שפורסמו, ומעון מסובסד 1,800 ₪ הוא הערכה שלנו לפי סבסוד של 400 עד 2,500 ₪ לפי דרגה. בדמי לידה חישבנו שהשכר מתחלף במלואו עד התקרה, ולכן רק שבועות ללא תשלום וצמצום משרה מוסיפים הפסד. הפסדי זכויות כמו הבראה והפרשות לפנסיה לא חושבו. מענק הלידה נספר בחישוב הראשון ולא בשני. המחיר בפועל משתנה בין חנויות ומשפחות.</p>
+    <p class="disc dp-disc">הערכה. חיתולים, מגבונים וקרמים 300 עד 450 ₪ בחודש לפי ביזפורטל, ואת הרמה הרגילה חישבנו ב-375 ₪. חיתולי בד רב-פעמיים (250 ₪) ומותגים (500 ₪) הם הערכה שלנו, וחודש תמ&quot;ל מלא חישבנו ב-400 ₪. מעון פרטי 5,500 ₪ ומטפלת 9,900 ₪ בחודש הם אמצע הטווחים שפורסמו, ומעון מסובסד 1,800 ₪ הוא הערכה שלנו לפי סבסוד של 400 עד 2,500 ₪ לפי דרגה. בדמי לידה חישבנו שהשכר מתחלף במלואו עד התקרה, ולכן רק שבועות ללא תשלום וצמצום משרה מוסיפים הפסד. הפסדי זכויות כמו הבראה והפרשות לפנסיה לא חושבו. מענק הלידה נספר בחישוב הראשון ולא בשני. המחיר בפועל משתנה בין חנויות ומשפחות.</p>
   </section>
 
   <section class="band calc total" id="total" aria-labelledby="tot-h">
@@ -596,6 +609,6 @@
 <div class="sticky" id="sticky"><div class="st-in"><span class="st-when"><small>עד שהתינוק בבית</small><b id="st-total"></b></span><a class="btn btn-primary" href="../app/#signup" data-signup="sticky">ליצור מטרה ללידה</a></div></div>
 
 <script src="../landing/sitenav.js?v=20261214e" defer></script>
-<script type="module" src="page.js?v=20261215z"></script>
+<script type="module" src="page.js?v=20261216c"></script>
 </body>
 </html>

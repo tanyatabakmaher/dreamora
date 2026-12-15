@@ -6,14 +6,14 @@ import { cost, prep, purchases } from "./model.js";
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "new_baby" }, params)); };
 
-const S = { order: 1, level: 1, car: 0, birth: 0, wk: 14, mb: 6, have: 0, mon: 2000, tests: 1, mat: 1, course: 1, doula: 0, lact: 1, hotel: 0, event: 0, feed: 1, care: 2, start: 6, salary: 12000, paid: 15, unpaid: 0, cut: 0 };
+const S = { order: 1, level: 1, car: 0, birth: 0, wk: 14, mb: 6, have: 0, mon: 2000, tests: 1, mat: 1, course: 1, doula: 0, lact: 1, hotel: 0, event: 0, feed: 1, dia: 1, care: 2, start: 6, salary: 12000, paid: 15, unpaid: 0, cut: 0 };
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 const range = (id, key) => $(id).addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); });
 ["car-r:car", "birth-r:birth", "have-r:have", "mon-r:mon", "start-r:start", "sal-r:salary", "unp-r:unpaid", "cut-r:cut"].forEach((p) => { const [id, key] = p.split(":"); range(id, key); });
 const mbOf = (wk) => Math.max(1, Math.ceil((40 - wk) * 7 / 30.44));
 $("wk-r").addEventListener("input", (e) => { S.wk = Number(e.target.value); S.mb = mbOf(S.wk); started(); render(); });
-const SEGS = ["order", "level", "tests", "mat", "course", "doula", "lact", "hotel", "event", "feed", "care", "paid"];
+const SEGS = ["order", "level", "tests", "mat", "course", "doula", "lact", "hotel", "event", "feed", "dia", "care", "paid"];
 SEGS.forEach((k) => $(k).addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.disabled) return;
   S[k] = Number(b.dataset.v);
@@ -99,12 +99,14 @@ function render() {
   /* part 2 */
   const food = c.diapers + c.extras + c.formula, sal12 = S.salary * 12, mat = Math.min(sal12, Math.round(sal12 * S.paid / 52)), work = Math.max(0, sal12 - mat - c.lost);
   const careName = (document.querySelector("#care [aria-pressed=true]") || {}).textContent || "מסגרת";
-  ringSet("b-g", [food, c.care]); ringSet("i-g", [work, mat, c.lost]);
-  $("o-total").textContent = money(c.running); $("e-food").textContent = money(food);
+  ringSet("b-g", [c.diapers, c.formula + c.extras, c.care]); ringSet("i-g", [work, mat, c.lost]);
+  $("o-total").textContent = money(c.running); $("e-dia").textContent = money(c.diapers); $("e-food").textContent = money(c.formula + c.extras);
   $("e-care-n").textContent = c.care ? careName + ", " + monthsWord(c.careMonths) : "בלי מסגרת בשנה הראשונה"; $("e-care").textContent = money(c.care);
   $("i-mid").textContent = money(c.lost); $("i-work").textContent = money(work); $("i-mat").textContent = money(mat); $("i-lostv").textContent = money(c.lost);
   $("o-run").textContent = money(c.running); $("o-lost").textContent = money(c.lost);
   $("o-lost-sub").innerHTML = rich(c.lost ? "שבועות ללא תשלום " + money(c.unpaid) + (c.hours ? ", צמצום משרה " + money(c.hours) : "") : "דמי הלידה מחליפים את השכר בשבועות המשולמים, אז לא נפגע שכר.");
+  $("unp-h").innerHTML = rich("כל שבוע ללא תשלום עולה כ-" + money(Math.round(S.salary * 12 / 52 / 10) * 10) + " משכר של " + money(S.salary) + " בחודש.");
+  $("cut-h").innerHTML = rich(S.cut ? "צמצום של " + S.cut + "% אחרי החזרה עולה כ-" + money(c.hours) + " בשנה הראשונה." : "בלי צמצום, השכר אחרי החזרה לעבודה נשמר במלואו.");
   $("o-off").textContent = money(c.allowance); $("o-net").textContent = money(c.net);
   $("o-net-sub").innerHTML = rich("בממוצע " + money(Math.round(c.net / 12)) + " בחודש.");
   $("t-a").textContent = money(need); $("t-b").textContent = money(c.net); $("t-all").textContent = money(need + c.net);
