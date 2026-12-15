@@ -56,7 +56,7 @@
 .band.bridge { padding-top: 34px; }
 .bridge-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid color-mix(in srgb, var(--hl-m) 38%, var(--border)); border-radius: var(--radius-card); background: linear-gradient(160deg, color-mix(in srgb, var(--hl-m) 15%, var(--surface-1)), var(--surface-1) 72%); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
 .bridge-img { margin: 0; }
-.bridge-img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; object-position: 50% 42%; }
+.bridge-img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; object-position: 50% 30%; }
 .bridge-text { padding: 18px 18px 20px; text-align: start; }
 .bridge-text h2 { margin: 0 0 8px; text-align: start; font-size: 25px; line-height: 1.25; }
 .bridge .bridge-text h2::after { display: none !important; }
