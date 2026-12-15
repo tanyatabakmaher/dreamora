@@ -63,7 +63,7 @@
 <link rel="stylesheet" href="../post-army-trip/trip.css?v=20261212a">
 <link rel="stylesheet" href="../grant-and-deposit/grant.css?v=20261212b">
 <link rel="stylesheet" href="../down-payment/dp.css?v=20261212a">
-<link rel="stylesheet" href="baby.css?v=20261215w">
+<link rel="stylesheet" href="baby.css?v=20261215x">
 <link rel="stylesheet" href="../landing/sitenav.css?v=20261214e">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="he_IL">
@@ -113,25 +113,36 @@
     <p class="lead">בוחרים מה כלול בכל תחנה ורואים כמה זה עולה ומתי מספיק לחסוך. אחריו בא חישוב השנה הראשונה, ובסוף רואים את שניהם ביחד.</p>
     <div class="gd-grid dp-grid cx cx-a" id="calc-card">
       <div class="dp-card cx-basics">
-        <div class="bs-head">
-          <span class="bs-t"><span class="bs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 10.5v.01M15 10.5v.01"/><path d="M9.5 14.5c1.3 1.2 3.7 1.2 5 0"/></svg></span><span id="fl-order">הילד הזה</span></span>
-          <div class="tp-seg" id="order" role="group" aria-labelledby="fl-order">
-            <button type="button" data-v="1" aria-pressed="true">ראשון</button>
-            <button type="button" data-v="2" aria-pressed="false">שני</button>
-            <button type="button" data-v="3" aria-pressed="false">שלישי ומעלה</button>
+        <div class="bs-cols" aria-live="polite">
+          <div class="bs-col bs-c1">
+            <p class="bs-k"><span class="bs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 10.5v.01M15 10.5v.01"/><path d="M9.5 14.5c1.3 1.2 3.7 1.2 5 0"/></svg></span><span id="fl-order">הילד הזה</span></p>
+            <div class="tp-seg" id="order" role="group" aria-labelledby="fl-order">
+              <button type="button" data-v="1" aria-pressed="true">ראשון</button>
+              <button type="button" data-v="2" aria-pressed="false">שני</button>
+              <button type="button" data-v="3" aria-pressed="false">שלישי ומעלה</button>
+            </div>
+          </div>
+          <div class="bs-col bs-c2">
+            <p class="bs-k"><span class="bs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11M6.5 20.5h11M7.5 3.5v3a4.5 4.5 0 0 0 1.8 3.6L12 12l-2.7 1.9a4.5 4.5 0 0 0-1.8 3.6v3M16.5 3.5v3a4.5 4.5 0 0 1-1.8 3.6L12 12l2.7 1.9a4.5 4.5 0 0 1 1.8 3.6v3"/></svg></span>נשאר עד הלידה</p>
+            <p class="bs-v" id="wk-left"></p>
+          </div>
+          <div class="bs-col bs-c3">
+            <p class="bs-k"><span class="bs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/></svg></span>לידה משוערת</p>
+            <p class="bs-v" id="wk-due"></p>
           </div>
         </div>
-        <p class="bs-t bs-t2"><span class="bs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6C10.5 8.6 10.5 5 12 3.5c1.5 1.5 1.5 5.1 0 6.1zM14.4 12c1-1.5 4.6-1.5 6.1 0-1.5 1.5-5.1 1.5-6.1 0zM12 14.4c1.5 1 1.5 4.6 0 6.1-1.5-1.5-1.5-5.1 0-6.1zM9.6 12c-1 1.5-4.6 1.5-6.1 0 1.5-1.5 5.1-1.5 6.1 0z"/></svg></span><label for="wk-r">באיזה שבוע את?</label></p>
-        <div class="wk-track" id="wk-track">
-          <div class="wk-base"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
-          <div class="wk-fill"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
-          <span class="wk-thumb" aria-hidden="true"></span><span class="wk-bubble" id="wk-b" aria-hidden="true"></span>
-          <input type="range" id="wk-r" min="4" max="39" step="1">
-        </div>
-        <div class="wk-lab" aria-hidden="true"><span>שליש ראשון</span><span>שליש שני</span><span>שליש שלישי</span></div>
-        <div class="wk-tiles" aria-live="polite">
-          <div><span class="wk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11M6.5 20.5h11M7.5 3.5v3a4.5 4.5 0 0 0 1.8 3.6L12 12l-2.7 1.9a4.5 4.5 0 0 0-1.8 3.6v3M16.5 3.5v3a4.5 4.5 0 0 1-1.8 3.6L12 12l2.7 1.9a4.5 4.5 0 0 1 1.8 3.6v3"/></svg></span><span><small>נשאר עד הלידה</small><b id="wk-left"></b></span></div>
-          <div><span class="wk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/></svg></span><span><small>לידה משוערת</small><b id="wk-due"></b></span></div>
+        <div class="bs-row">
+          <p class="bs-t"><span class="bs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6C10.5 8.6 10.5 5 12 3.5c1.5 1.5 1.5 5.1 0 6.1zM14.4 12c1-1.5 4.6-1.5 6.1 0-1.5 1.5-5.1 1.5-6.1 0zM12 14.4c1.5 1 1.5 4.6 0 6.1-1.5-1.5-1.5-5.1 0-6.1zM9.6 12c-1 1.5-4.6 1.5-6.1 0 1.5-1.5 5.1-1.5 6.1 0z"/></svg></span><label for="wk-r">באיזה שבוע את?</label></p>
+          <div class="bs-mid">
+            <div class="wk-track" id="wk-track">
+              <div class="wk-base"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+              <div class="wk-fill"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+              <span class="wk-thumb" aria-hidden="true"></span>
+              <input type="range" id="wk-r" min="4" max="39" step="1">
+            </div>
+            <div class="wk-lab" aria-hidden="true"><span>שליש ראשון</span><span>שליש שני</span><span>שליש שלישי</span></div>
+          </div>
+          <span class="wk-pill" id="wk-b" aria-hidden="true"></span>
         </div>
       </div>
 
@@ -569,6 +580,6 @@
 <div class="sticky" id="sticky"><div class="st-in"><span class="st-when"><small>עד שהתינוק בבית</small><b id="st-total"></b></span><a class="btn btn-primary" href="../app/#signup" data-signup="sticky">ליצור מטרה ללידה</a></div></div>
 
 <script src="../landing/sitenav.js?v=20261214e" defer></script>
-<script type="module" src="page.js?v=20261215w"></script>
+<script type="module" src="page.js?v=20261215x"></script>
 </body>
 </html>

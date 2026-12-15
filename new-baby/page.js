@@ -84,7 +84,7 @@ function render() {
   $("o-unit").textContent = mths === 0 ? "יש הכול" : mths > 120 ? "שנים" : mths === 1 ? "חודש" : "חודשים";
   $("o-date").textContent = mths === 0 ? "היום" : mths > 120 ? "—" : mY(reach);
   $("o-due").textContent = mY(due);
-  $("wk-left").textContent = wkLeft === 1 ? "שבוע אחד" : wkLeft + " שבועות"; $("wk-due").textContent = due.toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" });
+  $("wk-left").innerHTML = wkLeft === 1 ? "שבוע אחד" : wkLeft + " <small>שבועות</small>"; $("wk-due").innerHTML = due.toLocaleDateString("he-IL", { day: "numeric", month: "long" }) + " <small>" + due.getFullYear() + "</small>";
   const gap = Math.abs(mths - S.mb);
   $("o-when").innerHTML = mths === 0
     ? "יש כבר בצד את כל הסכום, <b class=\"hl-y\">" + word(S.mb) + " לפני הלידה</b>."
