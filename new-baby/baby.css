@@ -283,3 +283,23 @@
   .eqn b { font-size: 26px; } .eqn .e4 b { font-size: 36px; }
 }
 .cx-b .cx-pair > .cx-sec.cx-res { margin-top: auto; padding-top: 16px; }
+
+/* the equipment table: each level has its own colour, and a bar shows how big each amount is next to the biggest one (6,000) */
+.needs table.lvl { --c0: #e0d2ff; --c1: #a58cff; --c2: #ff9ec7; width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.needs table.lvl th, .needs table.lvl td { text-align: start; white-space: normal; min-width: 0; font-size: 15px; padding: 12px 8px; border: 0; border-bottom: 1px solid var(--border); background: none; }
+.needs table.lvl thead th { padding-bottom: 10px; font-size: 14px; font-weight: 700; border-bottom: 0; color: #fff; }
+.needs table.lvl thead th span { display: inline-block; padding: 4px 12px; border-radius: 20px; background: color-mix(in srgb, var(--cc) 20%, transparent); color: var(--cc); border: 1px solid color-mix(in srgb, var(--cc) 55%, transparent); }
+.needs table.lvl thead th:first-child { color: var(--text-muted); font-weight: 600; }
+.needs table.lvl th[scope="row"] { font-weight: 600; color: var(--text-secondary); width: 34%; }
+.needs table.lvl .l0 { --cc: var(--c0); } .needs table.lvl .l1 { --cc: var(--c1); } .needs table.lvl .l2 { --cc: var(--c2); }
+.needs table.lvl td b { display: block; font-size: 17px; color: var(--cc); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.needs table.lvl td i { display: block; height: 6px; margin-top: 8px; border-radius: 3px; width: var(--w); background: var(--cc); opacity: .85; }
+.needs table.lvl tr.sum th, .needs table.lvl tr.sum td { border-bottom: 0; padding-top: 16px; background: var(--surface-1); }
+.needs table.lvl tr.sum th { color: #fff; font-weight: 700; border-start-start-radius: 12px; border-end-start-radius: 12px; }
+.needs table.lvl tr.sum td:last-child { border-start-end-radius: 12px; border-end-end-radius: 12px; }
+.needs table.lvl tr.sum td b { font-size: 22px; }
+.needs table.lvl tr:nth-last-child(2) th, .needs table.lvl tr:nth-last-child(2) td { border-bottom-color: transparent; }
+@media (max-width: 520px) {
+  .needs table.lvl th, .needs table.lvl td { padding: 10px 4px; font-size: 13px; } .needs table.lvl td b { font-size: 15px; } .needs table.lvl tr.sum td b { font-size: 17px; }
+  .needs table.lvl thead th span { padding: 3px 7px; font-size: 12px; } .needs table.lvl th[scope="row"] { width: 38%; font-size: 12.5px; }
+}
