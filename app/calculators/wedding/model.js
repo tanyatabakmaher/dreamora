@@ -27,7 +27,10 @@ export const ITEMS = [
   { id: "rite", g: "per", v: [2000, 3000, 3500], n: "רבנות, רישום וטקס" }
 ];
 
+/* a price the couple got from a hall replaces the estimate */
+export const hasOwn = (S) => S.price >= 50;
 export function portionPrice(S) {
+  if (hasOwn(S)) return S.price;
   const t = TYPE[S.type];
   if (t.flat) return t.flat;
   return Math.round(t.port * REGION[S.region] * SEASON[S.season] * DAY[S.day]);
@@ -46,7 +49,7 @@ export function cost(S) {
 
 /* the same wedding on a winter Sunday to Wednesday: how much would it save */
 export function saving(S) {
-  if (S.type === "dest") return 0;
+  if (S.type === "dest" || hasOwn(S)) return 0;
   const alt = cost(Object.assign({}, S, { season: "w", day: "mid" }));
   return Math.max(0, cost(S).total - alt.total);
 }
