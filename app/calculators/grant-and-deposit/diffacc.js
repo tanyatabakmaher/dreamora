@@ -26,14 +26,13 @@ if (table) {
       `<span class="da-ic">${icon(c.icon)}</span>` +
       `<span class="da-tx"><b>${c.title || text(row, 0)}</b><span class="da-pill">${c.short(row)}</span></span>` +
       `<span class="da-ch">${icon('<path d="M6 9l6 6l6-6"/>')}</span></button>` +
-      `<div class="da-bd" id="da-${n}" hidden>` +
+      `<div class="da-wr"><div class="da-clip"><div class="da-bd" id="da-${n}">` +
       `<p><b class="da-grant">מענק שחרור</b><span>${text(row, 1)}</span></p>` +
-      `<p><b class="da-dep">פיקדון אישי</b><span>${text(row, 2)}</span></p></div>`;
+      `<p><b class="da-dep">פיקדון אישי</b><span>${text(row, 2)}</span></p></div></div></div>`;
     const button = card.firstElementChild;
     button.addEventListener("click", () => {
       const open = card.classList.toggle("open");
       button.setAttribute("aria-expanded", String(open));
-      card.lastElementChild.hidden = !open;
     });
     list.append(card);
   });

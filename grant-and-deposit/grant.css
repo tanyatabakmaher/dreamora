@@ -197,7 +197,7 @@
   .da-bd p b { flex: none; width: 86px; font-size: 13.5px; }
   .da-grant { color: var(--money-dep); } .da-dep { color: var(--money-start); }
 }
-@media (prefers-reduced-motion: reduce) { .da-ch { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .da-ch, .da-wr { transition: none !important; } }
 
 /* "when does the money arrive" on a phone: a timeline accordion instead of the step cards */
 .when-acc { display: none; }
@@ -215,4 +215,9 @@
   .wa.open .wa-ch { transform: rotate(180deg); }
   .wa-bd { margin: 0 0 6px; margin-inline-start: 52px; padding: 10px 12px; background: var(--surface-1); border-radius: 12px; font-size: 14.5px; line-height: 1.55; color: var(--text-secondary); }
 }
-@media (prefers-reduced-motion: reduce) { .wa-ch { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .wa-ch, .wa-wr { transition: none !important; } }
+
+/* both accordions slide open and closed (grid row 0fr -> 1fr follows the real height) */
+.da-wr, .wa-wr { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
+.da-clip, .wa-clip { min-height: 0; overflow: hidden; }
+.da.open .da-wr, .wa.open .wa-wr { grid-template-rows: 1fr; visibility: visible; }

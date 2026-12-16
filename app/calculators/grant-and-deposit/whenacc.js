@@ -16,12 +16,11 @@ if (steps) {
       `<span class="wa-n">${n + 1}</span>` +
       `<span class="wa-tx"><b>${li.querySelector("b").innerHTML}</b>${short[n] ? `<span class="wa-pill">${short[n]}</span>` : ""}</span>` +
       `<span class="wa-ch">${chevron}</span></button>` +
-      `<div class="wa-bd" id="wa-${n}" hidden>${li.querySelector("span").innerHTML}</div>`;
+      `<div class="wa-wr"><div class="wa-clip"><div class="wa-bd" id="wa-${n}">${li.querySelector("span").innerHTML}</div></div></div>`;
     const button = item.firstElementChild;
     button.addEventListener("click", () => {
       const open = item.classList.toggle("open");
       button.setAttribute("aria-expanded", String(open));
-      item.lastElementChild.hidden = !open;
     });
     list.append(item);
   });
