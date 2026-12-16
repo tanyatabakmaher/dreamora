@@ -45,7 +45,7 @@ for (const [band, extra] of Object.entries(TABLES)) {
       `<span class="ta-tx"><b>${row.cells[0].innerHTML}</b>${pill ? `<span class="ta-pill">${pill}</span>` : ""}</span>` +
       `<span class="ta-ch">${svg('<path d="M6 9l6 6l6-6"/>')}</span></button>` +
       `<div class="ta-wr"><div class="ta-clip"><div class="ta-bd" id="${id}">` +
-      [1, 2].map((i) => `<p><b>${heads[i]}</b>${marked(row.cells[i].textContent.trim())}</p>`).join("") +
+      [1, 2].map((i) => `<p><b>${heads[i]}</b><span>${marked(row.cells[i].textContent.trim())}</span></p>`).join("") +
       `</div></div></div>`;
     const button = item.firstElementChild;
     button.addEventListener("click", () => {
