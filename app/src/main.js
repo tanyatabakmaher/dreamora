@@ -74,8 +74,7 @@ function accountDeleted() {
   trackScreen("account_deleted");
   mount(createFarewellScreen({ onBack: function () { showAuth(); } }));
 }
-/* fromCalc: numbers of a calculator, to open the goal form with */
-function showApp(fromCalc) {
+function showApp() {
   setAddress("");
   trackScreen("goals");
   mount(createGoalsScreen({
@@ -88,7 +87,6 @@ function showApp(fromCalc) {
     onFuture: showFuture,
     onCalcs: showCalcs,
     onSavingsPage: showSavings,
-    fromCalc: fromCalc && fromCalc.calc ? fromCalc : null,
     onLogout: logout, onDeleted: accountDeleted
   }));
 }
@@ -143,7 +141,7 @@ function showCalcs(id) {
   var calc = typeof id === "string" && CALC_IDS.indexOf(id) >= 0 ? id : "";
   setAddress(calc ? "#/calculators/" + calc : "#/calculators");
   trackScreen(calc ? "calculators/" + calc : "calculators");
-  mount(createCalcsScreen({ calc: calc, onOpen: showCalcs, onCalcs: showCalcs, onGoal: showApp, auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onFuture: showFuture, onSavingsPage: showSavings }));
+  mount(createCalcsScreen({ calc: calc, repo: goalsRepo(), budgetRepo: budgetRepo(), onOpen: showCalcs, onCalcs: showCalcs, auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onFuture: showFuture, onSavingsPage: showSavings }));
 }
 
 /* An email link that was already used or has expired comes back with an error in the address. */

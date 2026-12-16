@@ -8,6 +8,7 @@ import { createNotificationsScreen } from "./NotificationsScreen.js";
 import { markRead, markAllRead, unreadCount } from "../lib/notifications.js";
 import { showToast } from "./ui/Toast.js";
 import { createCalcEmbed } from "../lib/calcEmbed.js";
+import { createCalcGoal } from "./CalcGoal.js";
 import { createModal } from "./ui/Modal.js";
 import { Button, IconButton } from "./ui/Button.js";
 
@@ -47,7 +48,7 @@ export function createCalcsScreen(o) {
       '<span class="cx-stamp"><span class="cx-stamp-h">' + esc(S[it.head]) + '</span><b class="num"><bdi>' + it.price.toLocaleString("en-US") + " \u20AA</bdi></b><span class=\"cx-stamp-n\">" + esc(S[it.note]) + '</span></span></span>' +
       "<h2>" + esc(S[it.title]) + '</h2><p>' + esc(S[it.sub]) + '</p><span class="btn btn-primary cx-more">' + esc(S["calcs.more"]) + "</span></a></li>";
   }).join("");
-  var item = ITEMS.filter(function (x) { return x.id === o.calc; })[0], embed = null, help = null, stick = null;
+  var item = ITEMS.filter(function (x) { return x.id === o.calc; })[0], embed = null, help = null, stick = null, calcGoal = null;
   /* on a phone the link back is a small stack of photos: this calculator's in front, the next one behind */
   var behind = item ? ITEMS[(ITEMS.indexOf(item) + 1) % ITEMS.length] : null;
   var stack = item ? '<span class="cx-stack" aria-hidden="true"><span><img src="' + behind.img + '" alt=""></span><span><img src="' + item.img + '" alt=""></span><i><svg viewBox="0 0 24 24"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg></i></span>' : "";
@@ -103,11 +104,12 @@ export function createCalcsScreen(o) {
   o.auth.getProfile().then(function (p) { profile = p; header.setProfile(p); }).catch(function () {});
   o.notifRepo.load().then(function (n) { notifications = n; refreshBell(); }).catch(function () {});
   if (item) {
-    embed = createCalcEmbed({ id: item.id, title: S[item.title], onGoal: function (data) { o.onGoal(data); } });
+    embed = createCalcEmbed({ id: item.id, title: S[item.title], onGoal: function (data) { calcGoal.open(data, null); } });
     el.querySelector("#cx-calc").appendChild(embed.el);
     el.querySelector(".cx-all").addEventListener("click", function (e) { e.preventDefault(); o.onCalcs(); });
     help = createHelp(item);
     stick = watchStick(el, embed.el);
+    calcGoal = createCalcGoal({ repo: o.repo, budgetRepo: o.budgetRepo, sharing: o.sharing, ownEmail: function () { return profile.email; }, onBudget: function () { o.onBudget(); } });
     el.querySelector("#cx-goal").addEventListener("click", function () {
       var b = embed.el.contentDocument && embed.el.contentDocument.getElementById("save");
       if (b) b.click();
@@ -119,5 +121,5 @@ export function createCalcsScreen(o) {
     });
     setTimeout(function () { var t = el.querySelector("#cx-title"); if (t) t.focus(); }, 0);
   }
-  return { el: el, destroy: function () { if (embed) embed.destroy(); if (help) help.destroy(); if (stick) stick(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
+  return { el: el, destroy: function () { if (embed) embed.destroy(); if (help) help.destroy(); if (stick) stick(); if (calcGoal) calcGoal.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
 }

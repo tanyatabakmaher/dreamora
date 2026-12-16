@@ -254,19 +254,6 @@ export function createGoalsScreen(o) {
   el.querySelector("#gs-add").addEventListener("click", function () { startGoal(this, null); });
   var fab = el.querySelector("#gs-fab");
   fab.addEventListener("click", function () { startGoal(this, null); });
-  /* Arriving from a calculator ("create a goal from this calculation"): the goal form opens filled with its numbers.
-     The rule of a new goal stays: without a budget the chooser asks for one first. */
-  var CALC_GOALS = { home: { name: "calcs.goal.home", image: "pics/icons/goal-4.webp" } };
-  function openFromCalc(c) {
-    var kind = CALC_GOALS[c.calc];
-    if (!kind) return;
-    (o.budgetRepo ? o.budgetRepo.load() : Promise.resolve(null)).then(function (b) {
-      if (!el.isConnected) return;
-      budgetData = b || null;
-      if (o.budgetRepo && isEmptyBudget(budgetData)) { startGoal(null, null); return; }
-      form.open(null, null, null, { name: S[kind.name], image: kind.image, targetAmount: c.target, initialAmount: c.initial, monthlyDeposit: c.monthly });
-    }).catch(function () { showToast(S["bd.loadFailed"]); });
-  }
   /* Invitations sent to this email before there was an account become notifications first, then everything loads. */
   (o.sharing ? o.sharing.syncRequests().catch(function () {}) : Promise.resolve()).then(function () { return Promise.all([
     o.repo.load().catch(function () { showToast(S["load.failed"]); return []; }),
@@ -279,7 +266,6 @@ export function createGoalsScreen(o) {
     list.render(goals);
     sync();
     summaryReady.then(function () { pageLoad.done(); });
-    if (o.fromCalc) openFromCalc(o.fromCalc);
     /* Public goals of other users (random, up to 10) appear under the "public" filter; a failure just leaves them out. */
     if (o.repo.loadPublicOthers) o.repo.loadPublicOthers().then(function (others) { list.setOthers(others); }).catch(function () {});
   });

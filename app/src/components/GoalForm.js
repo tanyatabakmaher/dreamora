@@ -24,6 +24,7 @@ var ORDER = ["name", "target", "initial", "monthly", "ret", "fee", "start"];
 export function createGoalForm(o) {
   var form = fromHTML('<form class="sheet" novalidate role="dialog" aria-modal="true" aria-labelledby="gf-title">' +
     '<div class="sheet-head"><h2 id="gf-title"></h2>' + IconButton({ id: "gf-close", label: S["form.close"], glyph: "✕" }) + "</div>" +
+    '<div id="gf-note"></div>' +
     Field({ id: IDS.name, label: S["form.name"], attrs: 'maxlength="40" autocomplete="off" placeholder="' + esc(S["form.name.placeholder"]) + '"' }) +
     IconPicker() +
     '<div class="row2">' +
@@ -170,7 +171,8 @@ export function createGoalForm(o) {
   $("gf-delete").addEventListener("click", function () { o.onDelete(state, this, function () { modal.close(); }); });
 
   return {
-    open: function (goal, openerEl, presetMode, prefill) { /* prefill: values a new goal starts with */
+    open: function (goal, openerEl, presetMode, prefill, noteHtml) { /* prefill: values a new goal starts with; noteHtml: where they came from, shown above the fields */
+      $("gf-note").innerHTML = noteHtml || "";
       attempted = false; touched = {};
       var editing = !!goal; editingNow = editing;
       state = JSON.parse(JSON.stringify(goal || {

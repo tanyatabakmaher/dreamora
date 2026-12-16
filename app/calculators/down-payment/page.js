@@ -33,7 +33,10 @@ chips("city-chips", "p", "price"); chips("mon-chips", "m", "mon");
 seg("kind", "contractor"); seg("broker", "broker"); seg("years", "years");
 
 /* "create a goal from this calculation": the app (the page around this frame) gets the numbers and opens its goal form with them */
-const goalData = () => ({ calc: "home", target: Math.round(S.price * EQUITY) + closing(S.price, S.contractor, S.broker).sum, initial: S.have, monthly: S.mon });
+const goalData = () => {
+  const equity = Math.round(S.price * EQUITY), c = closing(S.price, S.contractor, S.broker).sum;
+  return { calc: "home", price: S.price, equity, closing: c, target: equity + c, initial: S.have, monthly: S.mon };
+};
 document.addEventListener("click", (e) => {
   if (!e.target.closest("[data-goal]") || !window.frameElement) return;
   track("calc_goal_click");
