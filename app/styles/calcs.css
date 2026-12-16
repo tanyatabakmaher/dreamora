@@ -81,12 +81,7 @@ a.cx-row h2 { margin-bottom: 8px; }
 body.cookie-open .cx-stick { display: none; }
 @media (prefers-reduced-motion: reduce) { .cx-stick { transition: none; } }
 
-/* the calculator's numbers at the top of the goal form */
-.gf-calc { margin: 0 0 var(--space-16); padding: 12px 14px; border: 1px solid var(--color-border); border-radius: 14px; }
-.gf-calc h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--accent-mint-strong); }
-.gf-calc dl { margin: 0; }
-.gf-calc dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: 14px; }
-.gf-calc dt { color: var(--text-secondary); }
-.gf-calc dd { margin: 0; font-weight: 600; color: var(--text-primary); }
-.gf-calc .sum { border-block: 1px solid var(--color-border); margin-block: 4px; padding-block: 6px; }
-.gf-calc .sum dt, .gf-calc .sum dd { color: var(--accent-gold); font-weight: 700; }
+/* under the target field: what the calculator's target is made of */
+.gf-calc { margin: -6px 0 0; }
+#gf-note:empty { display: none; }
+@media (min-width: 421px) { #gf-note { order: 1; grid-column: 1 / -1; } }
