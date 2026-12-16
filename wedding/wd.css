@@ -103,3 +103,6 @@
   .ta-bd p > b { flex: none; align-self: flex-start; width: 62px; padding: 1px 0; border-radius: 6px; background: #f3efe6; color: #17222f; font-size: 12.5px; text-align: center; }
   .ta-bd p > span { flex: 1; min-width: 0; }
 }
+
+.intro .answer span { display: block; }
+.intro .answer span + span { margin-top: 6px; }
