@@ -197,3 +197,6 @@
   .dp-results .dp-way-card { order: 1; border-top: 0; padding-top: 0; }
   .dp-results .dp-col:first-child { order: 2; padding-top: 16px; border-top: 1px solid var(--border); }
 }
+
+/* split intro: the paragraph, the button row and the small print start at the same right edge as the title (the older centred-column widths left a gap) */
+@media (min-width: 900px) { .intro-split .answer, .intro-split .stamp, .intro-split .hero-alt { max-width: none; margin-inline: 0; } }
