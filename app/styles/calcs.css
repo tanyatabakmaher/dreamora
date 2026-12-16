@@ -87,3 +87,11 @@ body.cookie-open .cx-stick { display: none; }
 #gf-mnote:empty { display: none; }
 #gf-mnote .gf-calc { margin: -6px 0 10px; }
 @media (min-width: 421px) { #gf-note { order: 1; grid-column: 1 / -1; } }
+
+/* five calculators: on a phone the "more on the way" box fills the empty place beside the fifth card; on a wide screen the five stand in one row */
+@media (max-width: 899px) {
+  .cx-list > li.cx-soon { grid-column: auto; flex-direction: column; justify-content: center; text-align: center; }
+  .cx-list > li.cx-soon .cx-txt { flex: none; }
+}
+@media (min-width: 900px) { .cx-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cx-list > li.cx-soon { grid-column: auto; flex-direction: column; justify-content: center; text-align: center; } .cx-list > li.cx-soon .cx-txt { flex: none; } }
+@media (min-width: 1100px) { .cx-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; } .cx-list > li.cx-soon { grid-column: 1 / -1; flex-direction: row; text-align: start; } .cx-list > li.cx-soon .cx-txt { flex: 1; } }

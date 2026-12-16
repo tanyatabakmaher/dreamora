@@ -136,7 +136,7 @@ function showSavings() {
   mount(createSavingsScreen({ repo: goalsRepo(), budgetRepo: budgetRepo(), auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onFuture: showFuture, onCalcs: showCalcs }));
 }
 
-var CALC_IDS = ["home", "wedding", "trip", "grant"];
+var CALC_IDS = ["home", "wedding", "trip", "grant", "baby"];
 function showCalcs(id) {
   var calc = typeof id === "string" && CALC_IDS.indexOf(id) >= 0 ? id : "";
   setAddress(calc ? "#/calculators/" + calc : "#/calculators");

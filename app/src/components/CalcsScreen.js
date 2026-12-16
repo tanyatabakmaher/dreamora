@@ -19,7 +19,8 @@ export var ITEMS = [
   { id: "home", img: "pics/icons/goal-4.webp", title: "calcs.home.title", sub: "calcs.home.sub", price: 218000, head: "calcs.from", note: "calcs.home.note" },
   { id: "wedding", img: "pics/icons/goal-6.webp", title: "calcs.wedding.title", sub: "calcs.wedding.sub", price: 13220, head: "calcs.from", note: "calcs.wedding.note" },
   { id: "trip", img: "pics/icons/goal-1.webp", title: "calcs.trip.title", sub: "calcs.trip.sub", price: 8600, head: "calcs.from", note: "calcs.trip.note" },
-  { id: "grant", img: "pics/icons/goal-10.webp", title: "calcs.grant.title", sub: "calcs.grant.sub", price: 53825, head: "calcs.get", note: "calcs.grant.note" }
+  { id: "grant", img: "pics/icons/goal-10.webp", title: "calcs.grant.title", sub: "calcs.grant.sub", price: 53825, head: "calcs.get", note: "calcs.grant.note" },
+  { id: "baby", img: "pics/icons/goal-7.webp", title: "calcs.baby.title", sub: "calcs.baby.sub", price: 2800, head: "calcs.from", note: "calcs.baby.note" }
 ];
 /* the "?" of a calculator: what it works out, and that the numbers are estimates */
 function createHelp(item) {
@@ -55,7 +56,7 @@ export function createCalcsScreen(o) {
   var el = item ? fromHTML('<div class="cx-page"><div class="titlebar cx-bar"><div class="title-help"><h1 id="cx-title" tabindex="-1">' + esc(S[item.title]) + '</h1><button type="button" class="help-btn" id="cx-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div>' +
     '<a class="cx-all" href="#/calculators"><span class="cx-tape" aria-hidden="true"></span>' + stack + '<span class="cx-all-t">' + esc(S["calcs.all"]) + '</span><svg class="cx-all-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg></a></div>' +
     '<div class="cx-calc" id="cx-calc"></div>' + footerHtml() +
-    '<div class="cx-stick"><div class="cx-stick-in"><span><small>' + esc(S[item.id === "grant" ? "calcs.need.grant" : "calcs.need"]) + '</small><b class="num"></b></span>' + Button({ id: "cx-goal", label: S[item.id === "grant" ? "calcs.goal.new" : "calcs.goal"] }) + "</div></div></div>") : fromHTML('<div class="cx-page"><div class="wrap cx-wrap"><div class="titlebar"><div class="title-help"><h1 id="cx-title" tabindex="-1">' + esc(S["calcs.title"]) + "</h1></div></div>" +
+    '<div class="cx-stick"><div class="cx-stick-in"><span><small>' + esc(S[item.id === "grant" ? "calcs.need.grant" : item.id === "baby" ? "calcs.need.baby" : "calcs.need"]) + '</small><b class="num"></b></span>' + Button({ id: "cx-goal", label: S[item.id === "grant" ? "calcs.goal.new" : "calcs.goal"] }) + "</div></div></div>") : fromHTML('<div class="cx-page"><div class="wrap cx-wrap"><div class="titlebar"><div class="title-help"><h1 id="cx-title" tabindex="-1">' + esc(S["calcs.title"]) + "</h1></div></div>" +
     '<section class="cx-hero"><div class="cx-hero-in"><p>' + esc(S["calcs.subtitle"]) + "</p></div></section>" +
     '<ul class="cx-list">' + rows + '<li class="cx-soon"><span class="cx-plus" aria-hidden="true">+</span><div class="cx-txt"><h2>' + esc(S["calcs.soon.title"]) + "</h2><p>" + esc(S["calcs.soon.sub"]) + "</p></div></li></ul></div>" + footerHtml() + "</div>");
   var profile = { name: "", email: "", photo: null, phone: "" }, notifications = [];
