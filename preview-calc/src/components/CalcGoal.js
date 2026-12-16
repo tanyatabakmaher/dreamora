@@ -1,6 +1,7 @@
 /* "Create a goal from this calculation", as a popup over the calculator: the regular goal form, filled with the calculator's numbers.
    The same rules as a new goal on the goals page: a budget first, no track chosen for the user, nothing that asks for more than the budget has free.
-   o = repo, budgetRepo, sharing (service or null), ownEmail(), onBudget(). Returns { open(numbers, openerEl), destroy() }. */
+   Without a budget, the short budget popup opens first, over the calculator, and the goal form follows with the same numbers (they stay in memory; the page does not change).
+   o = repo, budgetRepo, sharing (service or null), ownEmail(). Returns { open(numbers, openerEl), destroy() }. */
 import { track, goalType } from "../lib/track.js";
 import { S } from "../strings.js";
 import { esc } from "../lib/dom.js";
@@ -11,17 +12,15 @@ import { computeGoal, currentMilestone } from "../lib/calc.js";
 import { fitHtml, wireFit } from "./FitCheck.js";
 import { createConfirm } from "./ConfirmDialog.js";
 import { createGoalForm } from "./GoalForm.js";
-import { createGoalStartChooser } from "./GoalStartChooser.js";
+import { createBudgetDialog } from "./BudgetDialog.js";
 import { showToast, showSuccess } from "./ui/Toast.js";
 
 var KINDS = { home: { name: "calcs.goal.home", image: "pics/icons/goal-4.webp" } };
 
-/* what the calculator worked out, shown at the top of the form */
+/* what the target is made of, in one line under the target field (the other numbers are already in the fields) */
 function noteHtml(c) {
-  function row(label, value, cls) { return '<div class="' + (cls || "") + '"><dt>' + esc(S[label]) + '</dt><dd class="num"><bdi>' + esc(money(value)) + "</bdi></dd></div>"; }
-  return '<div class="gf-calc"><h3>' + esc(S["calcs.note.title"]) + "</h3><dl>" +
-    row("calcs.note.price", c.price) + row("calcs.note.equity", c.equity) + row("calcs.note.closing", c.closing) +
-    row("calcs.need", c.target, "sum") + row("calcs.note.have", c.initial) + row("calcs.note.monthly", c.monthly) + "</dl></div>";
+  var text = S["calcs.note." + c.calc].replace("{equity}", money(c.equity)).replace("{closing}", money(c.closing)).replace("{price}", money(c.price));
+  return '<p class="hint gf-calc">' + esc(text) + "</p>";
 }
 
 export function createCalcGoal(o) {
@@ -56,20 +55,34 @@ export function createCalcGoal(o) {
     saving.then(function () { showSuccess(S["goal.created"], g); }, function () {});
   }
   var form = createGoalForm({ checkFit: fitFor, avail: avail, sharing: !!o.sharing, ownEmail: o.ownEmail, onSave: save, onRates: reload, onDelete: function () {} });
-  var chooser = createGoalStartChooser({ onBudget: o.onBudget, onKnownDeposit: function () {}, onKnownDate: function () {} });
+  var budgetDialog = null, gone = false;
+  function openForm(c, openerEl) {
+    var kind = KINDS[c.calc];
+    form.open(null, openerEl, null, { name: S[kind.name], image: kind.image, targetAmount: c.target, initialAmount: c.initial, monthlyDeposit: c.monthly }, noteHtml(c));
+  }
+  /* saved or skipped: with a budget now, go on to the goal; without one, stay on the calculator */
+  function askBudget(c, openerEl) {
+    budgetDialog = createBudgetDialog({ budgetRepo: o.budgetRepo, note: S["calcs.budgetFirst"], onDone: function () {
+      budgetDialog = null;
+      if (gone) return;
+      o.budgetRepo.load().then(function (b) {
+        budget = b || null;
+        if (!gone && !isEmptyBudget(budget)) openForm(c, openerEl);
+      }).catch(function () { showToast(S["bd.loadFailed"]); });
+    } });
+    budgetDialog.open();
+  }
   return {
     open: function (c, openerEl) {
-      var kind = KINDS[c.calc];
-      if (!kind || starting) return;
+      if (!KINDS[c.calc] || starting || budgetDialog) return;
       starting = true;
       track("goal_start");
       Promise.all([reload(), o.budgetRepo.load()]).then(function (r) {
         starting = false;
         budget = r[1] || null;
-        if (isEmptyBudget(budget)) { chooser.open(openerEl, null, true); return; }
-        form.open(null, openerEl, null, { name: S[kind.name], image: kind.image, targetAmount: c.target, initialAmount: c.initial, monthlyDeposit: c.monthly }, noteHtml(c));
+        if (isEmptyBudget(budget)) askBudget(c, openerEl); else openForm(c, openerEl);
       }).catch(function (e) { starting = false; if (window.console) console.error(e); showToast(S["load.failed"]); });
     },
-    destroy: function () { form.destroy(); chooser.destroy(); fitConfirm.destroy(); }
+    destroy: function () { gone = true; if (budgetDialog) budgetDialog.destroy(); form.destroy(); fitConfirm.destroy(); }
   };
 }

@@ -24,11 +24,11 @@ var ORDER = ["name", "target", "initial", "monthly", "ret", "fee", "start"];
 export function createGoalForm(o) {
   var form = fromHTML('<form class="sheet" novalidate role="dialog" aria-modal="true" aria-labelledby="gf-title">' +
     '<div class="sheet-head"><h2 id="gf-title"></h2>' + IconButton({ id: "gf-close", label: S["form.close"], glyph: "✕" }) + "</div>" +
-    '<div id="gf-note"></div>' +
     Field({ id: IDS.name, label: S["form.name"], attrs: 'maxlength="40" autocomplete="off" placeholder="' + esc(S["form.name.placeholder"]) + '"' }) +
     IconPicker() +
     '<div class="row2">' +
     Field({ id: IDS.target, label: S["form.target"], type: "text", num: true, attrs: 'inputmode="decimal" autocomplete="off"' }) +
+    '<div id="gf-note"></div>' +
     Field({ id: IDS.initial, label: S["form.initial"], type: "text", num: true, attrs: 'inputmode="decimal" autocomplete="off"' }) + "</div>" +
     Field({ id: IDS.monthly, label: S["form.monthly"], type: "text", num: true, attrs: 'inputmode="decimal" autocomplete="off"' }) +
     '<input type="hidden" id="gf-track">' +
