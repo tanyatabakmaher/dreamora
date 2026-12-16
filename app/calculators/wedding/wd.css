@@ -92,3 +92,11 @@
   .ta-bd strong { color: var(--k); font-weight: 700; }
 }
 @media (prefers-reduced-motion: reduce) { .ta-ch, .ta-wr { transition: none !important; } }
+
+/* the wedding tables on a phone: the same accordion cards, one per row */
+@media (max-width: 599px) {
+  .band .has-acc { display: none; }
+  .ta-bd p { margin: 0 0 8px; }
+  .ta-bd p:last-child { margin-bottom: 0; }
+  .ta-bd p > b { display: block; font-size: 13px; color: var(--text-muted); }
+}
