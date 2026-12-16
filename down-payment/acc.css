@@ -38,7 +38,7 @@
   .eqm-sub { margin: 0 0 14px; font-size: 19px; text-align: center; color: var(--text-primary); }
   .eqm-cols { display: grid; gap: 16px; align-items: start; }
   .eqm-col { background: var(--surface-1); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px 4px; text-align: start; }
-  .eqm-col > h3 { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 8px; font-size: 17px; color: var(--text-primary); }
+  .eqm-col > h3 { display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin: 0 0 8px; font-size: 17px; color: var(--text-primary); }
   .eqm-col > h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--g); }
   .eqm-item { border-top: 1px solid var(--border); }
   .eqm-item h4 { margin: 0; }
