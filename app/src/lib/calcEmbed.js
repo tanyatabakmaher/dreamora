@@ -7,17 +7,19 @@ export var CALC_PAGES = {
   grant: "grant-and-deposit"
 };
 
-/* o.id: a key of CALC_PAGES. Returns { el, destroy }. */
+/* o.id: a key of CALC_PAGES; o.onGoal(numbers) when the page asks to create a goal from its calculation. Returns { el, destroy }. */
 export function createCalcEmbed(o) {
   var frame = document.createElement("iframe");
   frame.className = "cx-frame";
   frame.title = o.title || "";
   frame.setAttribute("scrolling", "no");
 // bump when a calculator page changes, so browsers do not keep an old copy of it
-const CALC_VERSION = "20261216a";
+const CALC_VERSION = "20261216b";
   frame.style.visibility = "hidden";
   frame.src = "calculators/" + CALC_PAGES[o.id] + "/index.html?v=" + CALC_VERSION;
   var ro = null, timer = 0;
+  /* a plain copy: the object was made inside the frame, which is about to be removed */
+  frame.addEventListener("calc-goal", function (e) { if (o.onGoal) o.onGoal(JSON.parse(JSON.stringify(e.detail))); });
   function fit() {
     try { var d = frame.contentDocument; frame.style.height = Math.ceil(Math.max(d.documentElement.scrollHeight, d.body.scrollHeight)) + "px"; } catch (e) {}
   }

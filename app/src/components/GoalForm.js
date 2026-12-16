@@ -170,13 +170,14 @@ export function createGoalForm(o) {
   $("gf-delete").addEventListener("click", function () { o.onDelete(state, this, function () { modal.close(); }); });
 
   return {
-    open: function (goal, openerEl, presetMode) {
+    open: function (goal, openerEl, presetMode, prefill) { /* prefill: values a new goal starts with */
       attempted = false; touched = {};
       var editing = !!goal; editingNow = editing;
       state = JSON.parse(JSON.stringify(goal || {
         id: uid(), name: "", emoji: EMOJI_SUGGESTED[0], image: PRESET_ICONS[0].src, targetAmount: "", initialAmount: "", monthlyDeposit: "",
         trackId: "", annualReturnPct: "", managementFeePct: "", startDate: toISODate(todayDate()), createdAt: new Date().toISOString()
       }));
+      if (!goal && prefill) Object.assign(state, prefill);
       $(IDS.name).value = state.name;
       $(IDS.target).value = fmtAmountInput(state.targetAmount);
       $(IDS.initial).value = state.initialAmount === 0 ? "" : fmtAmountInput(state.initialAmount);
