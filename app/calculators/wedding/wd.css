@@ -96,10 +96,10 @@
 /* the wedding tables on a phone: the same accordion cards, one per row */
 @media (max-width: 599px) {
   .band .has-acc { display: none; }
-  /* like the grant vs deposit cards: a colored label in its own column beside the text */
+  /* like the grant vs deposit cards: the label in its own column beside the text */
   .ta-bd p { display: flex; gap: 10px; margin: 0 0 9px; line-height: 1.5; color: var(--text-primary); }
   .ta-bd p:last-child { margin-bottom: 0; }
-  .ta-bd p > b { flex: none; width: 62px; font-size: 13.5px; color: var(--hl-c); }
-  .ta-bd p + p > b { color: var(--hl-a); }
+  /* cream tags, so the labels do not compete with the card colors */
+  .ta-bd p > b { flex: none; align-self: flex-start; width: 62px; padding: 1px 0; border-radius: 6px; background: #f3efe6; color: #17222f; font-size: 12.5px; text-align: center; }
   .ta-bd p > span { flex: 1; min-width: 0; }
 }
