@@ -203,3 +203,6 @@
   .intro-split .hero-cta { margin-inline: auto; display: flex; width: fit-content; }
   .head-pair .hp-cta { align-self: center; }
 }
+
+/* split intro: the paragraph, the button row and the small print start at the same right edge as the title (the older centred-column widths left a gap) */
+@media (min-width: 900px) { .intro-split .answer, .intro-split .stamp, .intro-split .hero-alt { max-width: none; margin-inline: 0; } }
