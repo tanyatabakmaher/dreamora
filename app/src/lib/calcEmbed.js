@@ -4,7 +4,8 @@ export var CALC_PAGES = {
   home: "down-payment",
   wedding: "wedding",
   trip: "post-army-trip",
-  grant: "grant-and-deposit"
+  grant: "grant-and-deposit",
+  baby: "new-baby"
 };
 
 /* o.id: a key of CALC_PAGES; o.onGoal(numbers) when the page asks to create a goal from its calculation. Returns { el, destroy }. */
@@ -14,7 +15,7 @@ export function createCalcEmbed(o) {
   frame.title = o.title || "";
   frame.setAttribute("scrolling", "no");
 // bump when a calculator page changes, so browsers do not keep an old copy of it
-const CALC_VERSION = "20261216e";
+const CALC_VERSION = "20261216f";
   frame.style.visibility = "hidden";
   frame.src = "calculators/" + CALC_PAGES[o.id] + "/index.html?v=" + CALC_VERSION;
   var ro = null, timer = 0;
