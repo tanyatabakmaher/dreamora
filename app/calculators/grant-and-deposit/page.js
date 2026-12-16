@@ -39,6 +39,7 @@ function render() {
 
   const t = TRACKS[S.track], grant = Math.round(t.grant * S.months), dep = Math.round(t.dep * S.months), total = grant + dep;
   $("o-grant").textContent = money(grant); $("o-dep").textContent = money(dep); $("o-total").textContent = money(total);
+  if (window.frameElement) window.frameElement.dataset.total = money(total);
  
   $("b-grant").style.width = (grant / total * 100) + "%"; $("b-dep").style.width = (dep / total * 100) + "%";
 
@@ -72,5 +73,12 @@ buildGoals();
 render();
 
 /* ---------- buttons, sticky bar, layout ---------- */
+/* "create a goal from this calculation": the app (the page around this frame) opens its goal form */
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-goal]") || !window.frameElement) return;
+  track("calc_goal_click");
+  window.frameElement.dispatchEvent(new window.parent.CustomEvent("calc-goal", { detail: { calc: "grant" } }));
+});
+
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $(a.dataset.go).scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); }));
