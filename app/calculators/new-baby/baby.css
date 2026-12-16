@@ -464,3 +464,6 @@ html body .cmp tbody b.amt, html body .cmp tbody b.pct, html body .cmp tbody b.a
 /* in the app: the toggles slide like everywhere else (shared/lib/seg.js), in this page's colours. .seg-ind is the sliding pill. */
 .cx-basics .tp-seg .seg-ind { background: var(--w); }
 .cx-basics .tp-seg button[aria-pressed="true"] { color: #3a1a12 !important; }
+
+/* the button under the text of a photo block is centred in the text column */
+@media (min-width: 760px) { .bridge-text .btn { align-self: center; } }

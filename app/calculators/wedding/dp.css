@@ -197,3 +197,9 @@
   .dp-results .dp-way-card { order: 1; border-top: 0; padding-top: 0; }
   .dp-results .dp-col:first-child { order: 2; padding-top: 16px; border-top: 1px solid var(--border); }
 }
+
+/* the button under a text column sits in the middle of the column; the text itself stays aligned to the start */
+@media (min-width: 900px) {
+  .intro-split .hero-cta { margin-inline: auto; display: flex; width: fit-content; }
+  .head-pair .hp-cta { align-self: center; }
+}
