@@ -15,14 +15,14 @@ export function createCalcEmbed(o) {
   frame.title = o.title || "";
   frame.setAttribute("scrolling", "no");
 // bump when a calculator page changes, so browsers do not keep an old copy of it
-const CALC_VERSION = "20261216f";
+const CALC_VERSION = "20261216g";
   frame.style.visibility = "hidden";
   frame.src = "calculators/" + CALC_PAGES[o.id] + "/index.html?v=" + CALC_VERSION;
   var ro = null, timer = 0;
   /* a plain copy: the object was made inside the frame, which is about to be removed */
   frame.addEventListener("calc-goal", function (e) { if (o.onGoal) o.onGoal(JSON.parse(JSON.stringify(e.detail))); });
   function fit() {
-    try { var d = frame.contentDocument; frame.style.height = Math.ceil(Math.max(d.documentElement.scrollHeight, d.body.scrollHeight)) + "px"; } catch (e) {}
+    try { var d = frame.contentDocument; frame.style.height = Math.ceil(d.body.scrollHeight) + "px"; } catch (e) {}
   }
   /* what stays on screen above the calculator: the app header and the title bar */
   function topGap() { var bar = document.querySelector(".cx-bar"); return bar ? bar.getBoundingClientRect().bottom + 12 : 80; }

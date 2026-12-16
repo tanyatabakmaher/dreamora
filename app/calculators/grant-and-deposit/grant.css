@@ -177,3 +177,24 @@
 .rates table th:nth-child(3), .rates table td:nth-child(3) { color: var(--money-start); background: color-mix(in srgb, var(--money-start) 8%, transparent); }
 .rates table thead th:nth-child(2)::before, .rates table thead th:nth-child(3)::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-inline-end: 6px; }
 .together .shot { background: none; padding: 0; box-shadow: none; transform: none; border-radius: 12px; overflow: hidden; }
+
+/* grant vs deposit on a phone: accordion cards instead of the table */
+.diff-acc { display: none; }
+@media (max-width: 599px) {
+  .band.diff .table-wrap { display: none; }
+  .diff-acc { display: block; }
+  .da { margin: 0 0 9px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-1); text-align: start; }
+  .da.open { border-color: color-mix(in srgb, var(--k) 60%, var(--border)); }
+  .da-hd { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; background: none; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+  .da-ic { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--k); color: #10202f; }
+  .da-tx { flex: 1; min-width: 0; }
+  .da-tx > b { display: block; font-size: 16px; color: var(--text-primary); }
+  .da-pill { display: inline-block; margin-top: 4px; padding: 1px 10px; border: 1px solid var(--k); border-radius: 20px; color: var(--k); font-size: 13px; font-weight: 600; }
+  .da-ch { flex: none; display: grid; color: var(--text-muted); transition: transform .2s; }
+  .da.open .da-ch { transform: rotate(180deg); }
+  .da-bd { margin: 0 12px; padding: 4px 0 10px; border-top: 1px solid var(--border); }
+  .da-bd p { display: flex; gap: 10px; margin: 9px 0 0; font-size: 14.5px; line-height: 1.45; }
+  .da-bd p b { flex: none; width: 86px; font-size: 13.5px; }
+  .da-grant { color: var(--money-dep); } .da-dep { color: var(--money-start); }
+}
+@media (prefers-reduced-motion: reduce) { .da-ch { transition: none; } }
