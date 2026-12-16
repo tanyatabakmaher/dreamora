@@ -31,6 +31,7 @@ export function createGoalForm(o) {
     '<div id="gf-note"></div>' +
     Field({ id: IDS.initial, label: S["form.initial"], type: "text", num: true, attrs: 'inputmode="decimal" autocomplete="off"' }) + "</div>" +
     Field({ id: IDS.monthly, label: S["form.monthly"], type: "text", num: true, attrs: 'inputmode="decimal" autocomplete="off"' }) +
+    '<div id="gf-mnote"></div>' +
     '<input type="hidden" id="gf-track">' +
     '<div id="gf-track-slot"></div><div class="err" id="gf-track-err" role="alert"></div>' +
     '<div class="hint" id="gf-track-hint" style="margin: 6px 0 14px;" hidden></div>' +
@@ -171,8 +172,9 @@ export function createGoalForm(o) {
   $("gf-delete").addEventListener("click", function () { o.onDelete(state, this, function () { modal.close(); }); });
 
   return {
-    open: function (goal, openerEl, presetMode, prefill, noteHtml) { /* prefill: values a new goal starts with; noteHtml: where they came from, shown above the fields */
+    open: function (goal, openerEl, presetMode, prefill, noteHtml, monthlyNoteHtml) { /* prefill: values a new goal starts with; noteHtml: where they came from, shown above the fields */
       $("gf-note").innerHTML = noteHtml || "";
+      $("gf-mnote").innerHTML = monthlyNoteHtml || "";
       attempted = false; touched = {};
       var editing = !!goal; editingNow = editing;
       state = JSON.parse(JSON.stringify(goal || {

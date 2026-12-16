@@ -40,6 +40,11 @@ export function createCalcGoal(o) {
     var s = summarize(budget, goals, todayDate());
     return { pool: s.poolTotal, usedInitial: s.allocated, saving: s.saving, usedMonthly: s.required };
   }
+  /* the goals that already exist ask for more than the budget saves: without saying so, the "over by" number looks wrong */
+  function shortNote() {
+    var a = avail(), gap = a ? a.usedMonthly - a.saving : 0;
+    return gap > 0 ? '<p class="hint gf-calc">' + esc(S["calcs.short"].replace("{amount}", money(gap))) + "</p>" : "";
+  }
   function reload() { return o.repo.load().then(function (g) { goals = g; }); }
   /* a new goal only: the goal first, then the budget agreed to in the popup, then the invitations */
   function save(g, diff, newBudget) {
@@ -58,7 +63,7 @@ export function createCalcGoal(o) {
   var budgetDialog = null, gone = false;
   function openForm(c, openerEl) {
     var kind = KINDS[c.calc];
-    form.open(null, openerEl, null, { name: S[kind.name], image: kind.image, targetAmount: c.target, initialAmount: c.initial, monthlyDeposit: c.monthly }, noteHtml(c));
+    form.open(null, openerEl, null, { name: S[kind.name], image: kind.image, targetAmount: c.target, initialAmount: c.initial, monthlyDeposit: c.monthly }, noteHtml(c), shortNote());
   }
   /* saved or skipped: with a budget now, go on to the goal; without one, stay on the calculator */
   function askBudget(c, openerEl) {

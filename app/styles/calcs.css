@@ -84,4 +84,6 @@ body.cookie-open .cx-stick { display: none; }
 /* under the target field: what the calculator's target is made of */
 .gf-calc { margin: -6px 0 0; }
 #gf-note:empty { display: none; }
+#gf-mnote:empty { display: none; }
+#gf-mnote .gf-calc { margin: -6px 0 10px; }
 @media (min-width: 421px) { #gf-note { order: 1; grid-column: 1 / -1; } }
