@@ -30,7 +30,7 @@
 <link href="trip.css?v=20261217a" rel="stylesheet"/>
 <link href="grant.css?v=20261212b" rel="stylesheet"/>
 <link href="dp.css?v=20261212a" rel="stylesheet"/>
-<link href="wd.css?v=20261217a" rel="stylesheet"/>
+<link href="wd.css?v=20261217b" rel="stylesheet"/>
 
 
 
@@ -88,6 +88,11 @@
 <button aria-pressed="true" data-v="1" type="button">מקובלת</button>
 <button aria-pressed="false" data-v="2" type="button">מושקעת</button>
 </div>
+<div class="own">
+<label class="fl" for="pr-in" id="pr-l">מחיר מנה באולם</label>
+<div class="pr-box"><input type="number" id="pr-in" inputmode="numeric" min="0" max="5000" step="5" aria-describedby="pr-h"><span class="pr-u" id="pr-u">₪ למנה</span></div>
+<p class="hint" id="pr-h"></p>
+</div>
 </div>
 <div class="dp-col">
 <h3><span class="stp" data-d="2" data-m="2"></span> המועד והחיסכון</h3>
@@ -126,7 +131,7 @@
 <div class="sub"><dt>צילום, מוזיקה, עיצוב, בר ואטרקציות</dt></div>
 <div><dt class="c-per">בגדים, טבעות וטקס</dt><dd class="num" id="o-per"></dd></div>
 <div class="sub"><dt>שמלה וחליפה, יופי, טבעות והזמנות, רבנות</dt></div>
-<div class="r-mort"><dt>עלות לכל מנה</dt><dd class="num" id="o-pp"></dd></div>
+<div class="r-mort"><dt>כל החתונה, לכל מנה</dt><dd class="num" id="o-pp"></dd></div>
 <div class="sub"><dt id="o-pp-sub"></dt></div>
 <div class="r-pay"><dt id="o-save-t">חיסכון בתאריך זול</dt><dd class="num" id="o-save"></dd></div>
 <div class="sub"><dt id="o-save-sub"></dt></div>
@@ -138,7 +143,7 @@
 <div class="ring-box"><svg aria-hidden="true" class="big-ring" viewbox="0 0 200 200"><circle class="track" cx="100" cy="100" fill="none" r="84" stroke-width="17"></circle><circle class="arc s-i" cx="100" cy="100" fill="none" id="arc-i" r="84" stroke-linecap="butt" stroke-width="17" transform="rotate(-90 100 100)"></circle><circle class="arc s-d" cx="100" cy="100" fill="none" id="arc-d" r="84" stroke-linecap="butt" stroke-width="17" transform="rotate(-90 100 100)"></circle></svg>
 <div class="ring-mid"><span>כבר יש</span><b class="num" id="pct">0%</b><span>מהסכום</span></div></div>
 <div class="cal">
-<div class="r-days"><span>עוד</span><b class="num" id="o-days">0</b><span>ימים</span></div>
+<div class="r-days" id="o-box"><span>עוד</span><b class="num" id="o-days">0</b><span>ימים</span><svg class="rd-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></svg><span class="rd-ok">הושג!</span></div>
 <div class="cal-date"><small>תאריך יעד</small><b id="o-date">—</b></div>
 </div>
 </div>
@@ -234,7 +239,7 @@
 <li style="--k:#ff9ec7"><span class="ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="m9 12 2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle></svg></span><b>מקדמה וביטול</b><span class="ds">כמה משלמים בסגירה, מתי שאר התשלומים, ומה קורה אם התאריך משתנה.</span></li>
 </ul>
 </section>
-<section aria-labelledby="cp-h" class="band compare">
+<section aria-labelledby="cp-h" class="band compare" id="compare">
 <h2 id="cp-h">משווים הצעות מחיר מאולמות</h2>
 <p class="lead">קיבלתם כמה הצעות? הכניסו מחיר מנה ומינימום מנות מכל אולם, וראו את הסכום האמיתי ל-<b id="cp-g">250</b> המנות שלכם, כולל מע"מ.</p>
 <div class="offers" id="offers">
