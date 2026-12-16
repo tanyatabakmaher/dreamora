@@ -1,0 +1,7 @@
+/* phone spacing rhythm of the calculator pages (app copies and public pages) */
+@media (max-width: 599px) {
+  .band.intro + .band.calc { padding-top: 32px !important; }
+  .band > div:has(> [data-goal]) { margin-top: 20px !important; }
+  .band.faq > h2 { margin-bottom: 12px !important; }
+  .band.calc .dests { margin-bottom: 8px !important; }
+}
