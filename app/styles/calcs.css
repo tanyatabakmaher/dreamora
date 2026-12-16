@@ -8,34 +8,38 @@
 .cx-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17, 28, 40, 0.35), rgba(17, 28, 40, 0.92)); }
 .cx-hero-in { position: relative; padding: 20px 18px; }
 .cx-hero-in p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-secondary); }
-.cx-list { list-style: none; margin: var(--space-16) 0 0; padding: 0; display: grid; gap: 12px; }
-.cx-row, .cx-soon { display: flex; align-items: center; gap: 14px; box-sizing: border-box; min-height: 80px; padding: 12px; border-radius: 18px; }
-.cx-row { background: var(--surface-1); border: 1px solid var(--border); }
-.cx-soon { border: 1.5px dashed var(--border); color: var(--text-muted); }
-.cx-pic { flex: none; width: 72px; height: 72px; border-radius: 12px; object-fit: cover; }
-.cx-plus { flex: none; width: 44px; height: 44px; margin-inline: 14px 0; border-radius: 12px; background: var(--surface-1); color: var(--accent-mint-strong); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+/* The calculators as a vision board: taped polaroids, a tear-off price leaf (as the "days left" leaf of the goal card) and a gold button. */
+.cx-list { list-style: none; margin: var(--space-24) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+.cx-list > li { display: flex; min-width: 0; }
+a.cx-row { position: relative; display: flex; flex-direction: column; width: 100%; box-sizing: border-box; padding: 9px 9px 10px; border-radius: 5px; background: var(--polaroid, #f4efe6); color: #17222e; text-align: center; text-decoration: none; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6); transform: rotate(1deg); transition: transform 0.15s ease; }
+.cx-list > li:nth-child(even) > a.cx-row { transform: rotate(-1deg); }
+.cx-list > li > a.cx-row:hover { transform: rotate(0) translateY(-3px); }
+a.cx-row:focus-visible { outline: 2px solid var(--accent-mint-strong); outline-offset: 3px; }
+.cx-tape { position: absolute; top: -11px; left: 50%; width: 76px; height: 21px; margin-left: -38px; background: rgba(235, 203, 136, 0.82); transform: rotate(-3deg); z-index: 1; }
+.cx-ph { position: relative; display: block; height: 122px; border-radius: 2px; overflow: hidden; background: var(--surface-1); }
+.cx-pic { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cx-stamp { position: absolute; bottom: 8px; left: 8px; max-width: calc(100% - 16px); display: flex; flex-direction: column; align-items: center; border-radius: 7px; overflow: hidden; background: #fbf8f1; line-height: 1.2; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45); }
+.cx-stamp-h { align-self: stretch; padding: 2px 10px; background: var(--accent-gold); font-size: 11px; font-weight: 600; }
+.cx-stamp b { padding: 2px 9px 0; font-size: 18px; font-weight: 600; white-space: nowrap; }
+.cx-stamp-n { padding: 0 6px 4px; font-size: 11px; color: #52606c; }
+a.cx-row h2 { margin: 8px 0 0; font-size: 15px; font-weight: 600; line-height: 1.25; color: #17222e; }
+a.cx-row p { display: none; margin: 2px 0 0; font-size: 12.5px; line-height: 1.4; color: #52606c; }
+.cx-more { margin-top: auto; min-height: 34px; padding-block: 0; font-size: 14px; }
+a.cx-row h2 { margin-bottom: 8px; }
+.cx-list > li.cx-soon { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; box-sizing: border-box; min-height: 72px; padding: 12px; border: 1.5px dashed var(--border); border-radius: 18px; color: var(--text-muted); }
+.cx-plus { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--surface-1); color: var(--accent-mint-strong); display: flex; align-items: center; justify-content: center; font-size: 22px; }
 .cx-txt { flex: 1; min-width: 0; }
 .cx-txt h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-primary); }
-.cx-txt p { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
-.cx-soon .cx-txt p { color: var(--text-muted); }
-@media (min-width: 1024px) {
+.cx-txt p { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+@media (min-width: 900px) {
   .cx-hero-in { padding: 30px 36px; }
   .cx-hero-in p { font-size: 18px; }
-  .cx-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .cx-soon { grid-column: 1 / -1; min-height: 72px; }
-  .cx-row { min-height: 112px; padding: 14px; gap: 16px; }
-  .cx-pic { width: 88px; height: 88px; }
-  .cx-txt h2 { font-size: 20px; }
-  .cx-txt p { font-size: 15px; }
+  .cx-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+  .cx-ph { height: 150px; }
+  .cx-stamp b { font-size: 21px; }
+  a.cx-row h2 { margin-top: 9px; font-size: 17px; }
+  a.cx-row p { display: block; margin: -6px 0 10px; }
 }
-
-/* rows are links now */
-a.cx-row { color: inherit; text-decoration: none; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
-a.cx-row:hover { border-color: var(--accent-mint-strong); background: var(--surface-2); }
-a.cx-row:focus-visible { outline: 2px solid var(--accent-mint-strong); outline-offset: 2px; }
-.cx-go { flex: none; margin-inline-start: auto; font-size: 20px; color: var(--accent-mint-strong); padding-inline: 4px; }
-.cx-list > li { display: block; }
-.cx-list > li > .cx-row { width: 100%; }
 
 /* a calculator page inside the app */
 .cx-calc { width: 100%; }

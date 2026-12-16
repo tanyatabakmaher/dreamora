@@ -10,17 +10,20 @@ import { showToast } from "./ui/Toast.js";
 import { Button } from "./ui/Button.js";
 import { createCalcEmbed } from "../lib/calcEmbed.js";
 
-/* "כמה זה עולה?": the page of calculators. A banner and a list of the calculators; a row opens that calculator's public page inside the app (o.calc = its id), with a back button at the end.
+/* "כמה זה עולה?": the page of calculators. A banner and a board of calculator cards with a starting price; a card opens that calculator's public page inside the app (o.calc = its id), with a back button at the end.
    o = calc (optional), onOpen(id), auth, notifRepo, sharing, onLogout(), onDeleted(), and the page changers onCalcs(), onBack() (goals), onBudget(), onFuture(), onSavingsPage(). */
-var ITEMS = [
-  { id: "home", img: "pics/icons/goal-4.webp", title: "calcs.home.title", sub: "calcs.home.sub" },
-  { id: "wedding", img: "pics/icons/goal-6.webp", title: "calcs.wedding.title", sub: "calcs.wedding.sub" },
-  { id: "trip", img: "pics/icons/goal-1.webp", title: "calcs.trip.title", sub: "calcs.trip.sub" },
-  { id: "grant", img: "pics/icons/goal-10.webp", title: "calcs.grant.title", sub: "calcs.grant.sub" }
+/* price = the cheapest result the calculator itself can show (tests/calcprices.test.js checks wedding and trip); the grant is what one receives, not a cost. */
+export var ITEMS = [
+  { id: "home", img: "pics/icons/goal-4.webp", title: "calcs.home.title", sub: "calcs.home.sub", price: 218000, head: "calcs.from", note: "calcs.home.note" },
+  { id: "wedding", img: "pics/icons/goal-6.webp", title: "calcs.wedding.title", sub: "calcs.wedding.sub", price: 13220, head: "calcs.from", note: "calcs.wedding.note" },
+  { id: "trip", img: "pics/icons/goal-1.webp", title: "calcs.trip.title", sub: "calcs.trip.sub", price: 8600, head: "calcs.from", note: "calcs.trip.note" },
+  { id: "grant", img: "pics/icons/goal-10.webp", title: "calcs.grant.title", sub: "calcs.grant.sub", price: 53825, head: "calcs.get", note: "calcs.grant.note" }
 ];
 export function createCalcsScreen(o) {
   var rows = ITEMS.map(function (it) {
-    return '<li><a class="cx-row" href="#/calculators/' + it.id + '" data-calc="' + it.id + '"><img class="cx-pic" src="' + it.img + '" alt="" width="88" height="88"><div class="cx-txt"><h2>' + esc(S[it.title]) + "</h2><p>" + esc(S[it.sub]) + '</p></div><span class="cx-go" aria-hidden="true">\u2190</span></a></li>';
+    return '<li><a class="cx-row" href="#/calculators/' + it.id + '" data-calc="' + it.id + '"><span class="cx-tape" aria-hidden="true"></span><span class="cx-ph"><img class="cx-pic" src="' + it.img + '" alt="" width="256" height="150">' +
+      '<span class="cx-stamp"><span class="cx-stamp-h">' + esc(S[it.head]) + '</span><b class="num"><bdi>' + it.price.toLocaleString("en-US") + " \u20AA</bdi></b><span class=\"cx-stamp-n\">" + esc(S[it.note]) + '</span></span></span>' +
+      "<h2>" + esc(S[it.title]) + '</h2><p>' + esc(S[it.sub]) + '</p><span class="btn btn-primary cx-more">' + esc(S["calcs.more"]) + "</span></a></li>";
   }).join("");
   var item = ITEMS.filter(function (x) { return x.id === o.calc; })[0], embed = null;
   var el = item ? fromHTML('<div class="cx-page"><div class="cx-calc" id="cx-calc"></div><div class="wrap cx-backrow">' + Button({ id: "cx-back", label: S["calcs.back"], variant: "ghost", block: true }) + "</div>" + footerHtml() + "</div>") : fromHTML('<div class="cx-page"><div class="wrap cx-wrap"><div class="titlebar"><div class="title-help"><h1 id="cx-title" tabindex="-1">' + esc(S["calcs.title"]) + "</h1></div></div>" +
