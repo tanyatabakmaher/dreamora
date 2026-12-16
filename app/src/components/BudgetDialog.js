@@ -7,11 +7,11 @@ import { showToast, showSuccess } from "./ui/Toast.js";
 import { createBudgetForm } from "./BudgetForm.js";
 
 /* Shown once after sign-in to anyone who has no budget yet: the same three numbers as the full page, in a sheet that opens like "add goal".
-   No goals are shown here (a new user has none). o.budgetRepo = budget storage, o.onDone() after save or skip. */
+   No goals are shown here (a new user has none). o.budgetRepo = budget storage, o.onDone() after save or skip; o.note replaces the line under the title (used by a calculator). */
 export function createBudgetDialog(o) {
   var sheet = fromHTML('<div class="sheet bd-dialog" role="dialog" aria-modal="true" aria-labelledby="bdd-title">' +
     '<div class="sheet-head"><h2 id="bdd-title">' + esc(S["bd.title"]) + "</h2>" + IconButton({ id: "bdd-close", label: S["form.close"], glyph: "✕" }) + "</div>" +
-    '<p class="bd-sub">' + esc(S["bd.subtitle"]) + "</p>" +
+    '<p class="bd-sub">' + esc(o.note || S["bd.subtitle"]) + "</p>" +
     '<section class="bd-hero"><div class="bd-hero-in">' +
     '<div id="bdd-form"></div>' +
     Button({ id: "bdd-save", label: S["bd.save"], block: true }) + "</div></section>" +

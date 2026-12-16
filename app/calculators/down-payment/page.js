@@ -32,6 +32,17 @@ const chips = (id, attr, key) => $(id).addEventListener("click", (e) => { const 
 chips("city-chips", "p", "price"); chips("mon-chips", "m", "mon");
 seg("kind", "contractor"); seg("broker", "broker"); seg("years", "years");
 
+/* "create a goal from this calculation": the app (the page around this frame) gets the numbers and opens its goal form with them */
+const goalData = () => {
+  const equity = Math.round(S.price * EQUITY), c = closing(S.price, S.contractor, S.broker).sum;
+  return { calc: "home", price: S.price, equity, closing: c, target: equity + c, initial: S.have, monthly: S.mon };
+};
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-goal]") || !window.frameElement) return;
+  track("calc_goal_click");
+  window.frameElement.dispatchEvent(new window.parent.CustomEvent("calc-goal", { detail: goalData() }));
+});
+
 const fill = (r, v) => { r.value = v; r.style.setProperty("--p", (v - r.min) / (r.max - r.min) * 100 + "%"); };
 function whenText(need) {
   const left = need - S.have;
@@ -50,6 +61,7 @@ function render() {
   document.querySelectorAll("#mon-chips button").forEach((c) => c.setAttribute("aria-pressed", String(Number(c.dataset.m) === S.mon)));
   const eq = Math.round(S.price * EQUITY), c = closing(S.price, S.contractor, S.broker), total = eq + c.sum;
   $("o-total").textContent = money(total);
+  if (window.frameElement) window.frameElement.dataset.total = money(total);
   $("o-eq").textContent = money(eq); $("o-cl").textContent = money(c.sum);
   const mort = S.price - eq, pay = monthly(mort, S.years);
   $("o-mort").textContent = money(mort); $("o-pay").textContent = money(pay);

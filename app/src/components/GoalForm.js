@@ -28,8 +28,10 @@ export function createGoalForm(o) {
     IconPicker() +
     '<div class="row2">' +
     Field({ id: IDS.target, label: S["form.target"], type: "text", num: true, attrs: 'inputmode="decimal" autocomplete="off"' }) +
+    '<div id="gf-note"></div>' +
     Field({ id: IDS.initial, label: S["form.initial"], type: "text", num: true, attrs: 'inputmode="decimal" autocomplete="off"' }) + "</div>" +
     Field({ id: IDS.monthly, label: S["form.monthly"], type: "text", num: true, attrs: 'inputmode="decimal" autocomplete="off"' }) +
+    '<div id="gf-mnote"></div>' +
     '<input type="hidden" id="gf-track">' +
     '<div id="gf-track-slot"></div><div class="err" id="gf-track-err" role="alert"></div>' +
     '<div class="hint" id="gf-track-hint" style="margin: 6px 0 14px;" hidden></div>' +
@@ -170,13 +172,16 @@ export function createGoalForm(o) {
   $("gf-delete").addEventListener("click", function () { o.onDelete(state, this, function () { modal.close(); }); });
 
   return {
-    open: function (goal, openerEl, presetMode) {
+    open: function (goal, openerEl, presetMode, prefill, noteHtml, monthlyNoteHtml) { /* prefill: values a new goal starts with; noteHtml: where they came from, shown above the fields */
+      $("gf-note").innerHTML = noteHtml || "";
+      $("gf-mnote").innerHTML = monthlyNoteHtml || "";
       attempted = false; touched = {};
       var editing = !!goal; editingNow = editing;
       state = JSON.parse(JSON.stringify(goal || {
         id: uid(), name: "", emoji: EMOJI_SUGGESTED[0], image: PRESET_ICONS[0].src, targetAmount: "", initialAmount: "", monthlyDeposit: "",
         trackId: "", annualReturnPct: "", managementFeePct: "", startDate: toISODate(todayDate()), createdAt: new Date().toISOString()
       }));
+      if (!goal && prefill) Object.assign(state, prefill);
       $(IDS.name).value = state.name;
       $(IDS.target).value = fmtAmountInput(state.targetAmount);
       $(IDS.initial).value = state.initialAmount === 0 ? "" : fmtAmountInput(state.initialAmount);

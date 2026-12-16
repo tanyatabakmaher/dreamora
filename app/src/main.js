@@ -141,7 +141,7 @@ function showCalcs(id) {
   var calc = typeof id === "string" && CALC_IDS.indexOf(id) >= 0 ? id : "";
   setAddress(calc ? "#/calculators/" + calc : "#/calculators");
   trackScreen(calc ? "calculators/" + calc : "calculators");
-  mount(createCalcsScreen({ calc: calc, onOpen: showCalcs, onCalcs: showCalcs, auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onFuture: showFuture, onSavingsPage: showSavings }));
+  mount(createCalcsScreen({ calc: calc, repo: goalsRepo(), budgetRepo: budgetRepo(), onOpen: showCalcs, onCalcs: showCalcs, auth: auth, notifRepo: createNotificationsRepo(CONFIG), sharing: createSharingApi(CONFIG), onLogout: logout, onDeleted: accountDeleted, onBack: showApp, onBudget: showBudget, onFuture: showFuture, onSavingsPage: showSavings }));
 }
 
 /* An email link that was already used or has expired comes back with an error in the address. */
