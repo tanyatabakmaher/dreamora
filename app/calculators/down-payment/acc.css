@@ -1,0 +1,30 @@
+/* the down payment tables on a phone: accordion cards, one per row */
+.tips-acc { display: none; }
+@media (max-width: 599px) {
+  .tips-acc { display: block; }
+  .ta { margin: 0 0 9px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-1); text-align: start; }
+  .ta.open { border-color: color-mix(in srgb, var(--k) 60%, var(--border)); }
+  .ta-hd { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; background: none; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+  .ta-ic { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--k); color: #10202f; }
+  .ta-tx { flex: 1; min-width: 0; }
+  .ta-tx > b { display: block; font-size: 16px; color: var(--text-primary); }
+  .ta-pill { display: inline-block; margin-top: 4px; padding: 1px 10px; border: 1px solid var(--k); border-radius: 20px; color: var(--k); font-size: 13px; font-weight: 600; }
+  .ta-ch { flex: none; display: grid; color: var(--text-muted); transition: transform .2s; }
+  .ta.open .ta-ch { transform: rotate(180deg); }
+  .ta-wr { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
+  .ta-clip { min-height: 0; overflow: hidden; }
+  .ta.open .ta-wr { grid-template-rows: 1fr; visibility: visible; }
+  .ta-bd { margin: 0 12px; padding: 10px 0 12px; border-top: 1px solid var(--border); font-size: 14.5px; line-height: 1.6; color: var(--text-secondary); }
+  .ta-bd strong { color: var(--k); font-weight: 700; }
+}
+@media (prefers-reduced-motion: reduce) { .ta-ch, .ta-wr { transition: none !important; } }
+
+@media (max-width: 599px) {
+  .band .has-acc { display: none; }
+  /* like the grant vs deposit cards: the label in its own column beside the text */
+  .ta-bd p { display: flex; gap: 10px; margin: 0 0 9px; line-height: 1.5; color: var(--text-primary); }
+  .ta-bd p:last-child { margin-bottom: 0; }
+  /* cream tags, so the labels do not compete with the card colors */
+  .ta-bd p > b { flex: none; align-self: flex-start; width: 74px; padding: 1px 0; border-radius: 6px; background: #f3efe6; color: #17222f; font-size: 12.5px; text-align: center; }
+  .ta-bd p > span { flex: 1; min-width: 0; }
+}
