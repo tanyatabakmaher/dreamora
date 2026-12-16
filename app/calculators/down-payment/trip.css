@@ -197,3 +197,7 @@ td { white-space: nowrap; }
 }
 .faq a { color: var(--accent-mint-strong); text-decoration: underline; }
 .money .lead a { color: var(--accent-mint-strong); text-decoration: underline; }
+
+/* key numbers in the opening paragraph: one colour per meaning, the same on every page (amber = main sum, violet = second sum, cyan = size or count, mint = cheapest or total you get, pink = most expensive or a warning).
+   Needs "intro" in the selector: the older rule ".answer b" above would otherwise paint them all the same colour. */
+.intro .answer b.hl-a { color: #f5c26b; } .intro .answer b.hl-v { color: #b79cff; } .intro .answer b.hl-c { color: #5ccfe6; } .intro .answer b.hl-m { color: #7be0c0; } .intro .answer b.hl-p { color: #ff9ec7; }
