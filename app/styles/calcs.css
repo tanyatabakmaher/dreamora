@@ -44,6 +44,29 @@ a.cx-row h2 { margin-bottom: 8px; }
 /* a calculator page inside the app */
 .cx-calc { width: 100%; }
 .cx-frame { display: block; width: 100%; height: 800px; border: 0; background: transparent; }
-.cx-backrow { padding-top: var(--space-16); padding-bottom: var(--space-24); }
-.cx-backrow .btn { width: auto; min-width: 220px; }
-@media (max-width: 639px) { .cx-backrow .btn { width: 100%; } }
+
+/* the sticky title bar of an open calculator: the name and "?" on the right like every page, a taped note back to the list on the left */
+.cx-page > .cx-bar { width: 100%; max-width: var(--page-max); box-sizing: border-box; margin: 0 auto; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; min-height: 77px; }
+.cx-all { position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 8px 16px; border-radius: 4px; background: #f4efe6; color: #17222e; font-weight: 700; font-size: 15px; line-height: 1.2; text-decoration: none; transform: rotate(2.5deg); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45); margin-inline-end: 4px; transition: transform 0.15s; }
+.cx-all:hover { transform: rotate(0deg); }
+.cx-all:focus-visible { outline: 2px solid var(--accent-mint-strong); outline-offset: 3px; }
+.cx-all .cx-tape { position: absolute; top: -9px; left: 50%; width: 44px; height: 15px; margin-left: -22px; background: rgba(235, 203, 136, 0.93); transform: rotate(-4deg); }
+.cx-all svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .cx-all { transition: none; } }
+.cx-stack { display: none; }
+@media (max-width: 639px) {
+  .cx-page > .cx-bar { min-height: 64px; gap: 8px; }
+  .cx-bar .title-help { gap: 8px; }
+  .cx-bar h1 { font-size: 22px; }
+  .cx-all, .cx-all:hover { width: 56px; height: 46px; min-height: 0; padding: 0; margin: 0; background: none; box-shadow: none; transform: none; }
+  .cx-all .cx-tape, .cx-all-t, .cx-all-ar { position: absolute; }
+  .cx-all .cx-tape, .cx-all > .cx-all-ar { display: none; }
+  .cx-all-t { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cx-stack { display: block; position: relative; width: 56px; height: 46px; }
+  .cx-stack > span { position: absolute; top: 2px; padding: 3px 3px 8px; border-radius: 2px; background: #f4efe6; box-shadow: 0 4px 9px rgba(0, 0, 0, 0.5); }
+  .cx-stack > span:first-child { right: 2px; transform: rotate(9deg); }
+  .cx-stack > span:nth-child(2) { left: 8px; transform: rotate(-7deg); }
+  .cx-stack img { display: block; width: 30px; height: 28px; object-fit: cover; }
+  .cx-stack i { position: absolute; left: 0; bottom: -3px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-gold); color: #17222e; display: flex; align-items: center; justify-content: center; }
+  .cx-stack svg { width: 14px; height: 14px; stroke-width: 3.2; }
+}

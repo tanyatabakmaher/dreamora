@@ -7,8 +7,9 @@ import { createProfileDialog } from "./ProfileDialog.js";
 import { createNotificationsScreen } from "./NotificationsScreen.js";
 import { markRead, markAllRead, unreadCount } from "../lib/notifications.js";
 import { showToast } from "./ui/Toast.js";
-import { Button } from "./ui/Button.js";
 import { createCalcEmbed } from "../lib/calcEmbed.js";
+import { createModal } from "./ui/Modal.js";
+import { Button, IconButton } from "./ui/Button.js";
 
 /* "כמה זה עולה?": the page of calculators. A banner and a board of calculator cards with a starting price; a card opens that calculator's public page inside the app (o.calc = its id), with a back button at the end.
    o = calc (optional), onOpen(id), auth, notifRepo, sharing, onLogout(), onDeleted(), and the page changers onCalcs(), onBack() (goals), onBudget(), onFuture(), onSavingsPage(). */
@@ -19,14 +20,28 @@ export var ITEMS = [
   { id: "trip", img: "pics/icons/goal-1.webp", title: "calcs.trip.title", sub: "calcs.trip.sub", price: 8600, head: "calcs.from", note: "calcs.trip.note" },
   { id: "grant", img: "pics/icons/goal-10.webp", title: "calcs.grant.title", sub: "calcs.grant.sub", price: 53825, head: "calcs.get", note: "calcs.grant.note" }
 ];
+/* the "?" of a calculator: what it works out, and that the numbers are estimates */
+function createHelp(item) {
+  var sheet = fromHTML('<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cx-help-title"><div class="sheet-head"><h2 id="cx-help-title">' + esc(S[item.title]) + "</h2>" + IconButton({ id: "cx-help-close", label: S["form.close"], glyph: "✕" }) + "</div>" +
+    "<p>" + esc(S["calcs." + item.id + ".help"]) + "</p><p>" + esc(S["calcs.help.how"]) + "</p>" + Button({ id: "cx-help-ok", label: S["help.done"], block: true }) + "</div>");
+  var modal = createModal({ sheet: sheet, center: true });
+  sheet.querySelector("#cx-help-close").addEventListener("click", function () { modal.close(); });
+  sheet.querySelector("#cx-help-ok").addEventListener("click", function () { modal.close(); });
+  return modal;
+}
 export function createCalcsScreen(o) {
   var rows = ITEMS.map(function (it) {
     return '<li><a class="cx-row" href="#/calculators/' + it.id + '" data-calc="' + it.id + '"><span class="cx-tape" aria-hidden="true"></span><span class="cx-ph"><img class="cx-pic" src="' + it.img + '" alt="" width="256" height="150">' +
       '<span class="cx-stamp"><span class="cx-stamp-h">' + esc(S[it.head]) + '</span><b class="num"><bdi>' + it.price.toLocaleString("en-US") + " \u20AA</bdi></b><span class=\"cx-stamp-n\">" + esc(S[it.note]) + '</span></span></span>' +
       "<h2>" + esc(S[it.title]) + '</h2><p>' + esc(S[it.sub]) + '</p><span class="btn btn-primary cx-more">' + esc(S["calcs.more"]) + "</span></a></li>";
   }).join("");
-  var item = ITEMS.filter(function (x) { return x.id === o.calc; })[0], embed = null;
-  var el = item ? fromHTML('<div class="cx-page"><div class="cx-calc" id="cx-calc"></div><div class="wrap cx-backrow">' + Button({ id: "cx-back", label: S["calcs.back"], variant: "ghost", block: true }) + "</div>" + footerHtml() + "</div>") : fromHTML('<div class="cx-page"><div class="wrap cx-wrap"><div class="titlebar"><div class="title-help"><h1 id="cx-title" tabindex="-1">' + esc(S["calcs.title"]) + "</h1></div></div>" +
+  var item = ITEMS.filter(function (x) { return x.id === o.calc; })[0], embed = null, help = null;
+  /* on a phone the link back is a small stack of photos: this calculator's in front, the next one behind */
+  var behind = item ? ITEMS[(ITEMS.indexOf(item) + 1) % ITEMS.length] : null;
+  var stack = item ? '<span class="cx-stack" aria-hidden="true"><span><img src="' + behind.img + '" alt=""></span><span><img src="' + item.img + '" alt=""></span><i><svg viewBox="0 0 24 24"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg></i></span>' : "";
+  var el = item ? fromHTML('<div class="cx-page"><div class="titlebar cx-bar"><div class="title-help"><h1 id="cx-title" tabindex="-1">' + esc(S[item.title]) + '</h1><button type="button" class="help-btn" id="cx-help" aria-haspopup="dialog" aria-label="' + esc(S["help.aria"]) + '">?</button></div>' +
+    '<a class="cx-all" href="#/calculators"><span class="cx-tape" aria-hidden="true"></span>' + stack + '<span class="cx-all-t">' + esc(S["calcs.all"]) + '</span><svg class="cx-all-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg></a></div>' +
+    '<div class="cx-calc" id="cx-calc"></div>' + footerHtml() + "</div>") : fromHTML('<div class="cx-page"><div class="wrap cx-wrap"><div class="titlebar"><div class="title-help"><h1 id="cx-title" tabindex="-1">' + esc(S["calcs.title"]) + "</h1></div></div>" +
     '<section class="cx-hero"><div class="cx-hero-in"><p>' + esc(S["calcs.subtitle"]) + "</p></div></section>" +
     '<ul class="cx-list">' + rows + '<li class="cx-soon"><span class="cx-plus" aria-hidden="true">+</span><div class="cx-txt"><h2>' + esc(S["calcs.soon.title"]) + "</h2><p>" + esc(S["calcs.soon.sub"]) + "</p></div></li></ul></div>" + footerHtml() + "</div>");
   var profile = { name: "", email: "", photo: null, phone: "" }, notifications = [];
@@ -77,12 +92,14 @@ export function createCalcsScreen(o) {
   if (item) {
     embed = createCalcEmbed({ id: item.id, title: S[item.title] });
     el.querySelector("#cx-calc").appendChild(embed.el);
-    el.querySelector("#cx-back").addEventListener("click", function () { o.onCalcs(); });
+    el.querySelector(".cx-all").addEventListener("click", function (e) { e.preventDefault(); o.onCalcs(); });
+    help = createHelp(item);
+    el.querySelector("#cx-help").addEventListener("click", function (e) { help.open(e.currentTarget, "#cx-help-close"); });
   } else {
     Array.prototype.forEach.call(el.querySelectorAll("a.cx-row"), function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); o.onOpen(a.getAttribute("data-calc")); });
     });
     setTimeout(function () { var t = el.querySelector("#cx-title"); if (t) t.focus(); }, 0);
   }
-  return { el: el, destroy: function () { if (embed) embed.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
+  return { el: el, destroy: function () { if (embed) embed.destroy(); if (help) help.destroy(); notifScreen.destroy(); profileDialog.destroy(); header.destroy(); el.remove(); } };
 }
