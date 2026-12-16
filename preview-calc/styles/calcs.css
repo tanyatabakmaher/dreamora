@@ -1,0 +1,92 @@
+/* "כמה זה עולה?" (CalcsScreen): a banner over the vision-board photo and a list of the calculators. */
+.cx-page { display: flex; flex-direction: column; min-height: 100vh; }
+.cx-page .foot { position: static; margin-top: auto; }
+.cx-page .titlebar h1:focus { outline: none; }
+.cx-wrap { width: 100%; box-sizing: border-box; padding-bottom: var(--space-16); }
+@media (min-width: 1024px) { .cx-wrap { max-width: var(--page-max); } }
+.cx-hero { position: relative; margin-top: var(--space-12); border-radius: 20px; overflow: hidden; background: var(--bg-app) url("../pics/budget-bg.jpg") center 25% / cover no-repeat; }
+.cx-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17, 28, 40, 0.35), rgba(17, 28, 40, 0.92)); }
+.cx-hero-in { position: relative; padding: 20px 18px; }
+.cx-hero-in p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-secondary); }
+/* The calculators as a vision board: taped polaroids, a tear-off price leaf (as the "days left" leaf of the goal card) and a gold button. */
+.cx-list { list-style: none; margin: var(--space-24) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+.cx-list > li { display: flex; min-width: 0; }
+a.cx-row { position: relative; display: flex; flex-direction: column; width: 100%; box-sizing: border-box; padding: 9px 9px 10px; border-radius: 5px; background: var(--polaroid, #f4efe6); color: #17222e; text-align: center; text-decoration: none; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6); transform: rotate(1deg); transition: transform 0.15s ease; }
+.cx-list > li:nth-child(even) > a.cx-row { transform: rotate(-1deg); }
+.cx-list > li > a.cx-row:hover { transform: rotate(0) translateY(-3px); }
+a.cx-row:focus-visible { outline: 2px solid var(--accent-mint-strong); outline-offset: 3px; }
+.cx-tape { position: absolute; top: -11px; left: 50%; width: 76px; height: 21px; margin-left: -38px; background: rgba(235, 203, 136, 0.82); transform: rotate(-3deg); z-index: 1; }
+.cx-ph { position: relative; display: block; height: 122px; border-radius: 2px; overflow: hidden; background: var(--surface-1); }
+.cx-pic { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cx-stamp { position: absolute; bottom: 8px; left: 8px; max-width: calc(100% - 16px); display: flex; flex-direction: column; align-items: center; border-radius: 7px; overflow: hidden; background: #fbf8f1; line-height: 1.2; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45); }
+.cx-stamp-h { align-self: stretch; padding: 2px 10px; background: var(--accent-gold); font-size: 11px; font-weight: 600; }
+.cx-stamp b { padding: 2px 9px 0; font-size: 18px; font-weight: 600; white-space: nowrap; }
+.cx-stamp-n { padding: 0 6px 4px; font-size: 11px; color: #52606c; }
+a.cx-row h2 { margin: 8px 0 0; font-size: 15px; font-weight: 600; line-height: 1.25; color: #17222e; }
+a.cx-row p { display: none; margin: 2px 0 0; font-size: 12.5px; line-height: 1.4; color: #52606c; }
+.cx-more { margin-top: auto; min-height: 34px; padding-block: 0; font-size: 14px; }
+a.cx-row h2 { margin-bottom: 8px; }
+.cx-list > li.cx-soon { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; box-sizing: border-box; min-height: 72px; padding: 12px; border: 1.5px dashed var(--border); border-radius: 18px; color: var(--text-muted); }
+.cx-plus { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--surface-1); color: var(--accent-mint-strong); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.cx-txt { flex: 1; min-width: 0; }
+.cx-txt h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-primary); }
+.cx-txt p { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+@media (min-width: 900px) {
+  .cx-hero-in { padding: 30px 36px; }
+  .cx-hero-in p { font-size: 18px; }
+  .cx-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+  .cx-ph { height: 150px; }
+  .cx-stamp b { font-size: 21px; }
+  a.cx-row h2 { margin-top: 9px; font-size: 17px; }
+  a.cx-row p { display: block; margin: -6px 0 10px; }
+}
+
+/* a calculator page inside the app */
+.cx-calc { width: 100%; }
+.cx-frame { display: block; width: 100%; height: 800px; border: 0; background: transparent; }
+
+/* the sticky title bar of an open calculator: the name and "?" on the right like every page, a taped note back to the list on the left */
+.cx-page > .cx-bar { width: 100%; max-width: var(--page-max); box-sizing: border-box; margin: 0 auto; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; min-height: 77px; }
+.cx-all { position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 8px 16px; border-radius: 4px; background: #f4efe6; color: #17222e; font-weight: 700; font-size: 15px; line-height: 1.2; text-decoration: none; transform: rotate(2.5deg); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45); margin-inline-end: 4px; transition: transform 0.15s; }
+.cx-all:hover { transform: rotate(0deg); }
+.cx-all:focus-visible { outline: 2px solid var(--accent-mint-strong); outline-offset: 3px; }
+.cx-all .cx-tape { position: absolute; top: -9px; left: 50%; width: 44px; height: 15px; margin-left: -22px; background: rgba(235, 203, 136, 0.93); transform: rotate(-4deg); }
+.cx-all svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .cx-all { transition: none; } }
+.cx-stack { display: none; }
+@media (max-width: 639px) {
+  .cx-page > .cx-bar { min-height: 64px; gap: 8px; }
+  .cx-bar .title-help { gap: 8px; }
+  .cx-bar h1 { font-size: 22px; }
+  .cx-all, .cx-all:hover { width: 56px; height: 46px; min-height: 0; padding: 0; margin: 0; background: none; box-shadow: none; transform: none; }
+  .cx-all .cx-tape, .cx-all-t, .cx-all-ar { position: absolute; }
+  .cx-all .cx-tape, .cx-all > .cx-all-ar { display: none; }
+  .cx-all-t { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cx-stack { display: block; position: relative; width: 56px; height: 46px; }
+  .cx-stack > span { position: absolute; top: 2px; padding: 3px 3px 8px; border-radius: 2px; background: #f4efe6; box-shadow: 0 4px 9px rgba(0, 0, 0, 0.5); }
+  .cx-stack > span:first-child { right: 2px; transform: rotate(9deg); }
+  .cx-stack > span:nth-child(2) { left: 8px; transform: rotate(-7deg); }
+  .cx-stack img { display: block; width: 30px; height: 28px; object-fit: cover; }
+  .cx-stack i { position: absolute; left: 0; bottom: -3px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-gold); color: #17222e; display: flex; align-items: center; justify-content: center; }
+  .cx-stack svg { width: 14px; height: 14px; stroke-width: 3.2; }
+}
+
+/* the calculator's bottom bar: the sum and the button that turns it into a goal */
+.cx-stick { position: fixed; inset-inline: 0; bottom: 0; z-index: 8; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg-app); border-top: 1px solid var(--color-border); transform: translateY(110%); visibility: hidden; transition: transform .2s, visibility .2s; }
+.cx-stick.on { transform: none; visibility: visible; }
+.cx-stick-in { max-width: 620px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cx-stick small { display: block; font-size: 12px; color: var(--text-muted); }
+.cx-stick b { font-size: 20px; color: var(--text-primary); }
+.cx-stick .btn { width: auto; }
+body.cookie-open .cx-stick { display: none; }
+@media (prefers-reduced-motion: reduce) { .cx-stick { transition: none; } }
+
+/* the calculator's numbers at the top of the goal form */
+.gf-calc { margin: 0 0 var(--space-16); padding: 12px 14px; border: 1px solid var(--color-border); border-radius: 14px; }
+.gf-calc h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--accent-mint-strong); }
+.gf-calc dl { margin: 0; }
+.gf-calc dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: 14px; }
+.gf-calc dt { color: var(--text-secondary); }
+.gf-calc dd { margin: 0; font-weight: 600; color: var(--text-primary); }
+.gf-calc .sum { border-block: 1px solid var(--color-border); margin-block: 4px; padding-block: 6px; }
+.gf-calc .sum dt, .gf-calc .sum dd { color: var(--accent-gold); font-weight: 700; }

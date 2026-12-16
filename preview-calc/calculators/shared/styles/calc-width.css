@@ -1,0 +1,4 @@
+/* On a wide screen the calculator pages are as wide as the app's header and footer (the same --page-max, the same side padding). */
+@media (min-width: 1024px) {
+  .band, .band.calc { max-width: var(--page-max); padding-inline: 24px; }
+}
