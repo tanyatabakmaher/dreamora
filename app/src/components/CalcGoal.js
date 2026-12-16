@@ -16,11 +16,14 @@ import { createBudgetDialog } from "./BudgetDialog.js";
 import { showToast, showSuccess } from "./ui/Toast.js";
 
 var KINDS = { home: { name: "calcs.goal.home", image: "pics/icons/goal-4.webp" },
-  wedding: { name: "calcs.goal.wedding", image: "pics/icons/goal-6.webp" } };
+  wedding: { name: "calcs.goal.wedding", image: "pics/icons/goal-6.webp" },
+  trip: { name: "calcs.goal.trip", image: "pics/icons/goal-1.webp" },
+  grant: { blank: true } }; /* the grant is money, not a goal: the form opens empty and the user picks */
 
 /* what the target is made of, in one line under the target field (the other numbers are already in the fields) */
 function noteHtml(c) {
-  var text = c.calc === "wedding"
+  var text = c.calc === "trip" ? S["calcs.note.trip"].replace("{duration}", c.duration).replace("{dest}", c.dest)
+    : c.calc === "wedding"
     ? S[c.dest ? "calcs.note.wedding.dest" : "calcs.note.wedding"].replace("{guests}", c.guests.toLocaleString("en-US"))
     : S["calcs.note.home"].replace("{equity}", money(c.equity)).replace("{closing}", money(c.closing)).replace("{price}", money(c.price));
   return '<p class="hint gf-calc">' + esc(text) + "</p>";
@@ -72,11 +75,12 @@ export function createCalcGoal(o) {
   var budgetDialog = null, gone = false;
   function openForm(c, openerEl) {
     var kind = KINDS[c.calc];
-    form.open(null, openerEl, null, { name: S[kind.name], image: kind.image, targetAmount: c.target, initialAmount: c.initial, monthlyDeposit: c.monthly }, noteHtml(c), shortNote());
+    if (kind.blank) { form.open(null, openerEl); return; }
+    form.open(null, openerEl, null, { name: S[kind.name].replace("{dest}", c.dest || ""), image: kind.image, targetAmount: c.target, initialAmount: c.initial, monthlyDeposit: c.monthly }, noteHtml(c), shortNote());
   }
   /* saved or skipped: with a budget now, go on to the goal; without one, stay on the calculator */
   function askBudget(c, openerEl) {
-    budgetDialog = createBudgetDialog({ budgetRepo: o.budgetRepo, note: S["calcs.budgetFirst"], onDone: function () {
+    budgetDialog = createBudgetDialog({ budgetRepo: o.budgetRepo, note: S[KINDS[c.calc].blank ? "calcs.budgetFirst.new" : "calcs.budgetFirst"], onDone: function () {
       budgetDialog = null;
       if (gone) return;
       o.budgetRepo.load().then(function (b) {

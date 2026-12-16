@@ -133,6 +133,7 @@ function render() {
   $("r-date").textContent = byDate && !got ? money(monthly) + " בחודש" : when;
   $("r-dur").textContent = monthsText(S.months) + " · " + money(T) + (!byDate && n ? " · בעוד " + durText(n) : "");
   $("cost-total").textContent = money(T);
+  if (window.frameElement) window.frameElement.dataset.total = money(T);
   $("cost-living").textContent = money(c.living);
   $("cost-living-lbl").textContent = "מחיה: " + monthsText(S.months) + " × " + money(DESTS[S.dest].rate[S.style]);
   $("cost-extra").textContent = money(c.extra);
@@ -205,6 +206,14 @@ $("boosts").addEventListener("click", (e) => {
   else { S.dest = Number(b.dataset.dest); S.flights = DESTS[S.dest].flights; track("dream_pick", { dream: DESTS[S.dest].id }); }
   started(); render();
 });
+/* "create a goal from this calculation": the app (the page around this frame) opens its goal form */
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-goal]") || !window.frameElement) return;
+  track("calc_goal_click");
+  window.frameElement.dispatchEvent(new window.parent.CustomEvent("calc-goal", { detail: { calc: "trip", target: cost().total, dest: DESTS[S.dest].short, duration: monthsText(S.months), initial: S.initial,
+    monthly: S.mode === "date" ? (S.initial >= cost().total ? 0 : requiredDeposit(cost().total, S.initial, 0, S.until).deposit) : S.monthly } }));
+});
+
 render();
 
 /* ---------- buttons, sticky bar, layout ---------- */
