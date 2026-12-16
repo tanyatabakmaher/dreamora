@@ -373,9 +373,6 @@ html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 /* numbers with meaning: gold = what it costs, mint = what you receive, lilac = percentages and weeks */
 .amt, .pct { font-family: "Heebo", "Noto Sans Hebrew", Arial, sans-serif; font-weight: 700; white-space: nowrap; }
 .amt { color: #f5c26b; } .amt.get { color: #7be0c0; } .pct { color: #c9b3ff; }
-.intro .answer b.hl-a, .intro .answer b.hl-v { color: #f5c26b; }
-.intro .answer b.hl-c { color: #7be0c0; }
-.intro .answer b.hl-m { color: #F6F2E9; }
 .callout b#p-grant { color: #7be0c0; }
 
 .six .ds b.amt, .six .ds b.pct { display: inline; align-self: auto; }
