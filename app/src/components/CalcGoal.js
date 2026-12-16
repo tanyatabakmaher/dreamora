@@ -1,7 +1,7 @@
 /* "Create a goal from this calculation", as a popup over the calculator: the regular goal form, filled with the calculator's numbers.
    The same rules as a new goal on the goals page: a budget first, no track chosen for the user, nothing that asks for more than the budget has free.
    Without a budget, the short budget popup opens first, over the calculator, and the goal form follows with the same numbers (they stay in memory; the page does not change).
-   o = repo, budgetRepo, sharing (service or null), ownEmail(). Returns { open(numbers, openerEl), destroy() }. */
+   o = repo, budgetRepo, sharing (service or null), ownEmail(), onSaved() (where to go after the goal was saved). Returns { open(numbers, openerEl), destroy() }. */
 import { track, goalType } from "../lib/track.js";
 import { S } from "../strings.js";
 import { esc } from "../lib/dom.js";
@@ -50,14 +50,20 @@ export function createCalcGoal(o) {
   function save(g, diff, newBudget) {
     g.notifiedMilestonePct = currentMilestone(computeGoal(g, todayDate()).progressPct);
     var saving = o.repo.save(g).catch(function (e) { showToast(e && e.storage ? S["error.storageFull"] : S["save.failed"]); throw e; });
+    var budgetSaved = null;
     saving.then(function () {
       goals.push(g);
       track("goal_created", { goal_type: goalType(g, diff) });
       if (diff && o.sharing && diff.add.length) track("invite_sent", { count: diff.add.length });
-      if (newBudget) o.budgetRepo.save(newBudget).catch(function () { showToast(S["bd.saveFailed"]); });
+      if (newBudget) budgetSaved = o.budgetRepo.save(newBudget).catch(function () { showToast(S["bd.saveFailed"]); });
     }, function () {});
-    if (diff && o.sharing) return saving.then(function () { return o.sharing.apply(g.id, diff); }).then(function () { showSuccess(S["goal.created"], g); });
-    saving.then(function () { showSuccess(S["goal.created"], g); }, function () {});
+    function done() {
+      showSuccess(S["goal.created"], g);
+      /* to the goals page, once the budget agreed to is saved too (and after the form has closed itself) */
+      Promise.resolve(budgetSaved).then(function () { setTimeout(function () { if (!gone && o.onSaved) o.onSaved(); }, 0); });
+    }
+    if (diff && o.sharing) return saving.then(function () { return o.sharing.apply(g.id, diff); }).then(done);
+    saving.then(done, function () {});
   }
   var form = createGoalForm({ checkFit: fitFor, avail: avail, sharing: !!o.sharing, ownEmail: o.ownEmail, onSave: save, onRates: reload, onDelete: function () {} });
   var budgetDialog = null, gone = false;

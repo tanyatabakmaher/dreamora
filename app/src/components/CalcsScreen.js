@@ -109,7 +109,7 @@ export function createCalcsScreen(o) {
     el.querySelector(".cx-all").addEventListener("click", function (e) { e.preventDefault(); o.onCalcs(); });
     help = createHelp(item);
     stick = watchStick(el, embed.el);
-    calcGoal = createCalcGoal({ repo: o.repo, budgetRepo: o.budgetRepo, sharing: o.sharing, ownEmail: function () { return profile.email; } });
+    calcGoal = createCalcGoal({ repo: o.repo, budgetRepo: o.budgetRepo, sharing: o.sharing, ownEmail: function () { return profile.email; }, onSaved: function () { o.onBack(); } });
     el.querySelector("#cx-goal").addEventListener("click", function () {
       var b = embed.el.contentDocument && embed.el.contentDocument.getElementById("save");
       if (b) b.click();
