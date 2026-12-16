@@ -20,14 +20,14 @@ export function createAppHeader(o) {
     '<div class="who"><button type="button" class="profile-btn" id="ah-profile" aria-label="' + esc(S["header.profileAria"]) + '"></button></div></div></div></div>');
   var profileBtn = el.querySelector("#ah-profile");
   var items = [{ id: "goals", label: S["menu.goals"], icon: FlagIcon(), current: !o.current || o.current === "goals", onSelect: function () { if (o.current && o.current !== "goals" && o.onGoals) o.onGoals(); } },
+      { id: "calcs", label: S["menu.calcs"], icon: CalcIcon(), current: o.current === "calcs", onSelect: function () { if ((o.current !== "calcs" || o.calcsSub) && o.onCalcs) o.onCalcs(); } },
       { id: "budget", label: S["menu.budget"], icon: WalletIcon(), current: o.current === "budget", onSelect: function () { if (o.current !== "budget" && o.onBudget) o.onBudget(); } },
       { id: "savings", label: S["menu.savings"], icon: SavingsIcon(), current: o.current === "savings", onSelect: function () { if (o.onSavings) o.onSavings(el.querySelector("#ah-settings")); } },
       { id: "future", label: S["menu.future"], icon: HourglassIcon(), current: o.current === "future", onSelect: function () { if (o.current !== "future" && o.onFuture) o.onFuture(); } },
-      { id: "calcs", label: S["menu.calcs"], icon: CalcIcon(), current: o.current === "calcs", onSelect: function () { if ((o.current !== "calcs" || o.calcsSub) && o.onCalcs) o.onCalcs(); } },
       { id: "logout", label: S["menu.logout"], icon: LogoutIcon(), danger: true, onSelect: function () { o.onLogout(); } }];
   var menu = createMenu({ button: el.querySelector("#ah-settings"), items: items });
   el.querySelector(".menu-wrap").appendChild(menu.el);
-  /* Wide screens: the four pages are tabs in the bar; the name opens a small menu with the profile settings and the sign-out. */
+  /* Wide screens: the pages are tabs in the bar; the name opens a small menu with the profile settings and the sign-out. */
   var desk = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : { matches: false, addEventListener: function () {} };
   var hnav = el.querySelector(".hnav"), ghost = hnav.querySelector(".hn-ghost"), line = hnav.querySelector(".hn-line");
   var cur = o.current || "goals", tabs = [];
