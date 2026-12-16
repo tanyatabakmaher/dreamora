@@ -198,3 +198,21 @@
   .da-grant { color: var(--money-dep); } .da-dep { color: var(--money-start); }
 }
 @media (prefers-reduced-motion: reduce) { .da-ch { transition: none; } }
+
+/* "when does the money arrive" on a phone: a timeline accordion instead of the step cards */
+.when-acc { display: none; }
+@media (max-width: 599px) {
+  .band.when ol.steps { display: none; }
+  .when-acc { display: block; }
+  .wa { position: relative; text-align: start; }
+  .wa:not(:last-child)::before { content: ""; position: absolute; top: 30px; bottom: -30px; inset-inline-start: 19px; width: 2px; background: var(--border); }
+  .wa-hd { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 0; background: none; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+  .wa-n { position: relative; z-index: 1; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--k); color: #10202f; font: 700 18px Fredoka, Heebo, sans-serif; }
+  .wa-tx { flex: 1; min-width: 0; }
+  .wa-tx > b { display: block; font-size: 16px; color: var(--text-primary); }
+  .wa-pill { display: inline-block; margin-top: 4px; padding: 1px 10px; border: 1px solid var(--k); border-radius: 20px; color: var(--k); font-size: 13px; font-weight: 600; }
+  .wa-ch { flex: none; display: grid; color: var(--text-muted); transition: transform .2s; }
+  .wa.open .wa-ch { transform: rotate(180deg); }
+  .wa-bd { margin: 0 0 6px; margin-inline-start: 52px; padding: 10px 12px; background: var(--surface-1); border-radius: 12px; font-size: 14.5px; line-height: 1.55; color: var(--text-secondary); }
+}
+@media (prefers-reduced-motion: reduce) { .wa-ch { transition: none; } }
