@@ -1,5 +1,5 @@
-// Desktop: merges "איך מגיעים להון עצמי?" and the "מה חשוב לדעת" steps into three category columns.
-// All text is read from the existing lists in the HTML; on a phone the original sections stay.
+// Merges "איך מגיעים להון עצמי?" and the "מה חשוב לדעת" steps into three category columns.
+// All text is read from the existing lists in the HTML. On a phone every item starts closed.
 const ideas = document.querySelector(".band.ideas");
 const when = document.querySelector(".band.when");
 const six = ideas?.querySelectorAll("ul.six > li");
@@ -37,6 +37,7 @@ if (six?.length === 6 && steps?.length === 4) {
     ]],
   ];
 
+  const wide = matchMedia("(min-width: 600px)").matches;
   let n = 0;
   const row = ([icon, color, [name, html]], open) => {
     const id = `eqm-${++n}`;
@@ -53,7 +54,7 @@ if (six?.length === 6 && steps?.length === 4) {
   box.className = "eqm";
   box.innerHTML = `<h3 class="eqm-sub">${when.querySelector("h2").textContent}</h3>
     <div class="eqm-cols">${groups.map(([name, color, items]) => `<div class="eqm-col" style="--g:${color}">
-      <h3><i aria-hidden="true"></i>${name}</h3>${items.map((it, i) => row(it, i === 0)).join("")}</div>`).join("")}</div>`;
+      <h3><i aria-hidden="true"></i>${name}</h3>${items.map((it, i) => row(it, wide && i === 0)).join("")}</div>`).join("")}</div>`;
   ideas.querySelector("ul.six").after(box);
   const extra = when.querySelector("p.next");
   if (extra) {

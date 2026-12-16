@@ -29,30 +29,27 @@
   .ta-bd p > span { flex: 1; min-width: 0; }
 }
 
-/* הון עצמי: desktop only, the two sources sections as one */
-.eqm, .eqm-next { display: none; }
-@media (min-width: 600px) {
-  .band.ideas.merged ul.six, .band.when.merged, .band.ideas.merged .lead .only-phone { display: none; }
-  .eqm { display: block; margin-top: 22px; }
-  .band.ideas.merged .eqm-next { display: block; }
-  .eqm-sub { margin: 0 0 14px; font-size: 19px; text-align: center; color: var(--text-primary); }
-  .eqm-cols { display: grid; gap: 16px; align-items: start; }
-  .eqm-col { background: var(--surface-1); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px 4px; text-align: start; }
-  .eqm-col > h3 { display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin: 0 0 8px; font-size: 17px; color: var(--text-primary); }
-  .eqm-col > h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--g); }
-  .eqm-item { border-top: 1px solid var(--border); }
-  .eqm-item h4 { margin: 0; }
-  .eqm-item button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; background: none; border: 0; cursor: pointer; font: inherit; font-size: 16px; font-weight: 700; color: var(--text-primary); text-align: start; }
-  .eqm-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--k); color: #10202f; }
-  .eqm-name { flex: 1; }
-  .eqm-sign { font-size: 22px; font-weight: 400; color: var(--text-muted); }
-  .eqm-sign::before { content: "+"; }
-  .eqm-item.open .eqm-sign::before { content: "−"; }
-  .eqm-bd { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
-  .eqm-bd > div { overflow: hidden; min-height: 0; }
-  .eqm-item.open .eqm-bd { grid-template-rows: 1fr; visibility: visible; }
-  .eqm-bd p { margin: 0; padding-bottom: 14px; font-size: 14.5px; line-height: 1.55; color: var(--text-secondary); }
-  .eqm-bd a { color: var(--money-dep, #7be0c0); text-decoration: underline; }
-}
+/* הון עצמי: the two sources sections as one (eqmerge.js) */
+.band.ideas.merged ul.six, .band.when.merged, .band.ideas.merged .lead .only-phone { display: none; }
+.eqm { margin-top: 22px; }
+.eqm-sub { margin: 0 0 14px; font-size: 19px; text-align: center; color: var(--text-primary); }
+.eqm-cols { display: grid; gap: 16px; align-items: start; }
+.eqm-col { background: var(--surface-1); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px 4px; text-align: start; }
+.eqm-col > h3 { display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin: 0 0 8px; font-size: 17px; color: var(--text-primary); }
+.eqm-col > h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--g); }
+.eqm-item { border-top: 1px solid var(--border); }
+.eqm-item h4 { margin: 0; }
+.eqm-item button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; background: none; border: 0; cursor: pointer; font: inherit; font-size: 16px; font-weight: 700; color: var(--text-primary); text-align: start; }
+.eqm-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--k); color: #10202f; }
+.eqm-name { flex: 1; }
+.eqm-sign { font-size: 22px; font-weight: 400; color: var(--text-muted); }
+.eqm-sign::before { content: "+"; }
+.eqm-item.open .eqm-sign::before { content: "−"; }
+.eqm-bd { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
+.eqm-bd > div { overflow: hidden; min-height: 0; }
+.eqm-item.open .eqm-bd { grid-template-rows: 1fr; visibility: visible; }
+.eqm-bd p { margin: 0; padding-bottom: 14px; font-size: 14.5px; line-height: 1.55; color: var(--text-secondary); }
+.eqm-bd a { color: var(--money-dep, #7be0c0); text-decoration: underline; }
 @media (min-width: 900px) { .eqm-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .eqm-bd { transition: none; } }
+@media (max-width: 599px) { .eqm { margin-top: 18px; } .eqm-sub { font-size: 17px; line-height: 1.35; } .eqm-cols { gap: 10px; } }
