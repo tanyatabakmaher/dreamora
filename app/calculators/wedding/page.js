@@ -18,6 +18,14 @@ const seg = (id, key, num) => $(id).addEventListener("click", (e) => {
 });
 seg("type", "type"); seg("region", "region"); seg("level", "level", true); seg("season", "season"); seg("day", "day");
 
+/* "create a goal from this calculation": the app (the page around this frame) gets the numbers and opens its goal form with them */
+const goalData = () => ({ calc: "wedding", target: cost(S).total, guests: S.guests, dest: S.type === "dest", initial: S.have, monthly: S.mon });
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-goal]") || !window.frameElement) return;
+  track("calc_goal_click");
+  window.frameElement.dispatchEvent(new window.parent.CustomEvent("calc-goal", { detail: goalData() }));
+});
+
 const fill = (r, v) => { r.value = v; r.style.setProperty("--p", (v - r.min) / (r.max - r.min) * 100 + "%"); };
 function whenText(need) {
   const left = need - S.have;
@@ -35,6 +43,7 @@ function render() {
   ["region", "season", "day"].forEach((id) => document.querySelectorAll("#" + id + " button").forEach((b) => { b.disabled = dest; }));
   const c = cost(S), total = c.total;
   $("o-total").textContent = money(total);
+  if (window.frameElement) window.frameElement.dataset.total = money(total);
   $("o-venue").textContent = money(c.venue); $("o-prod").textContent = money(c.prod); $("o-per").textContent = money(c.per);
   $("o-venue-sub").textContent = S.guests.toLocaleString("en-US") + (dest ? " אורחים × " : " מנות × ") + money(c.port);
   $("b-v").style.width = c.venue / total * 100 + "%"; $("b-p").style.width = c.prod / total * 100 + "%"; $("b-r").style.width = c.per / total * 100 + "%";

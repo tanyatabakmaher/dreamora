@@ -15,11 +15,14 @@ import { createGoalForm } from "./GoalForm.js";
 import { createBudgetDialog } from "./BudgetDialog.js";
 import { showToast, showSuccess } from "./ui/Toast.js";
 
-var KINDS = { home: { name: "calcs.goal.home", image: "pics/icons/goal-4.webp" } };
+var KINDS = { home: { name: "calcs.goal.home", image: "pics/icons/goal-4.webp" },
+  wedding: { name: "calcs.goal.wedding", image: "pics/icons/goal-6.webp" } };
 
 /* what the target is made of, in one line under the target field (the other numbers are already in the fields) */
 function noteHtml(c) {
-  var text = S["calcs.note." + c.calc].replace("{equity}", money(c.equity)).replace("{closing}", money(c.closing)).replace("{price}", money(c.price));
+  var text = c.calc === "wedding"
+    ? S[c.dest ? "calcs.note.wedding.dest" : "calcs.note.wedding"].replace("{guests}", c.guests.toLocaleString("en-US"))
+    : S["calcs.note.home"].replace("{equity}", money(c.equity)).replace("{closing}", money(c.closing)).replace("{price}", money(c.price));
   return '<p class="hint gf-calc">' + esc(text) + "</p>";
 }
 
