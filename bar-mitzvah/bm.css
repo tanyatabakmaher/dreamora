@@ -223,3 +223,19 @@
 .bz-step .bz-years { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); background: var(--bg-bar); }
 .bz-step .bz-years button { font-size: 14px; padding-inline: 2px; }
 .bz-pay b { font-size: 40px; }
+
+/* a short summary: ring and calendar side by side, the monthly saving in one line */
+.bz-sum { padding: 12px 14px; }
+.bz-top { display: flex; align-items: center; justify-content: space-around; gap: 10px; margin-bottom: 8px; }
+.bz-top .bz-ring { width: 158px; margin: 0; flex: none; }
+.bz-top .bz-ring .mid span { font-size: 11px; }
+.bz-top .bz-ring .mid b { font-size: 22px; }
+.bz-top .cal { margin: 0; }
+.bz-sum .cost { margin: 0; }
+.bz-sum .cost > div { padding-block: 3px; min-height: 0; }
+.bz-sum .cost dt, .bz-sum .cost dd { font-size: 15px; margin: 0; }
+.bz-sum .cost .sub dt { font-size: 12px; }
+.bz-month { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 6px 12px; }
+.bz-month span { font-size: 15px; font-weight: 700; color: #F6F2E9; }
+.bz-month > b { display: inline; font-size: 28px; color: #F6F2E9; white-space: nowrap; }
+.bz-when { margin: 6px 0; font-size: 12.5px; }
