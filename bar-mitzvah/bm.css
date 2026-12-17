@@ -219,9 +219,7 @@
 .bz-step { border-top: 1px solid var(--border); }
 .bz-step h3 { color: var(--hl-y); }
 
-/* when the event is: chosen right above the monthly saving */
-.bz-when-pick { margin-top: 12px; }
-.bz-when-pick .bz-k { margin-bottom: 6px; }
-.bz-when-pick .tp-seg { margin: 0; max-width: none; width: 100%; grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); background: var(--bg-bar); }
-.bz-when-pick .tp-seg button { font-size: 13px; padding-inline: 2px; }
+/* when the event is: the first card, beside the summary */
+.bz-step .bz-years { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); background: var(--bg-bar); }
+.bz-step .bz-years button { font-size: 14px; padding-inline: 2px; }
 .bz-pay b { font-size: 40px; }
