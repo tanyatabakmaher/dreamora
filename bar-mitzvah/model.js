@@ -31,6 +31,9 @@ export const ADDONS = [
   { id: "book", n: "בוק", g: "bat", v: [1750, 2200, 3000] }
 ];
 
+/* the sample basket of the middle level: save where it is easy to give up, spend on what stays for years */
+export const MIX = { design: 0, invite: 0, aliyah: 0, tefillin: 2, book: 2 };
+
 export const addonsFor = (kid) => ADDONS.filter((a) => !a.g || a.g === kid);
 
 export function isDefault(id, type, kid) {
@@ -55,7 +58,7 @@ export function unitPrice(S) {
 /* S: { kid, type, adults, kids, level, region, price, trip, on: {id: bool}, lv: {id: 0|1|2} } — on and lv override the defaults for one extra */
 export function addonState(S, a) {
   const on = S.on && a.id in S.on ? S.on[a.id] : isDefault(a.id, S.type, S.kid);
-  const lv = S.lv && a.id in S.lv ? S.lv[a.id] : S.level;
+  const lv = S.lv && a.id in S.lv ? S.lv[a.id] : S.level === 1 && a.id in MIX ? MIX[a.id] : S.level;
   return { on, lv, v: a.v[lv] };
 }
 

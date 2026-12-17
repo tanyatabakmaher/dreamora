@@ -31,7 +31,7 @@ rows.forEach((r) => {
 });
 
 function renderExtras(c, month) {
-  const fit = addonsFor(S.kid), sums = [0, 0, 0], bar = $("nb-bar");
+  const fit = addonsFor(S.kid), bar = $("nb-bar");
   rows.forEach((r) => {
     const a = fit.find((x) => x.id === r.dataset.row && (!r.dataset.kid || x.g === r.dataset.kid));
     r.hidden = !a;
@@ -40,9 +40,7 @@ function renderExtras(c, month) {
     r.classList.toggle("off", !s.on);
     r.querySelector(".ck-in").checked = s.on;
     r.querySelectorAll(".pc").forEach((b) => b.setAttribute("aria-pressed", String(s.on && Number(b.dataset.l) === s.lv)));
-    if (s.on) a.v.forEach((v, i) => { sums[i] += v; });
   });
-  sums.forEach((v, i) => { $("sum-" + i).textContent = num(v); });
   document.querySelectorAll("#kid2 button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === S.kid)));
   $("nb-total").textContent = money(c.total); $("nb-month").textContent = money(month);
   $("nb-when").textContent = "במשך " + (S.years === 1 ? "שנה" : S.years === 2 ? "שנתיים" : S.years + " שנים");

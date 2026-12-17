@@ -88,3 +88,8 @@
 .chp { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box; color: var(--k); border: 1.5px solid var(--k); background: color-mix(in srgb, var(--k) 14%, transparent); }
 .needs tr.off .chp { opacity: .4; }
 @media (max-width: 520px) { .chp { width: 24px; height: 24px; } .chp svg { width: 13px; height: 13px; } .needs table.lvl .nm { gap: 5px; } }
+
+/* solid icon chips, and a line that says the prices can be pressed */
+.needs .chp { background: var(--k); border-color: var(--k); color: #0C1722; }
+.nb-tip { margin: 0; padding: 12px 14px 4px; font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); text-align: center; }
+.nb-tip b { color: #F6F2E9; }
