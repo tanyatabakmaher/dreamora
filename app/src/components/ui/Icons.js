@@ -31,3 +31,4 @@ export function PauseIcon() { return svg('<path d="M9 5v14M15 5v14" stroke-width
 /* "continue": the triangle points left, the way forward in Hebrew */
 export function PlayIcon() { return svg('<path d="M16 5L5 12l11 7z" fill="currentColor"/>'); }
 export function PencilIcon() { return svg(`<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>`); }
+export function InfoIcon() { return svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'); }

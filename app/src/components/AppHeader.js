@@ -2,7 +2,7 @@ import { fromHTML, esc } from "../lib/dom.js";
 import { S } from "../strings.js";
 import { Avatar } from "./ui/Avatar.js";
 import { HeaderLogo } from "./ui/Logo.js";
-import { MenuIcon, LogoutIcon, BellIcon, WalletIcon, FlagIcon, SavingsIcon, HourglassIcon, GearIcon, CalcIcon } from "./ui/Icons.js";
+import { MenuIcon, LogoutIcon, BellIcon, WalletIcon, FlagIcon, SavingsIcon, HourglassIcon, GearIcon, CalcIcon, InfoIcon } from "./ui/Icons.js";
 import { badgeText } from "../lib/notifications.js";
 import { createMenu } from "./ui/Menu.js";
 
@@ -15,6 +15,7 @@ export function createAppHeader(o) {
     '<div class="appbar-start"><div class="menu-wrap"><button type="button" class="gear-btn" id="ah-settings" aria-label="' + esc(S["header.menuAria"]) + '">' + MenuIcon() + "</button></div>" +
     '<div class="appbar-brand">' + HeaderLogo({ height: 40 }) + '</div><nav class="hnav" aria-label="' + esc(S["header.menuAria"]) + '"><i class="hn-ghost" aria-hidden="true"></i><i class="hn-line" aria-hidden="true"></i></nav></div>' +
     '<div class="appbar-end">' +
+    '<a class="about-btn" href="/about/" target="_blank" rel="noopener" aria-label="' + esc(S["menu.about"]) + '" title="' + esc(S["menu.about"]) + '">' + InfoIcon() + "</a>" +
     '<button type="button" class="bell-btn" id="ah-bell" aria-haspopup="dialog">' + BellIcon() + '<span class="bell-badge" id="ah-badge" hidden></span></button>' +
     '<span class="appbar-sep" aria-hidden="true"></span>' +
     '<div class="who"><button type="button" class="profile-btn" id="ah-profile" aria-label="' + esc(S["header.profileAria"]) + '"></button></div></div></div></div>');
@@ -27,6 +28,8 @@ export function createAppHeader(o) {
       { id: "logout", label: S["menu.logout"], icon: LogoutIcon(), danger: true, onSelect: function () { o.onLogout(); } }];
   var menu = createMenu({ button: el.querySelector("#ah-settings"), items: items });
   el.querySelector(".menu-wrap").appendChild(menu.el);
+  /* Phones: a quiet last row under the sign-out. */
+  menu.el.appendChild(fromHTML('<a role="menuitem" class="menu-item menu-about" href="/about/" target="_blank" rel="noopener" style="border-top:1px solid var(--color-border);border-radius:0;margin-top:6px"><span>' + esc(S["menu.about"]) + "</span></a>"));
   /* Wide screens: the pages are tabs in the bar; the name opens a small menu with the profile settings and the sign-out. */
   var desk = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : { matches: false, addEventListener: function () {} };
   var hnav = el.querySelector(".hnav"), ghost = hnav.querySelector(".hn-ghost"), line = hnav.querySelector(".hn-line");

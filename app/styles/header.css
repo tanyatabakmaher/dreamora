@@ -66,3 +66,10 @@
   .who .menu-hd { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { .hn-ghost, .hn-line, .who .menu { transition: none; animation: none; } }
+
+/* "מי אנחנו": an icon at the end of the bar on wide screens, a quiet last row of the menu on phones */
+.about-btn { display: none; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; color: var(--color-text-muted, #93A6B8); text-decoration: none; transition: color 0.2s, background 0.2s; }
+.about-btn .icon { width: 22px; height: 22px; }
+.about-btn:hover, .about-btn:focus-visible, .about-btn[aria-current="page"] { color: #fff; background: var(--color-surface-2); }
+.menu a.menu-about { min-height: 40px; font-size: 13px; color: var(--color-text-muted, #93A6B8); text-decoration: none; }
+@media (min-width: 1024px) { .about-btn { display: inline-flex; } .menu a.menu-about { display: none; } }
