@@ -288,17 +288,28 @@
       <li style="--k:var(--hl-m)"><span>צפון</span><b class="num">180 עד 320 ₪</b><small>חיפה, העמקים, הגליל</small></li>
       <li style="--k:var(--hl-p)"><span>דרום</span><b class="num">200 עד 320 ₪</b><small>באר שבע, אשדוד, אשקלון</small></li>
     </ul>
-    <h3 class="sub-h">מחיר מנה לחתונה לפי אזור ועונה</h3>
-    <p class="sub-s">הערכה למנה באולם סטנדרטי, ביום חמישי.</p>
-    <div class="table-wrap"><table class="heat" aria-label="מחיר מנה באולם סטנדרטי ביום חמישי, לפי אזור ועונה">
-      <thead><tr><th scope="col">אזור</th><th scope="col">שיא</th><th scope="col">ביניים</th><th scope="col">חורף</th></tr></thead>
+    <style>
+      .season { width: 100%; max-width: 680px; margin: 0 auto; border-collapse: collapse; table-layout: fixed; background: var(--surface-1); border-radius: 16px; overflow: hidden; }
+      .season th, .season td { padding: 14px 6px; text-align: center; vertical-align: middle; white-space: normal; }
+      .season thead th { font-size: 15px; font-weight: 700; color: var(--text-primary); vertical-align: top; }
+      .season thead small { display: block; margin-top: 3px; font-size: 11px; font-weight: 400; line-height: 1.35; color: var(--text-muted); }
+      .season tbody th { width: 28%; text-align: start; padding-inline-start: 14px; font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+      .season tbody tr { border-top: 1px solid var(--border); }
+      .season td b { font-size: 17px; font-weight: 600; color: var(--text-primary); }
+      .season-lead, .season-note { max-width: 680px; margin-inline: auto; }
+      .season-lead { margin: 0 auto 14px; font-size: 15px; line-height: 1.65; color: var(--text-secondary); }
+    </style>
+    <h3 class="sub-h">כמה עולה מנה בחתונה לפי אזור ועונה?</h3>
+    <p class="season-lead">באולם סטנדרטי ביום חמישי, ההערכה למנה נעה בין <b>210 ₪</b> (צפון ודרום, בחורף) ל-<b>380 ₪</b> (מרכז, בשיא העונה). חתונה בחורף זולה בכ-20% למנה לעומת שיא העונה: בחתונה של 250 מנות במרכז, זה הבדל של כ-19,000 ₪.</p>
+    <div class="table-wrap"><table class="season" aria-label="מחיר מנה באולם סטנדרטי ביום חמישי, לפי אזור ועונה">
+      <thead><tr><th scope="col"><span class="sr">אזור</span></th><th scope="col">שיא<small>מאי עד יוני, ספטמבר עד אוקטובר</small></th><th scope="col">ביניים<small>מרץ עד אפריל, יולי עד אוגוסט</small></th><th scope="col">חורף<small>נובמבר עד פברואר</small></th></tr></thead>
       <tbody>
-        <tr><th scope="row">מרכז</th><td data-t="0"><em>הכי יקר</em><b class="num">380 ₪</b></td><td data-t="1"><b class="num">342 ₪</b></td><td data-t="2"><b class="num">304 ₪</b></td></tr>
-        <tr><th scope="row">שרון וירושלים</th><td data-t="1"><b class="num">315 ₪</b></td><td data-t="2"><b class="num">284 ₪</b></td><td data-t="3"><b class="num">252 ₪</b></td></tr>
-        <tr><th scope="row">צפון ודרום</th><td data-t="2"><b class="num">262 ₪</b></td><td data-t="3"><b class="num">236 ₪</b></td><td data-t="4"><em>הכי זול</em><b class="num">210 ₪</b></td></tr>
+        <tr><th scope="row">מרכז</th><td><b class="num">380 ₪</b></td><td><b class="num">342 ₪</b></td><td><b class="num">304 ₪</b></td></tr>
+        <tr><th scope="row">שרון וירושלים</th><td><b class="num">315 ₪</b></td><td><b class="num">284 ₪</b></td><td><b class="num">252 ₪</b></td></tr>
+        <tr><th scope="row">צפון ודרום</th><td><b class="num">262 ₪</b></td><td><b class="num">236 ₪</b></td><td><b class="num">210 ₪</b></td></tr>
       </tbody>
     </table></div>
-    <p class="note">שיא: מאי עד יוני וספטמבר עד אוקטובר.<br>ביניים: מרץ עד אפריל ויולי עד אוגוסט. חורף: נובמבר עד פברואר.<br>זו הערכה לפי ההנחות של המחשבון שלנו, לא מחירון של אולם מסוים.</p>
+    <p class="note season-note">זו הערכה לפי ההנחות של המחשבון שלנו, לא מחירון של אולם מסוים.</p>
     <p class="note">לפי <a href="https://www.evanto.co.il/guide/wedding-cost-breakdown-israel" target="_blank" rel="noopener">Evanto (אפריל 2026)</a>, אותה חתונה יכולה לעלות במרכז 30% עד 40% יותר מבפריפריה. ב<a href="https://www.guini.io/wedding-cost-calculator" target="_blank" rel="noopener">מחשבון Guini</a> הטווח השכיח הוא 280 עד 320 ₪. אלה טווחי שוק ולא מחירון של אולם מסוים.</p>
     <h3 class="sub-h">מה לשאול את האולם לפני שסוגרים</h3>
         <ul class="six">
