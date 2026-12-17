@@ -20,7 +20,8 @@ export var ITEMS = [
   { id: "wedding", img: "pics/icons/goal-6.webp", title: "calcs.wedding.title", sub: "calcs.wedding.sub", price: 13220, head: "calcs.from", note: "calcs.wedding.note" },
   { id: "trip", img: "pics/icons/goal-1.webp", title: "calcs.trip.title", sub: "calcs.trip.sub", price: 8600, head: "calcs.from", note: "calcs.trip.note" },
   { id: "grant", img: "pics/icons/goal-10.webp", title: "calcs.grant.title", sub: "calcs.grant.sub", price: 53825, head: "calcs.get", note: "calcs.grant.note" },
-  { id: "baby", img: "pics/icons/goal-7.webp", title: "calcs.baby.title", sub: "calcs.baby.sub", price: 2800, head: "calcs.from", note: "calcs.baby.note" }
+  { id: "baby", img: "pics/icons/goal-7.webp", title: "calcs.baby.title", sub: "calcs.baby.sub", price: 2800, head: "calcs.from", note: "calcs.baby.note" },
+  { id: "mitzvah", img: "pics/icons/calc-mitzvah.webp", title: "calcs.mitzvah.title", sub: "calcs.mitzvah.sub", price: 6500, head: "calcs.from", note: "calcs.mitzvah.note" }
 ];
 /* the "?" of a calculator: what it works out, and that the numbers are estimates */
 function createHelp(item) {
@@ -40,8 +41,10 @@ function watchStick(el, frame) {
     bar.classList.toggle("on", on);
     bar.querySelector("b").textContent = frame.dataset.total || "";
   }
-  window.addEventListener("scroll", paint, { passive: true });
-  return function () { window.removeEventListener("scroll", paint); };
+  /* a frame later: a calculator may move its own summary on the same scroll */
+  function later() { window.requestAnimationFrame(paint); }
+  window.addEventListener("scroll", later, { passive: true });
+  return function () { window.removeEventListener("scroll", later); };
 }
 export function createCalcsScreen(o) {
   var rows = ITEMS.map(function (it) {

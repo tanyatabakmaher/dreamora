@@ -3,6 +3,7 @@ import assert from "node:assert";
 import { readFileSync } from "node:fs";
 import { cost, TYPE, REGION, SEASON, DAY } from "../app/calculators/wedding/model.js";
 import { prep } from "../app/calculators/new-baby/model.js";
+import { cost as mcost, preset, MIX } from "../app/calculators/bar-mitzvah/model.js";
 import { DESTS, gearFor, tripCost } from "../app/calculators/post-army-trip/data.js";
 
 const src = readFileSync(new URL("../app/src/components/CalcsScreen.js", import.meta.url), "utf8");
@@ -22,3 +23,7 @@ let baby = Infinity;
 for (const order of [1, 2, 3]) baby = Math.min(baby, prep({ order, level: 0, tests: 0, mat: 0, course: 0, lact: 0, doula: 0, hotel: 0, birth: 0, car: 0, event: 0 }).total);
 assert.strictEqual(price("baby"), baby);
 console.log("ok   new-baby from-price");
+
+/* bar/bat mitzvah: the "from" price is a bat mitzvah kiddush, as the calculator shows it when opened */
+assert.strictEqual(price("mitzvah"), mcost(preset("bat", "syn", { lv: MIX })).total);
+console.log("ok   mitzvah from-price");

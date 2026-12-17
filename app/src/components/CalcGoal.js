@@ -24,11 +24,13 @@ var KINDS = { home: { name: "calcs.goal.home", image: "pics/icons/goal-4.webp" }
   baby_total: { name: "calcs.goal.baby", image: "pics/icons/goal-7.webp" },
   baby_items: { name: "calcs.goal.items", image: "pics/icons/goal-7.webp" },
   baby_cushion: { name: "calcs.goal.cushion", image: "pics/icons/goal-10.webp" },
-  baby_car: { name: "calcs.goal.car", image: "pics/icons/goal-5.webp" } };
+  baby_car: { name: "calcs.goal.car", image: "pics/icons/goal-5.webp" },
+  mitzvah: { name: "calcs.goal.bar", image: "pics/icons/goal-9.webp" } };
 
 /* what the target is made of, in one line under the target field (the other numbers are already in the fields) */
 function noteHtml(c) {
   if (/^baby_/.test(c.calc)) return c.target ? '<p class="hint gf-calc">' + esc(S["calcs.note." + c.calc]) + "</p>" : "";
+  if (c.calc === "mitzvah") return c.target ? '<p class="hint gf-calc">' + esc(S["calcs.note.mitzvah"].replace("{months}", c.months)) + "</p>" : "";
   var text = c.calc === "trip" ? S["calcs.note.trip"].replace("{duration}", c.duration).replace("{dest}", c.dest)
     : c.calc === "wedding"
     ? S[c.dest ? "calcs.note.wedding.dest" : "calcs.note.wedding"].replace("{guests}", c.guests.toLocaleString("en-US"))
@@ -83,7 +85,7 @@ export function createCalcGoal(o) {
   function openForm(c, openerEl) {
     var kind = KINDS[c.calc];
     if (kind.blank) { form.open(null, openerEl); return; }
-    form.open(null, openerEl, null, { name: S[kind.name].replace("{dest}", c.dest || ""), image: kind.image, targetAmount: c.target || undefined, initialAmount: c.initial || undefined, monthlyDeposit: c.monthly || undefined }, noteHtml(c), shortNote());
+    form.open(null, openerEl, null, { name: S[c.kid === "bat" ? "calcs.goal.bat" : kind.name].replace("{dest}", c.dest || ""), image: kind.image, targetAmount: c.target || undefined, initialAmount: c.initial || undefined, monthlyDeposit: c.monthly || undefined }, noteHtml(c), shortNote());
   }
   /* saved or skipped: with a budget now, go on to the goal; without one, stay on the calculator */
   function askBudget(c, openerEl) {
