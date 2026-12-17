@@ -165,11 +165,6 @@
 .bz-stats b { display: block; font-size: 19px; color: var(--k); white-space: nowrap; }
 
 .bz-list .tg { display: inline; }
-.bz-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 640px; margin: 0 auto; }
-.bz-vs > div { border: 1px solid var(--border); border-top: 4px solid var(--k); border-radius: 14px; background: var(--surface-1); padding: 12px; }
-.bz-vs h3 { margin: 0 0 6px; font-size: 16px; color: var(--k); }
-.bz-vs ul { margin: 0; padding-inline-start: 18px; font-size: 14px; line-height: 1.9; }
-.bz-vs-n { max-width: 640px; margin: 12px auto; font-size: 14px; color: var(--text-secondary); text-align: center; }
 .types .ph-fig { max-width: 640px; margin-inline: auto; }
 .bz-next { margin-top: 18px; }
 
@@ -360,3 +355,20 @@ main a[target="_blank"], main a[target="_blank"]:visited { color: #7be0c0; }
 
 /* the planning photo sits between the text and the button on a phone */
 @media (max-width: 899px) { .ideas .head-pair .ph-fig { order: 3; width: 100%; margin: 0; } .ideas .head-pair .hp-cta { order: 4; } }
+
+/* bar or bat: the same switch as above, and one list */
+.bz-vs { display: block; max-width: 440px; margin: 0 auto 14px; }
+.bz-vs > input { position: absolute; opacity: 0; pointer-events: none; }
+.vs-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 10px; padding: 4px; background: #111c28; border: 1px solid var(--border); border-radius: 14px; text-align: center; }
+.vs-tabs label { display: flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 10px; font-size: 15px; color: var(--text-secondary); cursor: pointer; }
+#vs-bar:checked ~ .vs-tabs [for="vs-bar"], #vs-bat:checked ~ .vs-tabs [for="vs-bat"] { background: #4f7299; color: #fff; font-weight: 700; }
+#vs-bar:focus-visible ~ .vs-tabs [for="vs-bar"], #vs-bat:focus-visible ~ .vs-tabs [for="vs-bat"] { outline: 2px solid #5ccfe6; outline-offset: 2px; }
+.vs-l { display: none; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-1); }
+#vs-bar:checked ~ .vs-bar, #vs-bat:checked ~ .vs-bat { display: block; }
+.vs-l ul { list-style: none; margin: 0; padding: 0; }
+.vs-l li { display: flex; align-items: center; gap: 10px; margin: 0; padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: start; }
+.vs-l li:last-child { border-bottom: 0; }
+.vs-l .ic { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--k); color: #0C1722; }
+.vs-l .n { flex: 1; min-width: 0; font-size: 15px; color: var(--text-primary); }
+.vs-l b { color: var(--k); font-size: 14px; white-space: nowrap; }
+.vs-l .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
