@@ -71,7 +71,15 @@
       .ssn-day { display: none; }
       #ssn-thu:checked ~ .ssn-thu, #ssn-fri:checked ~ .ssn-fri, #ssn-mid:checked ~ .ssn-mid { display: block; }
       .ssn-sum { margin: 8px 0 0; padding-top: 10px; border-top: 1px solid var(--border); text-align: center; font-size: 13px; color: var(--text-secondary); }
-    </style>
+          /* in the app: the day tabs look and move like the calculators' pill toggles (calc-seg.css) */
+      .ssn-tabs { position: relative; gap: 0; background: rgba(10, 20, 31, 0.7); border: 0; border-radius: 999px; }
+      .ssn-tabs::before { content: ""; position: absolute; top: 4px; bottom: 4px; right: 4px; width: calc((100% - 8px) / 3); border-radius: 999px; background: var(--sel-bg); transition: transform .25s ease; }
+      .ssn-tabs label { position: relative; z-index: 1; border-radius: 999px; font-weight: 600; transition: color .2s; }
+      #ssn-thu:checked ~ .ssn-tabs [for="ssn-thu"], #ssn-fri:checked ~ .ssn-tabs [for="ssn-fri"], #ssn-mid:checked ~ .ssn-tabs [for="ssn-mid"] { background: none; font-weight: 600; }
+      #ssn-fri:checked ~ .ssn-tabs::before { transform: translateX(-100%); }
+      #ssn-mid:checked ~ .ssn-tabs::before { transform: translateX(-200%); }
+      @media (prefers-reduced-motion: reduce) { .ssn-tabs::before { transition: none; } }
+</style>
 </head>
 <body>
 
