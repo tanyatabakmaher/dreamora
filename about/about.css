@@ -18,4 +18,5 @@
 .cant li::before { content: "\2715"; background: var(--accent-gold); }
 .ab-contact { text-align: center; padding: 24px 16px 0; }
 .ab-contact p { margin: 0 0 14px; color: var(--text-secondary); }
-.ab-contact .btn { display: inline-flex; width: auto; max-width: 100%; text-decoration: none; }
+.ab-contact p.ab-mail { margin-top: 4px; font-size: 14px; }
+.ab-mail a { color: var(--accent-mint-strong); }
