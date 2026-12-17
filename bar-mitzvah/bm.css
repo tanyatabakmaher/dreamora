@@ -1,8 +1,5 @@
 /* the bar and bat mitzvah page: only what the wedding page styles do not already cover */
 .intro-split .hero-ph { order: 2; margin: 0; }
-.dp-grid .tp-seg.seg5 { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); }
-.seg5 button { grid-column: span 2; min-height: 40px; }
-.seg5 button:nth-child(n+4) { grid-column: span 3; }
 /* boy / girl tables */
 .events > input { position: absolute; opacity: 0; pointer-events: none; }
 .ev-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 360px; margin: 0 auto 12px; padding: 4px; background: #111c28; border: 1px solid var(--border); border-radius: 12px; text-align: center; }
@@ -107,3 +104,70 @@
 .gx-out span { border: 1px solid var(--border); background: var(--surface-1); border-radius: 14px; padding: 8px; font-size: 13px; color: var(--text-secondary); }
 .gx-out b { display: block; font-size: 22px; color: var(--hl-m); }
 #g-reg + .table-wrap small { white-space: nowrap; }
+
+/* the calculator: five steps, and one summary that stays in view */
+.bz-kid { max-width: 420px; margin: 0 auto 14px; background: var(--bg-bar); }
+.bz-grid { display: grid; gap: 14px; max-width: 1040px; margin: 0 auto; }
+.bz-steps, .bz-step { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.bz-step { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 16px 14px; scroll-margin-top: 80px; }
+.bz-step h3 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 19px; }
+.bz-step h3 i { flex: none; font-style: normal; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-gold); color: #0C1722; font-size: 16px; }
+.bz-hint { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
+.bz-step .fl, .bz-step .ctl, .bz-step .tp-seg { margin: 0; }
+.bz-step .tp-seg { max-width: none; width: 100%; }
+.bz-step > .note { margin: 0; text-align: start; }
+.pick { font: inherit; color: var(--text-primary); background: var(--surface-2); border: 2px solid var(--border); border-radius: 14px; cursor: pointer; transition: border-color .15s, background .15s; }
+.pick:hover { border-color: #5d7a8e; }
+.pick[aria-pressed="true"] { border-color: var(--accent-gold); background: color-mix(in srgb, var(--accent-gold) 14%, var(--surface-2)); }
+.pick small { display: block; font-size: 12px; font-weight: 400; color: var(--text-secondary); }
+.bz-list { display: grid; gap: 8px; }
+.bz-list .pick { display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-align: start; min-height: 60px; }
+.bz-list svg { flex: none; color: var(--accent-gold); }
+.bz-list .pick > span { flex: 1; font-weight: 700; line-height: 1.35; }
+.bz-list .pick b { white-space: nowrap; font-size: 17px; }
+.bz-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bz-three .pick { --c: #e0d2ff; padding: 10px 4px; line-height: 1.4; }
+.bz-three .l1 { --c: #a58cff; } .bz-three .l2 { --c: #ff9ec7; }
+.bz-three .pick > span { display: block; font-weight: 700; color: var(--c); }
+.bz-three .pick b { display: block; font-size: 20px; }
+.bz-three .pick[aria-pressed="true"] { border-color: var(--c); background: var(--c); color: #0C1722; }
+.bz-three .pick[aria-pressed="true"] * { color: #0C1722; }
+.bz-own summary { font-size: 14px; color: var(--text-secondary); }
+.bz-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bz-quick button { font: inherit; font-size: 13.5px; min-height: 40px; border-radius: 999px; border: 1px solid var(--border); background: none; color: var(--text-secondary); cursor: pointer; }
+.bz-quick button[aria-pressed="true"] { background: #4f7299; border-color: #4f7299; color: #fff; font-weight: 700; }
+.bz-step .needs-combo { margin: 0 -6px; }
+.bz-step .needs .table-wrap { padding: 12px 6px 6px; }
+.bz-sum { background: var(--surface-1); border: 2px solid var(--accent-gold); border-radius: var(--radius-card); padding: 16px; text-align: center; align-self: start; }
+.bz-k { margin: 0; color: var(--text-secondary); font-size: 14px; }
+.bz-total { display: block; font-size: 40px; line-height: 1.25; color: var(--accent-gold); }
+.bz-sum .cost { text-align: start; }
+.bz-month { border-radius: 14px; border: 1px solid var(--hl-m); background: color-mix(in srgb, var(--hl-m) 10%, var(--surface-2)); padding: 10px; margin-top: 10px; }
+.bz-month span, .bz-month small { font-size: 13px; color: var(--text-secondary); }
+.bz-month b { display: block; font-size: 30px; color: var(--hl-m); }
+.bz-when { margin: 8px 0; font-size: 13px; color: var(--text-secondary); }
+.bz .disc { max-width: 1040px; margin: 14px auto 0; }
+@media (min-width: 900px) {
+  .bz-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+  .bz-sum { position: sticky; top: 84px; }
+}
+/* every table in one place, folded */
+.bz-fold { max-width: 860px; margin: 0 auto 10px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface-1); padding: 0 12px; }
+.bz-fold > summary { min-height: 56px; }
+.bz-fold > summary h3 { margin: 0; font-size: 17px; line-height: 1.4; }
+.bz-fold[open] { padding-bottom: 14px; }
+.bz-all > .note { max-width: 860px; margin-inline: auto; }
+/* three numbers at the top instead of one long paragraph */
+.bz-stats { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.bz-stats li { border: 1px solid var(--border); border-top: 4px solid var(--k); border-radius: 12px; background: var(--surface-1); padding: 8px 4px; }
+.bz-stats span, .bz-stats small { display: block; font-size: 12px; line-height: 1.35; color: var(--text-secondary); }
+.bz-stats b { display: block; font-size: 19px; color: var(--k); white-space: nowrap; }
+
+.bz-list .tg { display: inline; }
+.bz-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 640px; margin: 0 auto; }
+.bz-vs > div { border: 1px solid var(--border); border-top: 4px solid var(--k); border-radius: 14px; background: var(--surface-1); padding: 12px; }
+.bz-vs h3 { margin: 0 0 6px; font-size: 16px; color: var(--k); }
+.bz-vs ul { margin: 0; padding-inline-start: 18px; font-size: 14px; line-height: 1.9; }
+.bz-vs-n { max-width: 640px; margin: 12px auto; font-size: 14px; color: var(--text-secondary); text-align: center; }
+.types .ph-fig { max-width: 640px; margin-inline: auto; }
+.bz-next { margin-top: 18px; }

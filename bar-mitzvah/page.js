@@ -1,37 +1,41 @@
 /* The bar and bat mitzvah page: what the celebration costs by type, guests, level and extras, and the monthly saving until it. */
 import { money } from "../app/src/lib/format.js";
 import { mountCookieBar } from "../app/src/components/CookieBar.js";
-import { cost, preset, monthly, addonsFor, addonState, unitPrice, usesRegion, hasOwn, TYPE, KID } from "./model.js";
+import { cost, preset, monthly, addonsFor, addonState, unitPrice, usesRegion, hasOwn, ADDONS, MIX, TYPE, KID } from "./model.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "bar_mitzvah" }, params)); };
 const num = (v) => v.toLocaleString("en-US");
 
-const S = Object.assign(preset("bar", "hall"), { on: {}, lv: {}, years: 3, have: 0 });
+/* the extras keep their own levels: choosing the food never changes them */
+const basket = (v) => Object.fromEntries(ADDONS.map((a) => [a.id, v === "mix" ? MIX[a.id] ?? 1 : Number(v)]));
+const S = Object.assign(preset("bar", "hall"), { on: {}, lv: basket("mix"), basket: "mix", years: 3, have: 0 });
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 
 ["kid", "type", "level", "region", "trip", "years"].forEach((key) => $(key).addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.disabled) return;
   S[key] = key === "level" || key === "years" ? Number(b.dataset.v) : b.dataset.v;
-  if (key === "type") { S.adults = TYPE[S.type].adults; S.kids = TYPE[S.type].kids; S.price = 0; S.on = {}; S.lv = {}; $("pr-in").value = ""; }
-  if (key === "kid") { S.on = {}; S.lv = {}; }
-  if (key === "level") S.lv = {};
+  if (key === "type") { S.adults = TYPE[S.type].adults; S.kids = TYPE[S.type].kids; S.price = 0; S.on = {}; $("pr-in").value = ""; }
+  if (key === "kid") S.on = {};
   started(); track(key + "_pick", { v: S[key] }); render();
 }));
 ["adults", "kids", "have"].forEach((key) => $(key + "-r").addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); }));
 $("pr-in").addEventListener("input", (e) => { S.price = Math.max(0, Number(e.target.value) || 0); started(); render(); });
 /* the table of extras: tick what is included, press a price to pick its level */
 const rows = [...document.querySelectorAll(".needs tr[data-row]")];
-$("kid2").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) document.querySelector(`#kid [data-v="${b.dataset.v}"]`).click(); });
+$("basket").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  S.basket = b.dataset.v; S.lv = basket(S.basket); started(); track("basket_pick", { v: S.basket }); render();
+});
 rows.forEach((r) => {
   const id = r.dataset.row;
   r.querySelector(".ck-in").addEventListener("change", (e) => { S.on[id] = e.target.checked; started(); track("extra_pick", { item: id, on: S.on[id] }); render(); });
-  r.querySelectorAll(".pc").forEach((b) => b.addEventListener("click", () => { S.on[id] = true; S.lv[id] = Number(b.dataset.l); started(); track("extra_pick", { item: id, level: S.lv[id] }); render(); }));
+  r.querySelectorAll(".pc").forEach((b) => b.addEventListener("click", () => { S.on[id] = true; S.lv[id] = Number(b.dataset.l); S.basket = ""; started(); track("extra_pick", { item: id, level: S.lv[id] }); render(); }));
 });
 
-function renderExtras(c, month) {
-  const fit = addonsFor(S.kid), bar = $("nb-bar");
+function renderExtras() {
+  const fit = addonsFor(S.kid);
   rows.forEach((r) => {
     const a = fit.find((x) => x.id === r.dataset.row && (!r.dataset.kid || x.g === r.dataset.kid));
     r.hidden = !a;
@@ -41,16 +45,23 @@ function renderExtras(c, month) {
     r.querySelector(".ck-in").checked = s.on;
     r.querySelectorAll(".pc").forEach((b) => b.setAttribute("aria-pressed", String(s.on && Number(b.dataset.l) === s.lv)));
   });
-  document.querySelectorAll("#kid2 button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === S.kid)));
-  $("nb-total").textContent = money(c.total); $("nb-month").textContent = money(month);
-  $("nb-when").textContent = "במשך " + (S.years === 1 ? "שנה" : S.years === 2 ? "שנתיים" : S.years + " שנים");
-  $("nb-food").textContent = money(c.food); $("nb-extra").textContent = money(c.extras); $("nb-trip").textContent = money(c.trip); $("o-extra2").textContent = money(c.extras);
-  bar.innerHTML = [[c.food, "#f5c26b"], [c.extras, "#b79cff"], [c.trip, "#ff9ec7"]].filter((x) => x[0] > 0).map((x) => `<span style="flex:${x[0]};background:${x[1]}"></span>`).join("");
+  document.querySelectorAll("#basket button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === S.basket)));
+}
+/* the price written on each choice card, with everything else as it is now */
+function renderCards() {
+  Object.keys(TYPE).forEach((type) => {
+    const t = type === S.type ? S : Object.assign({}, S, { type, adults: TYPE[type].adults, kids: TYPE[type].kids, price: 0, on: {}, trip: "none" });
+    $("tg-" + type).textContent = num(t.adults + t.kids);
+    $("tc-" + type).textContent = money(cost(t).total - (type === S.type ? cost(S).trip : 0));
+  });
+  const u = S.type === "club" ? "לחבילה" : S.type === "syn" || S.type === "home" ? "לאורח" : "למנה";
+  [0, 1, 2].forEach((level) => { $("lc-" + level).textContent = money(unitPrice(Object.assign({}, S, { level, price: 0 }))); });
+  document.querySelectorAll(".lc-u").forEach((e) => { e.textContent = u; });
 }
 
 const fill = (r, v) => { r.value = v; r.style.setProperty("--p", (v - r.min) / (r.max - r.min) * 100 + "%"); };
 function render() {
-  document.querySelectorAll("#calc-form .tp-seg").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(S[g.id]) === b.dataset.v))));
+  ["kid", "type", "level", "region", "trip", "years"].map($).forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(S[g.id]) === b.dataset.v))));
   fill($("adults-r"), S.adults); fill($("kids-r"), S.kids); fill($("have-r"), S.have);
   $("adults-v").textContent = num(S.adults); $("kids-v").textContent = num(S.kids); $("have-v").textContent = money(S.have);
   const own = hasOwn(S), unit = unitPrice(S), est = unitPrice(Object.assign({}, S, { price: 0 }));
@@ -68,15 +79,12 @@ function render() {
   const share = (v) => (c.total ? v / c.total * 100 : 0) + "%";
   $("b-v").style.width = share(c.food); $("b-p").style.width = share(c.extras); $("b-r").style.width = share(c.trip);
   $("o-pp").textContent = c.guests ? money(Math.round(c.total / c.guests)) : "—";
-  const month = monthly(c.total, S.have, S.years), haveShare = c.total ? Math.min(1, S.have / c.total) : 0;
+  const month = monthly(c.total, S.have, S.years);
   $("o-month").textContent = money(month);
-  renderExtras(c, month);
+  renderExtras(); renderCards();
   $("o-months").textContent = num(S.years * 12);
   const now = new Date();
   $("o-date").textContent = new Date(now.getFullYear() + S.years, now.getMonth(), 1).toLocaleDateString("he-IL", { month: "long", year: "numeric" });
-  const C = 2 * Math.PI * 84;
-  $("arc-i").setAttribute("stroke-dasharray", haveShare * C + " " + C); $("arc-i").style.opacity = haveShare > 0 ? 1 : 0;
-  $("pct").textContent = Math.round(haveShare * 100) + "%";
   $("o-when").textContent = c.total > 0 && S.have >= c.total ? "כבר יש לכם את הסכום." : "נשאר לאסוף " + money(Math.max(0, c.total - S.have)) + ".";
 }
 render();
@@ -98,6 +106,8 @@ let viewSent = false;
 const pageView = () => { if (!viewSent && window.gtag) { viewSent = true; track("page_view"); } };
 pageView();
 document.addEventListener("click", (e) => { if (e.target.closest(".cookie-yes")) pageView(); });
+
+$("p-guests") && document.querySelectorAll(".bz-fold").forEach((d) => d.addEventListener("toggle", () => { if (d.open) track("table_open", { v: d.id }); }));
 
 /* one table for guests and region: the tabs swap the region, a row shows its monthly saving */
 {
