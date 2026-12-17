@@ -35,7 +35,7 @@ export const ADDONS = [
   { id: "tefillin", n: "תפילין וטלית", g: "bar", v: [1500, 2600, 4500] },
   { id: "lessons", n: "לימוד קריאה בתורה", g: "bar", v: [800, 1800, 3500] },
   { id: "aliyah", n: "קידוש ועלייה לתורה", g: "bar", v: [1500, 2500, 4000] },
-  { id: "book", n: "בוק", g: "bat", v: [1750, 2200, 3000] }
+  { id: "book", n: "בוק", v: [1750, 2200, 3000] }
 ];
 
 /* the sample basket of the middle level: save where it is easy to give up, spend on what stays for years */
