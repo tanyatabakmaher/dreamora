@@ -77,7 +77,6 @@
 .nb-lg li::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; border-radius: 3px; background: var(--k); }
 .nb-lg b { margin-inline-start: 6px; color: #F6F2E9; }
 .nb-kid { max-width: 320px; margin: 12px auto 0; }
-.needs table.lvl th[scope="row"] { border-inline-start: 3px solid var(--k); }
 .needs table.lvl tr.sum th { border-inline-start: 0; }
 .needs .nm small { display: block; font-size: 11.5px; font-weight: 400; color: var(--text-muted); }
 .needs table.lvl tr[hidden] { display: none; }
