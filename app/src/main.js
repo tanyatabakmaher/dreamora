@@ -61,10 +61,15 @@ function showAuth(initialError, initialMode) {
   trackScreen("auth");
   mount(createAuthScreen({ auth: auth, demo: CONFIG.mode !== "supabase", initialError: initialError, initialMode: initialMode, onAuthed: enter }));
 }
-function logout() {
+/* Signing out leads to the site's home page. The installed app stays on its own sign-in screen (the home page would only send it back),
+   and so does a sign-out after a loading failure (stay), so the message is seen. */
+function logout(stay) {
   resetRates();
   try { window.sessionStorage.removeItem("budget_prompted"); } catch (e) {}
-  auth.signOut().then(function () { showAuth(); }).catch(function () { showToast(S["error.signOutFailed"]); });
+  auth.signOut().then(function () {
+    var installed = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    if (stay === true || installed) showAuth(); else window.location.replace("../");
+  }).catch(function () { showToast(S["error.signOutFailed"]); });
 }
 /* the account was deleted: nothing of it is left, so reset and say goodbye */
 function accountDeleted() {
@@ -99,7 +104,7 @@ function enter() {
     if (ok) { enterApp(); return; }
     trackScreen("consent");
     mount(createConsentScreen({ accept: function () { return auth.acceptTerms(); }, onDone: enterApp, onCancel: logout }));
-  }).catch(function () { showToast(S["load.failed"]); logout(); });
+  }).catch(function () { showToast(S["load.failed"]); logout(true); });
 }
 function enterApp() {
   loadRates().catch(function () { showToast(S["load.failed"]); }).then(start);
