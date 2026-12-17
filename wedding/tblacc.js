@@ -21,7 +21,7 @@ const TABLES = {
   halls: [["200 עד 350 ₪ למנה", "hall"], ["300 עד 550 ₪ למנה", "tree"], ["500 עד 900 ₪ ומעלה למנה", "star"], ["250 עד 600 ₪ למנה + השכרה", "home"]],
   costs: [["10,000 עד 20,000 ₪", "camera"], ["5,000 עד 15,000 ₪", "music"], ["5,000 עד 18,000 ₪", "flower"], ["עד כ-15,000 ₪", "glass"], ["שמלה 4,000 עד 12,000 ₪", "dress"],
     ["1,500 עד 5,000 ₪", "brush"], ["הזמנות 1,000 עד 3,000 ₪", "mail"], ["אגרת רישום 844 ₪", "doc"], ["2,000 עד 7,000 ₪", "gift"]],
-  types: [["90,000 עד 150,000 ₪", "hall"], ["130,000 עד 220,000 ₪", "tree"], ["15,000 עד 50,000 ₪", "home"], ["378 עד 540 ₪ למנה", "sun"], ["2,000 עד 3,000 ₪ לאורח", "plane"]],
+  types: [["90,000 עד 150,000 ₪", "hall"], ["130,000 עד 220,000 ₪", "tree"], ["15,000 עד 50,000 ₪", "home"], ["כ-350 ₪ למנה", "sun"], ["2,000 עד 3,000 ₪ לאורח", "plane"]],
 };
 const svg = (d) => `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 // sums, percents and guest counts get the card's color
