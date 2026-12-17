@@ -9,6 +9,8 @@ export function footerHtml() {
     '<span class="foot-copy">\u00A9 ' + new Date().getFullYear() + " " + esc(BRAND_NAME) + ". " + esc(S["foot.copy"]) + "</span>" +
     '<p class="foot-disc"><span class="foot-full">' + esc(S["foot.full"]) + '</span><span class="foot-short">' + esc(S["disclaimer"]) + "</span></p>" +
     '<nav class="foot-links" aria-label="' + esc(S["foot.legal"]) + '">' +
+    '<a href="/about/" target="_blank" rel="noopener">' + esc(S["foot.about"]) + "</a>" +
+    '<span class="foot-sep" aria-hidden="true"></span>' +
     '<a href="/terms.html" target="_blank" rel="noopener">' + esc(S["foot.terms"]) + "</a>" +
     '<span class="foot-sep" aria-hidden="true"></span>' +
     '<a href="/privacy.html" target="_blank" rel="noopener">' + esc(S["foot.privacy"]) + "</a>" +
