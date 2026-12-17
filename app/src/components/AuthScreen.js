@@ -13,6 +13,7 @@ export function createAuthScreen(o) {
   var backdrop = fromHTML('<div class="auth-backdrop" hidden></div>');
   el.appendChild(welcome.el); el.appendChild(backdrop); el.appendChild(form.el);
   var foot = fromHTML(footerHtml());
+  foot.querySelector(".foot-links").insertAdjacentHTML("afterbegin", '<a href="/about/" target="_blank" rel="noopener">' + esc(S["menu.about"]) + '</a><span class="foot-sep" aria-hidden="true"></span>');
   el.appendChild(foot);
   function layout(formOpen) {
     welcome.el.hidden = formOpen && !wide.matches; form.el.hidden = !formOpen;

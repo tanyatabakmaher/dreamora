@@ -191,7 +191,7 @@ export const S = {
   "header.profileAria": "פתיחת הגדרות פרופיל",
   "header.menuAria": "תפריט",
   "header.settingsAria": "הגדרות",
-  "menu.logout": "התנתקות",
+  "menu.logout": "התנתקות", "menu.about": "מי אנחנו",
   "menu.goals": "המטרות שלי",
   "menu.budget": "התקציב שלי",
   "menu.savings": "החיסכון שלי",
