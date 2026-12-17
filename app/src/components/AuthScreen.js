@@ -1,4 +1,5 @@
-import { fromHTML } from "../lib/dom.js";
+import { fromHTML, esc } from "../lib/dom.js";
+import { S } from "../strings.js";
 import { createWelcome } from "./Welcome.js";
 import { createAuthForm } from "./AuthForm.js";
 import { footerHtml } from "./Footer.js";
