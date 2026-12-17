@@ -258,3 +258,15 @@
 .bz .bz-own summary { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
 .bz #level .pick:not([aria-pressed="true"]) { background: transparent; }
 .bz #region button { white-space: nowrap; font-size: 13px; padding-inline: 2px; }
+
+/* the family trip: five destinations in one row, and one card for the chosen one */
+.t-none { --c: #b9c6d4; } .t-greece { --c: #5ccfe6; } .t-europe { --c: #b79cff; } .t-usa { --c: #ff9ec7; } .t-other { --c: #7be0c0; }
+.bz .bz-trip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid rgba(255,255,255,.14); border-radius: 14px; }
+.bz .bz-trip button { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 58px; padding: 8px 0; border: 0; border-radius: 10px; background: transparent; color: var(--c); font: inherit; font-size: 13px; cursor: pointer; }
+.bz .bz-trip button[aria-pressed="true"] { background: var(--c); color: #1b2433; }
+.bz-tc { margin-top: 10px; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.05); --k: var(--c); }
+.bz-tc [hidden] { display: none; }
+.bz-tc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.bz-tc-top span { display: block; } .bz-tc-top small { color: var(--text-secondary); }
+.bz-tc-top b { font-size: 24px; color: var(--c); white-space: nowrap; }
+.bz-tc .ctl { margin-top: 12px; --k: var(--c); } .bz-tc #days-v { color: var(--c); }

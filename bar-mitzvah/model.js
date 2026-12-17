@@ -15,6 +15,13 @@ export const TYPE = {
   hall: { n: "אולם או גן", adults: 80, kids: 40 }
 };
 export const TRIP = { none: 0, greece: 11500, europe: 20000, usa: 55000 };
+/* the price above is for `days`; every day more or less changes it by `day` (lodging, food, transport and insurance for a family of four) */
+export const STAY = { greece: { days: 5, day: 1500, min: 3, max: 10 }, europe: { days: 7, day: 2000, min: 4, max: 12 }, usa: { days: 12, day: 2600, min: 7, max: 18 } };
+export function tripPrice(S) {
+  if (S.trip === "other") return S.own || 0;
+  const s = STAY[S.trip];
+  return s ? TRIP[S.trip] + (((S.days && S.days[S.trip]) || s.days) - s.days) * s.day : 0;
+}
 
 export const ADDONS = [
   { id: "dj", n: "די.ג'יי", v: [2500, 4000, 6000] },
@@ -71,7 +78,7 @@ export function cost(S) {
   else food = unit;
   let extras = 0;
   for (const a of addonsFor(S.kid)) { const s = addonState(S, a); if (s.on) extras += s.v; }
-  const trip = TRIP[S.trip || "none"];
+  const trip = tripPrice(S);
   return { unit, food, extras, trip, total: food + extras + trip, guests: n };
 }
 

@@ -1,7 +1,7 @@
 /* The bar and bat mitzvah page: what the celebration costs by type, guests, level and extras, and the monthly saving until it. */
 import { money } from "../app/src/lib/format.js";
 import { mountCookieBar } from "../app/src/components/CookieBar.js";
-import { cost, preset, monthly, addonsFor, addonState, unitPrice, usesRegion, hasOwn, ADDONS, MIX, TYPE, KID } from "./model.js";
+import { cost, preset, monthly, addonsFor, addonState, unitPrice, usesRegion, hasOwn, ADDONS, MIX, TYPE, KID, STAY, tripPrice } from "./model.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "bar_mitzvah" }, params)); };
@@ -9,7 +9,7 @@ const num = (v) => v.toLocaleString("en-US");
 
 /* the extras keep their own levels: choosing the food never changes them */
 const basket = (v) => Object.fromEntries(ADDONS.map((a) => [a.id, v === "mix" ? MIX[a.id] ?? 1 : Number(v)]));
-const S = Object.assign(preset("bar", "hall"), { on: {}, lv: basket("mix"), basket: "mix", age: 10, years: 3, have: 0 });
+const S = Object.assign(preset("bar", "hall"), { on: {}, lv: basket("mix"), basket: "mix", days: { greece: 5, europe: 7, usa: 12 }, own: 15000, age: 10, years: 3, have: 0 });
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 
@@ -20,6 +20,8 @@ const started = () => { if (!didStart) { didStart = true; track("calc_start"); }
   if (key === "kid") S.on = {};
   started(); track(key + "_pick", { v: S[key] }); render();
 }));
+$("days-r").addEventListener("input", (e) => { S.days[S.trip] = Number(e.target.value); started(); render(); });
+$("own-r").addEventListener("input", (e) => { S.own = Number(e.target.value); started(); render(); });
 ["age", "adults", "kids", "have"].forEach((key) => $(key + "-r").addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); }));
 $("pr-in").addEventListener("input", (e) => { S.price = Math.max(0, Number(e.target.value) || 0); started(); render(); });
 /* the table of extras: tick what is included, press a price to pick its level */
@@ -71,7 +73,19 @@ function renderAge() {
   $("age-v").textContent = String(S.age);
   $("age-h").textContent = (boy ? "בר" : "בת") + " המצווה בעוד " + (S.years === 1 ? "שנה" : S.years === 2 ? "שנתיים" : S.years + " שנים") + ".";
 }
+const TRIPN = { none: "בלי טיול", greece: "יוון או קפריסין", europe: "לונדון, פריז או רומא", usa: "ארה\"ב עם פארקים", other: "יעד אחר" };
+function renderTrip() {
+  const st = STAY[S.trip], d = st && S.days[S.trip];
+  $("tc").className = "bz-tc t-" + S.trip;
+  $("tc-n").textContent = TRIPN[S.trip];
+  $("tc-s").textContent = st ? d + " ימים" : S.trip === "other" ? "אתם קובעים את הסכום" : "נשארים בבית";
+  $("tc-p").textContent = money(tripPrice(S));
+  $("tc-dw").hidden = !st; $("tc-ow").hidden = S.trip !== "other";
+  if (st) { const r = $("days-r"); r.min = st.min; r.max = st.max; fill(r, d); $("days-v").textContent = String(d); }
+  fill($("own-r"), S.own);
+}
 function render() {
+  renderTrip();
   renderAge();
   ["kid", "type", "level", "region", "trip"].map($).forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(S[g.id]) === b.dataset.v))));
   fill($("adults-r"), S.adults); fill($("kids-r"), S.kids); fill($("have-r"), S.have);
