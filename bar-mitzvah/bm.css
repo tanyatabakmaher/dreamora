@@ -244,3 +244,17 @@
 .bz .ctl.ag { --k: #b79cff; } .bz .ctl.i { --k: #5fb0ff; }
 #age-v { color: #b79cff; } #have-v { color: #5fb0ff; }
 .bz-left { margin-top: -8px; font-size: 13px; }
+
+/* food level: one slim row, the three prices side by side */
+#fl-level { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+#fl-level small { font-weight: 400; color: var(--text-secondary); font-size: 13px; }
+.bz #level.bz-seg3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid rgba(255,255,255,.14); border-radius: 14px; }
+.bz #level .pick { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 6px; min-height: 44px; align-content: center; padding: 6px 2px; margin: 0; border: 0; border-radius: 10px; background: transparent; box-shadow: none; text-align: center; }
+.bz #level .pick span, .bz #level .pick b { font-size: 14px; line-height: 1.3; margin: 0; white-space: nowrap; }
+.bz #level .l0 { --lv: #cdbbff; } .bz #level .l1 { --lv: #a98fff; } .bz #level .l2 { --lv: #ff9ec7; }
+.bz #level .pick span, .bz #level .pick b { color: var(--lv); }
+.bz #level .pick[aria-pressed="true"] { background: var(--lv); }
+.bz #level .pick[aria-pressed="true"] span, .bz #level .pick[aria-pressed="true"] b { color: #1b2433; }
+.bz .bz-own summary { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.bz #level .pick:not([aria-pressed="true"]) { background: transparent; }
+.bz #region button { white-space: nowrap; font-size: 13px; padding-inline: 2px; }
