@@ -289,25 +289,51 @@
       <li style="--k:var(--hl-p)"><span>דרום</span><b class="num">200 עד 320 ₪</b><small>באר שבע, אשדוד, אשקלון</small></li>
     </ul>
     <style>
-      .season { width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; background: var(--surface-1); border-radius: 16px; overflow: hidden; }
-      .season th, .season td { padding: 14px 6px; text-align: center; vertical-align: middle; white-space: normal; }
-      .season thead th { font-size: 15px; font-weight: 700; color: var(--text-primary); vertical-align: top; }
-      .season thead small { display: block; margin-top: 3px; font-size: 11px; font-weight: 400; line-height: 1.35; color: var(--text-muted); }
-      .season tbody th { width: 28%; text-align: start; padding-inline-start: 14px; font-size: 14px; font-weight: 600; color: var(--text-secondary); }
-      .season tbody tr { border-top: 1px solid var(--border); }
-      .season td b { font-size: 17px; font-weight: 600; color: var(--text-primary); }
       .season-lead { max-width: 760px; margin: 0 0 14px; font-size: 15px; line-height: 1.65; color: var(--text-secondary); }
+      .bars { --p: #ff9ec7; --m: #f5c26b; --w: #7be0c0; padding: 14px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 16px; }
+      .season-lead .hi { color: #ff9ec7; } .season-lead .lo { color: #7be0c0; }
+      .bars-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 4px; padding: 0; list-style: none; font-size: 13px; color: var(--text-primary); }
+      .bars-key li::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; border-radius: 3px; background: var(--k); }
+      .bars-key small { color: var(--text-muted); }
+      .bars table, .bars tbody { display: block; width: 100%; margin: 0; border: 0; background: none; }
+      .bars tbody { padding: 10px 0 4px; border-top: 1px solid var(--border); }
+      .bars tbody + tbody { margin-top: 4px; }
+      .bars tr { display: grid; grid-template-columns: 48px minmax(0, 1fr) 54px 60px; align-items: center; gap: 8px; min-height: 26px; border: 0; background: none; }
+      .bars th, .bars td { display: block; padding: 0; border: 0; background: none; text-align: start; white-space: nowrap; }
+      .bars .reg { display: block; }
+      .bars .reg th { margin-bottom: 4px; font-size: 15px; font-weight: 700; color: var(--text-primary); }
+      .bars tr:not(.reg) th { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+      .bars .bar span { display: block; height: 12px; border-radius: 99px; background: var(--k); }
+      .bars .pr { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+      .bars .p { --k: var(--p); } .bars .m { --k: var(--m); } .bars .w { --k: var(--w); }
+      .bars .best .pr { color: var(--k); }
+      .bars .tag i { display: inline-block; padding: 0 9px; border-radius: 99px; font-style: normal; font-size: 11px; font-weight: 700; line-height: 1.7; color: #111c28; background: var(--k); }
     </style>
     <h3 class="sub-h">כמה עולה מנה בחתונה לפי אזור ועונה?</h3>
-    <p class="season-lead">באולם סטנדרטי ביום חמישי, ההערכה למנה נעה בין <b>210&nbsp;₪</b> (צפון ודרום, בחורף) ל-<b>380&nbsp;₪</b> (מרכז, בשיא העונה). חתונה בחורף זולה בכ-20% למנה לעומת שיא העונה: בחתונה של 250 מנות במרכז, זה הבדל של כ-19,000&nbsp;₪.</p>
-    <div class="table-wrap"><table class="season" aria-label="מחיר מנה באולם סטנדרטי ביום חמישי, לפי אזור ועונה">
-      <thead><tr><th scope="col"><span class="sr">אזור</span></th><th scope="col">שיא<small>מאי עד יוני, ספטמבר עד אוקטובר</small></th><th scope="col">ביניים<small>מרץ עד אפריל, יולי עד אוגוסט</small></th><th scope="col">חורף<small>נובמבר עד פברואר</small></th></tr></thead>
+    <p class="season-lead">באולם סטנדרטי ביום חמישי, ההערכה למנה: מ-<b class="lo">210&nbsp;₪</b> (צפון ודרום, בחורף) עד <b class="hi">380&nbsp;₪</b> (מרכז, בשיא). בחורף חוסכים כ-<b class="lo">20%</b> למנה.</p>
+    <div class="bars">
+      <ul class="bars-key"><li style="--k: var(--p)">שיא <small>מאי, יוני, ספט׳, אוק׳</small></li><li style="--k: var(--m)">ביניים <small>מרץ, אפר׳, יולי, אוג׳</small></li><li style="--k: var(--w)">חורף <small>נוב׳ עד פבר׳</small></li></ul>
+    <table aria-label="מחיר מנה באולם סטנדרטי ביום חמישי, לפי אזור ועונה">
       <tbody>
-        <tr><th scope="row">מרכז</th><td><b class="num">380 ₪</b></td><td><b class="num">342 ₪</b></td><td><b class="num">304 ₪</b></td></tr>
-        <tr><th scope="row">שרון וירושלים</th><td><b class="num">315 ₪</b></td><td><b class="num">284 ₪</b></td><td><b class="num">252 ₪</b></td></tr>
-        <tr><th scope="row">צפון ודרום</th><td><b class="num">262 ₪</b></td><td><b class="num">236 ₪</b></td><td><b class="num">210 ₪</b></td></tr>
+        <tr class="reg"><th colspan="4" scope="rowgroup">מרכז</th></tr>
+        <tr class="p best"><th scope="row">שיא</th><td class="bar" aria-hidden="true"><span style="width:100%"></span></td><td class="pr">380&nbsp;₪</td><td class="tag"><i>הכי יקר</i></td></tr>
+        <tr class="m"><th scope="row">ביניים</th><td class="bar" aria-hidden="true"><span style="width:90%"></span></td><td class="pr">342&nbsp;₪</td><td class="tag"></td></tr>
+        <tr class="w"><th scope="row">חורף</th><td class="bar" aria-hidden="true"><span style="width:80%"></span></td><td class="pr">304&nbsp;₪</td><td class="tag"></td></tr>
       </tbody>
-    </table></div>
+      <tbody>
+        <tr class="reg"><th colspan="4" scope="rowgroup">שרון וירושלים</th></tr>
+        <tr class="p"><th scope="row">שיא</th><td class="bar" aria-hidden="true"><span style="width:83%"></span></td><td class="pr">315&nbsp;₪</td><td class="tag"></td></tr>
+        <tr class="m"><th scope="row">ביניים</th><td class="bar" aria-hidden="true"><span style="width:75%"></span></td><td class="pr">284&nbsp;₪</td><td class="tag"></td></tr>
+        <tr class="w"><th scope="row">חורף</th><td class="bar" aria-hidden="true"><span style="width:66%"></span></td><td class="pr">252&nbsp;₪</td><td class="tag"></td></tr>
+      </tbody>
+      <tbody>
+        <tr class="reg"><th colspan="4" scope="rowgroup">צפון ודרום</th></tr>
+        <tr class="p"><th scope="row">שיא</th><td class="bar" aria-hidden="true"><span style="width:69%"></span></td><td class="pr">262&nbsp;₪</td><td class="tag"></td></tr>
+        <tr class="m"><th scope="row">ביניים</th><td class="bar" aria-hidden="true"><span style="width:62%"></span></td><td class="pr">236&nbsp;₪</td><td class="tag"></td></tr>
+        <tr class="w best"><th scope="row">חורף</th><td class="bar" aria-hidden="true"><span style="width:55%"></span></td><td class="pr">210&nbsp;₪</td><td class="tag"><i>הכי זול</i></td></tr>
+      </tbody>
+    </table>
+    </div>
     <p class="note season-note">זו הערכה לפי ההנחות של המחשבון שלנו, לא מחירון של אולם מסוים.</p>
     <p class="note">לפי <a href="https://www.evanto.co.il/guide/wedding-cost-breakdown-israel" target="_blank" rel="noopener">Evanto (אפריל 2026)</a>, אותה חתונה יכולה לעלות במרכז 30% עד 40% יותר מבפריפריה. ב<a href="https://www.guini.io/wedding-cost-calculator" target="_blank" rel="noopener">מחשבון Guini</a> הטווח השכיח הוא 280 עד 320 ₪. אלה טווחי שוק ולא מחירון של אולם מסוים.</p>
     <h3 class="sub-h">מה לשאול את האולם לפני שסוגרים</h3>
