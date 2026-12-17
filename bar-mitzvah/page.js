@@ -1,7 +1,7 @@
 /* The bar and bat mitzvah page: what the celebration costs by type, guests, level and extras, and the monthly saving until it. */
 import { money } from "../app/src/lib/format.js";
 import { mountCookieBar } from "../app/src/components/CookieBar.js";
-import { cost, preset, monthly, addonsFor, addonState, unitPrice, usesRegion, hasOwn, ADDONS, MIX, TYPE, KID, STAY, tripPrice } from "./model.js";
+import { cost, preset, monthly, addonsFor, addonState, unitPrice, usesRegion, hasOwn, ADDONS, MIX, TYPE, KID, STAY, tripPrice , isDefault } from "./model.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "bar_mitzvah" }, params)); };
@@ -15,6 +15,7 @@ const started = () => { if (!didStart) { didStart = true; track("calc_start"); }
 
 ["kid", "type", "level", "region", "trip"].forEach((key) => $(key).addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.disabled) return;
+  if (key === "type") { openOnly(b.closest(".ta")); if (S.type === b.dataset.v) return; }
   S[key] = key === "level" ? Number(b.dataset.v) : b.dataset.v;
   if (key === "type") { S.adults = TYPE[S.type].adults; S.kids = TYPE[S.type].kids; S.price = 0; S.on = {}; $("pr-in").value = ""; }
   if (key === "kid") S.on = {};
@@ -36,6 +37,45 @@ rows.forEach((r) => {
   r.querySelectorAll(".pc").forEach((b) => b.addEventListener("click", () => { S.on[id] = true; S.lv[id] = Number(b.dataset.l); S.basket = ""; started(); track("extra_pick", { item: id, level: S.lv[id] }); render(); }));
 });
 
+/* the cards of the places: all closed at first, one open at a time */
+function openOnly(item) {
+  const open = !item.classList.contains("open");
+  item.parentElement.querySelectorAll(".ta").forEach((x) => {
+    const on = x === item && open;
+    x.classList.toggle("open", on);
+    x.querySelector(".ta-hd").setAttribute("aria-expanded", String(on));
+  });
+}
+/* what the estimate counts for a kind of event */
+const included = (type, kid) => "אוכל ומקום" + (type === "syn" ? " ותרומה לבית הכנסת" : "") + ". תוספות: " +
+  addonsFor(kid).filter((a) => isDefault(a.id, type, kid)).map((a) => a.n).join(", ") + ".";
+/* the table by kind of event is one card per row on a phone, with the same explanation as above */
+const ORDER = ["syn", "home", "club", "rest", "hall"];
+["bar", "bat"].forEach((kid) => {
+  const box = document.querySelector(".ev.ev-" + kid);
+  const list = document.createElement("div");
+  list.className = "bz-acc ev-acc";
+  [...box.querySelector("tbody").rows].forEach((row, n) => {
+    const type = ORDER[n], from = $("type").querySelector(`.ta[data-t="${type}"]`);
+    const item = from.cloneNode(true), id = `ev-${kid}-${type}`;
+    item.classList.remove("open");
+    const hd = item.querySelector(".ta-hd");
+    hd.removeAttribute("data-v"); hd.removeAttribute("aria-pressed");
+    hd.setAttribute("aria-expanded", "false"); hd.setAttribute("aria-controls", id);
+    item.querySelector(".ta-tx b").textContent = row.cells[0].textContent;
+    item.querySelector(".ta-tx small").textContent = row.cells[1].textContent + " אורחים";
+    const pill = item.querySelector(".ta-pill"); pill.removeAttribute("id"); pill.textContent = row.cells[3].textContent + " ₪";
+    const body = item.querySelector(".ta-bd"); body.id = id;
+    item.querySelector(".ta-in").textContent = included(type, kid);
+    body.insertAdjacentHTML("afterbegin", `<div class="ta-three">${[2, 3, 4].map((i, l) => `<span class="l${l}"><small>${row.cells[i].dataset.l}</small><strong>${row.cells[i].textContent}</strong></span>`).join("")}</div>`);
+    hd.addEventListener("click", () => openOnly(item));
+    list.append(item);
+  });
+  const wrap = box.querySelector(".table-wrap");
+  wrap.classList.add("has-acc");
+  wrap.after(list);
+});
+
 function renderExtras() {
   const fit = addonsFor(S.kid);
   rows.forEach((r) => {
@@ -51,6 +91,7 @@ function renderExtras() {
 }
 /* the price written on each choice card, with everything else as it is now */
 function renderCards() {
+  $("type").querySelectorAll(".ta").forEach((x) => { x.querySelector(".ta-in").textContent = included(x.dataset.t, S.kid); });
   Object.keys(TYPE).forEach((type) => {
     const t = type === S.type ? S : Object.assign({}, S, { type, adults: TYPE[type].adults, kids: TYPE[type].kids, price: 0, on: {}, trip: "none" });
     $("tg-" + type).textContent = num(t.adults + t.kids);

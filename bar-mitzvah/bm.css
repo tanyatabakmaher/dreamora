@@ -193,10 +193,6 @@
 .bz-step h3 i { background: var(--s); }
 .bz-step h3 { color: var(--s); }
 /* a colour for every kind of celebration */
-#type .pick:nth-child(1) { --k: #5ccfe6; } #type .pick:nth-child(2) { --k: #7be0c0; } #type .pick:nth-child(3) { --k: #b79cff; } #type .pick:nth-child(4) { --k: #ff9ec7; } #type .pick:nth-child(5) { --k: #f5c26b; }
-#type svg { box-sizing: content-box; padding: 8px; border-radius: 50%; background: var(--k); color: #0C1722; }
-#type .pick b { color: var(--k); font-size: 19px; }
-#type .pick[aria-pressed="true"] { border-color: var(--k); background: color-mix(in srgb, var(--k) 16%, var(--surface-2)); }
 #trip .pick { --k: #ff9ec7; } #trip .pick b { color: var(--k); }
 #trip .pick[aria-pressed="true"] { border-color: var(--k); background: color-mix(in srgb, var(--k) 16%, var(--surface-2)); }
 #have-v { color: #EACB87; }
@@ -213,7 +209,6 @@
 .bz .ctl.i { --k: #EACB87; }
 .who { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-inline-end: 8px; border-radius: 50%; vertical-align: middle; background: var(--k); color: #0C1722; }
 #adults-v { color: #5ccfe6; } #kids-v { color: #ff9ec7; }
-#type .pick:nth-child(5) { --k: #5fb0ff; }
 
 /* step titles in the usual yellow, with no numbers and no coloured edge */
 .bz-step { border-top: 1px solid var(--border); }
@@ -334,3 +329,32 @@ main a[target="_blank"], main a[target="_blank"]:visited { color: #7be0c0; }
   .needs .needs-combo { margin-inline: 0; }
   .ev table.nt tbody th[scope="row"] { border: 0; }
 }
+
+/* cards that open, as on the wedding page */
+.bz-acc .ta { margin: 0 0 9px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-1); text-align: start; }
+.bz-acc .ta.open { border-color: color-mix(in srgb, var(--k) 60%, var(--border)); }
+.bz-acc .ta-hd { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; background: none; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.bz-acc .ta-hd[aria-pressed="true"] { background: color-mix(in srgb, var(--k) 16%, transparent); border-radius: 13px; box-shadow: inset 0 0 0 2px var(--k); }
+.bz-acc .ta-ic { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--k); color: #10202f; }
+.bz-acc .ta-ic svg { color: #10202f; }
+.bz-acc .ta-tx { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; }
+.bz-acc .ta-tx > b { flex: 1 0 100%; font-size: 16px; color: var(--text-primary); }
+.bz-acc .ta-tx small { order: 2; font-size: 12.5px; color: var(--text-secondary); }
+.bz-acc .ta-pill { order: 1; margin-top: 2px; padding: 0 10px; border: 1px solid var(--k); border-radius: 20px; color: var(--k); font-size: 14px; font-weight: 700; white-space: nowrap; }
+.bz-acc .ta-ch { flex: none; display: grid; color: var(--text-muted); transition: transform .2s; }
+.bz-acc .ta.open .ta-ch { transform: rotate(180deg); }
+.bz-acc .ta-wr { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
+.bz-acc .ta-clip { min-height: 0; overflow: hidden; }
+.bz-acc .ta.open .ta-wr { grid-template-rows: 1fr; visibility: visible; }
+.bz-acc .ta-bd { margin: 0 12px; padding: 10px 0 12px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.55; }
+.bz-acc .ta-bd p { display: flex; gap: 10px; margin: 0 0 9px; color: var(--text-primary); text-align: start; }
+.bz-acc .ta-bd p:last-child { margin: 0; }
+.bz-acc .ta-bd p > b { flex: none; align-self: flex-start; width: 62px; padding: 1px 0; border-radius: 6px; background: #f3efe6; color: #17222f; font-size: 12px; text-align: center; }
+.bz-acc .ta-bd p > span { flex: 1; min-width: 0; }
+.ta-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; text-align: center; }
+.ta-three span { padding: 5px 2px; border: 1px solid var(--border); border-radius: 10px; }
+.ta-three small { display: block; font-size: 11px; } .ta-three strong { font-size: 16px; }
+.ta-three .l0 { color: #e0d2ff; } .ta-three .l1 { color: #a98fff; } .ta-three .l2 { color: #ff9ec7; }
+.ev-acc { display: none; }
+@media (max-width: 599px) { .ev .has-acc { display: none; } .ev-acc { display: block; } }
+@media (prefers-reduced-motion: reduce) { .bz-acc .ta-ch, .bz-acc .ta-wr { transition: none; } }
