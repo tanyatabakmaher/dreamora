@@ -84,3 +84,8 @@
 .ex-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: var(--text-secondary); font-size: 14px; }
 .ex-link b { display: block; font-size: 20px; color: #F6F2E9; } .ex-link i { font-style: normal; color: var(--hl-m); }
 #extras { scroll-margin-top: 80px; }
+
+/* an icon chip per extra, as on the new-baby page */
+.chp { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box; color: var(--k); border: 1.5px solid var(--k); background: color-mix(in srgb, var(--k) 14%, transparent); }
+.needs tr.off .chp { opacity: .4; }
+@media (max-width: 520px) { .chp { width: 24px; height: 24px; } .chp svg { width: 13px; height: 13px; } .needs table.lvl .nm { gap: 5px; } }
