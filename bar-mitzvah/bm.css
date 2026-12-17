@@ -138,13 +138,14 @@
 .bz-quick button[aria-pressed="true"] { background: #4f7299; border-color: #4f7299; color: #fff; font-weight: 700; }
 .bz-step .needs-combo { margin: 0 -6px; }
 .bz-step .needs .table-wrap { padding: 12px 6px 6px; }
-.bz-sum { background: var(--surface-1); border: 2px solid var(--accent-gold); border-radius: var(--radius-card); padding: 16px; text-align: center; align-self: start; }
+.bz-sum { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 16px; text-align: center; align-self: start; }
 .bz-k { margin: 0; color: var(--text-secondary); font-size: 14px; }
 .bz-total { display: block; font-size: 40px; line-height: 1.25; color: var(--accent-gold); }
 .bz-sum .cost { text-align: start; }
-.bz-month { border-radius: 14px; border: 1px solid var(--hl-m); background: color-mix(in srgb, var(--hl-m) 10%, var(--surface-2)); padding: 10px; margin-top: 10px; }
-.bz-month span, .bz-month small { font-size: 13px; color: var(--text-secondary); }
-.bz-month b { display: block; font-size: 30px; color: var(--hl-m); }
+.bz-month { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); padding: 12px 10px; margin-top: 10px; }
+.bz-pay span { font-size: 13px; color: var(--text-secondary); }
+.bz-pay b { display: block; font-size: 30px; color: #F6F2E9; }
+.bz-pay { flex: 1; min-width: 130px; } .bz-month .cal { margin: 0; }
 .bz-when { margin: 8px 0; font-size: 13px; color: var(--text-secondary); }
 .bz .disc { max-width: 1040px; margin: 14px auto 0; }
 @media (min-width: 900px) {
@@ -178,16 +179,16 @@
 .bz-ring circle { fill: none; stroke-width: 19; }
 .bz-ring .rtr { stroke: #334B63; }
 .bz-ring .rsg { transition: stroke-dasharray .35s, stroke-dashoffset .35s; }
-.bz-ring .f { stroke: #f5c26b; } .bz-ring .e { stroke: #b79cff; } .bz-ring .t { stroke: #ff9ec7; }
+.bz-ring .f { stroke: #5ccfe6; } .bz-ring .e { stroke: #b79cff; } .bz-ring .t { stroke: #ff9ec7; }
 .bz-ring .mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .bz-ring .mid span { font-size: 12.5px; color: var(--text-secondary); }
 .bz-ring .mid b { font-size: 30px; color: #F6F2E9; line-height: 1.3; }
-.bz-sum .cost .c-eq, .bz-sum .cost div:has(.c-eq) dd { color: #f5c26b; }
+.bz-sum .cost .c-eq, .bz-sum .cost div:has(.c-eq) dd { color: #5ccfe6; }
 .bz-sum .cost .c-cl, .bz-sum .cost div:has(.c-cl) dd { color: #b79cff; }
 .bz-sum .cost .c-per, .bz-sum .cost div:has(.c-per) dd { color: #ff9ec7; }
 .bz-sum .cost dt[class]::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: currentColor; margin-inline-end: 7px; }
 /* each step wears the colour of its part in the ring */
-.bz-step:nth-child(1) { --s: #5ccfe6; } .bz-step:nth-child(2) { --s: #f5c26b; } .bz-step:nth-child(3) { --s: #b79cff; } .bz-step:nth-child(4) { --s: #ff9ec7; } .bz-step:nth-child(5) { --s: #7be0c0; }
+.bz-step:nth-child(1) { --s: #5fb0ff; } .bz-step:nth-child(2) { --s: #5ccfe6; } .bz-step:nth-child(3) { --s: #b79cff; } .bz-step:nth-child(4) { --s: #ff9ec7; } .bz-step:nth-child(5) { --s: #EACB87; }
 .bz-step { border-top: 4px solid var(--s); }
 .bz-step h3 i { background: var(--s); }
 .bz-step h3 { color: var(--s); }
@@ -198,7 +199,7 @@
 #type .pick[aria-pressed="true"] { border-color: var(--k); background: color-mix(in srgb, var(--k) 16%, var(--surface-2)); }
 #trip .pick { --k: #ff9ec7; } #trip .pick b { color: var(--k); }
 #trip .pick[aria-pressed="true"] { border-color: var(--k); background: color-mix(in srgb, var(--k) 16%, var(--surface-2)); }
-#adults-v, #kids-v { color: #f5c26b; } #have-v { color: #7be0c0; }
+#have-v { color: #EACB87; }
 /* prices keep the colour of their level before they are chosen too */
 .pc.l0[aria-pressed="false"] { color: #e0d2ff; } .pc.l1[aria-pressed="false"] { color: #b9a6ff; } .pc.l2[aria-pressed="false"] { color: #ff9ec7; }
 /* the price tables */
@@ -206,3 +207,10 @@
 .month td:nth-child(2), .month thead th:nth-child(2) { color: var(--hl-v); font-weight: 700; }
 .month td:nth-child(3), .month thead th:nth-child(3) { color: var(--hl-c); font-weight: 700; }
 .faq .amt { color: #f5c26b; }
+
+/* grown-ups and children each with a colour and an icon */
+.gd-grid .ctl.g.ad, .bz .ctl.g.ad { --k: #5ccfe6; } .bz .ctl.g.kd { --k: #ff9ec7; }
+.bz .ctl.i { --k: #EACB87; }
+.who { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-inline-end: 8px; border-radius: 50%; vertical-align: middle; background: var(--k); color: #0C1722; }
+#adults-v { color: #5ccfe6; } #kids-v { color: #ff9ec7; }
+#type .pick:nth-child(5) { --k: #5fb0ff; }

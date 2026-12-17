@@ -66,7 +66,7 @@
 <link rel="stylesheet" href="../grant-and-deposit/grant.css?v=20261212b">
 <link rel="stylesheet" href="../down-payment/dp.css?v=20261217a">
 <link rel="stylesheet" href="../wedding/wd.css?v=20261217e">
-<link rel="stylesheet" href="bm.css?v=20261217i">
+<link rel="stylesheet" href="bm.css?v=20261217j">
 <link rel="stylesheet" href="../landing/sitenav.css?v=20261217a">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="he_IL">
@@ -121,7 +121,7 @@
     <div class="bz-grid" id="calc-card">
       <form class="bz-steps" id="calc-form" novalidate onsubmit="return false">
         <section class="bz-step"><h3><i>1</i>איפה חוגגים?</h3><p class="bz-hint">כל כרטיס מציג הערכה מלאה, לפי מספר האורחים שכתוב בו.</p><div class="bz-list" id="type" role="group" aria-label="סוג החגיגה"><button type="button" class="pick" data-v="syn" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12M2 21h20M9 21v-5a3 3 0 0 1 6 0v5"/></svg><span>בית כנסת<small>קידוש ועלייה, <span class="tg" id="tg-syn">50</span> אורחים</small></span><b class="num" id="tc-syn">11,900 ₪</b></button><button type="button" class="pick" data-v="home" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg><span>בית או חצר<small>קייטרינג אצלכם, <span class="tg" id="tg-home">50</span> אורחים</small></span><b class="num" id="tc-home">24,900 ₪</b></button><button type="button" class="pick" data-v="club" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l11-2v12"/><circle cx="6" cy="17" r="3"/><circle cx="17" cy="15" r="3"/></svg><span>מועדון<small>מסיבה בחבילה, <span class="tg" id="tg-club">60</span> אורחים</small></span><b class="num" id="tc-club">23,400 ₪</b></button><button type="button" class="pick" data-v="rest" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18M17 3c-2 2-3 5-3 9h3v9"/></svg><span>מסעדה<small>ארוחה חגיגית, <span class="tg" id="tg-rest">60</span> אורחים</small></span><b class="num" id="tc-rest">27,125 ₪</b></button><button type="button" class="pick" data-v="hall" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.500 6.500L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z"/></svg><span>אולם או גן<small>אירוע גדול, <span class="tg" id="tg-hall">120</span> אורחים</small></span><b class="num" id="tc-hall">46,500 ₪</b></button></div></section>
-        <section class="bz-step"><h3><i>2</i>כמה אורחים, ואיזה אוכל?</h3><div class="ctl g"><div class="ctl-top"><label for="adults-r">מבוגרים</label><span class="ctl-val" id="adults-v">80</span></div><input type="range" id="adults-r" min="0" max="300" step="5" value="80"></div><div class="ctl g"><div class="ctl-top"><label for="kids-r">ילדים</label><span class="ctl-val" id="kids-v">40</span></div><input type="range" id="kids-r" min="0" max="200" step="5" value="40"></div>
+        <section class="bz-step"><h3><i>2</i>כמה אורחים, ואיזה אוכל?</h3><div class="ctl g ad"><div class="ctl-top"><label for="adults-r"><i class="who"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></i>מבוגרים</label><span class="ctl-val" id="adults-v">80</span></div><input type="range" id="adults-r" min="0" max="300" step="5" value="80"></div><div class="ctl g kd"><div class="ctl-top"><label for="kids-r"><i class="who"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9 14.5s1 1.5 3 1.5 3-1.500 3-1.500M12 3c-1 1.500 0 3 2 2.500"/></svg></i>ילדים</label><span class="ctl-val" id="kids-v">40</span></div><input type="range" id="kids-r" min="0" max="200" step="5" value="40"></div>
           <p class="fl" id="fl-region">אזור</p><div class="tp-seg" id="region" role="group" aria-labelledby="fl-region"><button type="button" data-v="c" aria-pressed="true">מרכז</button><button type="button" data-v="s" aria-pressed="false">שרון וירושלים</button><button type="button" data-v="p" aria-pressed="false">צפון ודרום</button></div>
           <p class="fl" id="fl-level">האוכל והמקום</p><div class="bz-three" id="level" role="group" aria-labelledby="fl-level"><button type="button" class="pick l0" data-v="0" aria-pressed="false"><span>חסכוני</span><b class="num" id="lc-0">180 ₪</b><small class="lc-u">למנה</small></button><button type="button" class="pick l1" data-v="1" aria-pressed="true"><span>מקובל</span><b class="num" id="lc-1">250 ₪</b><small class="lc-u">למנה</small></button><button type="button" class="pick l2" data-v="2" aria-pressed="false"><span>מושקע</span><b class="num" id="lc-2">350 ₪</b><small class="lc-u">למנה</small></button></div>
           <details class="bz-own"><summary>קיבלתם הצעת מחיר? הקלידו אותה</summary><div class="own">
@@ -147,7 +147,8 @@
           <div><dt class="c-per">טיול</dt><dd class="num" id="o-trip">0 ₪</dd></div>
           <div><dt>לכל אורח</dt><dd class="num" id="o-pp">388 ₪</dd></div>
         </dl>
-        <div class="bz-month"><span>לחסוך בחודש</span><b class="num" id="o-month">1,292 ₪</b><small><span id="o-months">36</span> חודשים, עד <span id="o-date">דצמבר 2029</span></small></div>
+        <div class="bz-month"><div class="bz-pay"><span>לחסוך בחודש</span><b class="num" id="o-month">1,292 ₪</b></div>
+          <div class="cal"><div class="r-days"><span>עוד</span><b class="num" id="o-months">36</b><span>חודשים</span></div><div class="cal-date"><small>מועד האירוע</small><b id="o-date">דצמבר 2029</b></div></div></div>
         <p class="bz-when" id="o-when">נשאר לאסוף 46,500 ₪.</p>
         <a class="btn btn-primary btn-block" id="save" href="../app/#signup" data-signup="calculator">ליצור מטרת חיסכון</a>
       </aside>
@@ -256,6 +257,6 @@
 <div class="sticky" id="sticky"><div class="st-in"><span class="st-when"><small>העלות המשוערת</small><b id="st-total">46,500 ₪</b></span><a class="btn btn-primary" href="../app/#signup" data-signup="sticky">ליצור מטרה</a></div></div>
 
 <script src="../landing/sitenav.js?v=20261214e" defer></script>
-<script type="module" src="page.js?v=20261217i"></script>
+<script type="module" src="page.js?v=20261217j"></script>
 </body>
 </html>
