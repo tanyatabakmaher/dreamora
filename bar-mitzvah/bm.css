@@ -171,3 +171,38 @@
 .bz-vs-n { max-width: 640px; margin: 12px auto; font-size: 14px; color: var(--text-secondary); text-align: center; }
 .types .ph-fig { max-width: 640px; margin-inline: auto; }
 .bz-next { margin-top: 18px; }
+
+/* the ring of the total, in the colours of the steps that build it */
+.bz-ring { position: relative; width: 220px; margin: 0 auto 12px; }
+.bz-ring svg { display: block; width: 100%; transform: rotate(-90deg); }
+.bz-ring circle { fill: none; stroke-width: 19; }
+.bz-ring .rtr { stroke: #334B63; }
+.bz-ring .rsg { transition: stroke-dasharray .35s, stroke-dashoffset .35s; }
+.bz-ring .f { stroke: #f5c26b; } .bz-ring .e { stroke: #b79cff; } .bz-ring .t { stroke: #ff9ec7; }
+.bz-ring .mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.bz-ring .mid span { font-size: 12.5px; color: var(--text-secondary); }
+.bz-ring .mid b { font-size: 30px; color: #F6F2E9; line-height: 1.3; }
+.bz-sum .cost .c-eq, .bz-sum .cost div:has(.c-eq) dd { color: #f5c26b; }
+.bz-sum .cost .c-cl, .bz-sum .cost div:has(.c-cl) dd { color: #b79cff; }
+.bz-sum .cost .c-per, .bz-sum .cost div:has(.c-per) dd { color: #ff9ec7; }
+.bz-sum .cost dt[class]::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: currentColor; margin-inline-end: 7px; }
+/* each step wears the colour of its part in the ring */
+.bz-step:nth-child(1) { --s: #5ccfe6; } .bz-step:nth-child(2) { --s: #f5c26b; } .bz-step:nth-child(3) { --s: #b79cff; } .bz-step:nth-child(4) { --s: #ff9ec7; } .bz-step:nth-child(5) { --s: #7be0c0; }
+.bz-step { border-top: 4px solid var(--s); }
+.bz-step h3 i { background: var(--s); }
+.bz-step h3 { color: var(--s); }
+/* a colour for every kind of celebration */
+#type .pick:nth-child(1) { --k: #5ccfe6; } #type .pick:nth-child(2) { --k: #7be0c0; } #type .pick:nth-child(3) { --k: #b79cff; } #type .pick:nth-child(4) { --k: #ff9ec7; } #type .pick:nth-child(5) { --k: #f5c26b; }
+#type svg { box-sizing: content-box; padding: 8px; border-radius: 50%; background: var(--k); color: #0C1722; }
+#type .pick b { color: var(--k); font-size: 19px; }
+#type .pick[aria-pressed="true"] { border-color: var(--k); background: color-mix(in srgb, var(--k) 16%, var(--surface-2)); }
+#trip .pick { --k: #ff9ec7; } #trip .pick b { color: var(--k); }
+#trip .pick[aria-pressed="true"] { border-color: var(--k); background: color-mix(in srgb, var(--k) 16%, var(--surface-2)); }
+#adults-v, #kids-v { color: #f5c26b; } #have-v { color: #7be0c0; }
+/* prices keep the colour of their level before they are chosen too */
+.pc.l0[aria-pressed="false"] { color: #e0d2ff; } .pc.l1[aria-pressed="false"] { color: #b9a6ff; } .pc.l2[aria-pressed="false"] { color: #ff9ec7; }
+/* the price tables */
+.events .nt td[data-l="חסכוני"] { color: #e0d2ff; } .events .nt td[data-l="מקובל"] b { color: #b79cff; font-size: 17px; } .events .nt td[data-l="מושקע"] { color: #ff9ec7; }
+.month td:nth-child(2), .month thead th:nth-child(2) { color: var(--hl-v); font-weight: 700; }
+.month td:nth-child(3), .month thead th:nth-child(3) { color: var(--hl-c); font-weight: 700; }
+.faq .amt { color: #f5c26b; }

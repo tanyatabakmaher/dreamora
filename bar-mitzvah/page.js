@@ -76,8 +76,15 @@ function render() {
     : S.type === "syn" ? num(c.guests) + " אורחים × " + money(unit) + ", ותרומה"
     : S.type === "home" ? num(c.guests) + " אורחים × " + money(unit)
     : num(S.adults) + " מבוגרים × " + money(unit) + ", " + num(S.kids) + " ילדים × " + money(Math.round(unit * KID / 5) * 5);
-  const share = (v) => (c.total ? v / c.total * 100 : 0) + "%";
-  $("b-v").style.width = share(c.food); $("b-p").style.width = share(c.extras); $("b-r").style.width = share(c.trip);
+  /* the ring: one arc for each part of the total */
+  const round = 2 * Math.PI * 84;
+  let off = 0;
+  [["r-food", c.food], ["r-extra", c.extras], ["r-trip", c.trip]].forEach(([id, v]) => {
+    const len = c.total ? v / c.total * round : 0;
+    $(id).setAttribute("stroke-dasharray", Math.max(0, len - 3) + " " + round);
+    $(id).setAttribute("stroke-dashoffset", String(-off));
+    off += len;
+  });
   $("o-pp").textContent = c.guests ? money(Math.round(c.total / c.guests)) : "—";
   const month = monthly(c.total, S.have, S.years);
   $("o-month").textContent = money(month);
@@ -88,6 +95,8 @@ function render() {
   $("o-when").textContent = c.total > 0 && S.have >= c.total ? "כבר יש לכם את הסכום." : "נשאר לאסוף " + money(Math.max(0, c.total - S.have)) + ".";
 }
 render();
+/* amounts in the answers stand out, as in the other pages; the text itself stays the same as in the structured data */
+document.querySelectorAll(".faq details p").forEach((p) => { p.innerHTML = p.innerHTML.replace(/\d{1,3}(,\d{3})+( ₪)?|\d+ ₪/g, "<b class=\"amt\">$&</b>"); });
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 document.querySelectorAll("[data-signup]").forEach((a) => a.addEventListener("click", () => track("signup_click", { place: a.dataset.signup })));
