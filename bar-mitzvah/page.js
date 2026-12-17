@@ -204,9 +204,3 @@ $("p-guests") && document.querySelectorAll(".bz-fold").forEach((d) => d.addEvent
   reg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { region = b.dataset.r; show(); } });
   table.addEventListener("click", (e) => { const r = e.target.closest("tbody tr"); if (r) { row = r.sectionRowIndex; show(); } });
 }
-
-/* the photo row under the bar shrinks once the page is scrolled; two thresholds, so the change in height cannot flip it back and forth */
-const bar = document.querySelector(".sitebar");
-const fit = () => { if (scrollY > 180) bar.classList.add("tight"); else if (scrollY < 20) bar.classList.remove("tight"); };
-addEventListener("scroll", fit, { passive: true });
-fit();
