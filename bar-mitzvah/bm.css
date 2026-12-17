@@ -290,3 +290,47 @@
 
 /* links to sources are green, as on the other pages */
 main a[target="_blank"], main a[target="_blank"]:visited { color: #7be0c0; }
+
+/* phones: every wide row becomes a small card, nothing is squeezed or cut */
+#g-tbl thead small { display: block; font-weight: 400; font-size: 11px; }
+@media (max-width: 560px) {
+  /* extras: the name on its own line, the three prices under it */
+  .needs .table-wrap { overflow: visible; }
+  .needs table.lvl, .needs table.lvl tbody { display: block; width: 100%; }
+  .needs table.lvl thead { display: none; }
+  .needs table.lvl tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 10px; border-bottom: 1px solid var(--border); }
+  .needs table.lvl tbody tr:last-child { border-bottom: 0; }
+  .needs table.lvl tbody tr[hidden] { display: none; }
+  .needs table.lvl tbody th[scope="row"] { grid-column: 1 / -1; width: auto; padding: 0; border: 0; }
+  .needs table.lvl tbody td { display: block; padding: 0; border: 0; text-align: center; }
+  .needs table.lvl tbody td::before { display: block; margin-bottom: 3px; font-size: 11px; color: var(--cc); }
+  .needs table.lvl tbody td.l0::before { content: "חסכוני"; } .needs table.lvl tbody td.l1::before { content: "מקובל"; } .needs table.lvl tbody td.l2::before { content: "מושקע"; }
+  .needs table.lvl tbody td .pc { width: 100%; font-size: 15px; }
+  .needs table.lvl .nm { gap: 8px; }
+  .needs table.lvl .nm > span:last-child { font-size: 14px; }
+  .needs table.lvl .nm small { display: inline; margin-inline-start: 6px; font-size: 12px; }
+  .bz #basket button { font-size: 13px; white-space: nowrap; padding-inline: 4px; }
+  /* by type of event: title and guests on one line, three prices in one row */
+  .ev table.nt tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 6px; align-items: end; }
+  .ev table.nt tbody th[scope="row"] { grid-column: 1 / 3; grid-row: 1; }
+  .ev table.nt tbody td:nth-of-type(1) { grid-column: 3; grid-row: 1; display: flex; flex-direction: row-reverse; justify-content: flex-start; gap: 4px; font-size: 13px; color: var(--text-secondary); }
+  .ev table.nt tbody td:nth-of-type(1)::before { font-size: 13px; margin: 0; }
+  .ev table.nt tbody td:nth-of-type(n+2) { grid-row: 2; }
+  /* guests and region */
+  #g-tbl { width: 100%; table-layout: fixed; }
+  #g-tbl th, #g-tbl td { padding: 10px 3px; font-size: 13px; white-space: normal; text-align: center; }
+  #g-tbl thead th { font-size: 12px; }
+  #g-tbl thead small { display: none; }
+  #g-tbl .gr { padding: 0; font-size: 15px; }
+  #g-tbl .gr small { display: block; font-size: 11px; font-weight: 400; }
+  #g-reg button { font-size: 13px; white-space: nowrap; padding-inline: 2px; }
+  /* links to the other pages, one under another */
+  .bz-next .next { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0 0 12px; }
+}
+@media (max-width: 420px) {
+  .bz .bz-trip button { flex: 1 1 0; flex-direction: column; gap: 2px; min-height: 46px; font-size: 12px; }
+}
+@media (max-width: 560px) {
+  .needs .needs-combo { margin-inline: 0; }
+  .ev table.nt tbody th[scope="row"] { border: 0; }
+}
