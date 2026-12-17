@@ -9,13 +9,13 @@ const num = (v) => v.toLocaleString("en-US");
 
 /* the extras keep their own levels: choosing the food never changes them */
 const basket = (v) => Object.fromEntries(ADDONS.map((a) => [a.id, v === "mix" ? MIX[a.id] ?? 1 : Number(v)]));
-const S = Object.assign(preset("bar", "hall"), { on: {}, lv: basket("mix"), basket: "mix", years: 3, have: 0 });
+const S = Object.assign(preset("bar", "hall"), { on: {}, lv: basket("mix"), basket: "mix", months: 36, have: 0 });
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 
-["kid", "type", "level", "region", "trip", "years"].forEach((key) => $(key).addEventListener("click", (e) => {
+["kid", "type", "level", "region", "trip"].forEach((key) => $(key).addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.disabled) return;
-  S[key] = key === "level" || key === "years" ? Number(b.dataset.v) : b.dataset.v;
+  S[key] = key === "level" ? Number(b.dataset.v) : b.dataset.v;
   if (key === "type") { S.adults = TYPE[S.type].adults; S.kids = TYPE[S.type].kids; S.price = 0; S.on = {}; $("pr-in").value = ""; }
   if (key === "kid") S.on = {};
   started(); track(key + "_pick", { v: S[key] }); render();
@@ -60,8 +60,22 @@ function renderCards() {
 }
 
 const fill = (r, v) => { r.value = v; r.style.setProperty("--p", (v - r.min) / (r.max - r.min) * 100 + "%"); };
+/* the family picks the month of the event; the saving is spread over the months until then */
+{
+  const now = new Date(), m = $("d-m"), y = $("d-y");
+  const first = now.getFullYear();
+  y.replaceChildren(...Array.from({ length: 14 }, (_, i) => new Option(first + i, first + i)));
+  const start = new Date(first, now.getMonth() + S.months, 1);
+  m.value = start.getMonth(); y.value = start.getFullYear();
+  [m, y].forEach((el) => el.addEventListener("change", () => {
+    const left = (Number(y.value) - first) * 12 + Number(m.value) - now.getMonth();
+    S.months = Math.max(1, left);
+    started(); track("date_pick", { v: S.months }); render();
+    if (left < 1) { $("o-when").textContent = "בחרו מועד שעוד לא עבר."; $("o-month").textContent = "—"; }
+  }));
+}
 function render() {
-  ["kid", "type", "level", "region", "trip", "years"].map($).forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(S[g.id]) === b.dataset.v))));
+  ["kid", "type", "level", "region", "trip"].map($).forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(S[g.id]) === b.dataset.v))));
   fill($("adults-r"), S.adults); fill($("kids-r"), S.kids); fill($("have-r"), S.have);
   $("adults-v").textContent = num(S.adults); $("kids-v").textContent = num(S.kids); $("have-v").textContent = money(S.have);
   const own = hasOwn(S), unit = unitPrice(S), est = unitPrice(Object.assign({}, S, { price: 0 }));
@@ -86,12 +100,10 @@ function render() {
     off += len;
   });
   $("o-pp").textContent = c.guests ? money(Math.round(c.total / c.guests)) : "—";
-  const month = monthly(c.total, S.have, S.years);
+  const month = monthly(c.total, S.have, S.months / 12);
   $("o-month").textContent = money(month);
   renderExtras(); renderCards();
-  $("o-months").textContent = num(S.years * 12);
-  const now = new Date();
-  $("o-date").textContent = new Date(now.getFullYear() + S.years, now.getMonth(), 1).toLocaleDateString("he-IL", { month: "long", year: "numeric" });
+  $("o-months").textContent = num(S.months);
   $("o-when").textContent = c.total > 0 && S.have >= c.total ? "כבר יש לכם את הסכום." : "נשאר לאסוף " + money(Math.max(0, c.total - S.have)) + ".";
 }
 render();

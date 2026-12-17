@@ -218,3 +218,14 @@
 /* step titles in the usual yellow, with no numbers and no coloured edge */
 .bz-step { border-top: 1px solid var(--border); }
 .bz-step h3 { color: var(--hl-y); }
+
+/* the monthly saving stands out, and the event date is chosen right under it */
+.bz-sum .bz-pay { margin-top: 12px; padding: 14px 10px; border-radius: 16px; background: #F6F2E9; color: #0C1722; }
+.bz-sum .bz-pay span { display: block; font-size: 15px; font-weight: 700; color: #0C1722; }
+.bz-sum .bz-pay > b { display: block; font-size: 48px; line-height: 1.2; color: #0C1722; }
+.bz-sum .bz-pay small { font-size: 13px; color: #43525f; }
+.bz-date { margin-top: 10px; border: 1px solid var(--accent-gold); border-radius: 14px; overflow: hidden; }
+.bz-date p { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 7px; background: var(--accent-gold); color: #0C1722; font-size: 14px; font-weight: 700; }
+.bz-date > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
+.bz-date select { font: inherit; font-size: 17px; font-weight: 700; min-height: 46px; width: 100%; text-align: center; border-radius: 10px; border: 1px solid var(--border-control, #5d7a8e); background: var(--surface-input, #111c28); color: var(--text-primary); cursor: pointer; }
+.bz-sum .bz-pay small b { display: inline; font-size: 14px; color: #0C1722; }
