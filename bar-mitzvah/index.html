@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>
+  /* Google Analytics, on the live site only (not locally and not in /preview/), and only after the visitor accepted the cookie bar (src/lib/consent.js keeps the choice in "keepi_cookies").
+     Nothing is loaded before that. The address is sent without what follows "#": sign-in links carry keys there. */
+  if (/^(www\.)?keepi\.co\.il$|^tanyatabakmaher\.github\.io$/.test(location.hostname) && location.pathname.indexOf("/preview") === -1) {
+    (function () {
+      var ID = "G-7LYZM1DFNJ", real = null;
+      /* campaign tags only, so a visit from an ad or a shared link keeps its source */
+      var q = location.search.slice(1).split("&").filter(function (p) { return /^utm_[a-z]+=/.test(p); }).join("&");
+      var utm = q ? "?" + q : "";
+      window.keepiGA = {
+        enable: function () {
+          window["ga-disable-" + ID] = false;
+          if (real) { window.gtag = real; return; }
+          var ga = document.createElement("script"); ga.async = true; ga.src = "https://www.googletagmanager.com/gtag/js?id=" + ID; document.head.appendChild(ga);
+          window.dataLayer = window.dataLayer || [];
+          real = function () { window.dataLayer.push(arguments); };
+          window.gtag = real;
+          real("js", new Date());
+          real("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+          real("config", ID, { send_page_view: false, page_location: location.origin + location.pathname + utm });
+        },
+        disable: function () {
+          window["ga-disable-" + ID] = true; window.gtag = null;
+          var host = location.hostname.replace(/^www\./, "");
+          ["_ga", "_ga_" + ID.slice(2)].forEach(function (n) {
+            [location.hostname, host, "." + host].forEach(function (d) { document.cookie = n + "=; Max-Age=0; path=/; domain=" + d; });
+            document.cookie = n + "=; Max-Age=0; path=/";
+          });
+        }
+      };
+      try { var c = JSON.parse(localStorage.getItem("keepi_cookies") || "null"); if (c && c.v === 1 && c.analytics) window.keepiGA.enable(); } catch (e) {}
+    })();
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כמה עולה בר מצווה ובת מצווה? מחשבון 2027 | Keepi</title>
+<meta name="description" content="כמה עולה בר מצווה באולם, במסעדה, בבית או בבית הכנסת, וכמה עולה בת מצווה. מחשבון חינמי, מחיר מנה, תפילין, צילום וטיול, וכמה לחסוך בחודש.">
+<meta name="theme-color" content="#111C28">
+<link rel="canonical" href="https://keepi.co.il/bar-mitzvah/">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/fredoka-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/heebo-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/heebo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../app/styles/tokens.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/base.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/button.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/field.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/brand.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/modal.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/goals.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/planflow.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/budget.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/palette.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/cookies.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/header.css?v=20261217a">
+<link rel="stylesheet" href="../landing/landing.css?v=20261211j">
+<link rel="stylesheet" href="../post-army-trip/trip.css?v=20261217a">
+<link rel="stylesheet" href="../grant-and-deposit/grant.css?v=20261212b">
+<link rel="stylesheet" href="../down-payment/dp.css?v=20261217a">
+<link rel="stylesheet" href="../wedding/wd.css?v=20261217b">
+<link rel="stylesheet" href="bm.css?v=20261217a">
+<link rel="stylesheet" href="../landing/sitenav.css?v=20261217a">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="Keepi">
+<meta property="og:url" content="https://keepi.co.il/bar-mitzvah/">
+<meta property="og:title" content="כמה עולה בר מצווה ובת מצווה? מחשבון 2027 | Keepi">
+<meta property="og:description" content="כמה עולה בר מצווה באולם, במסעדה, בבית או בבית הכנסת, וכמה עולה בת מצווה. מחשבון חינמי, מחיר מנה, תפילין, צילום וטיול, וכמה לחסוך בחודש.">
+<meta property="og:image" content="https://keepi.co.il/keepi-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://keepi.co.il/keepi-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "מחשבון בר ובת מצווה | Keepi", "url": "https://keepi.co.il/bar-mitzvah/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "he-IL", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}}, {"@type": "Article", "headline": "כמה עולה בר מצווה ובת מצווה: מחשבון, מחיר מנה וכמה לחסוך", "inLanguage": "he-IL", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "Keepi"}, "publisher": {"@type": "Organization", "name": "Keepi"}, "mainEntityOfPage": "https://keepi.co.il/bar-mitzvah/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "כמה עולה בר מצווה?", "acceptedAnswer": {"@type": "Answer", "text": "תלוי בסוג האירוע. בהערכה שלנו, עלייה לתורה וקידוש ל-50 איש עולים כ-10,000 ₪, ואולם ל-120 אורחים כ-49,300 ₪."}}, {"@type": "Question", "name": "כמה עולה בת מצווה?", "acceptedAnswer": {"@type": "Answer", "text": "בהערכה שלנו, עלייה לתורה וקידוש כ-6,500 ₪, מועדון ל-60 אורחים כ-18,700 ₪, ואולם ל-120 אורחים כ-45,500 ₪."}}, {"@type": "Question", "name": "כמה עולה מנה בבר מצווה?", "acceptedAnswer": {"@type": "Answer", "text": "בין 180 ל-350 ₪ למבוגר באולם. בחישוב ברמה מקובלת 250 ₪, ומנת ילד 165 ₪."}}, {"@type": "Question", "name": "כמה עולה בר מצווה בבית כנסת?", "acceptedAnswer": {"@type": "Answer", "text": "בהערכה שלנו כ-10,000 ₪ ל-50 איש, כולל תפילין, לימוד קריאה ובגדים. הקידוש והתרומה עצמם כ-4,500 ₪."}}, {"@type": "Question", "name": "כמה עולות תפילין לבר מצווה?", "acceptedAnswer": {"@type": "Answer", "text": "לרוב 1,200 עד 4,500 ₪, לפי רמת ההידור, ועוד טלית. בחישוב ברמה מקובלת: 2,600 ₪ לתפילין וטלית."}}, {"@type": "Question", "name": "כמה עולה די.ג'יי לבר מצווה?", "acceptedAnswer": {"@type": "Answer", "text": "בדרך כלל 2,500 עד 6,000 ₪."}}, {"@type": "Question", "name": "כמה עולה צלם לבר מצווה?", "acceptedAnswer": {"@type": "Answer", "text": "2,500 עד 8,000 ₪ ברוב החבילות. עם וידאו מלא אפשר להגיע ל-12,000 ₪."}}, {"@type": "Question", "name": "כמה עולה בוק בת מצווה?", "acceptedAnswer": {"@type": "Answer", "text": "לרוב כ-1,750 עד 3,000 ₪, לפי המקום (סטודיו, טבע או שילוב) וגודל החבילה."}}, {"@type": "Question", "name": "איך חוגגים בת מצווה בלי אולם?", "acceptedAnswer": {"@type": "Answer", "text": "בבית או בחצר (בהערכה שלנו כ-18,000 ₪ ל-50 איש), במסעדה, במועדון או בטיול משפחתי."}}, {"@type": "Question", "name": "כמה עולה בר מצווה קטנה?", "acceptedAnswer": {"@type": "Answer", "text": "עלייה לתורה וקידוש, או אירוע ביתי. ברמה חסכונית מ-5,300 ₪ בהערכה שלנו."}}, {"@type": "Question", "name": "כמה עולה טיול בר מצווה?", "acceptedAnswer": {"@type": "Answer", "text": "למשפחה של ארבעה: 8,000 עד 15,000 ₪ ליוון או לקפריסין, 15,000 עד 25,000 ₪ לבירה באירופה, ו-40,000 עד 70,000 ₪ לארצות הברית."}}, {"@type": "Question", "name": "כמה צריך לחסוך בחודש לבר מצווה?", "acceptedAnswer": {"@type": "Answer", "text": "לאולם ל-120 אורחים: כ-1,369 ₪ בחודש כשנשארו שלוש שנים, או כ-822 ₪ כשנשארו חמש, בלי ריבית ובלי מתנות."}}, {"@type": "Question", "name": "מתי כדאי להתחיל לתכנן?", "acceptedAnswer": {"@type": "Answer", "text": "את המקום והספקים כדאי לסגור בערך שנה לפני, ואת החיסכון להתחיל כמה שיותר מוקדם."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Keepi", "item": "https://keepi.co.il/"}, {"@type": "ListItem", "position": 2, "name": "בר ובת מצווה", "item": "https://keepi.co.il/bar-mitzvah/"}]}]}</script>
+<link rel="stylesheet" href="../app/styles/calc-space.css?v=20261216a">
+</head>
+<body>
+<a class="skip" href="#calculator">דילוג למחשבון</a>
+
+<header class="appbar sitebar">
+  <div class="appbar-in">
+    <div class="appbar-start">
+      <div class="menu-wrap">
+        <button type="button" class="gear-btn" id="sb-menu" aria-label="תפריט"><svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="menu" role="menu" hidden><a class="menu-item" role="menuitem" href="../post-army-trip/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span>טיול אחרי צבא</span></a><a class="menu-item" role="menuitem" href="../grant-and-deposit/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg><span>מענק ופיקדון</span></a><a class="menu-item" role="menuitem" href="../down-payment/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg><span>הון עצמי לדירה</span></a><a class="menu-item" role="menuitem" href="../wedding/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span>חתונה</span></a><a class="menu-item" role="menuitem" href="../new-baby/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg><span>תינוק חדש</span></a><div class="menu-sep menu-sm" role="separator"></div><a class="menu-item menu-login" role="menuitem" href="../app/#login">התחברות</a><div class="menu-sep menu-sm" role="separator"></div><a class="menu-item menu-about" role="menuitem" href="../about/"><span>מי אנחנו</span></a></div>
+      </div>
+      <a class="appbar-brand" href="../?home"><img class="appbar-logo" src="../app/pics/keepi-logo-header.png" alt="Keepi, לדף הראשי" height="40"></a>
+      <nav class="hnav" aria-label="מחשבונים" data-current=""><i class="hn-ghost" aria-hidden="true"></i><i class="hn-line" aria-hidden="true"></i><a class="hn-tab" data-id="post-army-trip" href="../post-army-trip/">טיול אחרי צבא</a><a class="hn-tab" data-id="grant-and-deposit" href="../grant-and-deposit/">מענק שחרור ופיקדון אישי</a><a class="hn-tab" data-id="down-payment" href="../down-payment/">הון עצמי לדירה</a><a class="hn-tab" data-id="wedding" href="../wedding/">חתונה</a><a class="hn-tab" data-id="new-baby" href="../new-baby/">תינוק חדש</a></nav>
+    </div>
+    <div class="appbar-end">
+      <a class="about-btn" href="../about/" aria-label="מי אנחנו" title="מי אנחנו"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></a>
+      <a class="top-login btn btn-ghost" href="../app/#login">התחברות</a>
+      <a class="btn btn-primary" href="../app/#signup" data-signup="header">הרשמה בחינם</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band intro intro-split">
+    <div class="intro-text">
+    <h1>כמה עולה בר מצווה ובת מצווה?</h1>
+      <p class="answer"><span>באולם ל-120 אורחים: בר מצווה כ-<b class="hl-v">49,300 ₪</b>, בת מצווה כ-<b class="hl-c">45,500 ₪</b>.</span> <span>עלייה לתורה וקידוש ל-50 איש: כ-<b class="hl-a">10,000 ₪</b> לבן וכ-<b class="hl-a">6,500 ₪</b> לבת.</span> <span>נשארו שלוש שנים? לאולם לבר מצווה חוסכים כ-<b class="hl-m">1,369 ₪</b> בחודש.</span></p>
+      <a class="btn btn-primary hero-cta" href="../app/#signup" data-signup="hero">לתכנן את החיסכון</a>
+      <p class="hero-alt"><a href="#calculator" data-go="calculator">או קודם לחשב כמה יעלה לנו</a></p>
+      <p class="stamp">לפי מחירי 2026, לתכנון אירוע ב-2027. עודכן ב-17.12.2026. הערכה בלבד, לא הצעת מחיר.</p>
+    </div>
+    <figure class="ph-fig hero-ph"><div class="ph-in"><span>תמונה 1</span><b>ילד וילדה בגיל מצווה חוגגים עם המשפחה</b></div></figure>
+  </section>
+
+  <section class="band calc" id="calculator" aria-labelledby="calc-h">
+    <h2 id="calc-h">מחשבון בר ובת מצווה: כמה יעלה, וכמה לחסוך בחודש</h2>
+    <p class="lead">בוחרים סוג חגיגה, מספר אורחים ותוספות, ורואים את העלות ואת ההפקדה החודשית.</p>
+    <div class="gd-grid dp-grid" id="calc-card">
+      <form class="controls dp-card dp-inputs" id="calc-form" novalidate onsubmit="return false">
+        <div class="dp-two">
+          <div class="dp-col">
+            <h3><span class="stp" data-d="1" data-m="1"></span> החגיגה</h3>
+            <p class="fl" id="fl-kid">למי</p>
+<div class="tp-seg" id="kid" role="group" aria-labelledby="fl-kid"><button type="button" data-v="bar" aria-pressed="true">בר מצווה</button><button type="button" data-v="bat" aria-pressed="false">בת מצווה</button></div>
+            <p class="fl" id="fl-type">סוג החגיגה</p>
+<div class="tp-seg seg5" id="type" role="group" aria-labelledby="fl-type"><button type="button" data-v="syn" aria-pressed="false">בית כנסת</button><button type="button" data-v="home" aria-pressed="false">בית או חצר</button><button type="button" data-v="club" aria-pressed="false">מועדון</button><button type="button" data-v="rest" aria-pressed="false">מסעדה</button><button type="button" data-v="hall" aria-pressed="true">אולם או גן</button></div>
+            <div class="ctl g"><div class="ctl-top"><label for="adults-r">מבוגרים</label><span class="ctl-val" id="adults-v">80</span></div><input type="range" id="adults-r" min="0" max="300" step="5" value="80"></div>
+            <div class="ctl g"><div class="ctl-top"><label for="kids-r">ילדים</label><span class="ctl-val" id="kids-v">40</span></div><input type="range" id="kids-r" min="0" max="200" step="5" value="40"></div>
+            <p class="fl" id="fl-level">רמה</p>
+<div class="tp-seg" id="level" role="group" aria-labelledby="fl-level"><button type="button" data-v="0" aria-pressed="false">חסכונית</button><button type="button" data-v="1" aria-pressed="true">מקובלת</button><button type="button" data-v="2" aria-pressed="false">מושקעת</button></div>
+            <p class="fl" id="fl-region">אזור</p>
+<div class="tp-seg" id="region" role="group" aria-labelledby="fl-region"><button type="button" data-v="c" aria-pressed="true">מרכז</button><button type="button" data-v="s" aria-pressed="false">שרון וירושלים</button><button type="button" data-v="p" aria-pressed="false">צפון ודרום</button></div>
+            <div class="own">
+              <label class="fl" for="pr-in" id="pr-l">מחיר מנה שקיבלתם</label>
+              <div class="pr-box"><input type="number" id="pr-in" inputmode="numeric" min="0" max="100000" step="5" placeholder="250" aria-describedby="pr-h"><span class="pr-u" id="pr-u">₪ למנה</span></div>
+              <p class="hint" id="pr-h">ריק? משתמשים בהערכה שלנו.</p>
+            </div>
+          </div>
+          <div class="dp-col">
+            <h3><span class="stp" data-d="2" data-m="2"></span> תוספות וחיסכון</h3>
+            <p class="fl">תוספות (אפשר לשנות כל מחיר)</p>
+            <ul class="addons" id="addons"><li><label><input type="checkbox" data-on="dj" checked><span>די.ג'יי</span></label><input type="number" inputmode="numeric" min="0" max="100000" step="100" data-val="dj" value="4000" aria-label="מחיר: די.ג'יי"></li><li><label><input type="checkbox" data-on="photo" checked><span>צילום</span></label><input type="number" inputmode="numeric" min="0" max="100000" step="100" data-val="photo" value="4500" aria-label="מחיר: צילום"></li><li><label><input type="checkbox" data-on="magnet"><span>מגנטים</span></label><input type="number" inputmode="numeric" min="0" max="100000" step="100" data-val="magnet" value="1500" aria-label="מחיר: מגנטים"></li><li><label><input type="checkbox" data-on="design" checked><span>עיצוב</span></label><input type="number" inputmode="numeric" min="0" max="100000" step="100" data-val="design" value="5000" aria-label="מחיר: עיצוב"></li><li><label><input type="checkbox" data-on="attr"><span>אטרקציה</span></label><input type="number" inputmode="numeric" min="0" max="100000" step="100" data-val="attr" value="2000" aria-label="מחיר: אטרקציה"></li><li><label><input type="checkbox" data-on="invite" checked><span>הזמנות</span></label><input type="number" inputmode="numeric" min="0" max="100000" step="100" data-val="invite" value="1200" aria-label="מחיר: הזמנות"></li><li><label><input type="checkbox" data-on="clothes" checked><span>בגדים</span></label><input type="number" inputmode="numeric" min="0" max="100000" step="100" data-val="clothes" value="1100" aria-label="מחיר: בגדים"></li><li><label><input type="checkbox" data-on="tefillin" checked><span>תפילין וטלית</span></label><input type="number" inputmode="numeric" min="0" max="100000" step="100" data-val="tefillin" value="2600" aria-label="מחיר: תפילין וטלית"></li><li><label><input type="checkbox" data-on="lessons" checked><span>לימוד קריאה בתורה</span></label><input type="number" inputmode="numeric" min="0" max="100000" step="100" data-val="lessons" value="1800" aria-label="מחיר: לימוד קריאה בתורה"></li><li><label><input type="checkbox" data-on="aliyah" checked><span>קידוש ועלייה לתורה</span></label><input type="number" inputmode="numeric" min="0" max="100000" step="100" data-val="aliyah" value="2500" aria-label="מחיר: קידוש ועלייה לתורה"></li><li><label><input type="checkbox" data-on="clip"><span>קליפ</span></label><input type="number" inputmode="numeric" min="0" max="100000" step="100" data-val="clip" value="0" aria-label="מחיר: קליפ"></li></ul>
+            <p class="fl" id="fl-trip">טיול משפחתי</p>
+<div class="tp-seg" id="trip" role="group" aria-labelledby="fl-trip"><button type="button" data-v="none" aria-pressed="true">בלי</button><button type="button" data-v="greece" aria-pressed="false">יוון</button><button type="button" data-v="europe" aria-pressed="false">אירופה</button><button type="button" data-v="usa" aria-pressed="false">ארה"ב</button></div>
+            <p class="fl" id="fl-years">מתי האירוע</p>
+<div class="tp-seg" id="years" role="group" aria-labelledby="fl-years"><button type="button" data-v="1" aria-pressed="false">עוד שנה</button><button type="button" data-v="2" aria-pressed="false">שנתיים</button><button type="button" data-v="3" aria-pressed="true">3 שנים</button><button type="button" data-v="5" aria-pressed="false">5 שנים</button></div>
+            <div class="ctl i"><div class="ctl-top"><label for="have-r">כמה כבר יש</label><span class="ctl-val" id="have-v">0 ₪</span></div><input type="range" id="have-r" min="0" max="100000" step="1000" value="0"></div>
+            <a class="btn btn-primary btn-block" id="save" href="../app/#signup" data-signup="calculator">ליצור מטרת חיסכון</a>
+          </div>
+        </div>
+      </form>
+      <div class="gd-out dp-card dp-results" aria-live="polite">
+        <div class="dp-two">
+          <div class="dp-col">
+            <h3><span class="stp" data-d="3" data-m="4"></span> כמה זה יעלה</h3>
+            <div class="gd-total"><span>עלות משוערת</span><b class="num" id="o-total">49,300 ₪</b></div>
+            <div class="split gd-split" aria-hidden="true"><i class="c-eq" id="b-v" style="width:54%"></i><i class="c-cl" id="b-p" style="width:46%"></i><i class="c-per" id="b-r" style="width:0"></i></div>
+            <dl class="cost gd-rows">
+              <div><dt class="c-eq">מקום ואוכל</dt><dd class="num" id="o-food">26,600 ₪</dd></div>
+              <div class="sub"><dt id="o-food-sub">80 מבוגרים × 250 ₪, 40 ילדים × 165 ₪</dt></div>
+              <div><dt class="c-cl">תוספות</dt><dd class="num" id="o-extra">22,700 ₪</dd></div>
+              <div><dt class="c-per">טיול</dt><dd class="num" id="o-trip">0 ₪</dd></div>
+              <div class="r-mort"><dt>לכל אורח</dt><dd class="num" id="o-pp">411 ₪</dd></div>
+            </dl>
+          </div>
+          <div class="dp-col dp-way-card">
+            <h3><span class="stp" data-d="4" data-m="3"></span> כמה לחסוך בחודש</h3>
+            <div class="gd-total"><span>בלי ריבית ובלי מתנות</span><b class="num" id="o-month">1,369 ₪</b></div>
+            <div class="way-top">
+              <div class="ring-box"><svg class="big-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="17"/><circle class="arc s-i" id="arc-i" cx="100" cy="100" r="84" fill="none" stroke-width="17" transform="rotate(-90 100 100)" style="opacity:0"/></svg>
+                <div class="ring-mid"><span>כבר יש</span><b class="num" id="pct">0%</b><span>מהסכום</span></div></div>
+              <div class="cal"><div class="r-days"><span>עוד</span><b class="num" id="o-months">36</b><span>חודשים</span></div>
+                <div class="cal-date"><small>מועד האירוע</small><b id="o-date">דצמבר 2029</b></div></div>
+            </div>
+            <p class="when-line" id="o-when"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="disc dp-disc">הערכה. המחירים לפי טווחים שפורסמו ב-2026, ושלוש הרמות וברירות המחדל הן בחירה שלנו. מנת ילד חושבה כ-65% ממנת מבוגר. ההפרש בין האזורים (שרון וירושלים 84% מהמרכז, צפון ודרום 70%) הוא הנחה שלנו לפי מחירי אולמות לחתונה, כי לא מצאנו נתון לבר מצווה. המחיר בפועל משתנה מספק לספק.</p>
+  </section>
+
+  <section class="band eq guests" aria-labelledby="g-h">
+    <h2 id="g-h">כמה עולה בר מצווה באולם לפי מספר אורחים</h2>
+    <p class="lead">אולם או גן במרכז, רמה מקובלת, עם התוספות שמסומנות במחשבון.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">אורחים (מבוגרים+ילדים)</th><th scope="col">מקום ואוכל</th><th scope="col">בר מצווה</th><th scope="col">בת מצווה</th></tr></thead>
+      <tbody><tr><th scope="row">60 <small dir="ltr">(40+20)</small></th><td class="num">13,300</td><td class="num tot"><b>36,000</b></td><td class="num">32,200</td></tr><tr><th scope="row">80 <small dir="ltr">(55+25)</small></th><td class="num">17,875</td><td class="num tot"><b>40,575</b></td><td class="num">36,775</td></tr><tr><th scope="row">120 <small dir="ltr">(80+40)</small></th><td class="num">26,600</td><td class="num tot"><b>49,300</b></td><td class="num">45,500</td></tr><tr><th scope="row">160 <small dir="ltr">(105+55)</small></th><td class="num">35,325</td><td class="num tot"><b>58,025</b></td><td class="num">54,225</td></tr><tr><th scope="row">200 <small dir="ltr">(135+65)</small></th><td class="num">44,475</td><td class="num tot"><b>67,175</b></td><td class="num">63,375</td></tr></tbody>
+    </table></div>
+    <h3 class="sub-h">לפי אזור: אולם ל-120 אורחים</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">אזור</th><th scope="col">מנה למבוגר</th><th scope="col">בר מצווה</th><th scope="col">בת מצווה</th></tr></thead>
+      <tbody><tr><th scope="row">מרכז</th><td class="num">250</td><td class="num tot"><b>49,300</b></td><td class="num">45,500</td></tr><tr><th scope="row">שרון וירושלים</th><td class="num">210</td><td class="num tot"><b>44,900</b></td><td class="num">41,100</td></tr><tr><th scope="row">צפון ודרום</th><td class="num">175</td><td class="num tot"><b>41,300</b></td><td class="num">37,500</td></tr></tbody>
+    </table></div>
+    <p class="note">ההפרש בין האזורים הוא הנחה שלנו לפי מחירי אולמות לחתונה. לא מצאנו נתון לבר מצווה.</p>
+    <p class="next">רוצים לבדוק לפי המספרים שלכם? <a href="#calculator" data-go="calculator">למחשבון</a></p>
+  </section>
+
+  <section class="band cheap events" aria-labelledby="ev-h">
+    <div class="head-pair">
+      <div class="hp-text">
+        <h2 id="ev-h">כמה עולה לפי סוג האירוע: מבית הכנסת ועד אולם</h2>
+        <p class="lead">אותה שמחה יכולה לעלות 10,000 ₪ או 49,300 ₪. הבחירה במקום היא ההחלטה הגדולה.</p>
+        <a class="btn btn-primary hp-cta" href="../app/#signup" data-signup="types">להתחיל לחסוך</a>
+      </div>
+      <figure class="ph-fig "><div class="ph-in"><span>תמונה 2</span><b>קידוש חגיגי בחצר או בבית הכנסת</b></div></figure>
+    </div>
+    <input type="radio" name="ev" id="ev-bar" checked><input type="radio" name="ev" id="ev-bat">
+    <div class="ev-tabs"><label for="ev-bar">בר מצווה</label><label for="ev-bat">בת מצווה</label></div>
+    <div class="ev ev-bar"><div class="table-wrap"><table class="nt" aria-label="עלות בר מצווה לפי סוג אירוע"><thead><tr><th scope="col">סוג האירוע</th><th scope="col">אורחים</th><th scope="col">חסכוני</th><th scope="col">מקובל</th><th scope="col">מושקע</th></tr></thead><tbody><tr><th scope="row">עלייה לתורה וקידוש</th><td data-l="אורחים" class="num">50</td><td data-l="חסכוני" class="num">5,300</td><td data-l="מקובל" class="num"><b>10,000</b></td><td data-l="מושקע" class="num">18,500</td></tr><tr><th scope="row">בית או חצר</th><td data-l="אורחים" class="num">50</td><td data-l="חסכוני" class="num">13,550</td><td data-l="מקובל" class="num"><b>24,000</b></td><td data-l="מושקע" class="num">40,000</td></tr><tr><th scope="row">מועדון</th><td data-l="אורחים" class="num">60</td><td data-l="חסכוני" class="num">11,800</td><td data-l="מקובל" class="num"><b>22,500</b></td><td data-l="מושקע" class="num">41,000</td></tr><tr><th scope="row">מסעדה</th><td data-l="אורחים" class="num">60</td><td data-l="חסכוני" class="num">16,625</td><td data-l="מקובל" class="num"><b>26,225</b></td><td data-l="מושקע" class="num">39,550</td></tr><tr><th scope="row">אולם או גן</th><td data-l="אורחים" class="num">120</td><td data-l="חסכוני" class="num">30,800</td><td data-l="מקובל" class="num"><b>49,300</b></td><td data-l="מושקע" class="num">77,700</td></tr></tbody></table></div></div>
+    <div class="ev ev-bat"><div class="table-wrap"><table class="nt" aria-label="עלות בת מצווה לפי סוג אירוע"><thead><tr><th scope="col">סוג האירוע</th><th scope="col">אורחים</th><th scope="col">חסכוני</th><th scope="col">מקובל</th><th scope="col">מושקע</th></tr></thead><tbody><tr><th scope="row">עלייה לתורה וקידוש</th><td data-l="אורחים" class="num">50</td><td data-l="חסכוני" class="num">3,400</td><td data-l="מקובל" class="num"><b>6,500</b></td><td data-l="מושקע" class="num">11,800</td></tr><tr><th scope="row">בית או חצר</th><td data-l="אורחים" class="num">50</td><td data-l="חסכוני" class="num">10,150</td><td data-l="מקובל" class="num"><b>18,000</b></td><td data-l="מושקע" class="num">29,300</td></tr><tr><th scope="row">מועדון</th><td data-l="אורחים" class="num">60</td><td data-l="חסכוני" class="num">10,150</td><td data-l="מקובל" class="num"><b>18,700</b></td><td data-l="מושקע" class="num">33,300</td></tr><tr><th scope="row">מסעדה</th><td data-l="אורחים" class="num">60</td><td data-l="חסכוני" class="num">13,225</td><td data-l="מקובל" class="num"><b>20,225</b></td><td data-l="מושקע" class="num">28,850</td></tr><tr><th scope="row">אולם או גן</th><td data-l="אורחים" class="num">120</td><td data-l="חסכוני" class="num">29,150</td><td data-l="מקובל" class="num"><b>45,500</b></td><td data-l="מושקע" class="num">70,000</td></tr></tbody></table></div></div>
+    <p class="note">כל הסכומים בשקלים, במרכז, כולל התוספות שמסומנות במחשבון לאותו סוג אירוע.</p>
+  </section>
+
+  <section class="band costs" aria-labelledby="co-h">
+    <h2 id="co-h">הוצאות נלוות: תפילין, צילום, די.ג'יי ועוד</h2>
+    <p class="lead">שלוש רמות לכל סעיף. אלה המחירים שהמחשבון משתמש בהם.</p>
+    <div class="table-wrap"><table class="cmp bm-cmp">
+      <thead><tr><th scope="col">הוצאה (₪)</th><th scope="col">חסכוני</th><th scope="col">מקובל</th><th scope="col">מושקע</th><th scope="col">שימו לב</th></tr></thead>
+      <tbody><tr><th scope="row">מנה למבוגר באולם</th><td data-l="חסכוני" class="num">180</td><td data-l="מקובל" class="num">250</td><td data-l="מושקע" class="num">350</td><td data-l="שימו לב">בודקים אם כולל מע"מ ומה מינימום המנות</td></tr><tr><th scope="row">די.ג'יי</th><td data-l="חסכוני" class="num">2,500</td><td data-l="מקובל" class="num">4,000</td><td data-l="מושקע" class="num">6,000</td><td data-l="שימו לב">לשאול כמה שעות ומה כולל הציוד</td></tr><tr><th scope="row">צילום</th><td data-l="חסכוני" class="num">2,500</td><td data-l="מקובל" class="num">4,500</td><td data-l="מושקע" class="num">8,000</td><td data-l="שימו לב">וידאו מייקר, עד כ-12,000 ₪</td></tr><tr><th scope="row">מגנטים</th><td data-l="חסכוני" class="num">1,200</td><td data-l="מקובל" class="num">1,500</td><td data-l="מושקע" class="num">2,000</td><td data-l="שימו לב">לא מסומן כברירת מחדל</td></tr><tr><th scope="row">עיצוב</th><td data-l="חסכוני" class="num">2,000</td><td data-l="מקובל" class="num">5,000</td><td data-l="מושקע" class="num">10,000</td><td data-l="שימו לב">באולמות מסוימים חלק כלול</td></tr><tr><th scope="row">אטרקציה</th><td data-l="חסכוני" class="num">1,000</td><td data-l="מקובל" class="num">2,000</td><td data-l="מושקע" class="num">4,000</td><td data-l="שימו לב">מחיר לעמדה אחת</td></tr><tr><th scope="row">הזמנות</th><td data-l="חסכוני" class="num">500</td><td data-l="מקובל" class="num">1,200</td><td data-l="מושקע" class="num">2,500</td><td data-l="שימו לב">הזמנה דיגיטלית זולה יותר</td></tr><tr><th scope="row">בגדים לבר מצווה</th><td data-l="חסכוני" class="num">500</td><td data-l="מקובל" class="num">1,100</td><td data-l="מושקע" class="num">2,000</td><td data-l="שימו לב">חליפה או לבוש חגיגי</td></tr><tr><th scope="row">שמלה, שיער ואיפור</th><td data-l="חסכוני" class="num">900</td><td data-l="מקובל" class="num">2,000</td><td data-l="מושקע" class="num">3,300</td><td data-l="שימו לב">מקור אחד לטווח הזה</td></tr><tr><th scope="row">תפילין וטלית</th><td data-l="חסכוני" class="num">1,500</td><td data-l="מקובל" class="num">2,600</td><td data-l="מושקע" class="num">4,500</td><td data-l="שימו לב">קונים אצל סופר מוסמך, עם בדיקה</td></tr><tr><th scope="row">לימוד קריאה בתורה</th><td data-l="חסכוני" class="num">800</td><td data-l="מקובל" class="num">1,800</td><td data-l="מושקע" class="num">3,500</td><td data-l="שימו לב">תלוי במספר השיעורים</td></tr><tr><th scope="row">קידוש ועלייה לתורה</th><td data-l="חסכוני" class="num">1,500</td><td data-l="מקובל" class="num">2,500</td><td data-l="מושקע" class="num">4,000</td><td data-l="שימו לב">בנוסף למסיבה</td></tr><tr><th scope="row">בוק בת מצווה</th><td data-l="חסכוני" class="num">1,750</td><td data-l="מקובל" class="num">2,200</td><td data-l="מושקע" class="num">3,000</td><td data-l="שימו לב">סטודיו, טבע או שילוב</td></tr></tbody>
+    </table></div>
+    <p class="note">מקורות: <a href="https://www.bizportal.co.il/financialconsumerism/news/article/20040935" target="_blank" rel="noopener">ביזפורטל (ספטמבר 2026)</a>, <a href="https://www.iao.co.il/%D7%9B%D7%9E%D7%94-%D7%A2%D7%95%D7%9C%D7%94-%D7%91%D7%A8-%D7%9E%D7%A6%D7%95%D7%95%D7%94-%D7%91%D7%99%D7%A9%D7%A8%D7%90%D7%9C-%D7%9E%D7%93%D7%A8%D7%99%D7%9A-%D7%AA%D7%A7%D7%A6%D7%99%D7%91-%D7%9E%D7%9C/" target="_blank" rel="noopener">iao (אוגוסט 2026)</a>, <a href="https://loka.co.il/mehiron/" target="_blank" rel="noopener">Loka (דצמבר 2026)</a>, <a href="https://katrix.co.il/kama-ole-bat-mitzvah" target="_blank" rel="noopener">קטריקס (יולי 2026)</a>, <a href="https://www.mekomot.co.il/%D7%9B%D7%9E%D7%94-%D7%A2%D7%95%D7%9C%D7%94-%D7%91%D7%A8-%D7%9E%D7%A6%D7%95%D7%95%D7%94" target="_blank" rel="noopener">פורטל מקומות (נובמבר 2026)</a>, <a href="https://www.midrag.co.il/Content/Price/36714" target="_blank" rel="noopener">מידרג</a>, <a href="https://tefillin.org.il/pricing" target="_blank" rel="noopener">מחירון תפילין ישראל</a>, <a href="https://ilanka.co.il/%d7%9e%d7%97%d7%99%d7%a8%d7%95%d7%9f/" target="_blank" rel="noopener">מחירון סטודיו אילנקה</a>. הטווחים בין המקורות שונים, ולכן בחרנו שלוש רמות מתוכם.</p>
+  </section>
+
+  <section class="band types" aria-labelledby="bb-h">
+    <div class="head-pair flip">
+      <div class="hp-text">
+        <h2 id="bb-h">מה שונה בין בר מצווה לבת מצווה?</h2>
+        <p class="lead">בבר מצווה נוספים תפילין, לימוד קריאה ועלייה לתורה. בבת מצווה נוספים בוק, שמלה ואיפור, ולעיתים קליפ.</p>
+        <p>המנהגים שונים ממשפחה למשפחה, ויש בנות שעולות לתורה. אפשר לסמן במחשבון כל תוספת. לפי <a href="https://www.bizportal.co.il/financialconsumerism/news/article/20040935" target="_blank" rel="noopener">ביזפורטל (ספטמבר 2026)</a>, בת מצווה יכולה לעלות כמו בר מצווה ואף יותר. ההפרש בטבלאות כאן נובע מהתוספות שבחרנו כברירת מחדל.</p>
+      </div>
+      <figure class="ph-fig "><div class="ph-in"><span>תמונה 3</span><b>נערה בצילומי בוק בת מצווה</b></div></figure>
+    </div>
+  </section>
+
+  <section class="band compare trips" aria-labelledby="tr-h">
+    <h2 id="tr-h">טיול בר ובת מצווה: כמה עולה?</h2>
+    <p class="lead">מחירים למשפחה של ארבעה. הטיול הוא תוספת לאירוע או במקומו.</p>
+    <div class="table-wrap"><table class="nt"><thead><tr><th scope="col">יעד</th><th scope="col">טווח (₪)</th><th scope="col">במחשבון</th></tr></thead><tbody>
+      <tr><th scope="row">יוון או קפריסין, 5 ימים</th><td data-l="טווח" class="num">8,000 עד 15,000</td><td data-l="במחשבון" class="num">11,500</td></tr>
+      <tr><th scope="row">לונדון, פריז או רומא, שבוע</th><td data-l="טווח" class="num">15,000 עד 25,000</td><td data-l="במחשבון" class="num">20,000</td></tr>
+      <tr><th scope="row">ארה"ב עם פארקים</th><td data-l="טווח" class="num">40,000 עד 70,000</td><td data-l="במחשבון" class="num">55,000</td></tr></tbody></table></div>
+    <p class="note">מקורות: <a href="https://www.bizportal.co.il/financialconsumerism/news/article/20040935" target="_blank" rel="noopener">ביזפורטל (ספטמבר 2026)</a> ו<a href="https://www.bizportal.co.il/airlines/news/article/20043655" target="_blank" rel="noopener">ביזפורטל, טיולי בר מצווה (ספטמבר 2026)</a>. הצעות של ספקים, משתנות לפי עונה ומועד ההזמנה.</p>
+  </section>
+
+  <section class="band ideas" aria-labelledby="id-h">
+    <div class="head-pair">
+      <div class="hp-text">
+        <h2 id="id-h">איך מוזילים, ומה אפשר במקום אולם?</h2>
+        <p class="lead">שש דרכים שאפשר לשלב. חדר בריחה וטיול משפחתי בארץ הם גם אפשרות, אבל לא מצאנו להם מחיר אמין.</p>
+        <a class="btn btn-primary hp-cta" href="../app/#signup" data-signup="ideas">לבנות תוכנית חיסכון</a>
+      </div>
+      <figure class="ph-fig "><div class="ph-in"><span>תמונה 4</span><b>משפחה מתכננת את האירוע סביב שולחן</b></div></figure>
+    </div>
+    <ul class="six"><li style="--k:#5ccfe6"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><b>עלייה לתורה וקידוש</b><span class="ds">במקום אולם: בהערכה שלנו כ-10,000 ₪ לבר מצווה, לעומת 49,300 ₪.</span></li><li style="--k:#7be0c0"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><b>צהריים או אמצע שבוע</b><span class="ds">שואלים את המקום על מחיר לאירוע בצהריים או באמצע השבוע.</span></li><li style="--k:#5fb0ff"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><b>שתי חגיגות קטנות</b><span class="ds">ארוחה למשפחה ומסיבה נפרדת לחברים.</span></li><li style="--k:#b79cff"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><b>בודקים את ההצעה</b><span class="ds">מינימום מנות, מחיר מנת ילד ומע"מ.</span></li><li style="--k:#f5c26b"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><b>ספק אחד לכמה דברים</b><span class="ds">חבילת צילום שכוללת מגנטים או וידאו.</span></li><li style="--k:#ff9ec7"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><b>מתחילים מוקדם</b><span class="ds">ב-5 שנים ההפקדה החודשית היא בערך חמישית מזו של שנה.</span></li></ul>
+    <h3 class="sub-h">כמה לחסוך בחודש (אולם, 120 אורחים)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">נשארו</th><th scope="col">בר מצווה (49,300)</th><th scope="col">בת מצווה (45,500)</th></tr></thead>
+      <tbody><tr><th scope="row">שנה</th><td class="num">4,108</td><td class="num">3,792</td></tr><tr><th scope="row">שנתיים</th><td class="num">2,054</td><td class="num">1,896</td></tr><tr><th scope="row">3 שנים</th><td class="num">1,369</td><td class="num">1,264</td></tr><tr><th scope="row">5 שנים</th><td class="num">822</td><td class="num">758</td></tr></tbody>
+    </table></div>
+    <p class="note">מתנות לא מופחתות, כי לא יודעים מראש כמה יגיע.</p>
+    <p class="next">מתכננים גם חתונה? <a href="../wedding/">כמה עולה חתונה</a></p>
+    <p class="next">תינוק חדש במשפחה? <a href="../new-baby/">כמה עולה תינוק חדש</a></p>
+    <p class="next">טיול אחרי צבא לאח הגדול? <a href="../post-army-trip/">כמה עולה טיול אחרי צבא</a></p>
+    <p class="next">חוסכים לדירה? <a href="../down-payment/">כמה הון עצמי צריך</a></p>
+  </section>
+
+  <section class="band faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">שאלות נפוצות על עלות בר ובת מצווה</h2>
+    <details><summary>כמה עולה בר מצווה?</summary><p>תלוי בסוג האירוע. בהערכה שלנו, עלייה לתורה וקידוש ל-50 איש עולים כ-10,000 ₪, ואולם ל-120 אורחים כ-49,300 ₪.</p></details>
+    <details><summary>כמה עולה בת מצווה?</summary><p>בהערכה שלנו, עלייה לתורה וקידוש כ-6,500 ₪, מועדון ל-60 אורחים כ-18,700 ₪, ואולם ל-120 אורחים כ-45,500 ₪.</p></details>
+    <details><summary>כמה עולה מנה בבר מצווה?</summary><p>בין 180 ל-350 ₪ למבוגר באולם. בחישוב ברמה מקובלת 250 ₪, ומנת ילד 165 ₪.</p></details>
+    <details><summary>כמה עולה בר מצווה בבית כנסת?</summary><p>בהערכה שלנו כ-10,000 ₪ ל-50 איש, כולל תפילין, לימוד קריאה ובגדים. הקידוש והתרומה עצמם כ-4,500 ₪.</p></details>
+    <details><summary>כמה עולות תפילין לבר מצווה?</summary><p>לרוב 1,200 עד 4,500 ₪, לפי רמת ההידור, ועוד טלית. בחישוב ברמה מקובלת: 2,600 ₪ לתפילין וטלית.</p></details>
+    <details><summary>כמה עולה די.ג'יי לבר מצווה?</summary><p>בדרך כלל 2,500 עד 6,000 ₪.</p></details>
+    <details><summary>כמה עולה צלם לבר מצווה?</summary><p>2,500 עד 8,000 ₪ ברוב החבילות. עם וידאו מלא אפשר להגיע ל-12,000 ₪.</p></details>
+    <details><summary>כמה עולה בוק בת מצווה?</summary><p>לרוב כ-1,750 עד 3,000 ₪, לפי המקום (סטודיו, טבע או שילוב) וגודל החבילה.</p></details>
+    <details><summary>איך חוגגים בת מצווה בלי אולם?</summary><p>בבית או בחצר (בהערכה שלנו כ-18,000 ₪ ל-50 איש), במסעדה, במועדון או בטיול משפחתי.</p></details>
+    <details><summary>כמה עולה בר מצווה קטנה?</summary><p>עלייה לתורה וקידוש, או אירוע ביתי. ברמה חסכונית מ-5,300 ₪ בהערכה שלנו.</p></details>
+    <details><summary>כמה עולה טיול בר מצווה?</summary><p>למשפחה של ארבעה: 8,000 עד 15,000 ₪ ליוון או לקפריסין, 15,000 עד 25,000 ₪ לבירה באירופה, ו-40,000 עד 70,000 ₪ לארצות הברית.</p></details>
+    <details><summary>כמה צריך לחסוך בחודש לבר מצווה?</summary><p>לאולם ל-120 אורחים: כ-1,369 ₪ בחודש כשנשארו שלוש שנים, או כ-822 ₪ כשנשארו חמש, בלי ריבית ובלי מתנות.</p></details>
+    <details><summary>מתי כדאי להתחיל לתכנן?</summary><p>את המקום והספקים כדאי לסגור בערך שנה לפני, ואת החיסכון להתחיל כמה שיותר מוקדם.</p></details>
+  </section>
+
+  <section class="band closing last" aria-labelledby="end-title">
+    <h2 id="end-title">לשמחה מגיעה תוכנית.</h2>
+    <p class="lead">קובעים סכום ותאריך, רואים כמה לשים בצד בכל חודש ועוקבים אחרי הדרך.</p>
+    <a class="btn btn-primary" href="../app/#signup" data-signup="closing">הרשמה בחינם</a>
+    <p class="trust">בלי חיבור לבנק · אין באפליקציה כסף אמיתי</p>
+  </section>
+</main>
+
+<footer class="end">
+  <nav aria-label="קישורים">
+    <a href="../?home">Keepi: לדף הראשי</a>
+    <a href="../down-payment/">הון עצמי לדירה ראשונה</a>
+    <a href="../grant-and-deposit/">מענק שחרור ופיקדון אישי</a>
+    <a href="../post-army-trip/">טיול אחרי צבא: כמה עולה</a>
+    <a href="../new-baby/">כמה עולה תינוק חדש: מחשבון</a>
+    <a href="../wedding/">כמה עולה חתונה: מחשבון</a>
+    <a href="../bar-mitzvah/">כמה עולה בר ובת מצווה: מחשבון</a>
+    <a href="../about/">מי אנחנו</a>
+    <a href="../terms.html">תקנון ותנאי שימוש</a>
+    <a href="../privacy.html">מדיניות פרטיות</a>
+    <button type="button" class="foot-cookie" data-cookie-settings>הגדרות עוגיות</button>
+  </nav>
+  <p>© <span id="year"></span> Keepi. כל הזכויות שמורות.</p>
+</footer>
+
+<div class="sticky" id="sticky"><div class="st-in"><span class="st-when"><small>העלות המשוערת</small><b id="st-total">49,300 ₪</b></span><a class="btn btn-primary" href="../app/#signup" data-signup="sticky">ליצור מטרה</a></div></div>
+
+<script src="../landing/sitenav.js?v=20261214e" defer></script>
+<script type="module" src="page.js?v=20261217a"></script>
+</body>
+</html>
