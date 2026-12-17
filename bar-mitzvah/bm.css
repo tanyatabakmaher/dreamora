@@ -214,3 +214,7 @@
 .who { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-inline-end: 8px; border-radius: 50%; vertical-align: middle; background: var(--k); color: #0C1722; }
 #adults-v { color: #5ccfe6; } #kids-v { color: #ff9ec7; }
 #type .pick:nth-child(5) { --k: #5fb0ff; }
+
+/* step titles in the usual yellow, with no numbers and no coloured edge */
+.bz-step { border-top: 1px solid var(--border); }
+.bz-step h3 { color: var(--hl-y); }
