@@ -98,3 +98,23 @@ let viewSent = false;
 const pageView = () => { if (!viewSent && window.gtag) { viewSent = true; track("page_view"); } };
 pageView();
 document.addEventListener("click", (e) => { if (e.target.closest(".cookie-yes")) pageView(); });
+
+/* one table for guests and region: the tabs swap the region, a row shows its monthly saving */
+{
+  const table = $("g-tbl"), reg = $("g-reg");
+  let region = "c", row = 2;
+  const show = () => {
+    table.querySelectorAll("tbody").forEach((t) => {
+      t.hidden = t.dataset.r !== region;
+      [...t.rows].forEach((r, i) => r.classList.toggle("on", i === row));
+    });
+    reg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.r === region)));
+    const cells = table.querySelector(`tbody[data-r="${region}"]`).rows[row].cells;
+    const value = (i) => Number(cells[i].textContent.replace(/,/g, ""));
+    $("g-sel").textContent = `${parseInt(cells[0].textContent, 10)} אורחים, ${reg.querySelector(`[data-r="${region}"]`).firstChild.textContent}. לחסוך בחודש במשך 3 שנים:`;
+    $("g-mbar").textContent = money(monthly(value(2), 0, 3));
+    $("g-mbat").textContent = money(monthly(value(3), 0, 3));
+  };
+  reg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { region = b.dataset.r; show(); } });
+  table.addEventListener("click", (e) => { const r = e.target.closest("tbody tr"); if (r) { row = r.sectionRowIndex; show(); } });
+}

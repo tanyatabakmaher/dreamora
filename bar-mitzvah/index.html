@@ -66,7 +66,7 @@
 <link rel="stylesheet" href="../grant-and-deposit/grant.css?v=20261212b">
 <link rel="stylesheet" href="../down-payment/dp.css?v=20261217a">
 <link rel="stylesheet" href="../wedding/wd.css?v=20261217e">
-<link rel="stylesheet" href="bm.css?v=20261217e">
+<link rel="stylesheet" href="bm.css?v=20261217f">
 <link rel="stylesheet" href="../landing/sitenav.css?v=20261217a">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="he_IL">
@@ -202,17 +202,14 @@
   </section>
 
   <section class="band eq guests" aria-labelledby="g-h">
-    <h2 id="g-h">כמה עולה בר מצווה באולם לפי מספר אורחים</h2>
-    <p class="lead">אולם או גן במרכז, רמה מקובלת, עם התוספות שמסומנות במחשבון.</p>
-    <div class="table-wrap"><table>
+    <h2 id="g-h">כמה עולה בר מצווה באולם לפי מספר אורחים ואזור</h2>
+    <p class="lead">בוחרים אזור, ולוחצים על שורה כדי לראות כמה לחסוך בחודש. אולם או גן, רמה מקובלת, בשקלים.</p>
+    <div class="tp-seg gx-reg" id="g-reg" role="group" aria-label="אזור"><button type="button" data-r="c" aria-pressed="true">מרכז<small>מנה 250 ₪</small></button><button type="button" data-r="s" aria-pressed="false">שרון וירושלים<small>מנה 210 ₪</small></button><button type="button" data-r="p" aria-pressed="false">צפון ודרום<small>מנה 175 ₪</small></button></div>
+    <div class="table-wrap"><table id="g-tbl">
       <thead><tr><th scope="col">אורחים (מבוגרים+ילדים)</th><th scope="col">מקום ואוכל</th><th scope="col">בר מצווה</th><th scope="col">בת מצווה</th></tr></thead>
-      <tbody><tr><th scope="row">60 <small dir="ltr">(40+20)</small></th><td class="num">13,300</td><td class="num tot"><b>33,200</b></td><td class="num">29,300</td></tr><tr><th scope="row">80 <small dir="ltr">(55+25)</small></th><td class="num">17,875</td><td class="num tot"><b>37,775</b></td><td class="num">33,875</td></tr><tr><th scope="row">120 <small dir="ltr">(80+40)</small></th><td class="num">26,600</td><td class="num tot"><b>46,500</b></td><td class="num">42,600</td></tr><tr><th scope="row">160 <small dir="ltr">(105+55)</small></th><td class="num">35,325</td><td class="num tot"><b>55,225</b></td><td class="num">51,325</td></tr><tr><th scope="row">200 <small dir="ltr">(135+65)</small></th><td class="num">44,475</td><td class="num tot"><b>64,375</b></td><td class="num">60,475</td></tr></tbody>
+      <tbody data-r="c"><tr><th scope="row"><button type="button" class="gr">60 <small dir="ltr">(40+20)</small></button></th><td class="num">13,300</td><td class="num tot"><b>33,200</b></td><td class="num">29,300</td></tr><tr><th scope="row"><button type="button" class="gr">80 <small dir="ltr">(55+25)</small></button></th><td class="num">17,875</td><td class="num tot"><b>37,775</b></td><td class="num">33,875</td></tr><tr class="on"><th scope="row"><button type="button" class="gr">120 <small dir="ltr">(80+40)</small></button></th><td class="num">26,600</td><td class="num tot"><b>46,500</b></td><td class="num">42,600</td></tr><tr><th scope="row"><button type="button" class="gr">160 <small dir="ltr">(105+55)</small></button></th><td class="num">35,325</td><td class="num tot"><b>55,225</b></td><td class="num">51,325</td></tr><tr><th scope="row"><button type="button" class="gr">200 <small dir="ltr">(135+65)</small></button></th><td class="num">44,475</td><td class="num tot"><b>64,375</b></td><td class="num">60,475</td></tr></tbody><tbody data-r="s" hidden><tr><th scope="row"><button type="button" class="gr">60 <small dir="ltr">(40+20)</small></button></th><td class="num">11,100</td><td class="num tot"><b>31,000</b></td><td class="num">27,100</td></tr><tr><th scope="row"><button type="button" class="gr">80 <small dir="ltr">(55+25)</small></button></th><td class="num">14,925</td><td class="num tot"><b>34,825</b></td><td class="num">30,925</td></tr><tr class="on"><th scope="row"><button type="button" class="gr">120 <small dir="ltr">(80+40)</small></button></th><td class="num">22,200</td><td class="num tot"><b>42,100</b></td><td class="num">38,200</td></tr><tr><th scope="row"><button type="button" class="gr">160 <small dir="ltr">(105+55)</small></button></th><td class="num">29,475</td><td class="num tot"><b>49,375</b></td><td class="num">45,475</td></tr><tr><th scope="row"><button type="button" class="gr">200 <small dir="ltr">(135+65)</small></button></th><td class="num">37,125</td><td class="num tot"><b>57,025</b></td><td class="num">53,125</td></tr></tbody><tbody data-r="p" hidden><tr><th scope="row"><button type="button" class="gr">60 <small dir="ltr">(40+20)</small></button></th><td class="num">9,300</td><td class="num tot"><b>29,200</b></td><td class="num">25,300</td></tr><tr><th scope="row"><button type="button" class="gr">80 <small dir="ltr">(55+25)</small></button></th><td class="num">12,500</td><td class="num tot"><b>32,400</b></td><td class="num">28,500</td></tr><tr class="on"><th scope="row"><button type="button" class="gr">120 <small dir="ltr">(80+40)</small></button></th><td class="num">18,600</td><td class="num tot"><b>38,500</b></td><td class="num">34,600</td></tr><tr><th scope="row"><button type="button" class="gr">160 <small dir="ltr">(105+55)</small></button></th><td class="num">24,700</td><td class="num tot"><b>44,600</b></td><td class="num">40,700</td></tr><tr><th scope="row"><button type="button" class="gr">200 <small dir="ltr">(135+65)</small></button></th><td class="num">31,100</td><td class="num tot"><b>51,000</b></td><td class="num">47,100</td></tr></tbody>
     </table></div>
-    <h3 class="sub-h">לפי אזור: אולם ל-120 אורחים</h3>
-    <div class="table-wrap"><table>
-      <thead><tr><th scope="col">אזור</th><th scope="col">מנה למבוגר</th><th scope="col">בר מצווה</th><th scope="col">בת מצווה</th></tr></thead>
-      <tbody><tr><th scope="row">מרכז</th><td class="num">250</td><td class="num tot"><b>46,500</b></td><td class="num">42,600</td></tr><tr><th scope="row">שרון וירושלים</th><td class="num">210</td><td class="num tot"><b>42,100</b></td><td class="num">38,200</td></tr><tr><th scope="row">צפון ודרום</th><td class="num">175</td><td class="num tot"><b>38,500</b></td><td class="num">34,600</td></tr></tbody>
-    </table></div>
+    <div class="gx-out" aria-live="polite"><p id="g-sel">120 אורחים, מרכז. לחסוך בחודש במשך 3 שנים:</p><div><span>בר מצווה<b id="g-mbar">1,292 ₪</b></span><span>בת מצווה<b id="g-mbat">1,183 ₪</b></span></div></div>
     <p class="note">ההפרש בין האזורים הוא הנחה שלנו לפי מחירי אולמות לחתונה. לא מצאנו נתון לבר מצווה.</p>
     <p class="next">רוצים לבדוק לפי המספרים שלכם? <a href="#calculator" data-go="calculator">למחשבון</a></p>
   </section>
@@ -321,6 +318,6 @@
 <div class="sticky" id="sticky"><div class="st-in"><span class="st-when"><small>העלות המשוערת</small><b id="st-total">46,500 ₪</b></span><a class="btn btn-primary" href="../app/#signup" data-signup="sticky">ליצור מטרה</a></div></div>
 
 <script src="../landing/sitenav.js?v=20261214e" defer></script>
-<script type="module" src="page.js?v=20261217e"></script>
+<script type="module" src="page.js?v=20261217f"></script>
 </body>
 </html>

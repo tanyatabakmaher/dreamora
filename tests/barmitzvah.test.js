@@ -19,8 +19,12 @@ for (const [adults, kids] of [[40, 20], [55, 25], [80, 40], [105, 55], [135, 65]
   has(`<td class="num">${n(bar.food)}</td><td class="num tot"><b>${n(bar.total)}</b></td><td class="num">${n(bat.total)}</td>`);
 }
 for (const region of ["c", "s", "p"]) {
-  const bar = cost(preset("bar", "hall", { region })), bat = cost(preset("bat", "hall", { region }));
-  has(`<td class="num">${bar.unit}</td><td class="num tot"><b>${n(bar.total)}</b></td><td class="num">${n(bat.total)}</td>`);
+  const body = html.split(`<tbody data-r="${region}"`)[1].split("</tbody>")[0];
+  has(`<small>מנה ${cost(preset("bar", "hall", { region })).unit} ₪</small>`);
+  for (const [adults, kids] of [[40, 20], [55, 25], [80, 40], [105, 55], [135, 65]]) {
+    const bar = cost(preset("bar", "hall", { adults, kids, region })), bat = cost(preset("bat", "hall", { adults, kids, region }));
+    assert.ok(body.includes(`<td class="num">${n(bar.food)}</td><td class="num tot"><b>${n(bar.total)}</b></td><td class="num">${n(bat.total)}</td>`), `${region} ${adults + kids}`);
+  }
 }
 const bar = cost(preset("bar", "hall")).total, bat = cost(preset("bat", "hall")).total;
 for (const years of [1, 2, 3, 5]) has(`<td class="num">${n(monthly(bar, 0, years))}</td><td class="num">${n(monthly(bat, 0, years))}</td>`);
