@@ -1,0 +1,21 @@
+/* "מי אנחנו": the app's colours and cards. */
+.about { width: 100%; max-width: 920px; margin: 0 auto; padding: 16px 16px 40px; box-sizing: border-box; display: grid; gap: 16px; }
+.ab-hero { position: relative; border-radius: 20px; overflow: hidden; background: var(--bg-app) url("../app/pics/budget-bg.jpg") center 25% / cover no-repeat; text-align: center; }
+.ab-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17, 28, 40, 0.55), rgba(17, 28, 40, 0.93)); }
+.ab-hero-in { position: relative; padding: 34px 20px; }
+.ab-hero h1 { margin: 0 0 8px; font-size: clamp(34px, 6vw, 50px); }
+.ab-hero p { max-width: 620px; margin: 0 auto; font-size: 17px; line-height: 1.6; color: var(--text-secondary); }
+.ab-hero a { color: var(--accent-mint-strong); }
+.ab-cols { display: grid; gap: 16px; }
+@media (min-width: 720px) { .ab-cols { grid-template-columns: 1fr 1fr; } }
+.ab-card { background: var(--surface-1); border-radius: 18px; padding: 20px; line-height: 1.6; }
+.ab-card h2, .ab-contact h2 { margin: 0 0 10px; font-size: 22px; }
+.ab-card p { margin: 10px 0 0; color: var(--text-secondary); }
+.ab-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ab-card li { position: relative; padding-inline-start: 30px; }
+.ab-card li::before { position: absolute; inset-inline-start: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #17222e; }
+.can li::before { content: "\2713"; background: var(--accent-mint-strong); }
+.cant li::before { content: "\2715"; background: var(--accent-gold); }
+.ab-contact { text-align: center; padding: 24px 16px 0; }
+.ab-contact p { margin: 0 0 14px; color: var(--text-secondary); }
+.ab-contact .btn { display: inline-flex; width: auto; max-width: 100%; text-decoration: none; }

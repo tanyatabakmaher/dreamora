@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>
+  /* Google Analytics, on the live site only (not locally and not in /preview/), and only after the visitor accepted the cookie bar (src/lib/consent.js keeps the choice in "keepi_cookies").
+     Nothing is loaded before that. The address is sent without what follows "#": sign-in links carry keys there. */
+  if (/^(www\.)?keepi\.co\.il$|^tanyatabakmaher\.github\.io$/.test(location.hostname) && location.pathname.indexOf("/preview") === -1) {
+    (function () {
+      var ID = "G-7LYZM1DFNJ", real = null;
+      /* campaign tags only, so a visit from an ad or a shared link keeps its source */
+      var q = location.search.slice(1).split("&").filter(function (p) { return /^utm_[a-z]+=/.test(p); }).join("&");
+      var utm = q ? "?" + q : "";
+      window.keepiGA = {
+        enable: function () {
+          window["ga-disable-" + ID] = false;
+          if (real) { window.gtag = real; return; }
+          var ga = document.createElement("script"); ga.async = true; ga.src = "https://www.googletagmanager.com/gtag/js?id=" + ID; document.head.appendChild(ga);
+          window.dataLayer = window.dataLayer || [];
+          real = function () { window.dataLayer.push(arguments); };
+          window.gtag = real;
+          real("js", new Date());
+          real("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+          real("config", ID, { send_page_view: false, page_location: location.origin + location.pathname + utm });
+        },
+        disable: function () {
+          window["ga-disable-" + ID] = true; window.gtag = null;
+          var host = location.hostname.replace(/^www\./, "");
+          ["_ga", "_ga_" + ID.slice(2)].forEach(function (n) {
+            [location.hostname, host, "." + host].forEach(function (d) { document.cookie = n + "=; Max-Age=0; path=/; domain=" + d; });
+            document.cookie = n + "=; Max-Age=0; path=/";
+          });
+        }
+      };
+      try { var c = JSON.parse(localStorage.getItem("keepi_cookies") || "null"); if (c && c.v === 1 && c.analytics) window.keepiGA.enable(); } catch (e) {}
+    })();
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מי אנחנו: Keepi, אפליקציה לחיסכון ומחשבונים בעברית</title>
+<meta name="description" content="Keepi היא אפליקציה לחיסכון בעברית ומחשבונים חינמיים לטיול אחרי צבא, חתונה, דירה ראשונה ותינוק חדש. מה אפשר לעשות, מה Keepi לא עושה ועל מה נשענים המספרים.">
+<meta name="theme-color" content="#111C28">
+<link rel="canonical" href="https://keepi.co.il/about/">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app/styles/tokens.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/base.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/button.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/field.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/brand.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/ui/modal.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/goals.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/planflow.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/budget.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/palette.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/cookies.css?v=20261211j">
+<link rel="stylesheet" href="../app/styles/header.css?v=20261210a">
+<link rel="stylesheet" href="../landing/landing.css?v=20261211j">
+<link rel="stylesheet" href="../landing/sitenav.css?v=20261214e">
+<link rel="stylesheet" href="../app/styles/calc-space.css?v=20261216a">
+<link rel="stylesheet" href="about.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="Keepi">
+<meta property="og:url" content="https://keepi.co.il/about/">
+<meta property="og:title" content="מי אנחנו: Keepi, אפליקציה לחיסכון ומחשבונים בעברית">
+<meta property="og:description" content="Keepi היא אפליקציה לחיסכון בעברית ומחשבונים חינמיים לטיול אחרי צבא, חתונה, דירה ראשונה ותינוק חדש. מה אפשר לעשות, מה Keepi לא עושה ועל מה נשענים המספרים.">
+<meta property="og:image" content="https://keepi.co.il/keepi-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "name": "מי אנחנו", "url": "https://keepi.co.il/about/", "description": "Keepi היא אפליקציה לחיסכון בעברית ומחשבונים חינמיים לטיול אחרי צבא, חתונה, דירה ראשונה ותינוק חדש. מה אפשר לעשות, מה Keepi לא עושה ועל מה נשענים המספרים.", "inLanguage": "he-IL", "about": {"@type": "Organization", "name": "Keepi", "url": "https://keepi.co.il/", "email": "tanyatabakmaher@gmail.com"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Keepi", "item": "https://keepi.co.il/"}, {"@type": "ListItem", "position": 2, "name": "מי אנחנו", "item": "https://keepi.co.il/about/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#calculator">דילוג למחשבון</a>
+
+<header class="appbar sitebar">
+  <div class="appbar-in">
+    <div class="appbar-start">
+      <div class="menu-wrap">
+        <button type="button" class="gear-btn" id="sb-menu" aria-label="תפריט"><svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="menu" role="menu" hidden><a class="menu-item" role="menuitem" href="../post-army-trip/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span>טיול אחרי צבא</span></a><a class="menu-item" role="menuitem" href="../grant-and-deposit/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg><span>מענק ופיקדון</span></a><a class="menu-item" role="menuitem" href="../down-payment/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg><span>הון עצמי לדירה</span></a><a class="menu-item" role="menuitem" href="../wedding/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span>חתונה</span></a><a class="menu-item" role="menuitem" href="../new-baby/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg><span>תינוק חדש</span></a><div class="menu-sep menu-sm" role="separator"></div><a class="menu-item menu-login" role="menuitem" href="../app/#login">התחברות</a></div>
+      </div>
+      <a class="appbar-brand" href="../?home"><img class="appbar-logo" src="../app/pics/keepi-logo-header.png" alt="Keepi, לדף הראשי" height="40"></a>
+      <nav class="hnav" aria-label="מחשבונים" data-current=""><i class="hn-ghost" aria-hidden="true"></i><i class="hn-line" aria-hidden="true"></i><a class="hn-tab" data-id="post-army-trip" href="../post-army-trip/">טיול אחרי צבא</a><a class="hn-tab" data-id="grant-and-deposit" href="../grant-and-deposit/">מענק שחרור ופיקדון אישי</a><a class="hn-tab" data-id="down-payment" href="../down-payment/">הון עצמי לדירה</a><a class="hn-tab" data-id="wedding" href="../wedding/">חתונה</a><a class="hn-tab" data-id="new-baby" href="../new-baby/">תינוק חדש</a></nav>
+    </div>
+    <div class="appbar-end">
+      <a class="top-login btn btn-ghost" href="../app/#login">התחברות</a>
+      <a class="btn btn-primary" href="../app/#signup" data-signup="header">הרשמה בחינם</a>
+    </div>
+  </div>
+</header>
+
+<main class="about">
+  <header class="ab-hero"><div class="ab-hero-in"><h1>מי אנחנו</h1><p>Keepi היא אפליקציה לחיסכון בעברית ומחשבונים חינמיים, לתכנון המטרות שחוסכים אליהן: <a href="../post-army-trip/">טיול אחרי צבא</a>, <a href="../wedding/">חתונה</a>, <a href="../down-payment/">דירה ראשונה</a> ו<a href="../new-baby/">תינוק חדש</a>.</p></div></header>
+  <div class="ab-cols">
+    <section class="ab-card can"><h2>מה אפשר לעשות כאן</h2><ul><li>לבדוק כמה צפויה לעלות המטרה שלכם.</li><li>לחשב כמה לחסוך בחודש, ומתי תגיעו לסכום.</li><li>להמשיך מהמחשבון לתוכנית חיסכון באפליקציה.</li></ul><p>המחשבונים פתוחים בלי הרשמה. האפליקציה מיועדת לגיל 18 ומעלה ופועלת בדפדפן, בלי התקנה.</p></section>
+    <section class="ab-card cant"><h2>מה Keepi לא עושה</h2><ul><li>לא מתחברת לחשבון בנק, ואת הנתונים מזינים ידנית.</li><li>לא מקבלת, מחזיקה או מעבירה כסף.</li><li>לא נותנת ייעוץ השקעות, ואין לה רישיון לכך.</li><li>לא קשורה לגוף שמנפיק, מנהל או מפיץ השקעות.</li></ul></section>
+  </div>
+  <section class="ab-card"><h2>על מה נשענים המספרים</h2><p>המחשבונים משתמשים בתעריפים, בכללים ובטווחי מחירים שפורסמו, לצד מחירים משוערים. בדפי המענק, הדירה, החתונה והתינוק מופיעים המקורות ותאריך העדכון.</p><p>התוצאות הן הערכה בלבד. מחירים, תעריפים וכללים משתנים, ולכן לפני החלטה כדאי לבדוק מול המקור או מול בעל מקצוע.</p></section>
+  <section class="ab-contact"><h2>יצרתם קשר?</h2><p>מצאתם טעות או מספר לא עדכני, או שיש לכם שאלה? כתבו לנו:</p><a class="btn btn-primary" href="mailto:tanyatabakmaher@gmail.com"><bdi>tanyatabakmaher@gmail.com</bdi></a></section>
+</main>
+
+<footer class="end">
+  <nav aria-label="קישורים">
+    <a href="../?home">Keepi: לדף הראשי</a>
+    <a href="../down-payment/">הון עצמי לדירה ראשונה</a>
+    <a href="../grant-and-deposit/">מענק שחרור ופיקדון אישי</a>
+    <a href="../post-army-trip/">טיול אחרי צבא: כמה עולה</a>
+    <a href="../wedding/">כמה עולה חתונה: מחשבון</a>
+    <a href="../new-baby/">כמה עולה תינוק חדש: מחשבון</a>
+    <a href="../terms.html">תקנון ותנאי שימוש</a>
+    <a href="../privacy.html">מדיניות פרטיות</a>
+    <button type="button" class="foot-cookie" data-cookie-settings>הגדרות עוגיות</button>
+  </nav>
+  <p>© <span id="year"></span> Keepi. כל הזכויות שמורות.</p>
+</footer>
+
+<script src="../landing/sitenav.js" defer></script>
+<script type="module" src="page.js"></script>
+</body>
+</html>
