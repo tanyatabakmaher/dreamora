@@ -239,3 +239,8 @@
 .bz-month span { font-size: 15px; font-weight: 700; color: #F6F2E9; }
 .bz-month > b { display: inline; font-size: 28px; color: #F6F2E9; white-space: nowrap; }
 .bz-when { margin: 6px 0; font-size: 12.5px; }
+
+/* four sliders, four colours of the app, none of them the yellow of the titles */
+.bz .ctl.ag { --k: #b79cff; } .bz .ctl.i { --k: #5fb0ff; }
+#age-v { color: #b79cff; } #have-v { color: #5fb0ff; }
+.bz-left { margin-top: -8px; font-size: 13px; }

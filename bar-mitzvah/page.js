@@ -9,18 +9,18 @@ const num = (v) => v.toLocaleString("en-US");
 
 /* the extras keep their own levels: choosing the food never changes them */
 const basket = (v) => Object.fromEntries(ADDONS.map((a) => [a.id, v === "mix" ? MIX[a.id] ?? 1 : Number(v)]));
-const S = Object.assign(preset("bar", "hall"), { on: {}, lv: basket("mix"), basket: "mix", years: 3, have: 0 });
+const S = Object.assign(preset("bar", "hall"), { on: {}, lv: basket("mix"), basket: "mix", age: 10, years: 3, have: 0 });
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 
-["kid", "type", "level", "region", "trip", "years"].forEach((key) => $(key).addEventListener("click", (e) => {
+["kid", "type", "level", "region", "trip"].forEach((key) => $(key).addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.disabled) return;
-  S[key] = key === "level" || key === "years" ? Number(b.dataset.v) : b.dataset.v;
+  S[key] = key === "level" ? Number(b.dataset.v) : b.dataset.v;
   if (key === "type") { S.adults = TYPE[S.type].adults; S.kids = TYPE[S.type].kids; S.price = 0; S.on = {}; $("pr-in").value = ""; }
   if (key === "kid") S.on = {};
   started(); track(key + "_pick", { v: S[key] }); render();
 }));
-["adults", "kids", "have"].forEach((key) => $(key + "-r").addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); }));
+["age", "adults", "kids", "have"].forEach((key) => $(key + "-r").addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); }));
 $("pr-in").addEventListener("input", (e) => { S.price = Math.max(0, Number(e.target.value) || 0); started(); render(); });
 /* the table of extras: tick what is included, press a price to pick its level */
 const rows = [...document.querySelectorAll(".needs tr[data-row]")];
@@ -60,8 +60,20 @@ function renderCards() {
 }
 
 const fill = (r, v) => { r.value = v; r.style.setProperty("--p", (v - r.min) / (r.max - r.min) * 100 + "%"); };
+/* the child's age decides how long there is: a bar mitzvah at 13, a bat mitzvah at 12 */
+function renderAge() {
+  const boy = S.kid === "bar", at = boy ? 13 : 12, r = $("age-r");
+  r.max = at - 1;
+  S.age = Math.min(S.age, at - 1);
+  S.years = at - S.age;
+  fill(r, S.age);
+  $("age-l").textContent = boy ? "בן כמה הילד?" : "בת כמה הילדה?";
+  $("age-v").textContent = String(S.age);
+  $("age-h").textContent = (boy ? "בר" : "בת") + " המצווה בעוד " + (S.years === 1 ? "שנה" : S.years === 2 ? "שנתיים" : S.years + " שנים") + ".";
+}
 function render() {
-  ["kid", "type", "level", "region", "trip", "years"].map($).forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(S[g.id]) === b.dataset.v))));
+  renderAge();
+  ["kid", "type", "level", "region", "trip"].map($).forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(S[g.id]) === b.dataset.v))));
   fill($("adults-r"), S.adults); fill($("kids-r"), S.kids); fill($("have-r"), S.have);
   $("adults-v").textContent = num(S.adults); $("kids-v").textContent = num(S.kids); $("have-v").textContent = money(S.have);
   const own = hasOwn(S), unit = unitPrice(S), est = unitPrice(Object.assign({}, S, { price: 0 }));
