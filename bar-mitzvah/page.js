@@ -7,40 +7,47 @@ const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "bar_mitzvah" }, params)); };
 const num = (v) => v.toLocaleString("en-US");
 
-const S = Object.assign(preset("bar", "hall"), { on: {}, val: {}, years: 3, have: 0 });
+const S = Object.assign(preset("bar", "hall"), { on: {}, lv: {}, years: 3, have: 0 });
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 
 ["kid", "type", "level", "region", "trip", "years"].forEach((key) => $(key).addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.disabled) return;
   S[key] = key === "level" || key === "years" ? Number(b.dataset.v) : b.dataset.v;
-  if (key === "type") { S.adults = TYPE[S.type].adults; S.kids = TYPE[S.type].kids; S.price = 0; S.on = {}; $("pr-in").value = ""; }
-  if (key === "kid") S.on = {};
-  if (key === "level") S.val = {};
+  if (key === "type") { S.adults = TYPE[S.type].adults; S.kids = TYPE[S.type].kids; S.price = 0; S.on = {}; S.lv = {}; $("pr-in").value = ""; }
+  if (key === "kid") { S.on = {}; S.lv = {}; }
+  if (key === "level") S.lv = {};
   started(); track(key + "_pick", { v: S[key] }); render();
 }));
 ["adults", "kids", "have"].forEach((key) => $(key + "-r").addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); }));
 $("pr-in").addEventListener("input", (e) => { S.price = Math.max(0, Number(e.target.value) || 0); started(); render(); });
-$("addons").addEventListener("input", (e) => {
-  const t = e.target;
-  if (t.dataset.on) S.on[t.dataset.on] = t.checked;
-  if (t.dataset.val) { S.val[t.dataset.val] = Math.max(0, Number(t.value) || 0); if (S.val[t.dataset.val] > 0) S.on[t.dataset.val] = true; }
-  started(); render();
+/* the table of extras: tick what is included, press a price to pick its level */
+const rows = [...document.querySelectorAll(".needs tr[data-row]")];
+$("kid2").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) document.querySelector(`#kid [data-v="${b.dataset.v}"]`).click(); });
+rows.forEach((r) => {
+  const id = r.dataset.row;
+  r.querySelector(".ck-in").addEventListener("change", (e) => { S.on[id] = e.target.checked; started(); track("extra_pick", { item: id, on: S.on[id] }); render(); });
+  r.querySelectorAll(".pc").forEach((b) => b.addEventListener("click", () => { S.on[id] = true; S.lv[id] = Number(b.dataset.l); started(); track("extra_pick", { item: id, level: S.lv[id] }); render(); }));
 });
 
-/* one row per extra that fits a boy or a girl; rebuilt only when that choice changes, so typing keeps its focus */
-let listFor = "bar";
-function renderAddons() {
-  const list = $("addons");
-  if (listFor !== S.kid) {
-    listFor = S.kid;
-    list.innerHTML = addonsFor(S.kid).map((a) => `<li><label><input type="checkbox" data-on="${a.id}"><span>${a.n}</span></label><input type="number" inputmode="numeric" min="0" max="100000" step="100" data-val="${a.id}" aria-label="מחיר: ${a.n}"></li>`).join("");
-  }
-  for (const a of addonsFor(S.kid)) {
-    const s = addonState(S, a), box = list.querySelector(`[data-on="${a.id}"]`), input = list.querySelector(`[data-val="${a.id}"]`);
-    box.checked = s.on;
-    if (document.activeElement !== input) input.value = s.v;
-  }
+function renderExtras(c, month) {
+  const fit = addonsFor(S.kid), sums = [0, 0, 0], bar = $("nb-bar");
+  rows.forEach((r) => {
+    const a = fit.find((x) => x.id === r.dataset.row && (!r.dataset.kid || x.g === r.dataset.kid));
+    r.hidden = !a;
+    if (!a) return;
+    const s = addonState(S, a);
+    r.classList.toggle("off", !s.on);
+    r.querySelector(".ck-in").checked = s.on;
+    r.querySelectorAll(".pc").forEach((b) => b.setAttribute("aria-pressed", String(s.on && Number(b.dataset.l) === s.lv)));
+    if (s.on) a.v.forEach((v, i) => { sums[i] += v; });
+  });
+  sums.forEach((v, i) => { $("sum-" + i).textContent = num(v); });
+  document.querySelectorAll("#kid2 button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === S.kid)));
+  $("nb-total").textContent = money(c.total); $("nb-month").textContent = money(month);
+  $("nb-when").textContent = "במשך " + (S.years === 1 ? "שנה" : S.years === 2 ? "שנתיים" : S.years + " שנים");
+  $("nb-food").textContent = money(c.food); $("nb-extra").textContent = money(c.extras); $("nb-trip").textContent = money(c.trip); $("o-extra2").textContent = money(c.extras);
+  bar.innerHTML = [[c.food, "#f5c26b"], [c.extras, "#b79cff"], [c.trip, "#ff9ec7"]].filter((x) => x[0] > 0).map((x) => `<span style="flex:${x[0]};background:${x[1]}"></span>`).join("");
 }
 
 const fill = (r, v) => { r.value = v; r.style.setProperty("--p", (v - r.min) / (r.max - r.min) * 100 + "%"); };
@@ -48,7 +55,6 @@ function render() {
   document.querySelectorAll("#calc-form .tp-seg").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(S[g.id]) === b.dataset.v))));
   fill($("adults-r"), S.adults); fill($("kids-r"), S.kids); fill($("have-r"), S.have);
   $("adults-v").textContent = num(S.adults); $("kids-v").textContent = num(S.kids); $("have-v").textContent = money(S.have);
-  renderAddons();
   const own = hasOwn(S), unit = unitPrice(S), est = unitPrice(Object.assign({}, S, { price: 0 }));
   document.querySelectorAll("#region button").forEach((b) => { b.disabled = own || !usesRegion(S.type); });
   const what = S.type === "club" ? ["מחיר חבילה שקיבלתם", "₪ לחבילה"] : S.type === "syn" ? ["מחיר קידוש לאורח", "₪ לאורח"] : S.type === "home" ? ["מחיר לאורח שקיבלתם", "₪ לאורח"] : ["מחיר מנה שקיבלתם", "₪ למנה"];
@@ -66,6 +72,7 @@ function render() {
   $("o-pp").textContent = c.guests ? money(Math.round(c.total / c.guests)) : "—";
   const month = monthly(c.total, S.have, S.years), haveShare = c.total ? Math.min(1, S.have / c.total) : 0;
   $("o-month").textContent = money(month);
+  renderExtras(c, month);
   $("o-months").textContent = num(S.years * 12);
   const now = new Date();
   $("o-date").textContent = new Date(now.getFullYear() + S.years, now.getMonth(), 1).toLocaleDateString("he-IL", { month: "long", year: "numeric" });

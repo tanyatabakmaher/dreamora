@@ -28,8 +28,7 @@ export const ADDONS = [
   { id: "tefillin", n: "תפילין וטלית", g: "bar", v: [1500, 2600, 4500] },
   { id: "lessons", n: "לימוד קריאה בתורה", g: "bar", v: [800, 1800, 3500] },
   { id: "aliyah", n: "קידוש ועלייה לתורה", g: "bar", v: [1500, 2500, 4000] },
-  { id: "book", n: "בוק", g: "bat", v: [1750, 2200, 3000] },
-  { id: "clip", n: "קליפ", v: [0, 0, 0] }
+  { id: "book", n: "בוק", g: "bat", v: [1750, 2200, 3000] }
 ];
 
 export const addonsFor = (kid) => ADDONS.filter((a) => !a.g || a.g === kid);
@@ -53,11 +52,11 @@ export function unitPrice(S) {
   return r5(PORT[S.type][S.level] * REGION[S.region]);
 }
 
-/* S: { kid, type, adults, kids, level, region, price, trip, on: {id: bool}, val: {id: number} } — on and val override the defaults */
+/* S: { kid, type, adults, kids, level, region, price, trip, on: {id: bool}, lv: {id: 0|1|2} } — on and lv override the defaults for one extra */
 export function addonState(S, a) {
   const on = S.on && a.id in S.on ? S.on[a.id] : isDefault(a.id, S.type, S.kid);
-  const v = S.val && a.id in S.val ? S.val[a.id] : a.v[S.level];
-  return { on, v };
+  const lv = S.lv && a.id in S.lv ? S.lv[a.id] : S.level;
+  return { on, lv, v: a.v[lv] };
 }
 
 export function cost(S) {
