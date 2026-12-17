@@ -290,47 +290,47 @@
     </ul>
     <style>
       .season-lead { max-width: 760px; margin: 0 0 14px; font-size: 15px; line-height: 1.65; color: var(--text-secondary); }
-      .bars { --p: #ff9ec7; --m: #f5c26b; --w: #7be0c0; padding: 14px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 16px; }
+      .ssn { --p: #ff9ec7; --m: #f5c26b; --w: #7be0c0; padding: 14px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 16px; }
       .season-lead .hi { color: #ff9ec7; } .season-lead .lo { color: #7be0c0; }
-      .bars-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 4px; padding: 0; list-style: none; font-size: 13px; color: var(--text-primary); }
-      .bars-key li::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; border-radius: 3px; background: var(--k); }
-      .bars-key small { color: var(--text-muted); }
-      .bars table, .bars tbody { display: block; width: 100%; margin: 0; border: 0; background: none; }
-      .bars tbody { padding: 10px 0 4px; border-top: 1px solid var(--border); }
-      .bars tbody + tbody { margin-top: 4px; }
-      .bars tr { display: grid; grid-template-columns: 48px minmax(0, 1fr) 54px 60px; align-items: center; gap: 8px; min-height: 26px; border: 0; background: none; }
-      .bars th, .bars td { display: block; padding: 0; border: 0; background: none; text-align: start; white-space: nowrap; }
-      .bars .reg { display: block; }
-      .bars .reg th { margin-bottom: 4px; font-size: 15px; font-weight: 700; color: var(--text-primary); }
-      .bars tr:not(.reg) th { font-size: 12px; font-weight: 400; color: var(--text-muted); }
-      .bars .bar span { display: block; height: 12px; border-radius: 99px; background: var(--k); }
-      .bars .pr { font-size: 15px; font-weight: 700; color: var(--text-primary); }
-      .bars .p { --k: var(--p); } .bars .m { --k: var(--m); } .bars .w { --k: var(--w); }
-      .bars .best .pr { color: var(--k); }
-      .bars .tag i { display: inline-block; padding: 0 9px; border-radius: 99px; font-style: normal; font-size: 11px; font-weight: 700; line-height: 1.7; color: #111c28; background: var(--k); }
+      .ssn-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 4px; padding: 0; list-style: none; font-size: 13px; color: var(--text-primary); }
+      .ssn-key li::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; border-radius: 3px; background: var(--k); }
+      .ssn-key small { color: var(--text-muted); }
+      .ssn table, .ssn tbody { display: block; width: 100%; margin: 0; border: 0; background: none; }
+      .ssn tbody { padding: 10px 0 4px; border-top: 1px solid var(--border); }
+      .ssn tbody + tbody { margin-top: 4px; }
+      .ssn tr { display: grid; grid-template-columns: 48px minmax(0, 1fr) 54px 60px; align-items: center; gap: 8px; min-height: 26px; border: 0; background: none; }
+      .ssn th, .ssn td { display: block; padding: 0; border: 0; background: none; text-align: start; white-space: nowrap; }
+      .ssn .reg { display: block; }
+      .ssn .reg th { margin-bottom: 4px; font-size: 15px; font-weight: 700; color: var(--text-primary); }
+      .ssn tr:not(.reg) th { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+      .ssn .ssn-track span { display: block; height: 12px; border-radius: 99px; background: var(--k); }
+      .ssn .pr { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+      .ssn .p { --k: var(--p); } .ssn .m { --k: var(--m); } .ssn .w { --k: var(--w); }
+      .ssn .best .pr { color: var(--k); }
+      .ssn .tag i { display: inline-block; padding: 0 9px; border-radius: 99px; font-style: normal; font-size: 11px; font-weight: 700; line-height: 1.7; color: #111c28; background: var(--k); }
     </style>
     <h3 class="sub-h">כמה עולה מנה בחתונה לפי אזור ועונה?</h3>
     <p class="season-lead">באולם סטנדרטי ביום חמישי, ההערכה למנה: מ-<b class="lo">210&nbsp;₪</b> (צפון ודרום, בחורף) עד <b class="hi">380&nbsp;₪</b> (מרכז, בשיא). בחורף חוסכים כ-<b class="lo">20%</b> למנה.</p>
-    <div class="bars">
-      <ul class="bars-key"><li style="--k: var(--p)">שיא <small>מאי, יוני, ספט׳, אוק׳</small></li><li style="--k: var(--m)">ביניים <small>מרץ, אפר׳, יולי, אוג׳</small></li><li style="--k: var(--w)">חורף <small>נוב׳ עד פבר׳</small></li></ul>
+    <div class="ssn">
+      <ul class="ssn-key"><li style="--k: var(--p)">שיא <small>מאי, יוני, ספט׳, אוק׳</small></li><li style="--k: var(--m)">ביניים <small>מרץ, אפר׳, יולי, אוג׳</small></li><li style="--k: var(--w)">חורף <small>נוב׳ עד פבר׳</small></li></ul>
     <table aria-label="מחיר מנה באולם סטנדרטי ביום חמישי, לפי אזור ועונה">
       <tbody>
         <tr class="reg"><th colspan="4" scope="rowgroup">מרכז</th></tr>
-        <tr class="p best"><th scope="row">שיא</th><td class="bar" aria-hidden="true"><span style="width:100%"></span></td><td class="pr">380&nbsp;₪</td><td class="tag"><i>הכי יקר</i></td></tr>
-        <tr class="m"><th scope="row">ביניים</th><td class="bar" aria-hidden="true"><span style="width:90%"></span></td><td class="pr">342&nbsp;₪</td><td class="tag"></td></tr>
-        <tr class="w"><th scope="row">חורף</th><td class="bar" aria-hidden="true"><span style="width:80%"></span></td><td class="pr">304&nbsp;₪</td><td class="tag"></td></tr>
+        <tr class="p best"><th scope="row">שיא</th><td class="ssn-track" aria-hidden="true"><span style="width:100%"></span></td><td class="pr">380&nbsp;₪</td><td class="tag"><i>הכי יקר</i></td></tr>
+        <tr class="m"><th scope="row">ביניים</th><td class="ssn-track" aria-hidden="true"><span style="width:90%"></span></td><td class="pr">342&nbsp;₪</td><td class="tag"></td></tr>
+        <tr class="w"><th scope="row">חורף</th><td class="ssn-track" aria-hidden="true"><span style="width:80%"></span></td><td class="pr">304&nbsp;₪</td><td class="tag"></td></tr>
       </tbody>
       <tbody>
         <tr class="reg"><th colspan="4" scope="rowgroup">שרון וירושלים</th></tr>
-        <tr class="p"><th scope="row">שיא</th><td class="bar" aria-hidden="true"><span style="width:83%"></span></td><td class="pr">315&nbsp;₪</td><td class="tag"></td></tr>
-        <tr class="m"><th scope="row">ביניים</th><td class="bar" aria-hidden="true"><span style="width:75%"></span></td><td class="pr">284&nbsp;₪</td><td class="tag"></td></tr>
-        <tr class="w"><th scope="row">חורף</th><td class="bar" aria-hidden="true"><span style="width:66%"></span></td><td class="pr">252&nbsp;₪</td><td class="tag"></td></tr>
+        <tr class="p"><th scope="row">שיא</th><td class="ssn-track" aria-hidden="true"><span style="width:83%"></span></td><td class="pr">315&nbsp;₪</td><td class="tag"></td></tr>
+        <tr class="m"><th scope="row">ביניים</th><td class="ssn-track" aria-hidden="true"><span style="width:75%"></span></td><td class="pr">284&nbsp;₪</td><td class="tag"></td></tr>
+        <tr class="w"><th scope="row">חורף</th><td class="ssn-track" aria-hidden="true"><span style="width:66%"></span></td><td class="pr">252&nbsp;₪</td><td class="tag"></td></tr>
       </tbody>
       <tbody>
         <tr class="reg"><th colspan="4" scope="rowgroup">צפון ודרום</th></tr>
-        <tr class="p"><th scope="row">שיא</th><td class="bar" aria-hidden="true"><span style="width:69%"></span></td><td class="pr">262&nbsp;₪</td><td class="tag"></td></tr>
-        <tr class="m"><th scope="row">ביניים</th><td class="bar" aria-hidden="true"><span style="width:62%"></span></td><td class="pr">236&nbsp;₪</td><td class="tag"></td></tr>
-        <tr class="w best"><th scope="row">חורף</th><td class="bar" aria-hidden="true"><span style="width:55%"></span></td><td class="pr">210&nbsp;₪</td><td class="tag"><i>הכי זול</i></td></tr>
+        <tr class="p"><th scope="row">שיא</th><td class="ssn-track" aria-hidden="true"><span style="width:69%"></span></td><td class="pr">262&nbsp;₪</td><td class="tag"></td></tr>
+        <tr class="m"><th scope="row">ביניים</th><td class="ssn-track" aria-hidden="true"><span style="width:62%"></span></td><td class="pr">236&nbsp;₪</td><td class="tag"></td></tr>
+        <tr class="w best"><th scope="row">חורף</th><td class="ssn-track" aria-hidden="true"><span style="width:55%"></span></td><td class="pr">210&nbsp;₪</td><td class="tag"><i>הכי זול</i></td></tr>
       </tbody>
     </table>
     </div>
