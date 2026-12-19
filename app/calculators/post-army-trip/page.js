@@ -2,6 +2,8 @@
 import { addMonths, monthsToGoal, milestoneMonth, requiredDeposit } from "../shared/lib/calc.js";
 import { fmtAmountInput, parseAmount, money, todayDate, durText } from "../shared/lib/format.js";
 import { DESTS, STYLES, gearFor, tripCost } from "./data.js";
+import { takeHandoff } from "../../src/lib/calcHandoff.js";
+import { restoreTrip } from "../shared/lib/restore.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "post_army_trip" }, params)); };
@@ -11,7 +13,11 @@ const mmyy = (d) => String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullY
 const monthsText = (n) => (n === 1 ? "חודש" : n === 2 ? "חודשיים" : n + " חודשים");
 
 /* gear is null until the visitor types a number of their own: until then it follows the length of the trip */
-const S = { dest: 2, style: 1, months: 4, flights: DESTS[2].flights, gear: null, initial: 8000, mode: "monthly", monthly: 2000, until: 12 };
+const DEFAULTS = { dest: 2, style: 1, months: 4, flights: DESTS[2].flights, gear: null, initial: 8000, mode: "monthly", monthly: 2000, until: 12 };
+/* someone who came from the public trip page: their numbers, once (a failure leaves the usual defaults) */
+let carried = null;
+try { carried = takeHandoff("trip"); } catch (e) {}
+const S = carried ? restoreTrip(carried, DEFAULTS) : Object.assign({}, DEFAULTS);
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 const cost = (d = S.dest) => tripCost(DESTS[d].rate[S.style], S.months, d === S.dest ? S.flights : DESTS[d].flights, S.gear === null ? gearFor(S.months) : S.gear);

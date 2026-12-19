@@ -3,6 +3,7 @@ import { addMonths, monthsToGoal, milestoneMonth, requiredDeposit } from "../app
 import { fmtAmountInput, parseAmount, money, todayDate, durText } from "../app/src/lib/format.js";
 import { mountCookieBar } from "../app/src/components/CookieBar.js";
 import { DESTS, STYLES, gearFor, tripCost } from "./data.js";
+import { saveHandoff } from "../app/src/lib/calcHandoff.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "post_army_trip" }, params)); };
@@ -211,7 +212,11 @@ $("boosts").addEventListener("click", (e) => {
 render();
 
 /* ---------- buttons, sticky bar, layout ---------- */
-document.querySelectorAll("[data-signup]").forEach((a) => a.addEventListener("click", () => track("signup_click", { place: a.dataset.signup })));
+document.querySelectorAll("[data-signup]").forEach((a) => a.addEventListener("click", () => {
+  track("signup_click", { place: a.dataset.signup });
+  /* only someone who used the calculator: the app then opens it with these numbers */
+  if (didStart) saveHandoff("trip", S);
+}));
 document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => $(b.dataset.go).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
 /* the cost breakdown: beside the sliders on a wide screen; after the way to the goal on a phone */
 const wide = matchMedia("(min-width: 900px)");

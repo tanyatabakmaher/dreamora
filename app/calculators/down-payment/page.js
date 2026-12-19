@@ -1,5 +1,7 @@
 /* The down-payment page: how much equity a first apartment needs, what the closing costs are, and when saving reaches it. */
 import { money } from "../shared/lib/format.js";
+import { takeHandoff } from "../../src/lib/calcHandoff.js";
+import { restoreHome } from "../shared/lib/restore.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "down_payment" }, params)); };
@@ -22,7 +24,11 @@ export function closing(price, contractor, broker) {
 
 export const RATE = 0.049; /* an average fixed, non-indexed rate quoted in 2026 */
 export function monthly(amount, years, rate = RATE) { const i = rate / 12, n = years * 12; return Math.round(amount * i / (1 - Math.pow(1 + i, -n))); }
-const S = { price: 2000000, have: 0, mon: 3000, contractor: 0, broker: 1, years: 30 };
+const DEFAULTS = { price: 2000000, have: 0, mon: 3000, contractor: 0, broker: 1, years: 30 };
+/* someone who came from the public down-payment page: their numbers, once */
+let carried = null;
+try { carried = takeHandoff("home"); } catch (e) {}
+const S = carried ? restoreHome(carried, DEFAULTS) : Object.assign({}, DEFAULTS);
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 const range = (id, key) => $(id).addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); });

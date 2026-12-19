@@ -16,7 +16,7 @@ export function createCalcEmbed(o) {
   frame.title = o.title || "";
   frame.setAttribute("scrolling", "no");
 // bump when a calculator page changes, so browsers do not keep an old copy of it
-const CALC_VERSION = "20261219a";
+const CALC_VERSION = "20261219b";
   frame.style.visibility = "hidden";
   frame.src = "calculators/" + CALC_PAGES[o.id] + "/index.html?v=" + CALC_VERSION;
   var ro = null, timer = 0;

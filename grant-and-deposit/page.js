@@ -2,6 +2,7 @@
 import { money } from "../app/src/lib/format.js";
 import { mountCookieBar } from "../app/src/components/CookieBar.js";
 import { GOALS } from "./goals.js";
+import { saveHandoff } from "../app/src/lib/calcHandoff.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "grant_deposit" }, params)); };
@@ -74,7 +75,11 @@ render();
 
 /* ---------- buttons, sticky bar, layout ---------- */
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-document.querySelectorAll("[data-signup]").forEach((a) => a.addEventListener("click", () => track("signup_click", { place: a.dataset.signup })));
+document.querySelectorAll("[data-signup]").forEach((a) => a.addEventListener("click", () => {
+  track("signup_click", { place: a.dataset.signup });
+  /* only someone who used the calculator: the app then opens it with these numbers */
+  if (didStart) saveHandoff("grant", S);
+}));
 document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $(a.dataset.go).scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); }));
 let calcSeen = false, saveSeen = false, topSeen = true, endSeen = false;
 function paintSticky() { $("sticky").classList.toggle("on", calcSeen && !saveSeen && !topSeen && !endSeen); }

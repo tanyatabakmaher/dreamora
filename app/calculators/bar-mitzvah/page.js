@@ -1,5 +1,7 @@
 /* The app's copy of the bar and bat mitzvah calculator: what the celebration costs by type, guests, level and extras, and the monthly saving until it. */
 import { money } from "../shared/lib/format.js";
+import { restoreMitzvah } from "../shared/lib/restore.js";
+import { takeHandoff } from "../../src/lib/calcHandoff.js";
 import { cost, preset, monthly, addonsFor, addonState, unitPrice, usesRegion, hasOwn, ADDONS, MIX, TYPE, KID, STAY, tripPrice , isDefault } from "./model.js";
 
 const $ = (id) => document.getElementById(id);
@@ -8,7 +10,11 @@ const num = (v) => v.toLocaleString("en-US");
 
 /* the extras keep their own levels: choosing the food never changes them */
 const basket = (v) => Object.fromEntries(ADDONS.map((a) => [a.id, v === "mix" ? MIX[a.id] ?? 1 : Number(v)]));
-const S = Object.assign(preset("bar", "hall"), { on: {}, lv: basket("mix"), basket: "mix", days: { greece: 5, europe: 7, usa: 12 }, own: 15000, age: 10, years: 3, have: 0 });
+const DEFAULTS = Object.assign(preset("bar", "hall"), { on: {}, lv: basket("mix"), basket: "mix", days: { greece: 5, europe: 7, usa: 12 }, own: 15000, age: 10, years: 3, have: 0 });
+/* someone who came from the public bar and bat mitzvah page: their numbers, once */
+let carried = null;
+try { carried = takeHandoff("mitzvah"); } catch (e) {}
+const S = carried ? Object.assign(restoreMitzvah(carried, DEFAULTS), { years: DEFAULTS.years }) : DEFAULTS;
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 

@@ -1,11 +1,28 @@
 /* The new-baby page, in two parts: what a baby costs until it is home (pregnancy, the birth, equipment) and the first year at home (running costs and income). */
 import { money } from "../shared/lib/format.js";
 import { cost, prep, purchases } from "./model.js";
+import { takeHandoff } from "../../src/lib/calcHandoff.js";
+import { restoreBaby } from "../shared/lib/restore.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "new_baby" }, params)); };
 
-const S = { order: 1, level: 1, car: 0, birth: 0, wk: 14, mb: 6, have: 0, mon: 2000, tests: 1, mat: 1, course: 1, doula: 0, lact: 1, hotel: 0, event: 0, feed: 1, dia: 1, care: 2, start: 6, salary: 12000, paid: 15, unpaid: 0, cut: 0 };
+const DEFAULTS = { order: 1, level: 1, car: 0, birth: 0, wk: 14, mb: 6, have: 0, mon: 2000, tests: 1, mat: 1, course: 1, doula: 0, lact: 1, hotel: 0, event: 0, feed: 1, dia: 1, care: 2, start: 6, salary: 12000, paid: 15, unpaid: 0, cut: 0 };
+/* the limits of every button and slider are the page's own: what the buttons offer and the sliders' ends */
+function limitsFromPage() {
+  const l = {};
+  ["order", "level", "tests", "mat", "course", "doula", "lact", "hotel", "event", "feed", "dia", "care", "paid"].forEach((k) => { l[k] = { in: [...document.querySelectorAll("#" + k + " button")].map((b) => Number(b.dataset.v)) }; });
+  ["car-r:car", "birth-r:birth", "have-r:have", "mon-r:mon", "start-r:start", "sal-r:salary", "unp-r:unpaid", "cut-r:cut", "wk-r:wk"].forEach((p) => {
+    const [id, key] = p.split(":"), r = document.getElementById(id);
+    l[key] = { min: Number(r.min), max: Number(r.max), step: Number(r.step) || 1 };
+  });
+  return l;
+}
+/* someone who came from the public new-baby page: their numbers, once */
+let carried = null;
+try { carried = takeHandoff("baby"); } catch (e) {}
+let S;
+try { S = carried ? restoreBaby(carried, DEFAULTS, limitsFromPage()) : Object.assign({}, DEFAULTS); } catch (e) { S = Object.assign({}, DEFAULTS); }
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 const range = (id, key) => $(id).addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); });

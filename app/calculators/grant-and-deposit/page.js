@@ -1,6 +1,8 @@
 /* The grant-and-deposit page: how much the release grant and the personal deposit are, and what they can be used for. */
 import { money } from "../shared/lib/format.js";
 import { GOALS } from "./goals.js";
+import { takeHandoff } from "../../src/lib/calcHandoff.js";
+import { restoreGrant } from "../shared/lib/restore.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "grant_deposit" }, params)); };
@@ -15,7 +17,11 @@ export const TRACKS = [
   { name: "מסלול אזרחי מפוצל", grant: 228.79, dep: 331.51 },
 ];
 const MIN_MONTHS = 12, CAP = [32, 24]; /* a soldier: up to 32 months, a female soldier: up to 24 */
-const S = { track: 0, female: 0, months: 32 };
+const DEFAULTS = { track: 0, female: 0, months: 32 };
+/* someone who came from the public grant page: their numbers, once */
+let carried = null;
+try { carried = takeHandoff("grant"); } catch (e) {}
+const S = carried ? restoreGrant(carried, DEFAULTS) : Object.assign({}, DEFAULTS);
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 

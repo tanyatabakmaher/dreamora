@@ -1,5 +1,6 @@
 /* The new-baby page, in two parts: what a baby costs until it is home (pregnancy, the birth, equipment) and the first year at home (running costs and income). */
 import { money } from "../app/src/lib/format.js";
+import { saveHandoff } from "../app/src/lib/calcHandoff.js";
 import { mountCookieBar } from "../app/src/components/CookieBar.js";
 import { cost, prep, purchases } from "./model.js";
 
@@ -120,7 +121,11 @@ openStation(0, false);
 render();
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-document.querySelectorAll("[data-signup]").forEach((a) => a.addEventListener("click", () => track("signup_click", { place: a.dataset.signup })));
+document.querySelectorAll("[data-signup]").forEach((a) => a.addEventListener("click", () => {
+  track("signup_click", { place: a.dataset.signup });
+  /* only someone who used the calculator: the app then opens it with these numbers */
+  if (didStart) saveHandoff("baby", S);
+}));
 document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $(a.dataset.go).scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); }));
 let calcSeen = false, saveSeen = false, topSeen = true, endSeen = false;
 function paintSticky() { $("sticky").classList.toggle("on", calcSeen && !saveSeen && !topSeen && !endSeen); }
