@@ -57,3 +57,20 @@ export function saving(S) {
 export function offerTotal(price, minPortions, guests, withVat) {
   return Math.round(price * Math.max(minPortions || 0, guests) * (withVat ? 1 : VAT));
 }
+
+/* the numbers a person filled in on the public wedding page, checked before the calculator uses them: anything unknown or out of range falls back to the default */
+export function restore(raw, def) {
+  const r = raw && typeof raw === "object" ? raw : {};
+  const num = (v, min, max, step, d) => { v = Number(v); return Number.isFinite(v) ? Math.min(max, Math.max(min, Math.round(v / step) * step)) : d; };
+  const out = Object.assign({}, def);
+  if (Object.prototype.hasOwnProperty.call(TYPE, r.type)) out.type = r.type;
+  if (Object.prototype.hasOwnProperty.call(REGION, r.region)) out.region = r.region;
+  if (Object.prototype.hasOwnProperty.call(SEASON, r.season)) out.season = r.season;
+  if (Object.prototype.hasOwnProperty.call(DAY, r.day)) out.day = r.day;
+  out.level = [0, 1, 2].includes(r.level) ? r.level : def.level;
+  out.guests = num(r.guests, 20, 600, 10, TYPE[out.type].guests);
+  out.price = r.price === 0 || r.price === undefined ? 0 : num(r.price, 0, 5000, 5, 0);
+  out.have = num(r.have, 0, 300000, 5000, def.have);
+  out.mon = num(r.mon, 500, 15000, 250, def.mon);
+  return out;
+}

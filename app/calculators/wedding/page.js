@@ -1,11 +1,16 @@
 /* The wedding page: what a wedding costs by portions, type, region, season and weekday, and when saving reaches it. */
 import { money } from "../shared/lib/format.js";
-import { cost, saving, TYPE, offerTotal, portionPrice, hasOwn } from "./model.js";
+import { cost, saving, TYPE, offerTotal, portionPrice, hasOwn, restore } from "./model.js";
+import { takeHandoff } from "../../src/lib/calcHandoff.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "wedding" }, params)); };
 
-const S = { type: "hall", region: "c", season: "p", day: "thu", level: 1, guests: 250, price: 0, have: 0, mon: 5000 };
+const DEFAULTS = { type: "hall", region: "c", season: "p", day: "thu", level: 1, guests: 250, price: 0, have: 0, mon: 5000 };
+/* someone who came from the public wedding page: their numbers, once (a failure leaves the usual defaults) */
+let carried = null;
+try { carried = takeHandoff("wedding"); } catch (e) {}
+const S = carried ? restore(carried, DEFAULTS) : Object.assign({}, DEFAULTS);
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 const range = (id, key) => $(id).addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); });
@@ -91,6 +96,7 @@ function renderOffers() {
   });
 }
 $("offers").addEventListener("input", () => { if (!offerUsed) { offerUsed = true; track("offers_use"); } renderOffers(); });
+if (S.price > 0) $("pr-in").value = String(S.price);
 render();
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");

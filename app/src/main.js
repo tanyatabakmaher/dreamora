@@ -19,6 +19,7 @@ import { createBudgetRepo } from "./services/budgetRepo.js";
 import { createTrackRatesRepo } from "./services/trackRatesRepo.js";
 import { carryingBudgetRepo, carryingGoalsRepo } from "./services/investCarry.js";
 import { setupRates, loadRates, resetRates } from "./components/RateChange.js";
+import { handoffCalc } from "./lib/calcHandoff.js";
 
 import { mountCookieBar } from "./components/CookieBar.js";
 
@@ -111,6 +112,12 @@ function enterApp() {
 }
 function start() {
   signedIn = true;
+  /* came from a public calculator page: open that calculator (it picks up the numbers); a page address of its own is left alone */
+  if (window.location.hash.indexOf("#/") !== 0) {
+    var carried = null;
+    try { carried = handoffCalc(CALC_IDS); } catch (e) {}
+    if (carried) setAddress("#/calculators/" + carried, true);
+  }
   var seen = false;
   try { seen = window.sessionStorage.getItem("budget_prompted") === "1"; } catch (e) {}
   if (seen) { route(); return; }

@@ -2,6 +2,7 @@
 import { money } from "../app/src/lib/format.js";
 import { mountCookieBar } from "../app/src/components/CookieBar.js";
 import { cost, saving, TYPE, offerTotal, portionPrice, hasOwn } from "./model.js";
+import { saveHandoff } from "../app/src/lib/calcHandoff.js";
 
 const $ = (id) => document.getElementById(id);
 const track = (name, params) => { if (window.gtag) window.gtag("event", name, Object.assign({ screen_name: "wedding" }, params)); };
@@ -86,7 +87,11 @@ $("offers").addEventListener("input", () => { if (!offerUsed) { offerUsed = true
 render();
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-document.querySelectorAll("[data-signup]").forEach((a) => a.addEventListener("click", () => track("signup_click", { place: a.dataset.signup })));
+document.querySelectorAll("[data-signup]").forEach((a) => a.addEventListener("click", () => {
+  track("signup_click", { place: a.dataset.signup });
+  /* only someone who used the calculator: the app then opens it with these numbers */
+  if (didStart) saveHandoff("wedding", { type: S.type, region: S.region, season: S.season, day: S.day, level: S.level, guests: S.guests, price: S.price, have: S.have, mon: S.mon });
+}));
 document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $(a.dataset.go).scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); }));
 let calcSeen = false, saveSeen = false, topSeen = true, endSeen = false;
 function paintSticky() { $("sticky").classList.toggle("on", calcSeen && !saveSeen && !topSeen && !endSeen); }
