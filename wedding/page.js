@@ -9,18 +9,17 @@ const track = (name, params) => { if (window.gtag) window.gtag("event", name, Ob
 
 const S = { type: "hall", region: "c", season: "p", day: "thu", level: 1, guests: 250, price: 0, have: 0, mon: 5000 };
 let didStart = false;
+/* calPick: the price shown in the input was picked in the month calendar and follows the estimate */
+let calPick = false, afterRender = () => {};
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 const range = (id, key) => $(id).addEventListener("input", (e) => { S[key] = Number(e.target.value); started(); render(); });
 let ownUsed = false;
-$("pr-in").addEventListener("input", (e) => { S.price = Number(e.target.value) || 0; started(); if (hasOwn(S) && !ownUsed) { ownUsed = true; track("own_price"); } render(); });
+$("pr-in").addEventListener("input", (e) => { calPick = false; S.price = Number(e.target.value) || 0; started(); if (hasOwn(S) && !ownUsed) { ownUsed = true; track("own_price"); } render(); });
 range("g-r", "guests"); range("have-r", "have"); range("mon-r", "mon");
-const seg = (id, key, num) => $(id).addEventListener("click", (e) => {
-  const b = e.target.closest("button"); if (!b || b.disabled) return;
-  S[key] = num ? Number(b.dataset.v) : b.dataset.v;
-  if (key === "type") { S.guests = TYPE[S.type].guests; S.price = 0; $("pr-in").value = ""; }
-  started(); track(key + "_pick", { v: S[key] }); render();
+$("level").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  S.level = Number(b.dataset.v); started(); track("level_pick", { v: S.level }); render();
 });
-seg("type", "type"); seg("region", "region"); seg("level", "level", true); seg("season", "season"); seg("day", "day");
 
 const fill = (r, v) => { r.value = v; r.style.setProperty("--p", (v - r.min) / (r.max - r.min) * 100 + "%"); };
 function whenText(need) {
@@ -35,14 +34,18 @@ function render() {
   const dest = S.type === "dest";
   fill($("g-r"), S.guests); fill($("have-r"), S.have); fill($("mon-r"), S.mon);
   $("g-v").textContent = S.guests.toLocaleString("en-US"); $("have-v").textContent = money(S.have); $("mon-v").textContent = money(S.mon);
-  ["type", "region", "level", "season", "day"].forEach((k) => pressed(k, k));
+  pressed("level", "level");
   const own = hasOwn(S), est = portionPrice(Object.assign({}, S, { price: 0 }));
-  ["region", "season", "day"].forEach((id) => document.querySelectorAll("#" + id + " button").forEach((b) => { b.disabled = dest || own; }));
-  $("pr-l").textContent = dest ? "מחיר לאורח" : "מחיר מנה באולם";
+  $("pr-l").textContent = dest ? "מחיר לאורח" : "מחיר מנה " + { hall: "באולם", garden: "בגן אירועים", small: "בחתונה קטנה" }[S.type];
   $("pr-in").placeholder = String(est); $("pr-u").textContent = dest ? "₪ לאורח" : "₪ למנה";
   $("pr-h").innerHTML = own
-    ? "משתמשים במחיר שהזנתם. הוא כבר כולל אזור, עונה ויום, ולכן הם לא משפיעים. יש כמה הצעות? <a href=\"#compare\">להשוואה ביניהן</a>"
+    ? "משתמשים במחיר שהזנתם, ולכן החודש, היום והאזור לא משנים אותו. לחיצה בלוח תחזיר את ההערכה. יש כמה הצעות? <a href=\"#compare\">להשוואה ביניהן</a>"
     : "יש הצעת מחיר מהאולם? הזינו אותה. ריק? משתמשים בהערכה שלנו, " + money(est) + (dest ? " לאורח" : " למנה") + ", לפי הבחירות.";
+  if (calPick) {
+    $("pr-in").value = String(est);
+    $("pr-h").textContent = "המחיר נבחר בלוח החודשים, " + money(est) + " למנה. הוא מתעדכן לפי עונה, יום ואזור. יש הצעה מהאולם? הקלידו אותה במקומו.";
+  }
+  afterRender();
   const c = cost(S), total = c.total;
   $("o-total").textContent = money(total); $("st-total").textContent = money(total);
   $("o-venue").textContent = money(c.venue); $("o-prod").textContent = money(c.prod); $("o-per").textContent = money(c.per);
@@ -107,3 +110,63 @@ let viewSent = false;
 const pageView = () => { if (!viewSent && window.gtag) { viewSent = true; track("page_view"); } };
 pageView();
 document.addEventListener("click", (e) => { if (e.target.closest(".cookie-yes")) pageView(); });
+
+/* month calendar: price per portion by wedding type, month, day and region. A pick here fills the calculator. */
+(function () {
+  const root = $("mc-cal"); if (!root) return;
+  const months = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
+  const SEASONS = "wwmmppmmppww", names = { c: "מרכז", s: "שרון וירושלים", p: "צפון ודרום" };
+  const M = { m: 4, day: "thu", region: "c", type: "hall" };
+  const TYPES = { hall: "באולם סטנדרטי", garden: "בגן אירועים", small: "בחתונה קטנה" };
+  const lead = $("mc-lead"), types = $("mc-types");
+  const guests = () => (M.type === S.type ? S.guests : TYPE[M.type].guests);
+  const at = (m, region) => Object.assign({}, S, { type: M.type, guests: guests(), price: 0, season: SEASONS[m], day: M.day, region });
+  const nis = (n) => n.toLocaleString("en-US") + "\u00a0₪";
+  function draw() {
+    /* the calendar is the calculator's own control, so it always shows the state */
+    const dest = S.type === "dest";
+    if (!dest) M.type = S.type;
+    $("mc-cal").hidden = dest; $("mc-dest").hidden = !dest; lead.hidden = dest;
+    M.day = S.day; M.region = S.region;
+    if (SEASONS[M.m] !== S.season) M.m = SEASONS.indexOf(S.season);
+    root.querySelectorAll("[data-d]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === M.day)));
+    root.querySelectorAll(".mc-m").forEach((b) => {
+      const m = Number(b.dataset.m);
+      b.setAttribute("aria-pressed", String(m === M.m));
+      b.querySelector("b").textContent = nis(portionPrice(at(m, M.region)));
+    });
+    types.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === S.type)));
+    const low = portionPrice(Object.assign(at(0, "p"), { day: "thu" })), high = portionPrice(Object.assign(at(4, "c"), { day: "thu" }));
+    lead.innerHTML = "מחיר מנה " + TYPES[M.type] + " לכל חודש בשנה. ההערכה ביום חמישי: מ-<b class=\"lo\">" + nis(low) + "</b> (צפון ודרום, בחורף) עד <b class=\"hi\">" + nis(high) + "</b> (מרכז, בשיא)." + (M.type === "small" ? " המחיר לחתונה קטנה הוא הנחה שלנו, לא טווח שפורסם." : "") + " בוחרים יום וחודש, ורואים את מחירי שלושת האזורים.";
+    const top = portionPrice(at(M.m, "c"));
+    root.querySelectorAll(".mc-r").forEach((b) => {
+      const p = portionPrice(at(M.m, b.dataset.r));
+      b.setAttribute("aria-pressed", String(b.dataset.r === M.region));
+      b.querySelector("u").style.width = (p / top) * 100 + "%";
+      b.querySelector("b").textContent = nis(p);
+    });
+    $("mc-h").textContent = "חתונה ב" + months[M.m] + ": איפה מתחתנים?";
+  }
+  function apply() {
+    calPick = true;
+    Object.assign(S, { guests: guests(), type: M.type, price: 0, season: SEASONS[M.m], day: M.day, region: M.region });
+    $("pr-in").value = "";
+    started(); render();
+  }
+  types.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const type = b.dataset.t; track("type_pick", { v: type });
+    if (type !== "dest") { M.type = type; apply(); return; }
+    calPick = false; Object.assign(S, { type, guests: TYPE[type].guests, price: 0 }); $("pr-in").value = ""; started(); render();
+  });
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.m !== undefined) { M.m = Number(b.dataset.m); track("month_pick", { v: M.m + 1 }); }
+    else if (b.dataset.d) M.day = b.dataset.d;
+    else M.region = b.dataset.r;
+    /* apply() renders, and render syncs from S, so S must hold the new pick first */
+    apply();
+  });
+  afterRender = draw;
+  draw();
+})();
