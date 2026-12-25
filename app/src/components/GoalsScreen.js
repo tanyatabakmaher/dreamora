@@ -86,7 +86,7 @@ export function createGoalsScreen(o) {
   el.insertBefore(header.el, el.firstChild);
   var pageLoad = pageLoader(el, "loading.goals");
   o.auth.getProfile().then(function (p) { profile = p; header.setProfile(p); if (typeof list !== "undefined" && loaded) list.render(goals); }).catch(function () {});
-  var goals = [], loaded = false; /* loaded: the first goals load has finished (until then the list shows the loader) */
+  var goals = [], goalsFailed = false, loaded = false; /* loaded: the first goals load has finished (until then the list shows the loader) */
   var list = createGoalList({
     canShare: function () { return !!o.sharing; },
     canDiscover: function () { return !!o.repo.searchPublicOthers; },
@@ -184,9 +184,12 @@ export function createGoalsScreen(o) {
     saving.then(function () { sync(); showSuccess(done, g); }, function () {});
   }
   /* Free budget for the new-goal dialogs: what the user has and saves, and what the other goals already use (null without a budget). */
-  var budgetData = null, budgetKnown = false, onbKey = "";
+  var budgetData = null, budgetKnown = false, onbKey = "", budgetSeq = 0;
   function loadBudget() {
-    if (o.budgetRepo) o.budgetRepo.load().then(function (b) {
+    if (!o.budgetRepo) return Promise.resolve();
+    var mine = ++budgetSeq; /* only the newest answer counts */
+    return o.budgetRepo.load().then(function (b) {
+      if (mine !== budgetSeq) return;
       budgetData = b || null; budgetKnown = true;
       /* with no goals the two-step card depends on the budget: redraw only when what it shows changed (a redraw would reset a public-goals search) */
       var key = isEmptyBudget(budgetData) + ":" + (budgetData ? Number(budgetData.saving) + "/" + Number(budgetData.pool) : "");
@@ -255,8 +258,8 @@ export function createGoalsScreen(o) {
   var fab = el.querySelector("#gs-fab");
   fab.addEventListener("click", function () { startGoal(this, null); });
   /* Invitations sent to this email before there was an account become notifications first, then everything loads. */
-  (o.sharing ? o.sharing.syncRequests().catch(function () {}) : Promise.resolve()).then(function () { return Promise.all([
-    o.repo.load().catch(function () { showToast(S["load.failed"]); return []; }),
+  var ready = (o.sharing ? o.sharing.syncRequests().catch(function () {}) : Promise.resolve()).then(function () { return Promise.all([
+    o.repo.load().catch(function () { goalsFailed = true; showToast(S["load.failed"]); return []; }),
     o.notifRepo.load().catch(function () { return []; })
   ]); }).then(function (r) {
     goals = r[0]; notifications = r[1]; loaded = true;
@@ -269,6 +272,15 @@ export function createGoalsScreen(o) {
     /* Public goals of other users (random, up to 10) appear under the "public" filter; a failure just leaves them out. */
     if (o.repo.loadPublicOthers) o.repo.loadPublicOthers().then(function (others) { list.setOthers(others); }).catch(function () {});
   });
+  /* The first budget was just saved in the sheet over this page: show it, and with no goals yet go straight on to the first goal. */
+  function budgetSaved() {
+    Promise.all([ready, summary.load(), loadBudget()]).then(function () {
+      if (!el.isConnected || goals.length || goalsFailed || isEmptyBudget(budgetData)) return;
+      if (chooser.isOpen() || form.isOpen() || planFlow.isOpen() || notifScreen.isOpen()) return;
+      var add = [el.querySelector("#gs-add"), fab].filter(function (b) { return b.offsetParent !== null; })[0];
+      startGoal(add || null, null);
+    });
+  }
   /* With a server, new invitations and changes made by others appear when the person comes back to the app. */
   function onVisible() {
     if (document.visibilityState !== "visible" || form.isOpen() || !o.sharing) return;
@@ -277,5 +289,5 @@ export function createGoalsScreen(o) {
     reloadGoals();
   }
   if (o.sharing) document.addEventListener("visibilitychange", onVisible);
-  return { el: el, destroy: function () { document.removeEventListener("visibilitychange", onVisible); notifScreen.destroy(); chooser.destroy(); planFlow.destroy(); form.destroy(); confirm.destroy(); fitConfirm.destroy(); pauseConfirm.destroy(); help.destroy(); profileDialog.destroy(); summary.destroy(); if (invest) invest.destroy(); header.destroy(); el.remove(); } };
+  return { el: el, budgetSaved: budgetSaved, destroy: function () { document.removeEventListener("visibilitychange", onVisible); notifScreen.destroy(); chooser.destroy(); planFlow.destroy(); form.destroy(); confirm.destroy(); fitConfirm.destroy(); pauseConfirm.destroy(); help.destroy(); profileDialog.destroy(); summary.destroy(); if (invest) invest.destroy(); header.destroy(); el.remove(); } };
 }
