@@ -126,7 +126,10 @@ function start() {
     try { window.sessionStorage.setItem("budget_prompted", "1"); } catch (e) {}
     var home = window.location.hash.indexOf("#/") !== 0; /* the sheet belongs over the goals only */
     route();
-    if (!b && home) createBudgetDialog({ budgetRepo: repo, onDone: function () {} }).open();
+    if (!b && home) createBudgetDialog({ budgetRepo: repo, onDone: function (saved) {
+      /* the goals page under the sheet was drawn before there was a budget */
+      if (saved && current && current.budgetSaved) current.budgetSaved();
+    } }).open();
   }).catch(function () { route(); });
 }
 
