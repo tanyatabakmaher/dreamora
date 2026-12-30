@@ -1,0 +1,126 @@
+/* The family trip page. It uses the same stylesheets as the bar mitzvah page (bm.css) and adds only what is new here: region cards, city chips,
+   the month tiles (as in the wedding page), option buttons, and a table with groups. */
+
+/* regions: six cards, two columns on a phone, three on a wide screen */
+.ft-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 600px) { .ft-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ft-cat { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-height: 92px; padding: 10px 12px; font: inherit; text-align: start; cursor: pointer; color: var(--text-primary); background: var(--surface-2); border: 1px solid var(--border); border-top: 4px solid var(--c); border-radius: 14px; transition: border-color .15s, background .15s, transform .12s; }
+.ft-cat:hover { transform: translateY(-1px); border-color: var(--c); }
+.ft-cat i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #10202f; }
+.ft-cat b { font-size: 15px; line-height: 1.25; }
+.ft-cat small, .ft-cat .ft-h { font-size: 12px; line-height: 1.35; color: var(--text-secondary); }
+.ft-cat[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 16%, var(--surface-2)); border-color: var(--c); box-shadow: 0 0 0 1px var(--c) inset; }
+
+/* the cities of the chosen region */
+.ft-city { margin-top: 4px; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.05); border-top: 3px solid var(--c, #5ccfe6); }
+.ft-tip { margin: 0 0 10px; font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
+.ft-cities { display: flex; flex-wrap: wrap; gap: 8px; }
+.ft-cities button { min-height: 44px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; color: var(--c); background: var(--surface-1); border: 1px solid var(--c); border-radius: 99px; transition: background .15s, transform .12s; }
+.ft-cities button:hover { background: var(--surface-2); transform: translateY(-1px); }
+.ft-cities button[aria-pressed="true"] { background: var(--c); color: #1b2433; }
+.ft-cities button:focus-visible, .ft-cat:focus-visible, .ft-opt:focus-visible, .mc-m:focus-visible { outline: 2px solid #5ccfe6; outline-offset: 2px; }
+.ft-city .bz-hint { margin-top: 10px; }
+
+/* month tiles, as in the wedding page: outlined in the colour of the season */
+.mc { padding: 14px; background: var(--bg-app); border: 1px solid var(--border); border-radius: var(--radius-card); }
+.mc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 760px) { .mc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mc-m { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 9px 2px; font: inherit; text-align: center; cursor: pointer; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--k); border-top: 4px solid var(--k); border-radius: var(--radius-control); }
+.mc-m span { font-size: 14px; font-weight: 700; }
+.mc-m b { font-size: 14px; color: var(--text-primary); }
+.mc-l { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; width: 100%; padding: 0 8px; font-style: normal; }
+.mc-l i { font-style: normal; font-size: 11px; color: var(--text-secondary); }
+.mc-m small { font-size: 11.5px; font-weight: 600; color: var(--k); }
+.mc-m[aria-pressed="true"] { background: var(--surface-2); box-shadow: 0 0 0 1px var(--k); }
+.mc-m.s0 { --k: #7be0c0; } .mc-m.s1 { --k: #5fb0ff; } .mc-m.s2 { --k: #f5c26b; } .mc-m.s3 { --k: #ff9ec7; }
+.mc-note { margin: 10px 0 0; text-align: center; font-size: 12px; color: var(--text-muted); }
+.ft-key { display: flex; justify-content: center; gap: 16px; margin: 0; font-size: 12px; font-weight: 600; }
+.ft-key span { color: var(--k); }
+
+/* option buttons: lodging, food, car, pace */
+.ft-sub { margin: 6px 0 0; font-size: 15px; color: var(--text-primary); }
+.ft-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 600px) { .ft-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ft-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; text-align: start; min-height: 74px; }
+.ft-opt b { font-size: 15px; }
+.ft-opt .ft-pr { margin-top: auto; padding-top: 4px; font-size: 13px; color: var(--accent-gold); font-weight: 700; }
+.ft-opt[disabled] { opacity: .4; cursor: not-allowed; }
+.ft-ck { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); cursor: pointer; }
+.ft-ck > span:last-child { display: flex; flex-direction: column; font-weight: 700; }
+.ft-ck small { font-weight: 400; font-size: 12.5px; color: var(--text-secondary); }
+.ft-ck input { position: absolute; opacity: 0; pointer-events: none; }
+.ft-ck .ck { flex: none; width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 6px; display: grid; place-items: center; }
+.ft-ck input:checked + .ck { background: var(--accent-gold); border-color: var(--accent-gold); }
+.ft-ck input:checked + .ck::after { content: ""; width: 5px; height: 10px; border: solid #10202f; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.ft-ck input:focus-visible + .ck { outline: 2px solid #5ccfe6; outline-offset: 2px; }
+.bz #level .pick { color: var(--lv); }
+.bz .ctl.g.in { --k: #b79cff; } .bz .ctl.n { --k: #5fb0ff; } .bz .ctl.b { --k: #f5c26b; } .bz .ctl.p { --k: #ff9ec7; }
+#who-h, #nights-h, #bags-h, #lodge-h, #car-h, #city-h { }
+
+/* the three tabs of ages */
+.ft-vs .vs-tabs { grid-template-columns: repeat(3, 1fr); }
+#vs-a:checked ~ .vs-tabs [for="vs-a"], #vs-b:checked ~ .vs-tabs [for="vs-b"], #vs-c:checked ~ .vs-tabs [for="vs-c"] { background: #4f7299; color: #fff; font-weight: 700; }
+#vs-a:focus-visible ~ .vs-tabs [for="vs-a"], #vs-b:focus-visible ~ .vs-tabs [for="vs-b"], #vs-c:focus-visible ~ .vs-tabs [for="vs-c"] { outline: 2px solid #5ccfe6; outline-offset: 2px; }
+#vs-a:checked ~ .vs-a, #vs-b:checked ~ .vs-b, #vs-c:checked ~ .vs-c { display: block; }
+.ft-vs .vs-l li b { margin-inline-start: auto; text-align: end; font-size: 14px; max-width: 55%; }
+
+/* tables with groups, the season table, lists in the folds */
+.ft-nt tr.grp th { text-align: start; color: var(--k); font-size: 15px; padding-top: 14px; border-bottom: 2px solid var(--k); }
+.ft-nt th small { display: block; font-weight: 400; font-size: 12px; color: var(--text-secondary); }
+.ft-nt td em { color: var(--text-muted); font-style: normal; }
+.ft-nt td[data-l="מקובל"] b { color: var(--accent-gold); }
+.ft-season td { text-align: center; }
+.ft-season td span { display: inline-block; min-width: 56px; padding: 2px 8px; border-radius: 99px; font-size: 12.5px; font-weight: 700; color: #10202f; background: var(--k); }
+.ft-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.ft-list li { padding: 10px 12px; font-size: 14px; line-height: 1.55; background: var(--bg-app); border: 1px solid var(--border); border-radius: 12px; }
+.ft-list li b { display: block; color: var(--accent-gold); }
+.ft-srcs li { font-size: 13px; color: var(--text-secondary); }
+@media (max-width: 599px) {
+  .ft-nt tbody tr.grp { display: block; padding: 0; border: 0; }
+  .ft-nt tbody tr.grp th { display: block; }
+  .ft-season tbody tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ft-season tbody th { grid-column: 1 / -1; }
+  .ft-season td::before { text-align: center; }
+}
+
+/* the panel of the chosen month: flights by passenger, a night in every lodging type */
+.mc-d { margin-top: 12px; padding: 12px; background: var(--surface-1); border: 1px solid var(--border); border-top: 4px solid var(--k, #5fb0ff); border-radius: var(--radius-card); }
+.mc-d.s0 { --k: #7be0c0; } .mc-d.s1 { --k: #5fb0ff; } .mc-d.s2 { --k: #f5c26b; } .mc-d.s3 { --k: #ff9ec7; }
+.mc-d h4 { margin: 0 0 8px; font-size: 16px; color: var(--k); }
+.mc-d h5 { margin: 0 0 6px; font-size: 13px; color: var(--text-secondary); font-weight: 600; }
+.ft-dg { display: grid; gap: 14px; }
+@media (min-width: 760px) { .ft-dg { grid-template-columns: 1fr 1.4fr; gap: 24px; } }
+.ft-dg p { display: flex; justify-content: space-between; margin: 0; padding: 6px 0; font-size: 14px; border-bottom: 1px solid var(--border); }
+.ft-dg p.tot { font-weight: 700; border: 0; } .ft-dg p.tot b { color: var(--accent-gold); }
+.ft-bar { display: grid; grid-template-columns: 96px minmax(0, 1fr) 64px; align-items: center; gap: 10px; min-height: 34px; font-size: 13px; color: var(--text-secondary); }
+.ft-bar i { display: block; height: 10px; border-radius: 99px; background: var(--bg-app); }
+.ft-bar u { display: block; height: 100%; border-radius: 99px; background: var(--k); text-decoration: none; transition: width .3s; }
+.ft-bar b { font-size: 14px; color: var(--text-primary); }
+.ft-bar.on { color: var(--text-primary); font-weight: 700; } .ft-bar.on b { color: var(--k); }
+.ft-gap { margin: 10px 0 0; font-size: 12.5px; color: var(--text-secondary); }
+
+/* a destination of their own */
+.ft-cities button.own { border-style: dashed; }
+.ft-custom { display: grid; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.ft-custom[hidden] { display: none; }
+.ft-f { display: grid; gap: 4px; font-size: 14px; }
+.ft-f span { color: var(--text-secondary); }
+.ft-f input { width: 100%; min-height: 44px; padding: 0 12px; font: inherit; color: var(--text-primary); background: var(--bg-app); border: 1px solid var(--border); border-radius: var(--radius-control); }
+.ft-f input:focus-visible { outline: 2px solid #5ccfe6; outline-offset: 2px; }
+
+/* small flags. Windows shows no flag emoji, so a Twemoji flags font (CC-BY 4.0, Twitter / the Twemoji authors) is served from this site for them only. */
+@font-face { font-family: "Twemoji Flags"; src: url(flags.woff2) format("woff2"); font-display: swap; unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E007F; }
+.fl { font-family: "Twemoji Flags", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 1.1em; line-height: 1; letter-spacing: 0; }
+.ft-cities button .fl { margin-inline-end: 6px; vertical-align: -1px; }
+.ft-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+.ft-cat .ft-fl { display: flex; gap: 2px; font-size: 15px; }
+.ft-nt th .fl { margin-inline-end: 6px; }
+
+/* flight time of a region: plane, hours, and a bar whose length is the longest flight of the region relative to 13 hours (the longest of all). One neutral colour, so length is the only signal. */
+.ft-cat { min-height: 116px; }
+.ft-cat b { margin-top: 2px; }
+.ft-h { display: flex; flex-direction: column; gap: 5px; width: 100%; margin-top: auto; padding-top: 6px; color: var(--text-secondary); }
+.ft-hl { display: flex; align-items: center; gap: 6px; }
+.ft-hl b { margin: 0; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+.ft-hb { display: block; height: 6px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
+.ft-hb span { display: block; height: 100%; border-radius: 99px; background: #8FB8E8; }
