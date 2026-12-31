@@ -20,19 +20,28 @@ export const SEASON_NAMES = ["זול", "רגיל", "יקר", "שיא"];
 export const LODGE = {
   hostel: { n: "אכסנייה", d: "חדר משפחתי פשוט", m: 0.55 },
   apt: { n: "דירה", d: "מטבח, מקום לכולם", m: 1 },
-  h3: { n: "מלון 3 כוכבים", d: "חדר משפחתי", m: 1.25 },
-  h4: { n: "מלון 4 כוכבים", d: "חדר משפחתי או סוויטה", m: 1.7 },
-  ai: { n: "הכל כלול", d: "אוכל ושתייה במלון", m: 1.9 }
+  h3: { n: "מלון 3 כוכבים", d: "חדר משפחתי", m: 1.4 },
+  h4: { n: "מלון 4 כוכבים", d: "חדר משפחתי או סוויטה", m: 2.1 },
+  h5: { n: "מלון 5 כוכבים", d: "סוויטה או חדר משפחתי גדול", m: 3.4 }
+};
+/* meals per day. s: the hotel charges this much more for the room. f: the share of the food budget still spent outside.
+   Booking.com, a 5-star family room in Crete, May 2027: half board +12% over breakfast, all-inclusive +35% over breakfast. */
+export const MEAL = {
+  none: { n: "בלי ארוחות", d: "מחיר חדר בלבד", s: 1, f: 1 },
+  bb: { n: "ארוחת בוקר", d: "ארוחה אחת ביום", s: 1.08, f: 0.8 },
+  hb: { n: "חצי פנסיון", d: "בוקר וערב", s: 1.21, f: 0.55 },
+  ai: { n: "הכל כלול", d: "שלוש ארוחות ושתייה", s: 1.46, f: 0.25 }
 };
 export const FOOD = {
   cook: { n: "מבשלים", d: "בעיקר בדירה", m: 0.6 },
   mix: { n: "מעורב", d: "ארוחה אחת בחוץ ביום", m: 1 },
   rest: { n: "מסעדות", d: "רוב הארוחות בחוץ", m: 1.55 }
 };
-export const AI_FOOD = 0.25; /* what is still spent outside an all-inclusive hotel */
 export const PACE = [{ n: "רגוע", k: 0.5 }, { n: "מקובל", k: 1 }, { n: "עמוס", k: 1.5 }]; /* paid attractions per day */
 export const PARK_DAY = 2200; /* a big amusement park, one day, a family of four: "thousands of shekels a day" (Bizportal), the number is ours */
 
+export const MOVE = { walk: { n: "ברגל", d: "בלי תחבורה" }, transit: { n: "תחבורה ציבורית", d: "אוטובוסים, רכבות ומטרו" }, taxi: { n: "מוניות", d: "מונית בכל נסיעה" }, car: { n: "רכב שכור", d: "שכירות, דלק וחניה" } };
+export const TAXI = 2.2; /* est: a taxi day costs about 2.2 times the public transport day of the same family, a cab seats four */
 export const CAR = { rent: 300, extra: 100, seat: 25 }; /* per day: rental (Bizportal), fuel and parking (est), a child seat (est) */
 export const TRANSFERS = 400; /* airport parking or taxi at home, and from the airport there (est) */
 
@@ -62,11 +71,11 @@ export const CATS = {
 };
 
 /* the cities. fu: round-trip fare per adult in dollars at a regular month (src: where it is published; est: our estimate).
-   l, d: lodging and food factors against the region. car: a car is the usual way to get around. ai: all-inclusive hotels exist. */
+   l, d: lodging and food factors against the region. car: a car is the usual way to get around. ai: all-inclusive hotels are common (otherwise they are rare, not missing). */
 export const CITIES = [
   { id: "athens", cat: "greece", n: "אתונה", fu: 284, src: "bizportal-1", l: 1, d: 1, car: false, ai: false },
   { id: "thess", cat: "greece", n: "סלוניקי", fu: 300, l: 0.9, d: 0.95, car: false, ai: false },
-  { id: "crete", cat: "greece", n: "רודוס וכרתים", fu: 330, l: 1.1, d: 1.05, car: true, ai: true },
+  { id: "crete", cat: "greece", n: "רודוס וכרתים", fu: 330, l: 0.8, d: 1.05, car: true, ai: true },
   { id: "cyprus", cat: "greece", n: "קפריסין", fu: 250, l: 1.1, d: 1, car: true, ai: true },
   { id: "budapest", cat: "easteu", n: "בודפשט", fu: 215, src: "ice-1", l: 1, d: 1, car: false, ai: false },
   { id: "prague", cat: "easteu", n: "פראג", fu: 310, src: "ice-1", l: 1.1, d: 1.05, car: false, ai: false },
@@ -125,7 +134,7 @@ export const ESTA = 40.62;
 
 const r10 = (x) => Math.round(x / 10) * 10;
 
-/* S: { adults, kids, infants, nights, month (0-11), cat, city, lodge, food, car, pace, park, bags, trolley, have, year (calendar year of the trip) } */
+/* S: { adults, kids, infants, nights, month (0-11), cat, city, lodge, food, car, pace, park, bags, trolleys, have, year (calendar year of the trip) } */
 export const payers = (S) => S.adults + S.kids;
 export const people = (S) => S.adults + S.kids + S.infants;
 export const portions = (S) => S.adults * PORTION.adult + S.kids * PORTION.kid + S.infants * PORTION.infant;
@@ -134,39 +143,46 @@ export const seasonIdx = (S) => CATS[S.cat].idx[S.month];
 
 export function lodgeOk(S, type) {
   const c = cityOf(S.city, S);
-  if (type === "ai") return !!c.ai;
   return true;
 }
+/* a hostel serves breakfast at most, an apartment no meals. half board and all-inclusive are hotel plans. */
+export const mealOk = (S, type) => type === "none" || (type === "bb" ? S.lodge !== "apt" : S.lodge !== "apt" && S.lodge !== "hostel");
+export const mealRare = (S, type) => type === "ai" && !cityOf(S.city, S).ai;
 export const foodOk = (S, type) => type !== "cook" || S.lodge === "hostel" || S.lodge === "apt";
 /* a choice that does not fit the city or the lodging falls back to the nearest one that does */
 export function fit(S) {
   const o = Object.assign({}, S);
   if (!lodgeOk(o, o.lodge)) o.lodge = "h3";
+  if (!mealOk(o, o.meal)) o.meal = "none";
   if (!foodOk(o, o.food)) o.food = "mix";
   return o;
 }
 
 export const defaultBags = (S) => Math.max(1, Math.ceil(payers(S) / 2));
 
+/* baggage: checked bags and trolleys (a trolley per passenger with a seat, at most). Long-haul: a bag per passenger is in the ticket. */
+export function baggage(S) {
+  const city = cityOf(S.city, S), long = CATS[S.cat].long, n = payers(S), tr = Math.min(n, S.trolleys || 0);
+  const bagUnit = (long ? BAG.extra : BAG.short) * 2 * FX.usd;
+  const bags = long ? Math.max(0, S.bags - n) * bagUnit : S.bags * bagUnit;
+  const trUnit = long ? (city.thai ? BAG.trolleyThai * FX.usd : 0) : BAG.trolley * 2 * FX.usd;
+  return { bags, trolleys: tr * trUnit, bagUnit, trUnit, long, free: long ? n : 0, max: n };
+}
+
 export function cost(input) {
   const S = fit(input), cat = CATS[S.cat], city = cityOf(S.city, S), idx = seasonIdx(S);
   const days = S.nights + 1;
   const fare = city.fu * FX.usd * SEASON_FLIGHT[idx] * (S.adults * FARE.adult + S.kids * FARE.kid + S.infants * FARE.infant);
 
-  /* baggage: checked bags and, if asked, a trolley for every passenger with a seat */
-  let bags;
-  if (cat.long) {
-    const extra = Math.max(0, S.bags - payers(S));
-    bags = extra * BAG.extra * 2 * FX.usd;
-    if (S.trolley) bags += payers(S) * (city.thai ? BAG.trolleyThai : 0) * FX.usd;
-  } else {
-    bags = S.bags * BAG.short * 2 * FX.usd + (S.trolley ? payers(S) * BAG.trolley * 2 * FX.usd : 0);
-  }
+  const bg = baggage(S), bags = bg.bags + bg.trolleys;
 
-  const lodge = rooms(S) * S.nights * cat.lodge * city.l * LODGE[S.lodge].m * SEASON_STAY[idx];
-  const food = days * cat.food * city.d * FOOD[S.food].m * (S.lodge === "ai" ? AI_FOOD : 1) * portions(S) / FAMILY4;
-  const around = S.car
+  const lodge = rooms(S) * S.nights * cat.lodge * city.l * LODGE[S.lodge].m * SEASON_STAY[idx] * MEAL[S.meal || "none"].s;
+  const food = days * cat.food * city.d * FOOD[S.food].m * MEAL[S.meal || "none"].f * portions(S) / FAMILY4;
+  const mv = S.move || (S.car ? "car" : "transit");
+  const around = mv === "car"
     ? days * (CAR.rent + CAR.extra + CAR.seat * Math.min(3, S.kids + S.infants))
+    : mv === "walk" ? 0
+    : mv === "taxi" ? days * cat.transit * TAXI * Math.max(1, Math.ceil(payers(S) / 4))
     : days * cat.transit * Math.max(0.5, payers(S) / 4);
   const attr = days * PACE[S.pace].k * cat.attr * (S.adults * PORTION.adult + S.kids * PORTION.kid)
     + S.park * PARK_DAY * portions(S) / FAMILY4;
@@ -183,7 +199,7 @@ export function cost(input) {
 export const LEVELS = ["חסכוני", "מקובל", "מושקע"];
 export function level(l, over) {
   const city = over && over.city ? cityOf(over.city) : null;
-  const base = [{ lodge: "apt", food: "cook", pace: 0 }, { lodge: "h3", food: "mix", pace: 1 }, { lodge: "h4", food: "rest", pace: 2 }][l];
+  const base = [{ lodge: "apt", meal: "none", food: "cook", pace: 0 }, { lodge: "h3", meal: "none", food: "mix", pace: 1 }, { lodge: "h4", meal: "none", food: "rest", pace: 2 }][l];
   return Object.assign({}, base, { car: city ? (l === 0 ? false : city.car) : false });
 }
 
@@ -194,7 +210,7 @@ export const DEFAULT_MONTH = { greece: 4, easteu: 4, caucasus: 4, westeu: 4, gul
 export function preset(cityId, lv = 1, over) {
   const city = cityOf(cityId), S = {
     adults: 2, kids: 2, infants: 0, nights: NIGHTS[city.cat], month: DEFAULT_MONTH[city.cat], cat: city.cat, city: cityId,
-    park: 0, trolley: false, have: 0, year: 2027
+    park: 0, trolleys: 0, have: 0, year: 2027
   };
   S.bags = defaultBags(S);
   return Object.assign(S, level(lv, { city: cityId }), over);
