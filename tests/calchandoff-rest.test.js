@@ -1,8 +1,9 @@
 /* The numbers carried from the public trip, grant, home, baby and mitzvah pages are checked and held in range. */
 import assert from "node:assert";
-import { restoreState, restoreTrip, restoreGrant, restoreHome, restoreBaby, restoreMitzvah, clampNum } from "../app/calculators/shared/lib/restore.js";
+import { restoreState, restoreTrip, restoreGrant, restoreHome, restoreBaby, restoreMitzvah, restoreFamily, clampNum } from "../app/calculators/shared/lib/restore.js";
 import { DESTS } from "../app/calculators/post-army-trip/data.js";
 import { preset, ADDONS, cost } from "../app/calculators/bar-mitzvah/model.js";
+import { preset as fpreset, cost as fcost } from "../app/calculators/family-trip/model.js";
 
 assert.strictEqual(clampNum(120, 0, 100, 10, 5), 100); assert.strictEqual(clampNum(-3, 0, 100, 10, 5), 0); assert.strictEqual(clampNum(47, 0, 100, 10, 5), 50);
 for (const bad of ["x", NaN, Infinity, null, undefined, {}, [], true]) assert.strictEqual(clampNum(bad, 0, 100, 1, 7), 7);
@@ -58,6 +59,20 @@ assert.strictEqual(mb.adults, 0); assert.strictEqual(mb.kids, 200); assert.stric
 junk.forEach((j) => { const r = restoreMitzvah(j, M); assert.deepStrictEqual(r, M); });
 assert.ok(Number.isFinite(cost(restoreMitzvah({ type: "syn", kid: "bat", on: { dj: true } }, M)).total)); /* the result always prices */
 console.log("ok   mitzvah");
+
+/* family trip */
+const F = Object.assign(fpreset("athens", 1), { lv: 1, bagsAuto: true }); F.move = "transit";
+const fm = restoreFamily({ city: "rome", nights: 9, month: 6, lodge: "h4", meal: "hb", food: "rest", move: "taxi", pace: 2, lv: -1, adults: 3, kids: 1, infants: 1, bags: 4, bagsAuto: false, trolleys: 2, evil: 1 }, F);
+assert.strictEqual(fm.city, "rome"); assert.strictEqual(fm.cat, "westeu"); assert.strictEqual(fm.nights, 9); assert.strictEqual(fm.month, 6); assert.strictEqual(fm.lodge, "h4"); assert.strictEqual(fm.meal, "hb");
+assert.strictEqual(fm.move, "taxi"); assert.strictEqual(fm.adults, 3); assert.strictEqual(fm.infants, 1); assert.strictEqual(fm.bags, 4); assert.strictEqual(fm.bagsAuto, false); assert.strictEqual(fm.evil, undefined);
+const fb = restoreFamily({ city: "__proto__", cat: "x", nights: 99, month: -4, lodge: "palace", meal: "x", move: "rocket", pace: 9, lv: 7, adults: 0, kids: 99, infants: 9, bags: -1, trolleys: 1e9 }, F);
+assert.strictEqual(fb.city, "athens"); assert.strictEqual(fb.nights, 21); assert.strictEqual(fb.month, 0); assert.strictEqual(fb.lodge, "h3"); assert.strictEqual(fb.move, "transit"); assert.strictEqual(fb.adults, 1); assert.strictEqual(fb.kids, 6); assert.strictEqual(fb.infants, 3);
+const fc = restoreFamily({ city: "custom", cat: "usa", custom: { n: "x".repeat(99), fu: 99999, lodge: -5, food: "a" }, move: "car" }, F);
+assert.strictEqual(fc.city, "custom"); assert.strictEqual(fc.custom.n.length, 40); assert.strictEqual(fc.custom.fu, 5000); assert.strictEqual(fc.custom.lodge, 0); assert.strictEqual(fc.move, "transit");
+assert.strictEqual(restoreFamily({ city: "paris", lodge: "apt", meal: "hb" }, F).meal, "none"); /* a hotel meal plan does not fit an apartment */
+junk.forEach((j) => assert.deepStrictEqual(restoreFamily(j, F), F));
+for (const st of [fm, fb, fc]) assert.ok(Number.isFinite(fcost(st).total) && fcost(st).total > 0); /* the result always prices */
+console.log("ok   family trip");
 
 /* a limit table only takes keys the defaults have */
 assert.deepStrictEqual(restoreState({ a: 5, z: 1 }, { a: 1 }, { a: { min: 0, max: 3 }, z: { min: 0, max: 9 } }), { a: 3 });

@@ -230,7 +230,8 @@ document.querySelectorAll(".faq details p").forEach((p) => { p.innerHTML = p.inn
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 document.querySelectorAll("[data-signup]").forEach((a) => a.addEventListener("click", () => {
   track("signup_click", { place: a.dataset.signup });
-  if (didStart) saveHandoff("trip", Object.assign({}, S, { total: cost(S).total, months: monthsTo().n }));
+  /* "family": the app's own family trip calculator (not "trip", which is the post-army trip) */
+  if (didStart) saveHandoff("family", { cat: S.cat, city: S.city, custom: S.custom, nights: S.nights, month: S.month, lodge: S.lodge, meal: S.meal, food: S.food, move: S.move, pace: S.pace, lv: S.lv, adults: S.adults, kids: S.kids, infants: S.infants, bags: S.bags, bagsAuto: S.bagsAuto, trolleys: S.trolleys });
 }));
 document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $(a.dataset.go).scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); }));
 let calcSeen = false, saveSeen = false, topSeen = true, endSeen = false;

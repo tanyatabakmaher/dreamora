@@ -2,6 +2,7 @@
    Anything missing, of the wrong kind or out of range falls back to the calculator's own default; nothing here throws. */
 import { DESTS, STYLES } from "../../post-army-trip/data.js";
 import { ADDONS, TYPE as MZ_TYPE, REGION as MZ_REGION, STAY } from "../../bar-mitzvah/model.js";
+import { CITIES as FT_CITIES, CATS as FT_CATS, LODGE as FT_LODGE, MEAL as FT_MEAL, FOOD as FT_FOOD, MOVE as FT_MOVE, customDefaults as ftCustom, fit as ftFit } from "../../family-trip/model.js";
 
 const has = (o, k) => o !== null && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, k);
 const obj = (v) => (v !== null && typeof v === "object" && !Array.isArray(v) ? v : {});
@@ -77,5 +78,36 @@ export function restoreMitzvah(raw, def) {
     if (typeof obj(r.on)[a.id] === "boolean") out.on[a.id] = r.on[a.id];
     if ([0, 1, 2].includes(obj(r.lv)[a.id])) out.lv[a.id] = r.lv[a.id];
   }
+  return out;
+}
+
+/* the family trip: the destination, the month and the family, as the public page left them. The cost is always worked out again from these, never taken from the saved numbers. */
+export function restoreFamily(raw, def) {
+  const r = obj(raw), out = Object.assign({}, def);
+  const city = FT_CITIES.find((c) => c.id === r.city);
+  if (city) { out.city = city.id; out.cat = city.cat; }
+  else if (r.city === "custom" && has(FT_CATS, r.cat)) {
+    out.city = "custom"; out.cat = r.cat;
+    const cu = obj(r.custom), d = ftCustom(out.cat);
+    out.custom = { n: typeof cu.n === "string" ? cu.n.slice(0, 40) : "", fu: clampNum(cu.fu, 0, 5000, 10, d.fu), lodge: clampNum(cu.lodge, 0, 10000, 10, d.lodge), food: clampNum(cu.food, 0, 5000, 10, d.food) };
+  }
+  out.nights = clampNum(r.nights, 3, 21, 1, def.nights);
+  out.month = clampNum(r.month, 0, 11, 1, def.month);
+  out.lodge = has(FT_LODGE, r.lodge) ? r.lodge : def.lodge;
+  out.meal = has(FT_MEAL, r.meal) ? r.meal : def.meal;
+  out.food = has(FT_FOOD, r.food) ? r.food : def.food;
+  out.move = has(FT_MOVE, r.move) ? r.move : def.move;
+  if (out.move === "car" && out.city !== "custom") { const c = FT_CITIES.find((x) => x.id === out.city); if (!c || !c.car) out.move = "transit"; }
+  if (out.city === "custom" && out.move === "car") out.move = "transit";
+  out.car = out.move === "car";
+  out.pace = pick(r.pace, [0, 1, 2], def.pace);
+  out.lv = pick(r.lv, [-1, 0, 1, 2], def.lv);
+  out.adults = clampNum(r.adults, 1, 6, 1, def.adults);
+  out.kids = clampNum(r.kids, 0, 6, 1, def.kids);
+  out.infants = clampNum(r.infants, 0, 3, 1, def.infants);
+  out.bagsAuto = r.bagsAuto === false ? false : true;
+  out.bags = clampNum(r.bags, 0, 12, 1, def.bags);
+  out.trolleys = clampNum(r.trolleys, 0, 12, 1, def.trolleys);
+  const f = ftFit(out); out.lodge = f.lodge; out.meal = f.meal; out.food = f.food; /* a meal plan or food choice that does not fit the lodging */
   return out;
 }

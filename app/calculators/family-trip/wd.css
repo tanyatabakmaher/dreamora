@@ -1,0 +1,130 @@
+/* the wedding page: only what the down-payment and grant styles do not already cover */
+.gd-split .c-per, i.c-per { background: var(--hl-b); }
+.gd-rows dt.c-per { color: var(--hl-b); font-weight: 600; } .gd-rows div:has(.c-per) dd { --c: var(--hl-b); }
+.ctl.g { --k: var(--hl-a); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* small labels and hints inside the inputs card */
+.fl { margin: 10px 0 6px; font-size: 13.5px; font-weight: 600; color: var(--text-secondary); }
+.hint { margin: 2px 0 6px; font-size: 12.5px; line-height: 1.4; color: var(--text-muted); }
+.hint-s { margin: -4px 0 10px; }
+.dp-grid .tp-seg button { padding-inline: 3px; line-height: 1.2; white-space: normal; }
+.dp-grid .tp-seg[id] { margin-bottom: 8px; }
+.tp-seg.seg4 { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+@media (min-width: 900px) { .tp-seg.seg4 { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 1fr; } }
+.dp-grid .tp-seg button:disabled { opacity: .4; }
+
+/* section accents */
+.guests { --h: var(--hl-b); } .cheap { --h: var(--hl-m); } .halls { --h: var(--hl-a); } .compare { --h: var(--hl-c); } .types { --h: var(--hl-b); }
+.guests thead th:nth-child(3), .guests td:nth-child(3) { color: var(--hl-v); }
+.guests thead th:nth-child(4), .guests td:nth-child(4) { color: var(--hl-b); }
+
+/* photo placeholders, the same size as the real photos */
+.ph-fig .ph-in { aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px; text-align: center; color: var(--text-muted); border: 2px dashed var(--border); border-radius: var(--radius-card); }
+.ph-fig .ph-in span { font-size: 12.5px; letter-spacing: .04em; } .ph-fig .ph-in b { font-size: 15px; color: var(--text-secondary); font-weight: 600; } .ph-fig .ph-in small { font-size: 12.5px; }
+@media (min-width: 900px) { .ph-fig .ph-in { aspect-ratio: 4 / 3; } .head-pair .ph-fig .ph-in { height: 100%; } }
+
+/* when is it cheaper: a heat map of season and weekday */
+.heat { width: 100%; border-collapse: separate; border-spacing: 5px 15px; table-layout: fixed; }
+.heat caption { caption-side: top; text-align: start; font-size: 13px; color: var(--text-muted); padding: 10px 12px 6px; }
+.heat thead th { font-size: 12px; font-weight: 600; color: var(--text-secondary); padding: 4px 2px; text-align: center; white-space: normal; }
+.heat tbody th { width: 27%; text-align: start; font-size: 14px; font-weight: 700; color: var(--hl-y); padding: 6px 4px; white-space: normal; }
+.heat tbody th small { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 400; color: var(--text-muted); line-height: 1.25; }
+.heat td { position: relative; text-align: center; padding: 12px 2px 10px; border-radius: 12px; background: color-mix(in srgb, var(--c) 18%, #162434); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); white-space: normal; }
+.heat td b { display: block; font-size: 17px; line-height: 1.2; color: var(--c); }
+.heat td span { display: block; margin-top: 3px; font-size: 11.5px; color: var(--text-muted); }
+.heat td em { position: absolute; top: -10px; inset-inline: 0; margin-inline: auto; width: max-content; padding: 1px 11px; font-style: normal; font-size: 11.5px; font-weight: 700; line-height: 1.5; color: #16222F; background: var(--c); border-radius: 999px; }
+.heat td[data-t="0"] { --c: var(--hl-p); } .heat td[data-t="1"] { --c: var(--hl-a); } .heat td[data-t="2"] { --c: var(--hl-y); } .heat td[data-t="3"] { --c: var(--hl-c); } .heat td[data-t="4"] { --c: var(--hl-m); }
+@media (min-width: 600px) { .heat td b { font-size: 21px; } .heat td span { font-size: 13px; } .heat tbody th { font-size: 16px; } .heat tbody th small { font-size: 12px; } .heat thead th { font-size: 14px; } }
+
+/* price by region: one card per region */
+.regions { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.regions li { padding: 12px 14px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-card); border-top: 4px solid var(--k); }
+.regions li:first-child { grid-column: 1 / -1; }
+.regions span { display: block; font-size: 15px; font-weight: 700; color: var(--k); }
+.regions b { display: block; margin: 2px 0; font-size: 20px; color: var(--text-primary, #fff); }
+.regions small { display: block; font-size: 12px; line-height: 1.35; color: var(--text-muted); }
+@media (min-width: 900px) { .regions { grid-template-columns: repeat(5, 1fr); } .regions li:first-child { grid-column: auto; } }
+.sub-h { margin: 22px 0 10px; font-size: 18px; color: var(--hl-y); }
+
+/* compare hall offers */
+.offers { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 900px) { .offers { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+.offer { padding: 14px 16px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-card); border-top: 4px solid var(--hl-c); }
+.offer h3 { margin: 0 0 8px; font-size: 17px; color: var(--hl-c); }
+.of-f { margin-bottom: 8px; } .of-f label { display: block; margin-bottom: 4px; font-size: 13px; color: var(--text-secondary); }
+.of-f input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-bar); color: var(--text-primary, #fff); font: inherit; font-size: 16px; }
+.of-v { margin: 4px 0 8px; font-size: 14px; color: var(--text-secondary); } .of-v label { display: flex; align-items: center; gap: 8px; cursor: pointer; } .of-v input { width: 18px; height: 18px; accent-color: var(--hl-m); }
+.of-t { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-secondary); }
+.of-t b { font-size: 24px; color: var(--hl-y); }
+.of-t i { margin-inline-start: auto; font-style: normal; font-size: 12px; font-weight: 700; color: var(--hl-m); }
+.offer.best { border-color: var(--hl-m); border-top-color: var(--hl-m); box-shadow: 0 0 0 1px var(--hl-m) inset; }
+.offer.best .of-t b { color: var(--hl-m); }
+
+/* tiles with longer text: one column on a phone */
+@media (max-width: 599px) { .six { grid-template-columns: 1fr; } }
+.of-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.of-f input { min-width: 0; }
+
+.intro .answer b { white-space: nowrap; }
+.r-days b { white-space: nowrap; }
+
+.sub-s { margin: -6px 0 6px; font-size: 14px; color: var(--text-muted); }
+
+/* "when is it cheap to marry" on a phone: accordion cards instead of the tips list */
+.tips-acc { display: none; }
+@media (max-width: 599px) {
+  .band.cheap ul.six { display: none; }
+  .tips-acc { display: block; }
+  .ta { margin: 0 0 9px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-1); text-align: start; }
+  .ta.open { border-color: color-mix(in srgb, var(--k) 60%, var(--border)); }
+  .ta-hd { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; background: none; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+  .ta-ic { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--k); color: #10202f; }
+  .ta-tx { flex: 1; min-width: 0; }
+  .ta-tx > b { display: block; font-size: 16px; color: var(--text-primary); }
+  .ta-pill { display: inline-block; margin-top: 4px; padding: 1px 10px; border: 1px solid var(--k); border-radius: 20px; color: var(--k); font-size: 13px; font-weight: 600; }
+  .ta-ch { flex: none; display: grid; color: var(--text-muted); transition: transform .2s; }
+  .ta.open .ta-ch { transform: rotate(180deg); }
+  .ta-wr { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
+  .ta-clip { min-height: 0; overflow: hidden; }
+  .ta.open .ta-wr { grid-template-rows: 1fr; visibility: visible; }
+  .ta-bd { margin: 0 12px; padding: 10px 0 12px; border-top: 1px solid var(--border); font-size: 14.5px; line-height: 1.6; color: var(--text-secondary); }
+  .ta-bd strong { color: var(--k); font-weight: 700; }
+}
+@media (prefers-reduced-motion: reduce) { .ta-ch, .ta-wr { transition: none !important; } }
+
+/* the wedding tables on a phone: the same accordion cards, one per row */
+@media (max-width: 599px) {
+  .band .has-acc { display: none; }
+  /* like the grant vs deposit cards: the label in its own column beside the text */
+  .ta-bd p { display: flex; gap: 10px; margin: 0 0 9px; line-height: 1.5; color: var(--text-primary); }
+  .ta-bd p:last-child { margin-bottom: 0; }
+  /* cream tags, so the labels do not compete with the card colors */
+  .ta-bd p > b { flex: none; align-self: flex-start; width: 62px; padding: 1px 0; border-radius: 6px; background: #f3efe6; color: #17222f; font-size: 12.5px; text-align: center; }
+  .ta-bd p > span { flex: 1; min-width: 0; }
+}
+
+.intro .answer span { display: block; }
+.intro .answer span + span { margin-top: 6px; }
+
+/* the goal is reached: the same stamp as on the goal cards in the app (mint band, check, "reached") */
+.r-days .rd-ok { display: none; }
+.r-days.done { border-top: 14px solid #9AD8BD; padding-top: 0; }
+.r-days.done > :not(.rd-ok) { display: none; }
+.r-days.done svg.rd-ok { display: block; width: 24px; height: 24px; margin: 7px 0 3px; color: #17604b; }
+.r-days.done span.rd-ok { display: block; align-self: center; background: none; color: #17604b; font-size: 12px; font-weight: 600; padding: 0 8px 5px; white-space: nowrap; }
+
+/* the price the couple got from a hall, optional: empty means our estimate */
+.own { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--border); }
+.pr-box { display: flex; align-items: center; gap: 10px; }
+.pr-box input { width: 120px; min-width: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-bar); color: var(--text-primary, #fff); font: inherit; font-size: 17px; font-weight: 700; text-align: center; }
+.pr-box input::placeholder { color: var(--text-muted); font-weight: 400; opacity: .8; }
+.pr-box input:focus-visible { outline: 2px solid var(--hl-a); outline-offset: 1px; }
+.pr-u { font-size: 14px; color: var(--text-secondary); }
+.hint a { color: var(--hl-m); }
+.pr-box input { -moz-appearance: textfield; appearance: textfield; }
+.pr-box input::-webkit-outer-spin-button, .pr-box input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+
+/* the shared table colours cover 7 rows; the costs table has 9, so the colours start over */
+.cmp tbody tr:nth-child(8) { --k: var(--hl-c); } .cmp tbody tr:nth-child(9) { --k: var(--hl-a); }

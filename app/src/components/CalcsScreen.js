@@ -21,7 +21,8 @@ export var ITEMS = [
   { id: "trip", img: "pics/icons/goal-1.webp", title: "calcs.trip.title", sub: "calcs.trip.sub", price: 8600, head: "calcs.from", note: "calcs.trip.note" },
   { id: "grant", img: "pics/icons/goal-10.webp", title: "calcs.grant.title", sub: "calcs.grant.sub", price: 53825, head: "calcs.get", note: "calcs.grant.note" },
   { id: "baby", img: "pics/icons/goal-7.webp", title: "calcs.baby.title", sub: "calcs.baby.sub", price: 2800, head: "calcs.from", note: "calcs.baby.note" },
-  { id: "mitzvah", img: "pics/icons/calc-mitzvah.webp", title: "calcs.mitzvah.title", sub: "calcs.mitzvah.sub", price: 6500, head: "calcs.from", note: "calcs.mitzvah.note" }
+  { id: "mitzvah", img: "pics/icons/calc-mitzvah.webp", title: "calcs.mitzvah.title", sub: "calcs.mitzvah.sub", price: 6500, head: "calcs.from", note: "calcs.mitzvah.note" },
+  { id: "family", img: "pics/icons/calc-family.webp", title: "calcs.family.title", sub: "calcs.family.sub", price: 9630, head: "calcs.from", note: "calcs.family.note" }
 ];
 /* the "?" of a calculator: what it works out, and that the numbers are estimates */
 function createHelp(item) {

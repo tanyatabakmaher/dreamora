@@ -355,7 +355,15 @@
 @media (max-width: 599px) {
   #p-city .ft-lvs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin: 8px 0 4px; background: var(--bg-app); border: 1px solid var(--border); border-radius: 14px; text-align: center; }
   #p-city .ft-lvs label { display: flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
-  #clv-0:checked ~ .ft-lvs [for="clv-0"], #clv-1:checked ~ .ft-lvs [for="clv-1"], #clv-2:checked ~ .ft-lvs [for="clv-2"] { background: #4f7299; color: #fff; }
+  /* the selection is one pill that slides under the chosen level, like the toggles of the other calculators and the budget page */
+  #p-city .ft-lvs { position: relative; }
+  #p-city .ft-lvs::before { content: ""; position: absolute; top: 4px; bottom: 4px; inset-inline-start: 4px; width: calc((100% - 16px) / 3); border-radius: 10px; background: #4f7299; transition: transform .25s ease; }
+  #clv-0:checked ~ .ft-lvs::before { transform: translateX(0); }
+  #clv-1:checked ~ .ft-lvs::before { transform: translateX(calc(-100% - 4px)); }
+  #clv-2:checked ~ .ft-lvs::before { transform: translateX(calc(-200% - 8px)); }
+  #p-city .ft-lvs label { position: relative; z-index: 1; transition: color .25s ease; }
+  #clv-0:checked ~ .ft-lvs [for="clv-0"], #clv-1:checked ~ .ft-lvs [for="clv-1"], #clv-2:checked ~ .ft-lvs [for="clv-2"] { color: #fff; }
+  @media (prefers-reduced-motion: reduce) { #p-city .ft-lvs::before, #p-city .ft-lvs label { transition: none; } }
   #clv-0:focus-visible ~ .ft-lvs [for="clv-0"], #clv-1:focus-visible ~ .ft-lvs [for="clv-1"], #clv-2:focus-visible ~ .ft-lvs [for="clv-2"] { outline: 2px solid #5ccfe6; outline-offset: 2px; }
   #p-city .table-wrap { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
   #p-city .ft-nt tbody tr:not(.grp) { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nm pr" "nt pr"; align-items: center; column-gap: 12px; row-gap: 0; padding: 11px 0; }
