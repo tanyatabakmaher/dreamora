@@ -93,7 +93,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 document.querySelectorAll("[data-signup]").forEach((a) => a.addEventListener("click", () => {
   track("signup_click", { place: a.dataset.signup });
   /* only someone who used the calculator: the app then opens it with these numbers */
-  if (didStart) saveHandoff("wedding", { type: S.type, region: S.region, season: S.season, day: S.day, level: S.level, guests: S.guests, price: S.price, have: S.have, mon: S.mon });
+  saveHandoff("wedding", didStart ? { type: S.type, region: S.region, season: S.season, day: S.day, level: S.level, guests: S.guests, price: S.price, have: S.have, mon: S.mon } : {}); /* nothing picked yet: still open this calculator in the app, on its own defaults */
 }));
 document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $(a.dataset.go).scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); }));
 let calcSeen = false, saveSeen = false, topSeen = true, endSeen = false;

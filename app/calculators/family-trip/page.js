@@ -15,7 +15,7 @@ DEFAULTS.move = DEFAULTS.car ? "car" : "transit";
 let carried = null;
 try { carried = takeHandoff("family"); } catch (e) {}
 const S = carried ? restoreFamily(carried, DEFAULTS) : DEFAULTS;
-if (carried) document.getElementById("dest").classList.remove("untouched");
+if (carried && Object.keys(carried).length) document.getElementById("dest").classList.remove("untouched");
 let didStart = false;
 const started = () => { if (!didStart) { didStart = true; track("calc_start"); } };
 const SC = ["s0", "s1", "s2", "s3"];

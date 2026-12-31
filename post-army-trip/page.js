@@ -215,7 +215,7 @@ render();
 document.querySelectorAll("[data-signup]").forEach((a) => a.addEventListener("click", () => {
   track("signup_click", { place: a.dataset.signup });
   /* only someone who used the calculator: the app then opens it with these numbers */
-  if (didStart) saveHandoff("trip", S);
+  saveHandoff("trip", didStart ? S : {}); /* nothing picked yet: still open this calculator in the app, on its own defaults */
 }));
 document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => $(b.dataset.go).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
 /* the cost breakdown: beside the sliders on a wide screen; after the way to the goal on a phone */
