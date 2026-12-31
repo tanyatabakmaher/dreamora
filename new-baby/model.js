@@ -12,7 +12,7 @@ export const ITEMS = [
 ];
 
 /* part 1, by station. Each list is [none or the state basket, then the paid options], in shekels */
-export const TESTS = [0, 1500, 4800]; /* only the basket / early scan and nuchal translucency / plus a NIPT blood test (about 3,250 in the 2021 price list we found) */
+export const TESTS = [0, 1500, 4800]; /* only the basket / early scan and nuchal translucency / plus a NIPT blood test (our estimate, about 3,250; the only price list we found is from 2021, so the page says to check a current price) */
 export const MAT = [400, 1200, 3000]; /* maternity clothes, vitamins and pillows: basic, usual, invested (our estimate) */
 export const COURSE = [0, 300, 1500]; /* none / hospital or health-fund course (200 to 400) / private course (1,000 to 2,000) */
 export const DOULA = [0, 4000, 4750]; /* none / a doula for pregnancy and birth (3,500 to 4,600) / the same plus one meeting after the birth (500 to 1,000) */
